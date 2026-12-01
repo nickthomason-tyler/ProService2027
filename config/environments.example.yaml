@@ -1,0 +1,30 @@
+# Example environment registry (docs/ARCHITECTURE.md, Environment registry).
+# The real registry is owned by a lead, lives at user level for an installed plugin (R1 decides
+# where), and is read-only for consultants. Values in angle brackets are placeholders.
+# Production is never registered (O13).
+
+environments:
+  - id: echo-sandbox
+    system: epl                     # epl or legacy_cityview
+    kind: sandbox                   # sandbox, test or implementation
+    server: <sql-server-host>,1433
+    database: energov_prod
+    env_file: <path to the gitignored .env holding this environment's SQL user>
+    allow_draft_scripts: true       # sandbox only
+    output_root: clients/<client-id>/out
+    fingerprint:                    # checked on every connection (docs/epl-schema-notes.md)
+      database: energov_prod
+      application_url: <value of the ApplicationURL setting>
+      server_build: 2026.1.1.17     # the EnerGovEnterpriseServerBuild setting
+
+  - id: <client-id>-cityview
+    system: legacy_cityview
+    kind: implementation
+    server: <sql-server-host>,1433
+    database: <legacy database>
+    env_file: <path to the gitignored .env.cityview>
+    allow_draft_scripts: false
+    output_root: clients/<client-id>/out
+    fingerprint:
+      database: <legacy database>
+      marker: <a CityView-specific table or setting, chosen in Phase 8b>

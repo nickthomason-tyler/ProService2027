@@ -1,0 +1,31 @@
+[project]
+name = "proservices2027"
+version = "0.0.1"
+description = "EPL agent-led delivery framework: workspace root (plugin, orchestrator, repo tooling)"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["plugin/epl-delivery", "orchestrator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["inbox", "clients", ".tools", ".playwright-mcp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

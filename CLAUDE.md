@@ -38,4 +38,21 @@ The repo consolidates work from CSProServices, ECHO-CX, MiltonGA_DataExtract and
 - `docs/provenance.md`: one row per ported file.
 - `docs/epl-schema-notes.md`: you write this in Phase 0 and keep it current.
 
-Phase 1 adds a Commands section here once the toolchain exists.
+## Commands
+
+```bash
+scripts/check.sh                          # lint, tests, hygiene scan, plugin validation (bootstraps uv into .tools/ if needed)
+.tools/bin/uv run pytest                  # tests only (or `uv run pytest` when uv is on PATH)
+.tools/bin/uv run python -m scripts.hygiene   # hygiene scan only
+claude --plugin-dir plugin/epl-delivery   # start a session with the plugin loaded from this repo
+claude --plugin-dir plugin/epl-delivery plugin details epl-delivery   # list what the plugin loads
+```
+
+Phase 0 read path (Nick's permission rule allows only these two forms):
+
+```bash
+python3 <CSProServices>/connections/epl_sql.py --env <ProServices2027>/.env check
+python3 <CSProServices>/connections/epl_sql.py --env <ProServices2027>/.env query --file <ProServices2027>/docs/evidence/phase-0/proving-queries/<file>.sql
+```
+
+Names that must never be committed (SQL logins, client names) go in `config/hygiene-denylist.local.txt`, one per line. It is gitignored.

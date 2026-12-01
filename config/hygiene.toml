@@ -1,0 +1,22 @@
+# Repository hygiene scan settings (scripts/hygiene.py, PLAN.md Phase 1).
+# SQL login names and client names go in config/hygiene-denylist.local.txt, which is gitignored,
+# so the list itself never reaches the repo.
+
+# Any host name under these domains is an internal address and must not be committed.
+internal_domains = [
+  "tylerdeploy.com",
+  "tylertechai.com",
+  "tylerapp.com",
+  "tylerhost.net",
+  "tcpci.com",
+  "oktapreview.com",
+]
+
+# Regular expressions that must never appear, such as default cloud server names.
+extra_patterns = ["EC2AMAZ-[A-Z0-9]+"]
+
+# GUID literals are allowed only in test fixtures, which hold synthetic or sandbox ids.
+guid_allowed_under = ["tests/fixtures/"]
+
+# In these files, a denylisted name may appear only inside a source path written as `code/with/slash`.
+denylist_path_exception_files = ["docs/source-inventory.md"]

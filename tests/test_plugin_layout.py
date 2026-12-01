@@ -1,0 +1,76 @@
+"""Phase 1: the plugin skeleton loads and every skill follows the skill authoring rules.
+
+The authoring rules come from docs/ARCHITECTURE.md (Skill authoring rules) and apply to every
+skill added later, so these tests keep running for the life of the repo.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+PLUGIN = REPO / "plugin" / "epl-delivery"
+NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
+
+
+def _skill_dirs() -> list[Path]:
+    return sorted(p.parent for p in (PLUGIN / "skills").glob("*/SKILL.md"))
+
+
+def _frontmatter(text: str) -> tuple[dict[str, str], str]:
+    match = re.match(r"^---\n(.*?)\n---\n?(.*)$", text, re.S)
+    assert match, "SKILL.md must start with YAML frontmatter between --- lines"
+    fields: dict[str, str] = {}
+    for line in match.group(1).splitlines():
+        key, sep, value = line.partition(":")
+        if sep and not line.startswith((" ", "\t")):
+            fields[key.strip()] = value.strip()
+    return fields, match.group(2)
+
+
+def test_manifest_names_the_plugin_and_version() -> None:
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
+    assert manifest["name"] == "epl-delivery"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
+
+
+def test_hooks_file_has_the_wrapper_key() -> None:
+    hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())
+    assert isinstance(hooks.get("hooks"), dict)
+
+
+def test_mcp_file_has_a_server_map() -> None:
+    mcp = json.loads((PLUGIN / ".mcp.json").read_text())
+    assert isinstance(mcp.get("mcpServers"), dict)
+
+
+def test_no_claude_md_at_plugin_root() -> None:
+    # A CLAUDE.md at the plugin root is not loaded; plugin instructions live in skills.
+    assert not (PLUGIN / "CLAUDE.md").exists()
+
+
+def test_plugin_has_at_least_one_skill() -> None:
+    assert _skill_dirs(), "the plugin must ship at least one skill"
+
+
+@pytest.mark.parametrize("skill_dir", _skill_dirs(), ids=lambda p: p.name)
+def test_skill_follows_authoring_rules(skill_dir: Path) -> None:
+    fields, body = _frontmatter((skill_dir / "SKILL.md").read_text())
+    assert fields.get("name") == skill_dir.name, "frontmatter name must match the folder name"
+    assert NAME_RE.fullmatch(fields["name"]), "lowercase letters, numbers and hyphens, at most 64"
+    description = fields.get("description", "")
+    assert description, "a description is required"
+    assert len(description) <= 1024, "description must be at most 1,024 characters"
+    assert len(body.splitlines()) < 500, "SKILL.md body must be under 500 lines"
+
+
+@pytest.mark.parametrize("skill_dir", _skill_dirs(), ids=lambda p: p.name)
+def test_skill_references_are_one_level_deep(skill_dir: Path) -> None:
+    references = skill_dir / "references"
+    if references.exists():
+        nested = [p for p in references.rglob("*") if p.is_dir()]
+        assert not nested, f"reference files must be one level deep, found {nested}"

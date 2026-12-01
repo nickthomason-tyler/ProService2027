@@ -30,3 +30,6 @@ build/
 # Office lock files and OS files
 ~$*
 .DS_Store
+
+# Bootstrap tools (uv installed by scripts/check.sh when it is not on PATH)
+.tools/
