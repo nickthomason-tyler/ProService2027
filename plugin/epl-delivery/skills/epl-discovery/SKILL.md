@@ -1,6 +1,6 @@
 ---
 name: epl-discovery
-description: Researches a new EPL client's official public sources (website, code of ordinances, fee schedules, forms, departmental pages) and records what they show in the client profile: coverage of every EPL module and shared domain, the business process inventory, findings for each in-scope process with evidence states and source references, and open questions. Use when a consultant asks to research, discover, inventory or profile a client's permitting, planning, licensing, code enforcement or environmental health processes from public sources, after the project manager has confirmed the client's jurisdiction and scope.
+description: Researches a new EPL client's official public sources (website, code of ordinances, fee schedules, forms, departmental pages) and records what they show in the client profile: coverage of every EPL module and shared domain, the business process inventory, findings for each in-scope process with evidence states and source references, and open questions. Use when a consultant asks to research, discover, inventory or profile a client's permitting, planning, licensing, code enforcement or environmental health processes from public sources, or to record findings, processes or coverage in the client profile from an official public source, after the project manager has confirmed the client's jurisdiction and scope.
 ---
 
 # EPL discovery
@@ -20,7 +20,7 @@ Call `tyl_epl_profile_item_search` with kind `jurisdiction` and then with kind `
 
 Call `tyl_epl_intake_site_sync`. It crawls the confirmed official domains only, obeys robots.txt, reads public pages with GET requests, never signs in, and stops at its page and depth caps. Pass `seed_urls` for pages the base URL does not link to, such as the code library or the fee schedule. Pass `contextual_urls` only for named third-party pages you need; they are marked `contextual` and cannot confirm anything.
 
-If the official site's rows come back `skipped_robots` with a note that robots.txt could not be read, the site blocks automated access, often with a bot challenge. Do not try to get around it: no other user agent, no browser, no other route. Tell the consultant which pages were blocked and ask them to save those pages from their own browser into the client inbox, then run `document-ingest`. Continue with whatever the crawl could fetch, such as documents on another official host.
+If the official site's rows come back `skipped_robots` with a note that robots.txt could not be read, the site blocks automated access, often with a bot challenge. Do not try to get around it: no other user agent, no browser, no other route. Tell the consultant which pages were blocked and ask them to save those pages from their own browser into the client inbox and give you the URL of each. Then run `document-ingest`, passing each saved page and its URL in `official_pages`, so it is filed as an official source rather than a client file. Continue with whatever the crawl could fetch, such as documents on another official host.
 
 Then call `tyl_epl_intake_source_search` to see the ledger, and read sources with `tyl_epl_intake_source_get`, which returns numbered lines you can cite.
 
@@ -36,7 +36,7 @@ Do not start the detailed pass until every coverage item has a deliberate status
 
 ## 4. Process inventory
 
-Create one `process` item for each independent business process the sources show. Use the taxonomy rules in the playbook: a department, a fee line, a form or a landing page is not a process unless the sources show a workflow of its own. Set `module` to the EPL module, `family` to the municipal family, and `scope_status` from the confirmed scope items.
+Create one `process` item for each independent business process the sources show, in every module and whether or not it is in scope: the inventory is what the project manager uses to discuss scope. Use the taxonomy rules in the playbook: a department, a fee line, a form or a landing page is not a process unless the sources show a workflow of its own. Build each id with the playbook's process id rule. Set `module` to the EPL module, `family` to the municipal family, and `scope_status` from the confirmed scope items: `in_scope` when a confirmed scope item puts its module in scope, `out_of_scope` otherwise. An out-of-scope process gets its process item only, with no findings.
 
 ## 5. Detailed pass
 

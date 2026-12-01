@@ -129,6 +129,24 @@ def test_contracts_and_sows_are_tyler_contract_sources(record: Path, inbox: Path
     assert rows["fees.txt"].source_class == "client_provided"
 
 
+def test_pages_saved_from_a_browser_are_filed_as_official_with_their_url(record: Path, inbox: Path) -> None:
+    (inbox / "Building Services.html").write_text("<html><body><h1>Building Services</h1><p>Permits.</p></body></html>")
+    (inbox / "fees.txt").write_text("Fence permit: 75 dollars.")
+    url = "https://www.example.gov/building-services"
+    rows = {r.title: r for r in ingest.ingest_files(record, inbox, official_urls={"Building Services.html": url}).rows}
+    page = rows["Building Services.html"]
+    assert (page.source_class, page.authority, page.uri, page.status) == ("official", "primary", url, "ingested")
+    assert "browser" in page.notes
+    assert rows["fees.txt"].source_class == "client_provided"
+
+
+def test_official_urls_for_files_not_in_the_inbox_are_refused(record: Path, inbox: Path) -> None:
+    (inbox / "a.txt").write_text("a")
+    with pytest.raises(ValueError, match="missing.html"):
+        ingest.ingest_files(record, inbox, official_urls={"missing.html": "https://www.example.gov/x"})
+    assert ledger.load_rows(record) == []
+
+
 def test_files_are_ingested_in_name_order(record: Path, inbox: Path) -> None:
     for name in ["b.txt", "a.md", "c.txt"]:
         (inbox / name).write_text(name)

@@ -368,13 +368,13 @@ Done when
 - For the fixture jurisdiction, the agent produces a profile in which every item has a source reference and a confidence.
 - Every item taken from the website is `proposed`.
 - The readiness report lists each missing input by module and by owner, and the score changes when an input is added.
-- Two runs on the fixture produce the same item set.
+- Two runs on the fixture produce the same sources, jurisdiction, scope and coverage items, and the same processes by module and name (the same `process_id`, built by the playbook's naming rule) (D27).
 - `epl gate approve --gate 1` records the approval, and `epl gate status` shows Gate 1 approved before Assess & Define work starts.
 - All Intake skills pass their evals.
 
 Checkpoint: Nick reviews one profile for accuracy against the source site.
 
-Status on 2026-12-01: steps 1 to 5 are done except 2b (Phase 8b, after R1); step 2c is the minimal `epl gate`. Five Done-when lines hold and one holds in part: two runs give the same sources, jurisdiction, scope and coverage items, but not the same processes, findings and open questions (`docs/evidence/phase-8/checks.md`). Implementation calls are recorded in D26. The checkpoint, Nick's review of the Lake County profile against the source documents, is open.
+Status on 2026-12-01: steps 1 to 5 are done except 2b (Phase 8b, after R1); step 2c is the minimal `epl gate`. Checkpoint answers are recorded as D27, which amends the two-runs line. Five Done-when lines hold; the amended two-runs line holds for in-scope processes and in part for out-of-scope ones (`docs/evidence/phase-8/checks.md`). Implementation calls are recorded in D26. Open with Nick: the out-of-scope part of the two-runs line, stage 6's name, the readiness checklist questions and the Word template.
 
 ## Phase 9: Assess & Define agent
 

@@ -9,8 +9,10 @@ The rules the profile checks enforce (`docs/design/epl-discovery.md` section 3).
 | `Confirmed` | An official or client-provided source states it directly | At least one source id; a contextual source alone cannot confirm | high |
 | `Inferred` | Several clues point to it but no source states it | At least one source id and a `rationale` | medium |
 | `Not Explicitly Stated` | You looked and the sources are silent | Nothing; say where you looked in the item or an open question | low |
-| `Conflicting Sources` | Two sources disagree | At least two source ids, both values in `details` or `notes` | low |
+| `Conflicting Sources` | Two different sources disagree | At least two different source ids, both values in `details` or `notes` | low |
 | `Needs Client Validation` | Only the client can say | An `open_question` that blocks it | low |
+
+A conflict inside one document is not `Conflicting Sources`. Record each statement as its own finding with its locator (for example `SRC-008 p.8` and `SRC-008 p.30`), then create an `open_question` that names both locators and blocks both findings.
 
 Leave `confidence` out: it follows from the state. Evidence is not sign-off. Every item you create is `proposed` until its owner confirms it.
 

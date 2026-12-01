@@ -11,6 +11,8 @@ Bring the client's files into the source ledger, then record what they show in t
 
 Files arrive in the client's inbox, `clients/<client-id>/inbox/`. Call `tyl_epl_intake_file_sync` with a `document_types` map from file name to type: `contract`, `sow`, `rfp`, `functional_requirements`, `form`, `fee_schedule`, `ordinance`, `inspection_list`, `review_list`, `legacy_extract`, `gis_service`, `survey` or `other`. Ask the consultant when a file's type is not clear from its name or first page; readiness-check counts documents by type.
 
+Pages a person saved from the client's official website, because the site blocks the crawler, go in `official_pages`, a map from file name to the page's URL. The tool refuses a URL that is not on the confirmed official domains, and files the page as `official` with its URL. Every other file is filed as the client's.
+
 The tool reads DOCX, XLSX, PDF, Markdown, text and HTML, keeps a snapshot, and adds a ledger row per file. A file it cannot read is recorded as unavailable with the reason. Never guess what an unreadable file says; create an open question asking for a readable copy.
 
 ## 2. Read

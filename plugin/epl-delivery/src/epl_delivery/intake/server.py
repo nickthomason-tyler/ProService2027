@@ -184,8 +184,9 @@ def build_server(
             "Ingest every file in the client's inbox (clients/<id>/inbox/) into the source ledger: DOCX, XLSX, PDF, "
             "Markdown, text and HTML are read with page, sheet and section markers; anything else is recorded as "
             "unavailable with the reason. Contracts and SOWs are filed as tyler_contract, other files as "
-            "client_provided. Re-running adds rows only for changed files. Side effects: appends rows and snapshots "
-            "to the client's source ledger. Intake only."
+            "client_provided, and pages a person saved from the official site (official_pages) as official with "
+            "their URL. Re-running adds rows only for changed files. Side effects: appends rows and snapshots to the "
+            "client's source ledger. Intake only."
         ),
         annotations=WRITES,
     )
@@ -196,10 +197,23 @@ def build_server(
                         "fee_schedule, ordinance, inspection_list, review_list, legacy_extract, gis_service, "
                         "survey or other"
         )] = {},  # noqa: B006
+        official_pages: Annotated[dict[str, str], Field(
+            description="File name to the official page URL it was saved from, for pages a person saved from a "
+                        "browser because the site blocks the crawler. Each URL must be on the confirmed "
+                        "jurisdiction's official domains"
+        )] = {},  # noqa: B006
     ) -> dict[str, Any]:
         if not inbox.is_dir():
             raise IntakeRefused(f"no inbox for this client; put the files in {inbox.name}/ beside the record")
-        return _run_summary(ingest.ingest_files(record, inbox, document_types))
+        if official_pages:
+            domains = confirmed_jurisdiction().attributes.official_domains
+            off = sorted(url for url in official_pages.values() if not crawler.on_official_domains(url, domains))
+            if off:
+                raise IntakeRefused(
+                    "official_pages must be pages on the confirmed official domains (" + ", ".join(domains)
+                    + "); not: " + ", ".join(off)
+                )
+        return _run_summary(ingest.ingest_files(record, inbox, document_types, official_pages))
 
     @server.tool(
         name="tyl_epl_intake_source_search",

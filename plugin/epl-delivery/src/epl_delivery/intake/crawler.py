@@ -141,6 +141,12 @@ def _on_domains(url: str, domains: frozenset[str]) -> bool:
     return any(host == domain or host.endswith("." + domain) for domain in domains)
 
 
+def on_official_domains(url: str, official_domains: Iterable[str]) -> bool:
+    """True when url is http(s) and its host is one of the official domains or a subdomain of one."""
+    normalized = normalize_url(url)
+    return normalized is not None and _on_domains(normalized, frozenset(_domain(d) for d in official_domains))
+
+
 def looks_like_sign_in(url: str) -> bool:
     """True when the path or query reads as a sign-in, auth or account page.
 

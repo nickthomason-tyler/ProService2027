@@ -150,26 +150,33 @@ def _ignored(name: str) -> bool:
 
 # Documents Tyler holds for the engagement: they bound scope, and are filed as tyler_contract.
 TYLER_DOCUMENT_TYPES = frozenset({"contract", "sow"})
+SAVED_PAGE_NOTE = "Saved from a browser by a person; the URL is the official page it came from."
 
 def ingest_files(
     record_dir: Path | str,
     inbox_dir: Path | str,
     document_types: Mapping[str, str] | None = None,
+    official_urls: Mapping[str, str] | None = None,
 ) -> RunResult:
     """Add every file directly inside `inbox_dir` to the ledger, in file name order.
 
     Hidden files, Office lock files (~$...) and subfolders are skipped. `document_types` maps a file
-    name to its document type (contract, sow, rfp, fee_schedule and so on). Re-running over the same
-    files adds nothing; a file whose content changed gets a new row.
+    name to its document type (contract, sow, rfp, fee_schedule and so on). `official_urls` maps a file
+    name to the official page a person saved it from in a browser: the row is filed as official with
+    that URL as its uri (the caller checks the URL is on the jurisdiction's official domains). Re-running
+    over the same files adds nothing; a file whose content changed gets a new row.
     """
     inbox = Path(inbox_dir)
     if not inbox.is_dir():
         raise NotADirectoryError(f"Inbox not found: {inbox}")
     candidates = sorted((p for p in inbox.iterdir() if not _ignored(p.name)), key=lambda p: p.name)
     types = dict(document_types or {})
-    unknown = sorted(set(types) - {p.name for p in candidates})
-    if unknown:
-        raise ValueError(f"document_types names files that are not in the inbox: {', '.join(unknown)}")
+    pages = dict(official_urls or {})
+    names = {p.name for p in candidates}
+    for label, mapping in (("document_types", types), ("official_urls", pages)):
+        unknown = sorted(set(mapping) - names)
+        if unknown:
+            raise ValueError(f"{label} names files that are not in the inbox: {', '.join(unknown)}")
 
     rows = []
     added = []
@@ -183,6 +190,8 @@ def ingest_files(
             "document_type": types.get(path.name),
             "locator": FILE_LOCATOR,
         }
+        if path.name in pages:
+            fields.update(uri=pages[path.name], source_class="official")
         if path.is_symlink() or not path.is_file():
             row, new = add_source(record_dir, status=SourceStatus.unavailable,
                                   notes="Not a regular file. Symbolic links are not followed.", **fields)
@@ -205,5 +214,7 @@ def _ingest_one(record_dir: Path | str, path: Path, fields: dict):
         notes = f"Could not read the file: {type(exc).__name__}: {exc}"[:300]
         return add_source(record_dir, status=SourceStatus.unavailable, content=data, notes=notes, **fields)
     notes = "" if has_text(text) else "No text found in the file. It may be a scan or an empty file."
+    if fields["source_class"] == "official":
+        notes = " ".join(filter(None, [SAVED_PAGE_NOTE, notes]))
     return add_source(record_dir, status=SourceStatus.ingested, content=data, suffix=suffix, text=text,
                       notes=notes, **fields)

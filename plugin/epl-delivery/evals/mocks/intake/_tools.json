@@ -55,7 +55,7 @@
     },
     {
       "name": "tyl_epl_intake_file_sync",
-      "description": "Ingest every file in the client's inbox (clients/<id>/inbox/) into the source ledger: DOCX, XLSX, PDF, Markdown, text and HTML are read with page, sheet and section markers; anything else is recorded as unavailable with the reason. Contracts and SOWs are filed as tyler_contract, other files as client_provided. Re-running adds rows only for changed files. Side effects: appends rows and snapshots to the client's source ledger. Intake only.",
+      "description": "Ingest every file in the client's inbox (clients/<id>/inbox/) into the source ledger: DOCX, XLSX, PDF, Markdown, text and HTML are read with page, sheet and section markers; anything else is recorded as unavailable with the reason. Contracts and SOWs are filed as tyler_contract, other files as client_provided, and pages a person saved from the official site (official_pages) as official with their URL. Re-running adds rows only for changed files. Side effects: appends rows and snapshots to the client's source ledger. Intake only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -66,6 +66,15 @@
             "default": {},
             "description": "File name to document type: contract, sow, rfp, functional_requirements, form, fee_schedule, ordinance, inspection_list, review_list, legacy_extract, gis_service, survey or other",
             "title": "Document Types",
+            "type": "object"
+          },
+          "official_pages": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "description": "File name to the official page URL it was saved from, for pages a person saved from a browser because the site blocks the crawler. Each URL must be on the confirmed jurisdiction's official domains",
+            "title": "Official Pages",
             "type": "object"
           }
         },

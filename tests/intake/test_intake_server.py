@@ -175,6 +175,39 @@ def test_file_sync_reads_the_client_inbox_beside_the_record(ready_record: Path) 
     assert again["added"] == []  # a re-run over the same files adds nothing
 
 
+def test_file_sync_files_saved_pages_as_official_on_the_confirmed_domains(ready_record: Path) -> None:
+    inbox = ready_record.parent / "inbox"
+    inbox.mkdir()
+    (inbox / "fees.html").write_text("<html><body><p>Fence permit fee: 75 dollars.</p></body></html>")
+    error, out = _call(_server(ready_record, "intake"), "tyl_epl_intake_file_sync",
+                       {"official_pages": {"fees.html": "https://www.example.gov/fees"},
+                        "document_types": {"fees.html": "fee_schedule"}})
+    assert not error, out
+    row = ledger.load_rows(ready_record)[0]
+    expected = ("official", "https://www.example.gov/fees", "fee_schedule")
+    assert (row.source_class, row.uri, row.document_type) == expected
+
+
+def test_file_sync_refuses_a_saved_page_off_the_official_domains(ready_record: Path) -> None:
+    inbox = ready_record.parent / "inbox"
+    inbox.mkdir()
+    (inbox / "news.html").write_text("<html><body><p>News.</p></body></html>")
+    error, message = _call(_server(ready_record, "intake"), "tyl_epl_intake_file_sync",
+                           {"official_pages": {"news.html": "https://other.org/news"}})
+    assert error and "[intake]" in message and "other.org" in message
+    assert ledger.load_rows(ready_record) == []
+
+
+def test_saved_official_pages_need_a_confirmed_jurisdiction(record: Path) -> None:
+    FileSpecStore(record, Role.intake, collection="profile").propose_item(_jurisdiction())  # proposed only
+    inbox = record.parent / "inbox"
+    inbox.mkdir()
+    (inbox / "fees.html").write_text("<html><body><p>Fees.</p></body></html>")
+    error, message = _call(_server(record, "intake"), "tyl_epl_intake_file_sync",
+                           {"official_pages": {"fees.html": "https://example.gov/fees"}})
+    assert error and "[intake]" in message and "confirm" in message
+
+
 def test_file_sync_without_an_inbox_says_where_to_put_files(ready_record: Path) -> None:
     error, message = _call(_server(ready_record, "intake"), "tyl_epl_intake_file_sync")
     assert error and "inbox" in message

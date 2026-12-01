@@ -1,6 +1,6 @@
 # Intake evals (Phase 8)
 
-Twelve cases, three per Intake skill: `epl-discovery`, `document-ingest`, `readiness-check` and
+Thirteen cases, three or more per Intake skill: `epl-discovery`, `document-ingest`, `readiness-check` and
 `epl-project-onboarding`. Run from the repository root, always with `--no-publish` (D26):
 
     claude plugin eval plugin/epl-delivery --no-publish --trust-plugin \
