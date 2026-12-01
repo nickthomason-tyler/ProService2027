@@ -1,0 +1,40 @@
+# EPL agent-led delivery framework
+
+This repo builds four agents (Intake, Assess & Define, Configuration, Validation) that take a Tyler EPL client from source documents to a validated configuration in a sandbox, Test or Implementation environment. One structured spec per client is the spine. Every phase reads and writes it. A staged read-only release (R1 to R3) ships consultant tools first.
+
+The repo consolidates work from CSProServices, ECHO-CX, MiltonGA_DataExtract and the AssessDefine2026 discovery scripts. `docs/source-inventory.md` says what each source asset is and what happens to it.
+
+## How to work here
+
+- Work one phase of `PLAN.md` at a time, in order: Phase 0, Phase 1, R1, R2, R3, then Phase 2 onward. A phase is finished when every line of its "Done when" list is true and you can show the evidence.
+- Write the failing test first, watch it go red for the right reason, then make it green.
+- At each checkpoint, stop, report against the "Done when" list line by line, and wait for Nick.
+- When a choice is missing from the docs, take the default in `docs/DECISIONS.md`. When there is no default, ask.
+
+## Rules for source repos
+
+- The source repos (CSProServices, ECHO-CX, MiltonGA_DataExtract, AssessDefine2026 and the reference-only repos in `docs/source-inventory.md`) are read-only. Port by copying. Never move, edit or commit in them.
+- Every ported file gets a row in `docs/provenance.md`: source repo, source path, commit, an "uncommitted working tree" flag, sha256, and what you changed.
+- Never copy client data, `.env` files, `settings.local.json`, engagement folders, client changesets or extract outputs from a source repo.
+
+## Rules for the EPL environment
+
+- Every write to EPL goes through an `epl-config` catalog tool. This applies to you while building, as much as to the agents you build. Until Phase 4 builds that tool, EPL is read-only for you.
+- Every read of EPL goes through the read-only query path: the `query` command of CSProServices' `connections/epl_sql.py` with `--env <ProServices2027 .env>` in Phase 0 (run in place, never modified, and never any of its other commands), and the `epl-read` server once R1 has built it. The environment's SQL user can read and write (D13), so the query path is what keeps a read a read.
+- Target only environments registered in `config/environments.yaml` with `kind` `sandbox`, `test` or `implementation`. Before the registry exists (Phase 0), the only target is the sandbox in `ProServices2027/.env`. Never Production.
+- State a table or column name only after a query has proven it, and record the fact with its proving query in `docs/epl-schema-notes.md`.
+- Secrets live only in gitignored `.env` files, read only by server processes. Never read, print or grep a `.env`. The repo, the spec, prompts and skills hold none.
+- Client data stays under `clients/`, which is gitignored. Tests use synthetic or public-source fixtures.
+- Consultant tools write output only under `clients/<id>/out/`.
+- Legacy databases are read only through the `legacy-read` server once R3 has built it.
+
+## Where things are
+
+- `PLAN.md`: what to build next and how to know it is done.
+- `docs/ARCHITECTURE.md`: read before designing any component. It defines the spec fields, agent roles, skill catalog, guardrails, read-only release and runtime rules.
+- `docs/DECISIONS.md`: defaults to build on, open decisions, and what needs a human.
+- `docs/source-inventory.md`: every source asset, its disposition and its known defects. Keep it current as items arrive in `inbox/`.
+- `docs/provenance.md`: one row per ported file.
+- `docs/epl-schema-notes.md`: you write this in Phase 0 and keep it current.
+
+Phase 1 adds a Commands section here once the toolchain exists.

@@ -1,0 +1,32 @@
+# Secrets. Every connection profile is a .env file (D13).
+.env
+.env.*
+!.env.example
+
+# Client data and inputs (D10). Never commit these.
+clients/
+inbox/
+
+# Local-only configuration
+config/*.local.*
+.claude/settings.local.json
+.claude/*.lock
+
+# Python and tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Browser automation working files (may hold sandbox UI state)
+.playwright-mcp/
+
+# Office lock files and OS files
+~$*
+.DS_Store
