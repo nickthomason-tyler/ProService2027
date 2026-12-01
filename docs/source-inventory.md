@@ -205,7 +205,7 @@ Missing: the fence example workbook named in the fence `spec.md`. Only its Offic
 
 Found while comparing the sources with `docs/ARCHITECTURE.md`. Phase 0 step 7 adds what the hook, plugin and Agent SDK pages show.
 
-1. **In-bounds is wider than tables.** The fence SQL runs stored procedures and DDL, and the prerequisites went through setup API endpoints. The in-bounds list and the catalog manifest cover tables, procedures, DDL and endpoints (O3).
+1. **In-bounds is wider than tables.** The fence SQL runs stored procedures and DDL, and the prerequisites went through setup API endpoints. The in-bounds list and the catalog manifest cover tables, procedures, DDL and endpoints (D21).
 2. **Setup API writes ran from a browser.** `send.js` ran through Playwright in a signed-in session, so hooks on `epl-config` tools would not see the write. O11 resolves the path.
 3. **Database names are not evidence.** The sandbox database is named `energov_prod`. A "contains prod" check is useless, so the registry checks a fingerprint.
 4. **Layer 1 changed.** The original plan's strongest guardrail was a read-only database login. D13 replaces it with one read and write SQL user per environment, so read-only behavior lives in the lexer, the rolled-back read and the hooks.
@@ -250,3 +250,4 @@ Status as of 2026-11-30.
 14. Resolved: Nick signed in to the sandbox UI on 2026-12-01 (Microsoft sign-in through the Echo Okta preview). Credentials were entered by Nick, not by the build session.
 15. Open, for the Tyler AI team: does Foundry expose an endpoint in Anthropic Messages or Bedrock format that Claude Code can use as its gateway (O17)?
 16. Resolved: Nick replaced `AI_FOUNDRY_API_KEY` on 2026-12-01. The key authenticates without a tenant header and resolves to the `foundry` tenant (Tyler Technologies), with 14 Bedrock, 4 Google and 8 Azure models. `FOUNDRY_TENANT=dev` in `.env` is not needed and does not match the tenant.
+17. Open, by Phase 9: the Tyler Word template for A&D documents. `Claude-Code/templates` is empty; ECHO-CX holds `Tyler Word Template SHORT.docx`. Nick confirms which file is current.

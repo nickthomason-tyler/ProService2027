@@ -6,7 +6,7 @@ The repo consolidates work from CSProServices, ECHO-CX, MiltonGA_DataExtract and
 
 ## How to work here
 
-- Work one phase of `PLAN.md` at a time, in order: Phase 0, Phase 1, R1, R2, R3, then Phase 2 onward. A phase is finished when every line of its "Done when" list is true and you can show the evidence.
+- Work one phase of `PLAN.md` at a time, in the build order in `PLAN.md` (D22): Phase 1, Phase 2, Phase 8 without `legacy-profile`, R1, Phase 8b, Phase 9 through the A&D documentation, then the rest. A phase is finished when every line of its "Done when" list is true and you can show the evidence.
 - Write the failing test first, watch it go red for the right reason, then make it green.
 - At each checkpoint, stop, report against the "Done when" list line by line, and wait for Nick.
 - When a choice is missing from the docs, take the default in `docs/DECISIONS.md`. When there is no default, ask.

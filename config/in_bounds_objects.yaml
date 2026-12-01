@@ -1,18 +1,20 @@
-# Proposed in-bounds objects for EPL writes (PLAN.md Phase 0 step 5, decision O3).
+# In-bounds objects for EPL writes (decision O3, approved as D21).
 #
-# Derived statement by statement from the fence proof of concept:
-#   CSProServices/changes/2026-11-03-fence-1-prerequisites/api.json   (setup API, 7 calls)
-#   CSProServices/changes/2026-11-03-fence-2..5/apply.sql              (SQL, 4 changesets)
-#   CSProServices/changes/2026-11-03-fence-2..5/rollback.sql           (their rollbacks)
-#
-# Status: proposed. Nick approves or edits this list at the Phase 0 checkpoint. Development
-# reviews catalog scripts against it (O4). Nothing here is approved yet.
+# Version 1, approved by Nick on 2026-12-01 as a starting point. It covers exactly what the fence
+# permit proof of concept writes (CSProServices/changes/2026-11-03-fence-1..5). It is not the full
+# list: other permit types, other modules and other operations will need more tables, procedures,
+# DDL and endpoints. Each addition follows "Needs a human every time" in docs/DECISIONS.md: a
+# proving query recorded in docs/epl-schema-notes.md, a justification line here, and Nick's
+# approval, with the version number raised.
 #
 # `proven` cites the query in docs/epl-schema-notes.md that proved the object exists with the
 # columns the fence scripts use (run against the Echo sandbox on 2026-12-01, EnerGov 2026.1.1.17).
 # Setup API endpoints cannot be proven by a database query; Phase 4 proves them by calling them.
-#
-# Justifications cite the CSProServices knowledge pack (knowledge/permitting/...) as leads only.
+
+version: 1
+approved_by: Nick
+approved_on: 2026-12-01
+scope: Permit module, fence permit proof of concept
 
 tables:
   - name: PMPERMITTYPE

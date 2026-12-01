@@ -1,6 +1,6 @@
 # Build plan
 
-Seventeen phases take this repo from empty to a four-agent framework proven on two permit types. The order is deliberate. Phase 0 orients and Phase 1 scaffolds. Three read-only release stages (R1 to R3) then put working consultant tools in Pro Services hands early, on guardrails proven first. After that come the spine, the fence permit as a tracer bullet through Configuration and Validation, then the upstream agents, then breadth.
+Seventeen phases take this repo from empty to a four-agent framework proven on two permit types. They are built in the order set by D22, not in number order: the framework first, then the onboarding track from Intake through the Assess & Define documentation, then the read-only release, Configuration and Validation, and breadth. Phase numbers stay as they are so references keep working.
 
 Much of the groundwork already exists in CSProServices, ECHO-CX, MiltonGA_DataExtract and AssessDefine2026. `docs/source-inventory.md` lists every asset and its disposition, and each phase below has a "Reuse" line naming what to port or read. Source repos are read-only: port by copying, and record every ported file in `docs/provenance.md`.
 
@@ -31,6 +31,21 @@ Each item is needed by the phase in the last column. In every checkpoint report,
 | System Validation Standard | `inbox/reference/` | Phase 6 |
 | Reference configuration export | `inbox/reference/` | Phase 9 |
 
+## Build order (D22)
+
+| Step | Phase | Why here |
+| --- | --- | --- |
+| 1 | Phase 0, Orient | Done 2026-12-01 |
+| 2 | Phase 1, Scaffold | The framework everything else sits in |
+| 3 | Phase 2, Spine | Intake and A&D write to the spec store |
+| 4 | Phase 8, Intake, without `legacy-profile` | The onboarding track. Reads documents and public sources only, no database |
+| 5 | R1, Read-only guardrails | Must exist before anything reads EPL or a legacy database |
+| 6 | Phase 8b, `legacy-profile` on `legacy-read` | Needs the R1 guard package |
+| 7 | Phase 9, Assess & Define, through the A&D documentation | End point of the onboarding track. Its end-to-end run waits for Phase 6 |
+| 8 | R2, R3 | Consultant read-only tools |
+| 9 | Phases 3 to 7 | Write guardrails, catalog, Configuration, Validation, orchestrator |
+| 10 | Phase 9 end-to-end run, then Phases 10 to 13 | Needs Configuration and Validation |
+
 ## Phases at a glance
 
 | # | Phase | Outcome | Human checkpoint |
@@ -59,7 +74,7 @@ Each item is needed by the phase in the last column. In every checkpoint report,
 
 Read-only. Nothing in EPL changes in this phase.
 
-Status on 2026-12-01: steps 1 to 5 and 7 are done. Step 4 ran on 2026-12-01 against the Echo sandbox (EnerGov 2026.1.1.17): `docs/epl-schema-notes.md` covers all six object kinds with proving queries, and every object in `config/in_bounds_objects.proposed.yaml` is proven except the column DDL's table choice. Step 6 is done: Nick signed in to the sandbox UI in the Playwright browser on 2026-12-01 and the header screenshot is `docs/evidence/phase-0/sandbox-login.png` (header only, so no permit records are captured). All six Done-when lines hold. The checkpoint, Nick's approval of the in-bounds object list, is open.
+Status on 2026-12-01: steps 1 to 5 and 7 are done. Step 4 ran on 2026-12-01 against the Echo sandbox (EnerGov 2026.1.1.17): `docs/epl-schema-notes.md` covers all six object kinds with proving queries, and every object in `config/in_bounds_objects.yaml` is proven except the column DDL's table choice. Step 6 is done: Nick signed in to the sandbox UI in the Playwright browser on 2026-12-01 and the header screenshot is `docs/evidence/phase-0/sandbox-login.png` (header only, so no permit records are captured). All six Done-when lines hold. Checkpoint passed on 2026-12-01: Nick approved the in-bounds list as version 1, a starting point that will grow (D21). Phase 0 is complete.
 
 Reuse: `CSProServices/knowledge/permitting/data-model.md` and `gotchas.md`, `ECHO-CX/ssrs/README.md` (schema corrections), `CSProServices/changes/2026-11-03-fence-1..5`, `CSProServices/spikes/`. Every fact taken from them is re-proven by a query before it goes into the schema notes.
 
@@ -69,7 +84,7 @@ Steps
 2. Done on 2026-11-30: `docs/source-inventory.md` lists every asset in the source repos, what it does, which skill or phase it feeds, and its disposition. Items that arrive later in `inbox/` are inventoried on arrival (Phase 2 step 7, Phase 8 step 1).
 3. Done on 2026-11-30: the Status column of the skill catalog in `docs/ARCHITECTURE.md` is corrected against the inventory.
 4. Connect to the sandbox with the SQL user in `ProServices2027/.env`, through the read-only query path. Until R1 builds `epl-read`, that path is the `query` command of CSProServices' `connections/epl_sql.py`, run in place with `--env <ProServices2027 .env>` and never modified. `query` runs lexer-checked reads inside a rolled-back transaction. Never run its `compile`, `snapshot`, `approve` or `apply` commands from this repo: the sandbox is on CSProServices' write allowlist, so those could write. Write `docs/epl-schema-notes.md`: the database engine and version, the EPL release, and for each object kind (permit type, custom field, workflow, fee, inspection type, review type) the tables, keys and relationships involved. Every fact carries the query that proved it.
-5. Map each write in the fence proof of concept to the objects it touches: every statement in the `apply.sql` of `fence-2..5` (tables, stored procedures, DDL) and every call in `fence-1`'s `api.json` (setup API endpoints). Write `config/in_bounds_objects.proposed.yaml` with one line of justification per object.
+5. Map each write in the fence proof of concept to the objects it touches: every statement in the `apply.sql` of `fence-2..5` (tables, stored procedures, DDL) and every call in `fence-1`'s `api.json` (setup API endpoints). Write `config/in_bounds_objects.yaml` with one line of justification per object.
 6. Log in to the sandbox UI with the test user through Playwright and save a screenshot.
 7. Done on 2026-11-30: the hook, plugin, Agent SDK and Bedrock pages were read, and the conflicts are recorded in "Doc conflicts" in `docs/source-inventory.md`.
 
@@ -337,7 +352,9 @@ Reuse: `epl-project-onboarding` from `inbox/existing-skills/` (the skill the pla
 Steps
 
 1. Write `docs/design/epl-discovery.md` from the sources in the Reuse line (D17) and wait for Nick's review. Port `epl-project-onboarding` under its existing name (inventoried on 2026-12-01). Write evals for `epl-discovery`, then build it on the ported AssessDefine2026 scripts. Both write their outputs as client profile items through `spec-store`, each with source and confidence.
-2. Write evals, then `document-ingest` (on the ported AssessDefine2026 ingest script) and `readiness-check`. Rewire the R3 `legacy-profile` output to client profile items in `spec-store`, each with `source` of type `legacy` and a confidence.
+2. Write evals, then `document-ingest` (on the ported AssessDefine2026 ingest script) and `readiness-check`.
+2b. Phase 8b, after R1 (D22): build `legacy-read` and the CityView `legacy-profile` adapter (R3 steps 3 and 4, with their Done-when lines), writing client profile items to `spec-store`, each with `source` of type `legacy` and a confidence.
+2c. Add a minimal `epl gate approve --gate <n>` and `epl gate status` that store gate state in the client record (from Phase 7 step 3, D22). Phase 7 extends them.
 3. Write the readiness checklist as data, one file per module, starting from the readiness inputs table in `docs/ARCHITECTURE.md` and the ECHO-CX discovery workbook.
 4. Write `agents/intake.md`. It has no EPL tools. Its only database tool is `legacy-read`.
 5. Capture one public jurisdiction's pages as a fixture so tests are repeatable. Lake County, FL is the default, because the ported AssessDefine2026 fixture already covers it from public sources.
@@ -348,7 +365,7 @@ Done when
 - Every item taken from the website is `proposed`.
 - The readiness report lists each missing input by module and by owner, and the score changes when an input is added.
 - Two runs on the fixture produce the same item set.
-- `epl gate approve --gate 1` records the approval, and the pipeline then allows Assess & Define to start.
+- `epl gate approve --gate 1` records the approval, and `epl gate status` shows Gate 1 approved before Assess & Define work starts.
 - All Intake skills pass their evals.
 
 Checkpoint: Nick reviews one profile for accuracy against the source site.
@@ -364,6 +381,7 @@ Steps
 3. Write `docs/design/spec-authoring.md` (D17) and wait for Nick's review. Then write evals, then `fit-gap`, `spec-authoring` and `decision-log`. `spec-authoring` replaces the Excel workbook and absorbs `permit-config-guide`.
 4. Rewrite the 22 setup-guide rules as `validate_spec` checks keyed to spec object kinds, each with its guide citation and status `draft` (D18). Port the per-guide guidance as a reference for `spec-authoring` and `change-planning`, without the full extracted guide text. Prove each rule against the sandbox where it can be checked, and list the rest for Nick to review.
 5. Write `agents/assess-define.md` with `epl-read` and `spec-store` drafts only.
+6. Generate the A&D documentation from the client profile, the draft spec and the decision log: the discovery report and process inventory, a business process guide per process (As-Is and To-Be from `process-mapping`), the decision log, and the configuration requirements spec. Word documents use the Tyler Word template. Reuse: `ECHO-CX/knowledge/environmental-health/deliverable-templates/`, and as reference only, the AssessDefine2026 renderers and the Implementation20 Discovery Report and Business Process Guide page templates.
 
 Done when
 
@@ -373,7 +391,8 @@ Done when
 - The decision log lists each open question with the item it blocks.
 - Every setup-guide rule is a `validate_spec` check with its citation. A `draft` rule warns and a `reviewed` rule fails, each shown by a test.
 - A person can confirm items and approve the version through the CLI, which satisfies Gate 2.
-- The agent-drafted fence spec, once approved, runs through Configuration and Validation to `validated` with `epl run`. This is the first true end-to-end run.
+- The A&D documentation for the fixture jurisdiction is generated, every statement in it traces to a profile or spec item with its source, and every open decision appears in the decision log.
+- Deferred until Phase 6 is done (D22): the agent-drafted fence spec, once approved, runs through Configuration and Validation to `validated` with `epl run`. This is the first true end-to-end run.
 
 Checkpoint: Nick performs Gate 2 on a drafted spec and reports what he had to correct.
 
