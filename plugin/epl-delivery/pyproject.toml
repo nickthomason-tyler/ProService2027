@@ -5,7 +5,11 @@ description = "Python code bundled with the epl-delivery Claude Code plugin: spe
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.10",
+    "openpyxl>=3.1",
     "pydantic>=2.7",
+    "pypdf>=5",
+    "python-docx>=1.1",
+    "pyyaml>=6",
 ]
 
 [build-system]

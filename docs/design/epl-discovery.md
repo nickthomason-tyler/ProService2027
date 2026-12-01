@@ -1,6 +1,6 @@
 # Design: client profile and `epl-discovery` (Phase 8)
 
-Status: draft for Nick's review (D17). Nothing in this design is built until Nick approves it.
+Status: approved by Nick on 2026-12-01 with all five recommendations in section 9 (D25).
 
 ## 1. Purpose
 
