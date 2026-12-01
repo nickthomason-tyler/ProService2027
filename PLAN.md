@@ -101,6 +101,8 @@ Checkpoint: report, and wait for Nick to approve or edit the in-bounds object li
 
 ## Phase 1: Scaffold
 
+Status on 2026-12-01: all steps done and all four Done-when lines hold (`docs/evidence/phase-1/checks.md`). Layout changes are recorded as D23. The checkpoint, Nick's review of the layout, is open.
+
 Steps
 
 1. Create the layout from the Runtime section of `docs/ARCHITECTURE.md`, as a `uv` workspace on Python 3.11 or later, in a fresh git repo with no history from the source repos (D10).

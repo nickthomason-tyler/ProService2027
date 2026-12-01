@@ -251,3 +251,4 @@ Status as of 2026-11-30.
 15. Open, for the Tyler AI team: does Foundry expose an endpoint in Anthropic Messages or Bedrock format that Claude Code can use as its gateway (O17)?
 16. Resolved: Nick replaced `AI_FOUNDRY_API_KEY` on 2026-12-01. The key authenticates without a tenant header and resolves to the `foundry` tenant (Tyler Technologies), with 14 Bedrock, 4 Google and 8 Azure models. `FOUNDRY_TENANT=dev` in `.env` is not needed and does not match the tenant.
 17. Open, by Phase 9: the Tyler Word template for A&D documents. `Claude-Code/templates` is empty; ECHO-CX holds `Tyler Word Template SHORT.docx`. Nick confirms which file is current.
+18. Open, before any distribution outside this team: the plugin's license. `claude plugin validate` asks for one; Tyler decides which.
