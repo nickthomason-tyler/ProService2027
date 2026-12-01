@@ -171,6 +171,8 @@ Files Nick placed in `inbox/`. Record each file's sha256 in `docs/provenance.md`
 | Incode extractor | `Legacy Data Analysis/MiltonGA_DataExtract/extract/` | Incode backup decoded into Postgres, with README and tests | Later `legacy-profile` adapter | Reference only | Third legacy system |
 | permit-config-guide outputs | `~/Documents/Claude/permit-config-guide-workspace/` | Outputs of one test run of the original skill (`configuration-guide.md`, `qa-checklist.md`, `validation_script.py`) | Phase 9 `spec-authoring` design | Reference | The original skill is replaced, not ported (D17). These show what it produced |
 | Codex intake skill | `~/.codex/skills/epl-permit-config-intake/` | Setup guide DOCX to `setup_rules.json` | None | Retire (D18) | An older copy of the AssessDefine2026 `guide_tools/`, which is canonical |
+| Tyler MCP requirements | `~/.claude/plugins/cache/tyler-foundry/foundry/0.1.0/skills/mcp-dev/references/tyler-mcp-requirements.md` | Tyler's rules for MCP servers used from Foundry: Streamable HTTP, TLS 1.3, TID JWT auth, multi-tenancy, naming, OpenTelemetry, `/health`, rate limits | R1 onward (D20) | Reference | Part of the Foundry plugin, version 0.1.0 |
+| Foundry API docs | `~/.claude/plugins/cache/tyler-foundry/foundry/0.1.0/api-docs/` | Agents, workflows (13 step types including `suspend` and `database`), teams, knowledge bases, evaluations, MCP server registry | O1, Phase 7, Phase 12 | Reference | Checked 2026-12-01 |
 | Municipal discovery plugin | `Process Discovery /plugins/municipal-discovery/skills/municipal-process-discovery/` | April 2026 predecessor of AssessDefine2026 discovery: source log, coverage matrix, process inventory, controlled confidence labels, a validation gate | Phase 8 `epl-discovery` design (D17) | Reference | Folder name has a trailing space |
 
 ## Skill catalog corrections
@@ -247,4 +249,4 @@ Status as of 2026-11-30.
 13. Resolved: Nick added a permission rule on 2026-12-01 that lets only `check` and `query --file` on the proving-queries folder run outside the network sandbox. Later phases need it widened, for example to the `epl-read` server once R1 builds it.
 14. Open: Nick signs in to the sandbox UI in the Playwright browser for the Phase 0 step 6 screenshot.
 15. Open, for the Tyler AI team: does Foundry expose an endpoint in Anthropic Messages or Bedrock format that Claude Code can use as its gateway (O17)?
-16. Open: the `AI_FOUNDRY_API_KEY` in `.env` returns 401 from Foundry (checked 2026-12-01). Nick confirms whether it is expired, revoked or needs a tenant header, and gives the exact address of the Foundry MCP he means.
+16. Open: the `AI_FOUNDRY_API_KEY` in `.env` returns 401 from Foundry with and without `FOUNDRY_TENANT` (checked 2026-12-01), while the Foundry plugin's own connection to the same instance works. Nick creates a new key in Foundry's API Keys page. (Nick clarified that he meant the Foundry API, not an MCP.)

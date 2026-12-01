@@ -117,7 +117,7 @@ Steps
 1. Implement the environment registry loader with every field in the Environment registry table of `docs/ARCHITECTURE.md`, and the fingerprint check. Decide where the registry lives for an installed plugin, at user level, and record the choice in `docs/DECISIONS.md`.
 2. Add a minimal `epl client init <id>`: creates the client record directory, binds one registered environment, records the library version and the output root. Phase 7 extends it.
 3. Run the O14 spike: sqlcmd subprocess or a Python driver, judged against rolled-back reads, safe parsing, and the single transaction Phase 4 needs. Record the result as a decision.
-4. Build the `epl-read` MCP server on the chosen transport, using the environment's `.env` SQL user: `query`, `run_named_query` and `describe_table`, with every rule in the Read path section of `docs/ARCHITECTURE.md`. Parse on `\x1f` with a column-count check.
+4. Build the `epl-read` MCP server on the chosen transport, using the environment's `.env` SQL user: `query`, `run_named_query` and `describe_table`, with every rule in the Read path section of `docs/ARCHITECTURE.md`. Parse on `\x1f` with a column-count check. Serve it over stdio and Streamable HTTP at `/mcp`, with tool names, descriptions, logging, `x-correlation-id` and `/health` per the Tyler MCP requirements (D20).
 5. Isolate credentials: only the server process reads the `.env`, and nothing exports it to the session.
 6. Write the guard logic as an importable, unit-tested package. Each hook script is a thin wrapper that reads stdin JSON and calls it, and exits 2 on any internal error. Register every database and write hook with `"onFailure": "block"`, and set the plugin manifest's `engines` field to a Claude Code version that supports both `onFailure` and `engines` (check the current minimum in the hooks and plugin reference pages).
 7. Implement the Bash database-client deny, the `.env` deny and the `PostToolUse` audit log from the Hooks table. The audit log goes under the client record.
@@ -133,6 +133,8 @@ Done when
 - The Bash deny holds on a fresh machine with no project virtual environment, and a deny hook whose script is missing, crashes or times out blocks the call.
 - In a live session you ask for each forbidden action and the transcript shows the denial with its reason. The excerpts are saved under `docs/evidence/r1/`.
 - Every tool call from that live session appears in the audit log, in order, and no line holds result data.
+- Every check a hook performs is also enforced inside `epl-read`, shown by a test that calls the server directly with the hook absent (D20).
+- `epl-read` answers MCP `initialize` and `tools/list` over Streamable HTTP, every tool name passes the Tyler naming check, and `/health` responds.
 
 Checkpoint: Nick reviews the denial evidence.
 
@@ -144,7 +146,7 @@ Reuse: `CSProServices/.claude/skills/permit-orchestrator/` (renamed `permit-cons
 
 Steps
 
-1. For each skill, write three eval scenarios in the format in `docs/ARCHITECTURE.md` and record the baseline before porting the body.
+1. For each skill, write three eval scenarios in the format in `docs/ARCHITECTURE.md` and record the baseline before porting the body. Write each scenario so it can also run as a Foundry evaluation (input, expected output, and an assertion type Foundry supports, such as `contains`, `json_validation` or `llm_judge`) (D20).
 2. Port `permit-consult` (read routes only), `permit-document` and `permit-audit`. Port the four specialists in read modes with `epl-read` and no Bash. All output goes to `clients/<id>/out/`.
 3. Port the Permitting knowledge pack under the plugin's `knowledge/`, scrubbed of hostnames and login names. Port the read queries into the query library with a sha256 manifest.
 4. Run the evals headless against the sandbox and save the transcripts. The full eval runner stays in Phase 12.
@@ -423,7 +425,7 @@ Reuse: `CSProServices/tools/eval_run.py`, `eval_compare.py`, `eval_report.py` an
 
 Steps
 
-1. Build `epl evals run`: runs every scenario under `evals/` for each configured model and reports per skill, per model, against baseline.
+1. Build `epl evals run`: runs every scenario under `evals/` for each configured model and reports per skill, per model, against baseline. Add a Foundry target that runs the same scenarios as Foundry evaluations on Claude, GPT and Gemini models from the Foundry catalog (D20).
 2. Bring every skill to at least three scenarios.
 3. Build a schema drift check that replays the proving queries in `docs/epl-schema-notes.md` against a live environment and fails on any fact that no longer holds.
 4. Extend the R2 release mechanics with a tagged build of the plugin and a supported EnerGov version list.

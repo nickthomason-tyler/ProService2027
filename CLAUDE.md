@@ -27,6 +27,7 @@ The repo consolidates work from CSProServices, ECHO-CX, MiltonGA_DataExtract and
 - Client data stays under `clients/`, which is gitignored. Tests use synthetic or public-source fixtures.
 - Consultant tools write output only under `clients/<id>/out/`.
 - Legacy databases are read only through the `legacy-read` server once R3 has built it.
+- Foundry-ready (D20): no guardrail lives only in a hook, and every MCP server follows the Tyler MCP requirements (Streamable HTTP at `/mcp`, naming, logging, `/health`).
 
 ## Where things are
 
