@@ -1,9 +1,12 @@
 [project]
 name = "epl-delivery"
-version = "0.0.1"
+version = "0.0.2"
 description = "Python code bundled with the epl-delivery Claude Code plugin: spec store, MCP servers, catalog, guards"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "mcp>=1.10",
+    "pydantic>=2.7",
+]
 
 [build-system]
 requires = ["hatchling"]

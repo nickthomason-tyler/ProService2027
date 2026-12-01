@@ -205,6 +205,8 @@ Checkpoint: Nick approves 0.2.0.
 
 ## Phase 2: Spine
 
+Status on 2026-12-01: all steps done and all Done-when lines hold (`docs/evidence/phase-2/checks.md`). Design calls are recorded as D24. The checkpoint, Nick's review of the models against what a real spec needs, is open.
+
 Reuse: `CSProServices/tools/eval_common.py` (the `KINDS` list) and `evals/rows.schema.md` as a starting item model, `CSProServices/tools/make_intake_workbook.py` (sheet design), `CSProServices/changes/2026-11-03-fence-1-prerequisites/spec.md`, `CSProServices/evals/projects/sample/` (synthetic fence fixture). Implementation20 `record-service` is reference for versioning and lifecycle enforcement (D9).
 
 Steps

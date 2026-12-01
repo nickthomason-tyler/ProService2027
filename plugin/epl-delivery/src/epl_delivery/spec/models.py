@@ -1,0 +1,535 @@
+"""Spec models: the shared item fields, ten object kinds, change log entries and test results.
+
+Field limits come from docs/epl-schema-notes.md; the query id that proved each one is cited next
+to it. A spec item is one row of the configuration a client will get. Its `attributes` hold what
+a catalog script will need as parameters.
+
+References to other spec items are item ids. Names of objects that already exist in an EPL
+environment go in fields ending `_existing`; Assess & Define checks those against the environment.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+from enum import StrEnum
+from typing import Annotated, Any, Literal
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
+
+ID_PATTERN = r"^[a-z0-9][a-z0-9-]{0,63}$"
+ItemId = Annotated[str, Field(pattern=ID_PATTERN)]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Status(StrEnum):
+    proposed = "proposed"
+    confirmed = "confirmed"
+    built = "built"
+    validated = "validated"
+
+
+class SourceType(StrEnum):
+    document = "document"
+    web = "web"
+    person = "person"
+    legacy = "legacy"
+
+
+class Confidence(StrEnum):
+    high = "high"
+    medium = "medium"
+    low = "low"
+
+
+class Owner(StrEnum):
+    tyler = "tyler"
+    client = "client"
+
+
+class Source(Strict):
+    type: SourceType
+    reference: str = Field(min_length=1, max_length=500)
+    captured: date
+
+
+class Confirmation(Strict):
+    """Who confirmed the item, for which owner, when and how. Written only by a person."""
+
+    by: str = Field(min_length=1, max_length=100)
+    as_owner: Owner
+    at: datetime
+    via: Literal["cli", "review_import"]
+
+
+class Reference(BaseModel):
+    """A pointer from one item to another, used by validate_spec."""
+
+    field: str
+    target: str
+    kinds: frozenset[str]
+
+
+# --- kind attributes -------------------------------------------------------------------------
+
+TemplateAction = Literal["new", "copy_existing", "reuse_existing"]
+
+# WFACTIONTYPE names, proven by FU-4.
+ActionType = Literal[
+    "Receive Submittal", "Hold Meeting", "Hold Hearing", "Stop Workflow", "Generic Action", "Inspection",
+    "Create Plan Case", "Create Sub Permit", "Violation", "Plan Activity", "Permit Activity", "Code Activity",
+    "Create Report", "License Activity", "Task", "Professional License Activity", "Exam Request",
+    "Exam Sitting", "Assess Fees", "Create Object Case", "Create Code Case", "Create Work Order",
+    "Create Business License",
+]
+# Action types whose sub-record may be a spec item, and the kind it must be.
+SUB_RECORD_KINDS: dict[str, str] = {
+    "Inspection": "inspection_type",
+    "Receive Submittal": "review_type",
+    "Create Sub Permit": "permit_type",
+}
+
+# CACOMPUTATIONTYPE names, proven by FU-4.
+FeeType = Literal["Calculated", "Percentage", "Fixed", "Adjustable", "Late Fee"]
+
+# CUSTOMFIELDLAYOUTCONTROLTYPE controls that hold data, proven by FU-4.
+ControlType = Literal["Text Box", "Combo Box", "Check Box", "Hyperlink", "Worksheet", "Table"]
+
+# CUSTOMFIELDTYPE names, proven by FU-4.
+FieldType = Literal["Number", "Currency", "Date", "Whole Number", "Text", "Memo"]
+
+
+class TemplateBase(Strict):
+    action: TemplateAction = "new"
+    copy_from_existing: str | None = Field(default=None, max_length=100)
+
+    @model_validator(mode="after")
+    def _copy_needs_a_source(self) -> TemplateBase:
+        if self.action == "copy_existing" and not self.copy_from_existing:
+            raise ValueError("action copy_existing needs copy_from_existing (the template to copy)")
+        return self
+
+
+class PermitTypeAttributes(Strict):
+    name: str = Field(min_length=1, max_length=50)  # PMPERMITTYPE.NAME nvarchar(50), PT-1
+    prefix: str = Field(min_length=1, max_length=20)  # PMPERMITTYPE.PERMITPREFIX nvarchar(20), PT-1
+    description: str | None = None
+    days_until_expire: int | None = Field(default=None, ge=0)  # None means unlimited
+    days_until_expire_from_last_inspection: int | None = Field(default=None, ge=0)
+    available_online: bool = False
+    online_apply_type: str | None = Field(default=None, max_length=50)
+    contact_types: list[str] = Field(default_factory=list)
+    required_licenses: list[str] = Field(default_factory=list)
+    clone_from_existing: str | None = Field(default=None, max_length=50)
+    role_security_like_existing: str | None = Field(default=None, max_length=50)
+
+
+class WorkClassAttributes(Strict):
+    permit_type: ItemId
+    name: str = Field(min_length=1, max_length=50)  # PMPERMITWORKCLASS.NAME nvarchar(50), PT-1
+    workflow: ItemId  # PMPERMITTYPEWORKCLASS.WFTEMPLATEID is NOT NULL, PT-1
+    fee_template: ItemId | None = None
+    renewal_fee_template: ItemId | None = None
+    custom_field_layout: ItemId | None = None
+    online_custom_field_layout: ItemId | None = None
+    allow_online: bool = False
+    allow_review_online: str | None = Field(default=None, max_length=50)
+    online_address_required: bool = False
+    default_assigned_to: str | None = Field(default=None, max_length=100)
+
+
+class WorkflowAction(Strict):
+    order: int = Field(ge=1)
+    name: str = Field(min_length=1, max_length=100)  # WFACTION.NAME nvarchar(100), WF-1
+    action_type: ActionType
+    sub_record: ItemId | None = None
+    sub_record_existing: str | None = Field(default=None, max_length=100)
+    auto_fill: bool = False
+    auto_receive: bool = False
+
+    @model_validator(mode="after")
+    def _sub_record_fits_the_action(self) -> WorkflowAction:
+        if self.sub_record and self.action_type not in SUB_RECORD_KINDS:
+            allowed = ", ".join(SUB_RECORD_KINDS)
+            raise ValueError(
+                f"sub_record is only allowed on {allowed} actions; use sub_record_existing for "
+                f"an existing object on a {self.action_type} action"
+            )
+        return self
+
+
+class WorkflowStep(Strict):
+    order: int = Field(ge=1)
+    name: str = Field(min_length=1, max_length=100)  # WFSTEP.NAME nvarchar(100), WF-1
+    actions: list[WorkflowAction] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _unique_action_orders(self) -> WorkflowStep:
+        orders = [a.order for a in self.actions]
+        if len(orders) != len(set(orders)):
+            raise ValueError(f"action order values must be unique within step {self.order}")
+        return self
+
+
+class WorkflowAttributes(TemplateBase):
+    name: str = Field(min_length=1, max_length=50)  # WFTEMPLATE.NAME nvarchar(50), WF-1
+    steps: list[WorkflowStep] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _steps_are_ordered(self) -> WorkflowAttributes:
+        orders = [s.order for s in self.steps]
+        if len(orders) != len(set(orders)):
+            raise ValueError("step order values must be unique")
+        if self.action != "reuse_existing" and not self.steps:
+            raise ValueError("a new or copied workflow needs at least one step")
+        return self
+
+
+class FeeTemplateAttributes(TemplateBase):
+    name: str = Field(min_length=1, max_length=30)  # CAFEETEMPLATE.CAFEETEMPLATENAME nvarchar(30), FE-1
+
+
+def _money(value: Any) -> Any:
+    if isinstance(value, str):
+        cleaned = value.strip().replace("$", "").replace(",", "").removesuffix("%").strip()
+        try:
+            return Decimal(cleaned)
+        except InvalidOperation as exc:
+            raise ValueError(f"not a number: {value!r}") from exc
+    return value
+
+
+class FeeAttributes(Strict):
+    fee_template: ItemId
+    order: int = Field(ge=1)
+    display_name: str = Field(min_length=1, max_length=50)  # CAFEETEMPLATEFEE.FEENAME nvarchar(50), FE-1
+    library_fee_existing: str | None = Field(default=None, max_length=50)  # CAFEE.NAME nvarchar(50)
+    fee_type: FeeType
+    rate: Decimal = Field(ge=0)  # CAFEESETUP.AMOUNT money, FE-1
+    per_n_units: Decimal | None = Field(default=None, gt=0)
+    minimum: Decimal | None = Field(default=None, ge=0)
+    maximum: Decimal | None = Field(default=None, ge=0)
+    input: str | None = Field(default=None, max_length=100)
+    charge_when: str | None = Field(default=None, max_length=500)
+    gl_debit: str | None = Field(default=None, max_length=50)
+    gl_credit: str | None = Field(default=None, max_length=50)
+    effective_date: date
+    hidden: bool = False
+    online: bool = True
+
+    _parse_money = field_validator("rate", "per_n_units", "minimum", "maximum", mode="before")(
+        classmethod(lambda cls, v: _money(v))
+    )
+
+
+class CustomFieldLayoutAttributes(TemplateBase):
+    name: str = Field(min_length=1, max_length=50)  # CUSTOMFIELDLAYOUT.SNAME varchar(50), CF-1
+
+
+class CustomFieldAttributes(Strict):
+    layout: ItemId
+    tab: str | None = Field(default=None, max_length=50)
+    label: str = Field(min_length=1, max_length=50)  # CUSTOMFIELDOBJECT.SLABEL nvarchar(50), CF-1
+    # CUSTOMFIELD.SFIELDNAME nvarchar(50), CF-1. Blank means the label without spaces.
+    database_name: str | None = Field(default=None, pattern=r"^[A-Za-z][A-Za-z0-9]{0,49}$")
+    control_type: ControlType
+    field_type: FieldType | None = None
+    required: bool = False
+    pick_list: ItemId | None = None
+    pick_list_existing: str | None = Field(default=None, max_length=50)
+    default_value: str | None = None
+    field_tip: str | None = None
+    show_online: bool = False
+    feeds_fee: bool = False
+
+    @model_validator(mode="after")
+    def _control_rules(self) -> CustomFieldAttributes:
+        if self.control_type == "Combo Box" and not (self.pick_list or self.pick_list_existing):
+            raise ValueError("a Combo Box field needs a pick list: pick_list or pick_list_existing")
+        if self.control_type != "Combo Box" and (self.pick_list or self.pick_list_existing):
+            raise ValueError("only a Combo Box field takes a pick list")
+        if self.field_type and self.control_type != "Text Box":
+            raise ValueError("field_type applies to Text Box fields only")
+        return self
+
+
+class PickListValue(Strict):
+    value: str = Field(min_length=1, max_length=50)  # CUSTOMFIELDPICKLISTITEM.SVALUE varchar(50), CF-1
+    order: int = Field(ge=1)
+
+
+class PickListAttributes(Strict):
+    name: str = Field(min_length=1, max_length=50)
+    values: list[PickListValue] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _unique_values(self) -> PickListAttributes:
+        values = [v.value.casefold() for v in self.values]
+        orders = [v.order for v in self.values]
+        if len(values) != len(set(values)):
+            raise ValueError("pick list values must be unique")
+        if len(orders) != len(set(orders)):
+            raise ValueError("pick list order values must be unique")
+        return self
+
+
+class InspectionTypeAttributes(Strict):
+    name: str = Field(min_length=1, max_length=50)  # IMINSPECTIONTYPE.NAME nvarchar(50), IN-1
+    description: str | None = None
+    department: str | None = Field(default=None, max_length=100)
+
+
+class ItemReview(Strict):
+    name: str = Field(min_length=1, max_length=100)  # PLITEMREVIEWTYPE.NAME nvarchar(100), RV-1
+    auto_add: bool = False
+
+
+class ReviewTypeAttributes(Strict):
+    name: str = Field(min_length=1, max_length=50)  # PLSUBMITTALTYPE.TYPENAME nvarchar(50), RV-1
+    description: str | None = None
+    item_reviews: list[ItemReview] = Field(default_factory=list)
+
+
+# --- items -----------------------------------------------------------------------------------
+
+class ItemBase(Strict):
+    id: ItemId
+    status: Status = Status.proposed
+    source: Source
+    confidence: Confidence
+    owner: Owner
+    process: str = Field(min_length=1, max_length=100)
+    depends_on: list[ItemId] = Field(default_factory=list)
+    version: int = Field(default=1, ge=1)
+    confirmation: Confirmation | None = None
+
+    def references(self) -> list[Reference]:
+        return []
+
+    def display_name(self) -> str:
+        return getattr(getattr(self, "attributes", None), "name", "") or self.id
+
+
+def _ref(field: str, target: str | None, *kinds: str) -> list[Reference]:
+    return [Reference(field=field, target=target, kinds=frozenset(kinds))] if target else []
+
+
+class PermitTypeItem(ItemBase):
+    kind: Literal["permit_type"]
+    attributes: PermitTypeAttributes
+
+
+class WorkClassItem(ItemBase):
+    kind: Literal["work_class"]
+    attributes: WorkClassAttributes
+
+    def references(self) -> list[Reference]:
+        a = self.attributes
+        return [
+            *_ref("attributes.permit_type", a.permit_type, "permit_type"),
+            *_ref("attributes.workflow", a.workflow, "workflow"),
+            *_ref("attributes.fee_template", a.fee_template, "fee_template"),
+            *_ref("attributes.renewal_fee_template", a.renewal_fee_template, "fee_template"),
+            *_ref("attributes.custom_field_layout", a.custom_field_layout, "custom_field_layout"),
+            *_ref("attributes.online_custom_field_layout", a.online_custom_field_layout, "custom_field_layout"),
+        ]
+
+
+class WorkflowItem(ItemBase):
+    kind: Literal["workflow"]
+    attributes: WorkflowAttributes
+
+    def references(self) -> list[Reference]:
+        refs: list[Reference] = []
+        for step in self.attributes.steps:
+            for action in step.actions:
+                kind = SUB_RECORD_KINDS.get(action.action_type)
+                if kind:
+                    field = f"attributes.steps[{step.order}].actions[{action.order}].sub_record"
+                    refs += _ref(field, action.sub_record, kind)
+        return refs
+
+
+class FeeTemplateItem(ItemBase):
+    kind: Literal["fee_template"]
+    attributes: FeeTemplateAttributes
+
+
+class FeeItem(ItemBase):
+    kind: Literal["fee"]
+    attributes: FeeAttributes
+
+    def references(self) -> list[Reference]:
+        return _ref("attributes.fee_template", self.attributes.fee_template, "fee_template")
+
+    def display_name(self) -> str:
+        return self.attributes.display_name
+
+
+class CustomFieldLayoutItem(ItemBase):
+    kind: Literal["custom_field_layout"]
+    attributes: CustomFieldLayoutAttributes
+
+
+class CustomFieldItem(ItemBase):
+    kind: Literal["custom_field"]
+    attributes: CustomFieldAttributes
+
+    def references(self) -> list[Reference]:
+        a = self.attributes
+        return [
+            *_ref("attributes.layout", a.layout, "custom_field_layout"),
+            *_ref("attributes.pick_list", a.pick_list, "pick_list"),
+        ]
+
+    def display_name(self) -> str:
+        return self.attributes.label
+
+
+class PickListItem(ItemBase):
+    kind: Literal["pick_list"]
+    attributes: PickListAttributes
+
+
+class InspectionTypeItem(ItemBase):
+    kind: Literal["inspection_type"]
+    attributes: InspectionTypeAttributes
+
+
+class ReviewTypeItem(ItemBase):
+    kind: Literal["review_type"]
+    attributes: ReviewTypeAttributes
+
+
+ITEM_CLASSES = (
+    PermitTypeItem, WorkClassItem, WorkflowItem, FeeTemplateItem, FeeItem, CustomFieldLayoutItem,
+    CustomFieldItem, PickListItem, InspectionTypeItem, ReviewTypeItem,
+)
+KINDS: tuple[str, ...] = tuple(c.model_fields["kind"].annotation.__args__[0] for c in ITEM_CLASSES)
+
+SpecItem = Annotated[
+    PermitTypeItem | WorkClassItem | WorkflowItem | FeeTemplateItem | FeeItem | CustomFieldLayoutItem
+    | CustomFieldItem | PickListItem | InspectionTypeItem | ReviewTypeItem,
+    Field(discriminator="kind"),
+]
+_SPEC_ITEM: TypeAdapter[Any] = TypeAdapter(SpecItem)
+
+
+# --- change log entries and test results -----------------------------------------------------
+
+class ChangeLogEntry(Strict):
+    change_set_id: str = Field(min_length=1, max_length=100)
+    spec_item_id: ItemId
+    spec_version: int = Field(ge=1)
+    tool: str = Field(min_length=1, max_length=100)
+    script_id: str | None = None
+    script_version: str | None = None
+    parameters: dict[str, Any]
+    environment: str = Field(min_length=1, max_length=100)
+    before_snapshot: dict[str, Any]
+    after_snapshot: dict[str, Any]
+    rows_expected: int = Field(ge=0)
+    rows_changed: int = Field(ge=0)
+    timestamp: datetime
+    agent_role: Literal["configuration"]
+
+
+class Evidence(Strict):
+    kind: Literal["query", "screenshot"]
+    reference: str = Field(min_length=1, max_length=500)
+
+
+class TestResult(Strict):
+    __test__ = False  # not a pytest test class
+
+    spec_item_id: ItemId
+    spec_version: int = Field(ge=1)
+    check: Literal["state", "e2e"]
+    expected: Any
+    observed: Any
+    passed: bool
+    evidence: list[Evidence]
+    attempt: int = Field(ge=1)
+    timestamp: datetime
+
+
+# --- parsing with field-level messages -------------------------------------------------------
+
+class FieldError(BaseModel):
+    field: str
+    message: str
+
+
+class SpecValidationError(ValueError):
+    def __init__(self, errors: list[FieldError]) -> None:
+        self.errors = errors
+        super().__init__("; ".join(f"{e.field}: {e.message}" for e in errors))
+
+
+def _field_path(loc: tuple[Any, ...], strip_tag: bool) -> str:
+    parts = list(loc[1:] if strip_tag and loc and loc[0] in KINDS else loc)
+    path = ""
+    for part in parts:
+        if isinstance(part, int):
+            path += f"[{part}]"
+        else:
+            path += ("." if path else "") + str(part)
+    return path
+
+
+def _errors_from(exc: ValidationError, strip_tag: bool) -> list[FieldError]:
+    out = []
+    for err in exc.errors():
+        field = _field_path(tuple(err["loc"]), strip_tag)
+        if err["type"] == "union_tag_invalid":
+            field = "kind"
+            message = f"unknown kind; expected one of: {', '.join(KINDS)}"
+        elif err["type"] == "union_tag_not_found":
+            field = "kind"
+            message = "kind is required"
+        else:
+            message = re.sub(r"^Value error, ", "", err["msg"])
+        out.append(FieldError(field=field or "item", message=message))
+    return out
+
+
+def parse_item(data: dict[str, Any]) -> Any:
+    """Parse one spec item, raising SpecValidationError with one message per bad field."""
+    try:
+        return _SPEC_ITEM.validate_python(data)
+    except ValidationError as exc:
+        raise SpecValidationError(_errors_from(exc, strip_tag=True)) from exc
+
+
+def parse_change_entry(data: dict[str, Any]) -> ChangeLogEntry:
+    try:
+        return ChangeLogEntry.model_validate(data)
+    except ValidationError as exc:
+        raise SpecValidationError(_errors_from(exc, strip_tag=False)) from exc
+
+
+def parse_test_result(data: dict[str, Any]) -> TestResult:
+    try:
+        return TestResult.model_validate(data)
+    except ValidationError as exc:
+        raise SpecValidationError(_errors_from(exc, strip_tag=False)) from exc
+
+
+def content_of(item: Any) -> dict[str, Any]:
+    """The item as JSON, without lifecycle fields (status, confirmation, version)."""
+    data = item.model_dump(mode="json")
+    for key in ("status", "confirmation", "version"):
+        data.pop(key, None)
+    return data

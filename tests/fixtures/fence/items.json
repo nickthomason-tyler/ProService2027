@@ -1,0 +1,198 @@
+[
+  {
+    "id": "pt-fence-sample",
+    "kind": "permit_type",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, CaseTypes CT-01 (cites Fence Configuration (delivered).xlsx Overview!A1:A4)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {
+      "name": "Fence (Sample)",
+      "prefix": "FENS",
+      "description": "Residential and commercial fences",
+      "days_until_expire": 180,
+      "available_online": true,
+      "online_apply_type": "Pay Later",
+      "contact_types": ["Applicant", "Contractor"],
+      "required_licenses": ["Fence Contractor License"]
+    }
+  },
+  {
+    "id": "wc-fence-sample-residential",
+    "kind": "work_class",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, WorkClasses WC-01 (cites Overview!A5)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "tyler",
+    "process": "Fence permitting",
+    "attributes": {
+      "permit_type": "pt-fence-sample",
+      "name": "Residential",
+      "workflow": "wf-fence-sample",
+      "fee_template": "ft-fence-sample-fees",
+      "custom_field_layout": "lay-fence-sample",
+      "allow_online": true
+    }
+  },
+  {
+    "id": "wc-fence-sample-commercial",
+    "kind": "work_class",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, WorkClasses WC-02 (cites Overview!A6)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "tyler",
+    "process": "Fence permitting",
+    "attributes": {
+      "permit_type": "pt-fence-sample",
+      "name": "Commercial",
+      "workflow": "wf-fence-sample",
+      "fee_template": "ft-fence-sample-commercial-fees",
+      "custom_field_layout": "lay-fence-sample",
+      "allow_online": false
+    }
+  },
+  {
+    "id": "wf-fence-sample",
+    "kind": "workflow",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Templates TP-01 and Workflow WF-01, WF-02 (cite Overview!A7, Overview!A8, Workflow!A3)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "tyler",
+    "process": "Fence permitting",
+    "attributes": {
+      "name": "Fence (Sample) Workflow",
+      "action": "new",
+      "steps": [
+        {
+          "order": 1,
+          "name": "Review",
+          "actions": [
+            {"order": 1, "name": "Plan Review", "action_type": "Receive Submittal", "sub_record": "rt-fence-plan-review", "auto_fill": true, "auto_receive": false}
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Inspections",
+          "actions": [
+            {"order": 1, "name": "Final Fence Inspection", "action_type": "Inspection", "sub_record": "it-final-fence", "auto_fill": true, "auto_receive": true}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ft-fence-sample-fees",
+    "kind": "fee_template",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Templates TP-02 (cites Fees!A1)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "tyler",
+    "process": "Fence permitting",
+    "attributes": {"name": "Fence (Sample) Fees", "action": "new"}
+  },
+  {
+    "id": "ft-fence-sample-commercial-fees",
+    "kind": "fee_template",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Templates TP-03 (cites Fees!A1)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "tyler",
+    "process": "Fence permitting",
+    "attributes": {"name": "Fence (Sample) Commercial Fees", "action": "new"}
+  },
+  {
+    "id": "fee-fence-sample-permit",
+    "kind": "fee",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Fees FE-01 (cites Fees!B3)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {
+      "fee_template": "ft-fence-sample-fees", "order": 1, "display_name": "Permit Fee", "fee_type": "Fixed",
+      "rate": "75", "gl_debit": "100-4100", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "hidden": false, "online": true
+    }
+  },
+  {
+    "id": "fee-fence-sample-plan-review",
+    "kind": "fee",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Fees FE-02 (cites Fees!B4)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {
+      "fee_template": "ft-fence-sample-fees", "order": 2, "display_name": "Plan Review Fee", "fee_type": "Fixed",
+      "rate": "$25.00", "gl_debit": "100-4200", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "hidden": false, "online": true
+    }
+  },
+  {
+    "id": "fee-fence-sample-technology",
+    "kind": "fee",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Fees FE-03 (cites Fees!B6)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {
+      "fee_template": "ft-fence-sample-fees", "order": 3, "display_name": "Technology Fee", "fee_type": "Fixed",
+      "rate": "5", "gl_debit": "100-4300", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "hidden": false, "online": true
+    }
+  },
+  {
+    "id": "fee-fence-sample-commercial-permit",
+    "kind": "fee",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Fees FE-04 (cites Fees!B5)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {
+      "fee_template": "ft-fence-sample-commercial-fees", "order": 1, "display_name": "Permit Fee", "fee_type": "Fixed",
+      "rate": "150", "gl_debit": "100-4100", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "hidden": false, "online": true
+    }
+  },
+  {
+    "id": "lay-fence-sample",
+    "kind": "custom_field_layout",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Templates TP-04 (cites Fields!A1)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "tyler",
+    "process": "Fence permitting",
+    "attributes": {"name": "Fence (Sample)", "action": "new"}
+  },
+  {
+    "id": "cf-fence-material",
+    "kind": "custom_field",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, CustomFields CF-02 (cites Fields!A3)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {
+      "layout": "lay-fence-sample", "label": "Fence Material", "control_type": "Combo Box",
+      "required": true, "pick_list": "pl-fence-materials"
+    }
+  },
+  {
+    "id": "pl-fence-materials",
+    "kind": "pick_list",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Picklists PL-01, PL-02 (cite Fields!B3)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {"name": "Fence Materials", "values": [{"value": "Wood", "order": 1}, {"value": "Vinyl", "order": 2}]}
+  },
+  {
+    "id": "it-final-fence",
+    "kind": "inspection_type",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Workflow WF-02 sub-record (cites Workflow!A3)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {"name": "Final Fence"}
+  },
+  {
+    "id": "rt-fence-plan-review",
+    "kind": "review_type",
+    "source": {"type": "document", "reference": "Fence Example intake workbook, Workflow WF-01 sub-record and item reviews (cites Overview!A8)", "captured": "2026-12-01"},
+    "confidence": "high",
+    "owner": "client",
+    "process": "Fence permitting",
+    "attributes": {"name": "Fence Plan Review", "item_reviews": [{"name": "Zoning", "auto_add": true}]}
+  }
+]

@@ -45,17 +45,22 @@ The record is the only per-client artifact. Skills, hooks, schema, catalog and r
 
 ### Object kinds
 
-Start with the five the proof of concept touched. Each hangs off a permit type.
+Ten kinds (D24), following how EPL shares objects. Workflow and fee templates are shared across permit types and attach through the work class.
 
-| Kind | Captures | Depends on |
+| Kind | Captures | References |
 | --- | --- | --- |
-| `permit_type` | Name, department, application details | Nothing |
-| `custom_field` | Field, data type, required or optional | `permit_type` |
-| `workflow` | Steps, order, who acts, conditions | `permit_type`, inspection and review types its steps name |
-| `fee` | Flat amount or formula, and what triggers it | `permit_type`, and a `fee_schedule` that other types may share |
-| `inspection_type`, `review_type` | Type, sequence, required result | `permit_type` |
+| `permit_type` | Name, prefix, expiry, online availability, contact types, required licenses | Nothing |
+| `work_class` | Name, and the templates and layouts the type and work class pair uses | `permit_type`, `workflow`, `fee_template`, `custom_field_layout` |
+| `workflow` | Steps and actions in order, action types, auto fill and auto receive | The `inspection_type`, `review_type` or `permit_type` an action's sub-record names |
+| `fee_template` | Name (30 characters at most) | Nothing |
+| `fee` | Display name, fee type, rate, per-N units, bounds, input, condition, GL accounts, effective date | `fee_template` |
+| `custom_field_layout` | Name | Nothing |
+| `custom_field` | Label, database name, control type, field type, required, online | `custom_field_layout`, `pick_list` |
+| `pick_list` | Name and ordered values | Nothing |
+| `inspection_type` | Name, description, department | Nothing |
+| `review_type` | Submittal type name and its item reviews | Nothing |
 
-Phase 11 extends these for calculated fees, review cycles and shared fee schedules. Derive the exact attributes of each kind from `docs/epl-schema-notes.md`, since the spec must be able to express everything a catalog script needs as a parameter.
+Field limits come from `docs/epl-schema-notes.md` and are enforced by the models in `plugin/epl-delivery/src/epl_delivery/spec/models.py`. Objects that already exist in an environment are named in `*_existing` fields rather than referenced. Phase 11 extends the kinds for calculated fees, review cycles and fee schedules shared across permit types.
 
 ### Fields on every item
 
@@ -70,6 +75,7 @@ Phase 11 extends these for calculated fees, review cycles and shared fee schedul
 | `process` | The business process the item belongs to | Groups items for the client view |
 | `depends_on` | Item ids | Orders change sets |
 | `version` | The spec version the item last changed in | Diff, rollback, audit |
+| `confirmation` | Who confirmed it, as which owner, when, and through the CLI or an imported review | Set only by a person. Cleared when the item is edited |
 
 ### Lifecycle
 
@@ -101,7 +107,7 @@ Each check reports the item id, the field and what would fix it.
 
 ### Test result
 
-`spec_item_id`, `check` (`state` or `e2e`), `expected`, `observed`, `passed`, `evidence` (query output, screenshots), `attempt`, `timestamp`.
+`spec_item_id`, `spec_version`, `check` (`state` or `e2e`), `expected`, `observed`, `passed`, `evidence` (query output, screenshots), `attempt`, `timestamp`.
 
 ## Agents
 

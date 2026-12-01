@@ -54,6 +54,11 @@ def test_allows_version_numbers_that_look_like_addresses(config: hygiene.Config)
     assert hygiene.scan_text("docs/a.md", text, config) == []
 
 
+def test_allows_loopback_and_unspecified_addresses(config: hygiene.Config) -> None:
+    text = "bind to " + ".".join(["127", "0", "0", "1"]) + " or " + ".".join(["0"] * 4)
+    assert hygiene.scan_text("src/a.py", text, config) == []
+
+
 def test_flags_a_guid_literal(config: hygiene.Config) -> None:
     assert "guid" in _kinds(hygiene.scan_text("config/a.yaml", f"id: {GUID}", config))
 

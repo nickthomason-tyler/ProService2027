@@ -74,3 +74,14 @@ def test_skill_references_are_one_level_deep(skill_dir: Path) -> None:
     if references.exists():
         nested = [p for p in references.rglob("*") if p.is_dir()]
         assert not nested, f"reference files must be one level deep, found {nested}"
+
+
+def test_every_mcp_server_runs_a_launcher_inside_the_plugin() -> None:
+    servers = json.loads((PLUGIN / ".mcp.json").read_text())["mcpServers"]
+    assert "spec-store" in servers
+    for name, server in servers.items():
+        command = server["command"]
+        assert command.startswith("${CLAUDE_PLUGIN_ROOT}/"), f"{name} must run a file bundled with the plugin"
+        launcher = PLUGIN / command.removeprefix("${CLAUDE_PLUGIN_ROOT}/")
+        assert launcher.is_file(), f"{name}: {launcher} is missing"
+        assert launcher.stat().st_mode & 0o111, f"{name}: {launcher} is not executable"

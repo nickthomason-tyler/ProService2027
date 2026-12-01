@@ -3,7 +3,7 @@ name = "proservices2027"
 version = "0.0.1"
 description = "EPL agent-led delivery framework: workspace root (plugin, orchestrator, repo tooling)"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["epl-delivery", "epl-orchestrator"]
 
 [dependency-groups]
 dev = [
@@ -14,6 +14,10 @@ dev = [
 [tool.uv]
 package = false
 
+[tool.uv.sources]
+epl-delivery = { workspace = true }
+epl-orchestrator = { workspace = true }
+
 [tool.uv.workspace]
 members = ["plugin/epl-delivery", "orchestrator"]
 
@@ -23,7 +27,7 @@ pythonpath = ["."]
 addopts = "-q"
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py311"
 extend-exclude = ["inbox", "clients", ".tools", ".playwright-mcp"]
 

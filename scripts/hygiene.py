@@ -96,7 +96,8 @@ def scan_text(path: str, text: str, config: Config) -> list[Finding]:
             for m in pattern.finditer(line):
                 findings.append(Finding(path, number, "pattern", _excerpt(m)))
         for m in IPV4_RE.finditer(line):
-            findings.append(Finding(path, number, "ipv4", _excerpt(m)))
+            if not m.group(0).startswith("127.") and m.group(0) != "0.0.0.0":  # loopback and unspecified
+                findings.append(Finding(path, number, "ipv4", _excerpt(m)))
         if not guid_allowed:
             for m in GUID_RE.finditer(line):
                 findings.append(Finding(path, number, "guid", _excerpt(m)))

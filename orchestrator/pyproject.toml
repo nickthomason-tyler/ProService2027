@@ -3,7 +3,13 @@ name = "epl-orchestrator"
 version = "0.0.1"
 description = "Pipeline, gates, client workspaces and the epl CLI for the EPL agent-led delivery framework"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["epl-delivery"]
+
+[project.scripts]
+epl = "epl_orchestrator.cli:main"
+
+[tool.uv.sources]
+epl-delivery = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

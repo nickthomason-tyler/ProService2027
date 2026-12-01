@@ -48,6 +48,18 @@ claude --plugin-dir plugin/epl-delivery   # start a session with the plugin load
 claude --plugin-dir plugin/epl-delivery plugin details epl-delivery   # list what the plugin loads
 ```
 
+The spec store, for people (approval needs an interactive terminal):
+
+```bash
+.tools/bin/uv run epl spec propose  --record clients/<id>/record --file items.json
+.tools/bin/uv run epl spec validate --record clients/<id>/record
+.tools/bin/uv run epl spec confirm  --record clients/<id>/record --as client --by "<name>" --all
+.tools/bin/uv run epl spec approve  --record clients/<id>/record --by "<name>"
+.tools/bin/uv run epl spec diff     --record clients/<id>/record --from 1 --to draft
+```
+
+The `spec-store` MCP server reads `EPL_CLIENT_RECORD` (the record directory) and `EPL_ROLE` (intake, assess_define, configuration, validation or observer; default observer) from the environment Claude Code starts with.
+
 Phase 0 read path (Nick's permission rule allows only these two forms):
 
 ```bash
