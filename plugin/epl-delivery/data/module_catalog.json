@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "core_modules": [
+    {"id": "permit", "name": "Permit Management"},
+    {"id": "plan", "name": "Plan Management"},
+    {"id": "code", "name": "Code Management"},
+    {"id": "business-licensing", "name": "Business Licensing"},
+    {"id": "professional-licensing", "name": "Professional Licensing"},
+    {"id": "environmental-health", "name": "Environmental Health"},
+    {"id": "project-management", "name": "Project Management"}
+  ],
+  "shared_domains": [
+    {"id": "workflow", "name": "Workflow and Automations"},
+    {"id": "reviews", "name": "Review Management"},
+    {"id": "inspections", "name": "Inspection Management"},
+    {"id": "fees", "name": "Fees and Accounting"},
+    {"id": "cashiering", "name": "Cashiering"},
+    {"id": "contacts", "name": "Contact Management"},
+    {"id": "custom-fields", "name": "Custom Fields"},
+    {"id": "online", "name": "Online Services and Civic Access"},
+    {"id": "gis", "name": "GIS and Geocoding"},
+    {"id": "georules", "name": "GeoRules"},
+    {"id": "integrations", "name": "Integrations"},
+    {"id": "reporting", "name": "Reporting and Documents"},
+    {"id": "security", "name": "Users and Security"},
+    {"id": "migration", "name": "Data Migration"},
+    {"id": "bonds", "name": "Bonds"},
+    {"id": "system", "name": "Global and System Settings"}
+  ],
+  "dependency_order": [
+    "system", "security", "contacts", "custom-fields", "gis", "georules",
+    "workflow", "reviews", "inspections", "fees", "cashiering", "bonds",
+    "online", "integrations", "migration", "reporting"
+  ]
+}

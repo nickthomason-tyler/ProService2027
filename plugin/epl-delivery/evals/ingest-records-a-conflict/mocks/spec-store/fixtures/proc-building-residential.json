@@ -1,0 +1,29 @@
+{
+  "id": "proc-building-residential",
+  "kind": "process",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-009"
+    ]
+  },
+  "attributes": {
+    "process_id": "building-residential",
+    "module": "permit",
+    "family": "Building Permits",
+    "name": "Residential Building Permit",
+    "department": "Office of Building Services",
+    "scope_status": "in_scope"
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

@@ -1,0 +1,86 @@
+# Readiness inputs for Project Management (README.md in this folder).
+# No AssessDefine2026 module workbook or survey covers this module, so the inputs are the
+# docs/ARCHITECTURE.md baseline only. They grow with the domain skills in Phase 9.
+module: project-management
+title: Project Management
+inputs:
+  - id: project-management-scope
+    input: Project Management confirmed in scope, with any contract limit on project types
+    needed_for: Which project processes A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: project-management}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: project-management-process-owners
+    input: A named client owner for each project process
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: project-management}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: project-management-types
+    input: Project types offered
+    needed_for: The list of record types
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); baseline only
+
+  - id: project-management-fee-schedule
+    input: Fee schedule for fees charged at the project level
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); baseline only
+
+  - id: project-management-codes
+    input: Ordinances and code that set project requirements
+    needed_for: Workflow rules and required reviews
+    owner: client
+    comes_from: Public code
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code); baseline only
+
+  - id: project-management-forms
+    input: Current project application forms
+    needed_for: Custom fields
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); baseline only
+
+  - id: project-management-review-list
+    input: Review list for projects (who reviews, in what order)
+    needed_for: Item reviews
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: review_list}
+      - profile: finding
+        where: {topic: reviews}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); baseline only. The inspection half is left out because AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/references/module_adapters.json lists no inspections collection for project-management

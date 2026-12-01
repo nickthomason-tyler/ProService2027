@@ -1,0 +1,129 @@
+# Readiness inputs for Plan Management (README.md in this folder).
+module: plan
+title: Plan Management
+inputs:
+  - id: plan-scope
+    input: Plan Management confirmed in scope, with any contract limit on plan case types
+    needed_for: Which plan processes A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: plan}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: plan-process-owners
+    input: A named client owner for each plan process
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: plan}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: plan-types
+    input: Plan case types and work classes offered, with case and approval expiration periods
+    needed_for: The list of record types and work classes
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheet Type & Workclass
+
+  - id: plan-fee-schedule
+    input: Adopted planning and development review fee schedule, plus any fee change expected to take effect during the project
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheets Fees and Adjustable Fees; AssessDefine2026/[Client] - Cashiering Survey.docx, section Fee Schedule Management
+
+  - id: plan-codes
+    input: Zoning, subdivision and land development ordinances that set application requirements, decision bodies and timelines
+    needed_for: Workflow rules and required reviews
+    owner: client
+    comes_from: Public code
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code)
+
+  - id: plan-forms
+    input: Current plan application forms and submittal checklists
+    needed_for: Custom fields and required submittal documents
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheets Custom Fields and Required Submittal Docs
+
+  - id: plan-review-list
+    input: Review list for plan submittals (review names, departments, teams or reviewers, days to review, whether a review clock runs, business or calendar days, resubmittal rules)
+    needed_for: Item reviews, submittals and review due dates
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: review_list}
+      - profile: finding
+        where: {topic: reviews}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheets Item Review Submittals and Type & Workclass (Using Clock); AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet System Wide Decisions (question 7)
+
+  - id: plan-approval-path
+    input: Approval path for each plan case type, including hearing and meeting bodies (for example a planning commission) and their schedules
+    needed_for: Workflow templates, hearings and meetings
+    owner: client
+    comes_from: Public code and the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: workflow_steps}
+    basis: AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheet Workflow; AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheets Hearing Statuses and Activities
+
+  - id: plan-inspection-list
+    input: Inspection list for plan cases, where any plan case type uses inspections
+    needed_for: Inspection types
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - ledger: {document_type: inspection_list}
+      - profile: finding
+        where: {topic: inspections}
+    basis: AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheet Inspections; optional because AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/references/module_adapters.json lists no inspections collection for plan
+
+  - id: plan-documents
+    input: Samples of documents issued today (conditions of approval, council decision)
+    needed_for: Document and report setup
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: documents}
+    basis: AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheet Document Generation
+
+  - id: plan-online
+    input: Plan case types the public can apply for online today, and those the client wants online or in electronic review
+    needed_for: Online services in Civic Access and eReviews
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: online_settings}
+    basis: AssessDefine2026/EPL - Plan Module 2023 - [Process Name].xlsx, sheets Type & Workclass (Apply Online, eReview Process Online) and CSS Online

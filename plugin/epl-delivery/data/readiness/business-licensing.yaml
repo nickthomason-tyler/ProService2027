@@ -1,0 +1,129 @@
+# Readiness inputs for Business Licensing (README.md in this folder).
+module: business-licensing
+title: Business Licensing
+inputs:
+  - id: business-licensing-scope
+    input: Business Licensing confirmed in scope, with any contract limit on license types
+    needed_for: Which licensing processes A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: business-licensing}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: business-licensing-process-owners
+    input: A named client owner for each business licensing process
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: business-licensing}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: business-licensing-types
+    input: License types and classifications offered, with industry classification codes, expiration, renewal cycle and early renewal window
+    needed_for: The list of record types and classifications
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheets General (questions 4 to 14) and Type & Workclass
+
+  - id: business-licensing-fee-schedule
+    input: License fee and tax schedule, including any fee based on reported gross receipts
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheets Fees, Adjustable Fees and General (questions 8 to 11, receipts)
+
+  - id: business-licensing-ordinance
+    input: Business license or business tax ordinance
+    needed_for: Workflow rules and required reviews
+    owner: client
+    comes_from: Public code
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code)
+
+  - id: business-licensing-forms
+    input: Current application and renewal forms, and the documents required with them
+    needed_for: Custom fields and required documents
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheets Custom Fields and Required Submittal Docs
+
+  - id: business-licensing-review-list
+    input: Department reviews of license applications (review names, departments, teams or reviewers, days to review)
+    needed_for: Item reviews
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: review_list}
+      - profile: finding
+        where: {topic: reviews}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheet Item Review Submittals
+
+  - id: business-licensing-inspection-list
+    input: Inspection list for licenses, where any license type requires inspections
+    needed_for: Inspection types
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - ledger: {document_type: inspection_list}
+      - profile: finding
+        where: {topic: inspections}
+    basis: AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheet Inspections; optional because AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/references/module_adapters.json lists no inspections collection for business-licensing
+
+  - id: business-licensing-license-validation
+    input: Professional or state licenses a business must hold before a license issues, by license classification
+    needed_for: Professional license validation and contact types
+    owner: client
+    comes_from: Public code and the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: contacts}
+    basis: AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheet Prof. Lic. Validation; AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet License and Oper. Pmt. Contacts
+
+  - id: business-licensing-documents
+    input: Samples of the license certificate and other documents issued today
+    needed_for: Document and report setup
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: documents}
+    basis: AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheet Document Generation
+
+  - id: business-licensing-online
+    input: License types the public can apply for or renew online today, and those the client wants online
+    needed_for: Online services in Civic Access
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: online_settings}
+    basis: AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheets Type & Workclass (Apply Online, Renew Online) and Civic Access

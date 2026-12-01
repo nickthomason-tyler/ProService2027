@@ -85,3 +85,25 @@ def test_every_mcp_server_runs_a_launcher_inside_the_plugin() -> None:
         launcher = PLUGIN / command.removeprefix("${CLAUDE_PLUGIN_ROOT}/")
         assert launcher.is_file(), f"{name}: {launcher} is missing"
         assert launcher.stat().st_mode & 0o111, f"{name}: {launcher} is not executable"
+
+
+SERVER_TOOLS = {
+    "spec-store": "epl_delivery.spec.server",
+    "intake": "epl_delivery.intake.server",
+}
+
+
+def test_every_mcp_tool_an_agent_lists_is_served() -> None:
+    import importlib
+
+    servers = json.loads((PLUGIN / ".mcp.json").read_text())["mcpServers"]
+    assert set(servers) == set(SERVER_TOOLS)
+    for name, module in SERVER_TOOLS.items():
+        assert servers[name]["args"] == ["-m", module], name
+    for agent in sorted((PLUGIN / "agents").glob("*.md")):
+        fields, _ = _frontmatter(agent.read_text())
+        for tool in re.findall(r"mcp__plugin_epl-delivery_([a-z-]+)__(\w+)", fields.get("tools", "")):
+            server, tool_name = tool
+            assert server in servers, f"{agent.name}: server {server} is not in .mcp.json"
+            served = importlib.import_module(SERVER_TOOLS[server]).TOOL_NAMES
+            assert tool_name in served, f"{agent.name}: {server} does not serve {tool_name}"

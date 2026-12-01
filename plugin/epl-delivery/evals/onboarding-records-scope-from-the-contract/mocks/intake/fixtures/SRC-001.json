@@ -1,0 +1,16 @@
+{
+  "source": {
+    "source_id": "SRC-001",
+    "title": "Example_County_SaaS_Agreement.pdf",
+    "uri": "Example_County_SaaS_Agreement.pdf",
+    "source_class": "tyler_contract",
+    "authority": "primary",
+    "document_type": "contract",
+    "status": "ingested",
+    "retrieved_at": "2026-12-01T15:10:00+00:00",
+    "notes": ""
+  },
+  "text": "    1: --- page 1 ---\n    2: SOFTWARE AS A SERVICE AGREEMENT (SYNTHETIC TEST DOCUMENT)\n    3: This Agreement is made between Tyler Technologies, Inc. (\"Tyler\") and Example County, Florida (\"Client\").\n    4: Effective Date: November 3, 2026.\n    5: Client website: https://www.example.gov. Client departments: Building Services; Planning and Zoning.\n    6: --- page 4 ---\n    7: Exhibit A. Products and Services\n    8: 1. Enterprise Permitting & Licensing (EPL) Permit Management, SaaS.\n    9: 2. Enterprise Permitting & Licensing (EPL) Plan Management, SaaS.\n   10: 3. Civic Access (citizen self-service portal), SaaS.\n   11: 4. Implementation services, per the Statement of Work in Exhibit B.\n   12: Code Management is not licensed under this Agreement.\n   13: --- page 5 ---\n   14: Exhibit A, continued. Data conversion: one legacy permitting system, up to 15 years of permit history.\n   15: Training: train-the-trainer for up to 12 core project team members.",
+  "total_lines": 15,
+  "next_start_line": null
+}

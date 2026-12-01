@@ -113,7 +113,7 @@ Each check reports the item id, the field and what would fix it.
 
 | Agent | Job | Writes | Knowledge it loads | Tools and access | Exit |
 | --- | --- | --- | --- | --- | --- |
-| Intake | Builds the client profile from the contract, the client's website and documents, and the legacy extract | Client profile, readiness score | Contract, SOW, modules purchased. Client site, forms, fee schedule, ordinances. Legacy extract. Readiness checklist per module | Web and document store, read. Intermediary database, read through `legacy-read`. Spec store, profile only. No EPL access | Gate 1: readiness check passes and the project manager confirms scope |
+| Intake | Builds the client profile from the contract, the client's website and documents, and the legacy extract | Client profile, readiness score | Contract, SOW, modules purchased. Client site, forms, fee schedule, ordinances. Legacy extract. Readiness checklist per module | The `intake` server: official-domain crawl, inbox ingest, source ledger, coverage seed, readiness. Intermediary database, read through `legacy-read` (Phase 8b). Spec store, profile only. No EPL access | Gate 1: readiness check passes and the project manager confirms scope |
 | Assess & Define | Turns the profile into the spec and flags every departure from the standard baseline | Draft spec, decision log | Client profile. Reference configuration. Spec schema, product capability catalog. Pattern library with no client data | `epl-read`. Spec store, drafts only | Gate 2: consultant and client approve the spec |
 | Configuration | Builds the approved spec in a registered sandbox, Test or Implementation environment, one change set at a time | Change log | Approved spec at a pinned version. Object dependency order. Script catalog, in-bounds objects. Schema notes per release | `epl-config`, `epl-read`, spec store | No human gate. Validation runs on every change set |
 | Validation | Proves the build matches the spec, independently | Results, evidence pack | Approved spec. System Validation Standard. Scenario library per vertical. UI page map per release | `epl-read` only, with write tools denied by the role hook. Playwright with a UI test user. Spec store, read plus `record_result` | Gate 3: consultant signs the evidence |
@@ -136,11 +136,11 @@ Status is corrected against `docs/source-inventory.md`. Source paths are relativ
 | `permit-audit` | Consultant tools | Severity-ranked findings on Permitting configuration | Built, never run end to end, port (R2) | `CSProServices/.claude/skills/permit-audit/` |
 | `eh-domain-qa` | Consultant tools | Answers Environmental Health configuration questions from the knowledge pack | Built, port (R3) | `ECHO-CX/.claude/skills/eh-domain-qa/` |
 | `eh-current-state` | Consultant tools | Reads an EPL environment into a reusable vs net-new EH inventory | Built, port on `epl-read` (R3) | `ECHO-CX/.claude/skills/eh-current-state/` |
-| `epl-discovery` | Intake | Researches the client's public sources (site, code of ordinances, fee schedules, forms, GIS services) into a source log, coverage matrix and process inventory, written as `proposed` profile items | Rebuild in Phase 8 (D17). Port the AssessDefine2026 crawl, ingest and validate scripts; follow the Process Discovery run sequence and confidence labels (reference); use the ECHO-CX source tags | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/`, `Process Discovery /plugins/municipal-discovery/skills/municipal-process-discovery/` |
-| `epl-project-onboarding` | Intake | Turns the contract, SOW, RFP and requirements into a source-grounded Project Summary, a six-stage implementation plan and a welcome email with kickoff agenda (drafts for the PM) | Supplied 2026-12-01 (the plan called it `pm-onboarding`), port in Phase 8 | `inbox/existing-skills/epl-project-onboarding/` |
-| `document-ingest` | Intake | Extracts the forms, fee schedules and ordinances the client sends | To build on the ported AssessDefine2026 ingest script (D9). ECHO-CX requirements gathering shows the tagging | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/ingest.py`, `ECHO-CX/.claude/skills/eh-gather-requirements/` |
+| `epl-discovery` | Intake | Researches the client's public sources (site, code of ordinances, fee schedules, forms, GIS services) into a source log, coverage matrix and process inventory, written as `proposed` profile items | Built in Phase 8 (0.0.3) on the ported AssessDefine2026 crawler and ledger (D17), with the Process Discovery run sequence and evidence states. Uses the `intake` and `spec-store` servers | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/`, `Process Discovery /plugins/municipal-discovery/skills/municipal-process-discovery/` |
+| `epl-project-onboarding` | Intake | Turns the contract, SOW, RFP and requirements into a source-grounded Project Summary, a six-stage implementation plan and a welcome email with kickoff agenda (drafts for the PM) | Ported in Phase 8 (0.0.3) from the 2026-12-01 supply (the plan called it `pm-onboarding`): reads the source ledger, writes Markdown drafts under `clients/<id>/out/onboarding/`, records jurisdiction and scope items | `inbox/existing-skills/epl-project-onboarding/` |
+| `document-ingest` | Intake | Extracts the forms, fee schedules and ordinances the client sends | Built in Phase 8 (0.0.3) on the ported AssessDefine2026 ingest script (D9) | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/ingest.py`, `ECHO-CX/.claude/skills/eh-gather-requirements/` |
 | `legacy-profile` | Intake (R3 as a consultant tool) | Profiles record types, volumes and data quality in the legacy extract | Built for CityView, port on `legacy-read` (R3). Phase 8 rewires output to `spec-store` | `MiltonGA_DataExtract/SQL-CityView/extract_permit_config.py` |
-| `readiness-check` | Intake | Scores input completeness against the checklist for each module | To build. Checklist seeds from the ECHO-CX discovery workbook and AssessDefine2026 surveys | `ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv` |
+| `readiness-check` | Intake | Scores input completeness against the checklist for each module | Built in Phase 8 (0.0.3). Eight checklists in `plugin/epl-delivery/data/readiness/` from the ARCHITECTURE readiness inputs table, the ECHO-CX discovery workbook and the AssessDefine2026 surveys and module workbooks | `ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv` |
 | Environmental Health domain skill | Assess & Define (and R3 consultant tool) | Regulatory domain knowledge for Environmental Health | Supplied 2026-12-01, port as `environmental-health-domain` (R3). Same references as ECHO-CX; the supplied SKILL.md is the newer version | `inbox/existing-skills/Environmental health domain-v1/skills/environmental-health-domain/` |
 | Domain skills, four verticals | Assess & Define | `land-development-domain`, `business-licensing-domain`, `code-enforcement-domain`, `professional-licensing-domain` | Supplied 2026-12-01, port in Phase 9 | `inbox/existing-skills/` |
 | `process-mapping` | Assess & Define | Drafts As-Is and To-Be flows per business process | To build from the process inventory the rebuilt `epl-discovery` produces. Process Discovery `workflow_steps.csv` shows the pattern (reference) | `Process Discovery /plugins/municipal-discovery/skills/municipal-process-discovery/` |
@@ -167,7 +167,7 @@ Read https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-prac
 - Description: third person, what the skill does and when to use it, at most 1,024 characters.
 - `SKILL.md` body under 500 lines, with reference files one level deep.
 - Deterministic steps ship as scripts inside the skill. The skill says "Run `x.py`", and the agent runs it.
-- Write at least three eval scenarios in `evals/<skill-name>/` and record the baseline before writing the skill body. For a ported skill, record the baseline before porting the body.
+- Write at least three eval cases in `plugin/epl-delivery/evals/<case>/`, tagged with the skill name (D26), and record the baseline before writing the skill body. For a ported skill, record the baseline before porting the body.
 
 ## Guardrails
 
@@ -303,14 +303,15 @@ plugin/epl-delivery/          the central library, self-contained
   agents/intake.md  assess-define.md  configuration.md  validation.md  permit-<specialist>.md
   hooks/hooks.json
   scripts/hooks/
-  .mcp.json                   epl-read, legacy-read, spec-store, epl-config
+  .mcp.json                   intake, spec-store (built); epl-read, legacy-read, epl-config
+  data/                       module catalog, readiness checklists
+  evals/<case>/               plugin eval cases and mocks (D26)
   knowledge/                  shared knowledge packs (permitting, environmental-health)
   queries/                    read query library with a sha256 manifest
   src/epl_delivery/           spec, servers, catalog, guard, validation, legacy adapters
 orchestrator/                 pipeline, gates, client workspaces, CLI
 config/                       environments.example.yaml, in_bounds_objects.yaml
-evals/<skill-name>/
-tests/
+tests/                        includes fixtures/lake-county/, the captured public pages
 clients/<client-id>/          gitignored
 inbox/                        gitignored, what Nick supplies
 .env                          gitignored, the sandbox SQL user

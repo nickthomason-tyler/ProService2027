@@ -1,0 +1,33 @@
+{
+  "id": "scope-permit",
+  "kind": "scope_item",
+  "source": {
+    "type": "document",
+    "reference": "SRC-100 exhibit A",
+    "captured": "2026-12-01"
+  },
+  "owner": "tyler",
+  "process": "Onboarding",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-100"
+    ]
+  },
+  "attributes": {
+    "module": "permit",
+    "in_scope": true,
+    "description": "Permit Management",
+    "contract_reference": "SRC-100 exhibit A"
+  },
+  "status": "confirmed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1,
+  "confirmation": {
+    "by": "Project manager",
+    "as_owner": "tyler",
+    "at": "2026-12-01T15:00:00Z",
+    "via": "cli"
+  }
+}

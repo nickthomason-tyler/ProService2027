@@ -1,0 +1,149 @@
+# Readiness inputs every project needs, whatever modules are in scope (README.md in this folder).
+module: shared
+title: Shared inputs for every project
+inputs:
+  - id: shared-jurisdiction
+    input: Jurisdiction profile with its official web domains, confirmed by the Tyler PM
+    needed_for: Bounding the discovery crawl and naming the client record
+    owner: tyler
+    comes_from: Tyler (PM), from the contract and the public site
+    required: true
+    satisfied_by:
+      - profile: jurisdiction
+    basis: docs/design/epl-discovery.md sections 3.2 (jurisdiction kind), 4.1 step 1 and 6 (Gate 1 needs it confirmed)
+
+  - id: shared-contract-sow
+    input: Signed contract and statement of work, with the modules purchased (the SOW may be a contract exhibit)
+    needed_for: Scope and module list
+    owner: tyler
+    comes_from: Tyler
+    required: true
+    satisfied_by:
+      - ledger: {document_type: contract}
+      - ledger: {document_type: sow}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased)
+
+  - id: shared-gis-services
+    input: Parcel layer, address layer and geocoding service reachable by EPL, with the GIS Survey answers (ArcGIS version, public access, layer and field names)
+    needed_for: Address and parcel references, public and mobile maps
+    owner: client
+    comes_from: Public map services or the client GIS team
+    required: true
+    satisfied_by:
+      - ledger: {document_type: gis_service}
+      - profile: coverage
+        where: {domain: gis, status: found}
+    basis: docs/ARCHITECTURE.md readiness inputs table (GIS services); AssessDefine2026/[Client] - GIS Survey.docx, sections Current GIS Information, Address Layer Information and Geocoder
+
+  - id: shared-cashiering
+    input: Cashiering Survey answers (point of sale, online payment vendor, financial system of record, payment methods, refund process, drawer close-out)
+    needed_for: Cashiering, payment and financial posting design
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: coverage
+        where: {domain: cashiering, status: found}
+      - profile: coverage
+        where: {domain: cashiering, status: not applicable}
+    basis: AssessDefine2026/[Client] - Cashiering Survey.docx, sections Current Cashiering Process, Payment Methods, Refund Management and Till Session Management; ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section C question 16.1 (payments in EPL or in a separate system)
+
+  - id: shared-integrations
+    input: Each integration in the contract (Tyler products and third parties, including IVR), with one Integration Survey per integration
+    needed_for: Integration scope, interfaces, and the client SMEs and developers involved
+    owner: client
+    comes_from: The contract for the list, the client for each survey
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: integrations}
+      - profile: coverage
+        where: {domain: integrations, status: found}
+      - profile: coverage
+        where: {domain: integrations, status: not applicable}
+    basis: AssessDefine2026/[Client] - Integration Survey.docx, section Integration Details; AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet System Wide Decisions (questions 1 to 5); ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section I question 47
+
+  - id: shared-legacy-data
+    input: Legacy Data Survey for each legacy source and the legacy extract (record types in use, volumes, years to convert, known data issues)
+    needed_for: Types in use, volumes and conversion scope
+    owner: client
+    comes_from: The client, through the intermediary database
+    required: true
+    satisfied_by:
+      - ledger: {document_type: legacy_extract}
+      - profile: legacy_profile
+      - profile: coverage
+        where: {domain: migration, status: not applicable}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Legacy extract); AssessDefine2026/[Client] - Legacy Data Survey.docx, sections Legacy Data Source Details and Conversion Scope
+
+  - id: shared-inspection-teams
+    input: Inspection Survey answers for each inspection team (inspectors, assignment method, request channels, third-party agencies, after-hours rules)
+    needed_for: Inspection assignment, scheduling and request design
+    owner: client
+    comes_from: The client (one survey per inspection team)
+    required: true
+    satisfied_by:
+      - profile: coverage
+        where: {domain: inspections, status: found}
+      - profile: coverage
+        where: {domain: inspections, status: not applicable}
+    basis: AssessDefine2026/[Client] - Inspection Survey.docx, questions on teams, assignment, third-party agencies, online requests and after-hours inspections
+
+  - id: shared-security-roles
+    input: EPL user list by department, and the role groups needed (setup, inspectors, front counter, management)
+    needed_for: Users and security roles, review and inspection assignment
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: coverage
+        where: {domain: security, status: found}
+    basis: AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet Email & Users (user list); ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section J question 49
+
+  - id: shared-rfp-requirements
+    input: RFP and the functional requirements response
+    needed_for: Requirement traceability and resolving conflicts with the SOW
+    owner: tyler
+    comes_from: Tyler (sales handoff)
+    required: false
+    satisfied_by:
+      - ledger: {document_type: functional_requirements}
+      - ledger: {document_type: rfp}
+    basis: docs/design/epl-discovery.md section 5 (epl-project-onboarding reads contract, SOW, functional requirements, then RFP)
+
+  - id: shared-georule-candidates
+    input: GIS layers and attributes the client wants to drive business rules (for example a floodplain that requires a site inspection)
+    needed_for: GeoRules scope (each rule gets its own GeoRule Survey during A&D)
+    owner: client
+    comes_from: The client GIS team
+    required: false
+    satisfied_by:
+      - profile: coverage
+        where: {domain: georules, status: found}
+      - profile: coverage
+        where: {domain: georules, status: not applicable}
+    basis: AssessDefine2026/[Client] - GIS Survey.docx, section GeoRules; ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section I questions 47.2 and 47.3
+
+  - id: shared-bonds-escrow
+    input: Bond and escrow account types the jurisdiction accepts, and whether each posts to the general ledger
+    needed_for: Bonds and contact (escrow) accounts
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: coverage
+        where: {domain: bonds, status: found}
+      - profile: coverage
+        where: {domain: bonds, status: not applicable}
+    basis: AssessDefine2026/[Client] - Cashiering Survey.docx, sections Escrow Accounts and Bonds; sheet Bonds in the AssessDefine2026 Permit Module 2023, Plan Module 2023 and Business License Module 2022 workbooks
+
+  - id: shared-report-tooling
+    input: Report tooling the client licenses (Crystal Reports or SSRS) and who will build custom reports
+    needed_for: Reporting and document scope
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: coverage
+        where: {domain: reporting, status: found}
+    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section I question 46.2; sheet Document Generation in the AssessDefine2026 module workbooks

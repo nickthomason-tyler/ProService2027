@@ -1,0 +1,32 @@
+{
+  "https://www.lakecountyfl.gov/robots.txt": {
+    "file": null,
+    "content_type": "text/html",
+    "final_url": "https://www.lakecountyfl.gov/robots.txt",
+    "status": 403
+  },
+  "https://lakecountyfl.gov/robots.txt": {
+    "file": null,
+    "content_type": "text/html",
+    "final_url": "https://www.lakecountyfl.gov/robots.txt",
+    "status": 403
+  },
+  "https://cdn.lakecountyfl.gov/robots.txt": {
+    "file": null,
+    "content_type": "text/html",
+    "final_url": "https://cdn.lakecountyfl.gov/robots.txt",
+    "status": 404
+  },
+  "https://cdn.lakecountyfl.gov/media/h5xfzksj/fy-2025-adopted-fee-schedule.pdf": {
+    "file": "0004.pdf",
+    "content_type": "application/pdf",
+    "final_url": "https://cdn.lakecountyfl.gov/media/h5xfzksj/fy-2025-adopted-fee-schedule.pdf",
+    "status": 200
+  },
+  "https://cdn.lakecountyfl.gov/media/zqsc1ek5/bf03-building-application-ada.pdf": {
+    "file": "0005.pdf",
+    "content_type": "application/pdf",
+    "final_url": "https://cdn.lakecountyfl.gov/media/zqsc1ek5/bf03-building-application-ada.pdf",
+    "status": 200
+  }
+}

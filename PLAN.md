@@ -101,7 +101,7 @@ Checkpoint: report, and wait for Nick to approve or edit the in-bounds object li
 
 ## Phase 1: Scaffold
 
-Status on 2026-12-01: all steps done and all four Done-when lines hold (`docs/evidence/phase-1/checks.md`). Layout changes are recorded as D23. The checkpoint, Nick's review of the layout, is open.
+Status on 2026-12-01: all steps done and all four Done-when lines hold (`docs/evidence/phase-1/checks.md`). Layout changes are recorded as D23. Checkpoint passed on 2026-12-01: Nick approved the layout.
 
 Steps
 
@@ -205,7 +205,7 @@ Checkpoint: Nick approves 0.2.0.
 
 ## Phase 2: Spine
 
-Status on 2026-12-01: all steps done and all Done-when lines hold (`docs/evidence/phase-2/checks.md`). Design calls are recorded as D24. The checkpoint, Nick's review of the models against what a real spec needs, is open.
+Status on 2026-12-01: all steps done and all Done-when lines hold (`docs/evidence/phase-2/checks.md`). Design calls are recorded as D24. Checkpoint passed on 2026-12-01: Nick approved the models.
 
 Reuse: `CSProServices/tools/eval_common.py` (the `KINDS` list) and `evals/rows.schema.md` as a starting item model, `CSProServices/tools/make_intake_workbook.py` (sheet design), `CSProServices/changes/2026-11-03-fence-1-prerequisites/spec.md`, `CSProServices/evals/projects/sample/` (synthetic fence fixture). Implementation20 `record-service` is reference for versioning and lifecycle enforcement (D9).
 
@@ -373,6 +373,8 @@ Done when
 - All Intake skills pass their evals.
 
 Checkpoint: Nick reviews one profile for accuracy against the source site.
+
+Status on 2026-12-01: steps 1 to 5 are done except 2b (Phase 8b, after R1); step 2c is the minimal `epl gate`. Five Done-when lines hold and one holds in part: two runs give the same sources, jurisdiction, scope and coverage items, but not the same processes, findings and open questions (`docs/evidence/phase-8/checks.md`). Implementation calls are recorded in D26. The checkpoint, Nick's review of the Lake County profile against the source documents, is open.
 
 ## Phase 9: Assess & Define agent
 

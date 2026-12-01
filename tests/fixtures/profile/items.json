@@ -1,0 +1,74 @@
+[
+  {
+    "id": "jur-example-county",
+    "kind": "jurisdiction",
+    "source": {"type": "document", "reference": "SRC-001 section 1", "captured": "2026-12-01"},
+    "owner": "tyler",
+    "process": "Onboarding",
+    "evidence": {"state": "Confirmed", "refs": ["SRC-001"]},
+    "attributes": {
+      "name": "Example County", "state": "FL", "jurisdiction_type": "County",
+      "base_url": "https://www.example.gov", "official_domains": ["example.gov"],
+      "known_departments": ["Building Services"]
+    }
+  },
+  {
+    "id": "scope-permit",
+    "kind": "scope_item",
+    "source": {"type": "document", "reference": "SRC-001 exhibit A", "captured": "2026-12-01"},
+    "owner": "tyler",
+    "process": "Onboarding",
+    "evidence": {"state": "Confirmed", "refs": ["SRC-001"]},
+    "attributes": {"module": "permit", "in_scope": true, "description": "Permit Management", "contract_reference": "SRC-001 exhibit A"}
+  },
+  {
+    "id": "proc-building-residential",
+    "kind": "process",
+    "source": {"type": "web", "reference": "SRC-002", "captured": "2026-12-01"},
+    "owner": "client",
+    "process": "Building permitting",
+    "evidence": {"state": "Confirmed", "refs": ["SRC-002"]},
+    "attributes": {
+      "process_id": "building-residential", "module": "permit", "family": "Building Permits",
+      "name": "Residential Building Permit", "department": "Building Services",
+      "purpose": "Permits for residential construction", "scope_status": "in_scope"
+    }
+  },
+  {
+    "id": "find-building-residential-fees-permit-fee",
+    "kind": "finding",
+    "source": {"type": "web", "reference": "SRC-003 section 4", "captured": "2026-12-01"},
+    "owner": "client",
+    "process": "Building permitting",
+    "evidence": {"state": "Confirmed", "refs": ["SRC-003"]},
+    "attributes": {
+      "process": "proc-building-residential", "topic": "fees", "name": "Residential permit fee",
+      "details": {"amount": "See adopted fee schedule", "calculation": "Valuation based", "trigger": "Issuance"}
+    }
+  },
+  {
+    "id": "find-building-residential-workflow-steps-routing",
+    "kind": "finding",
+    "source": {"type": "web", "reference": "SRC-002", "captured": "2026-12-01"},
+    "owner": "client",
+    "process": "Building permitting",
+    "evidence": {"state": "Inferred", "refs": ["SRC-002"], "rationale": "The page lists zoning and building reviews but not their order"},
+    "attributes": {
+      "process": "proc-building-residential", "topic": "workflow_steps", "name": "Review routing",
+      "details": {"order": "1", "name": "Zoning then building review"}
+    }
+  },
+  {
+    "id": "oq-building-residential-routing",
+    "kind": "open_question",
+    "source": {"type": "web", "reference": "SRC-002", "captured": "2026-12-01"},
+    "owner": "client",
+    "process": "Building permitting",
+    "evidence": {"state": "Needs Client Validation", "refs": []},
+    "attributes": {
+      "question": "Do zoning and building reviews run in parallel or in sequence?",
+      "rationale": "The published page lists both reviews without an order",
+      "priority": "high", "blocks": ["find-building-residential-workflow-steps-routing"]
+    }
+  }
+]

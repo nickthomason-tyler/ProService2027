@@ -1,0 +1,35 @@
+{
+  "id": "jur-lake-county-fl",
+  "source": {
+    "type": "document",
+    "reference": "SRC-100 section 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "tyler",
+  "process": "Onboarding",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-100"
+    ],
+    "rationale": null
+  },
+  "kind": "jurisdiction",
+  "attributes": {
+    "name": "Lake County",
+    "state": "FL",
+    "jurisdiction_type": "County",
+    "base_url": "https://www.lakecountyfl.gov/",
+    "official_domains": [
+      "lakecountyfl.gov"
+    ],
+    "known_departments": [
+      "Office of Building Services",
+      "Planning and Zoning"
+    ]
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

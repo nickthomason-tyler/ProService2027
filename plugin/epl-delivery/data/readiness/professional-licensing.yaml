@@ -1,0 +1,87 @@
+# Readiness inputs for Professional Licensing (README.md in this folder).
+# No AssessDefine2026 module workbook exists for this module, so the inputs are the
+# docs/ARCHITECTURE.md baseline rows, with detail from the Global Decisions workbook where it
+# has any. They grow with the domain skills in Phase 9.
+module: professional-licensing
+title: Professional Licensing
+inputs:
+  - id: professional-licensing-scope
+    input: Professional Licensing confirmed in scope, with any contract limit on license types
+    needed_for: Which licensing processes A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: professional-licensing}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: professional-licensing-process-owners
+    input: A named client owner for each professional licensing process
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: professional-licensing}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: professional-licensing-types
+    input: Professional license and certification types issued, with expiration and renewal rules, including the types that permits and business licenses must check
+    needed_for: The list of record types
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet Prof. License Statuses (expiry and renewal); AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheet Contractor Validation; AssessDefine2026/EPL - Business License Module 2022 - [Process Name].xlsx, sheet Prof. Lic. Validation
+
+  - id: professional-licensing-fee-schedule
+    input: Adopted license application and renewal fee schedule
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); baseline only
+
+  - id: professional-licensing-ordinance
+    input: Ordinance or code that sets the licensing requirements
+    needed_for: Workflow rules and required reviews
+    owner: client
+    comes_from: Public code
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code); baseline only
+
+  - id: professional-licensing-forms
+    input: Current license application and renewal forms
+    needed_for: Custom fields
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); baseline only
+
+  - id: professional-licensing-review-list
+    input: Review list for license applications (who reviews, in what order)
+    needed_for: Item reviews
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: review_list}
+      - profile: finding
+        where: {topic: reviews}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); baseline only. The inspection half is left out because AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/references/module_adapters.json lists no inspections collection for professional-licensing

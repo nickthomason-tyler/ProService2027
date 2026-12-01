@@ -37,7 +37,8 @@ from .models import (
     parse_item,
     parse_test_result,
 )
-from .validate import Finding, validate_spec
+from .profile import parse_profile_item
+from .validate import Finding, validate_profile, validate_spec
 
 
 class Role(StrEnum):
@@ -49,9 +50,12 @@ class Role(StrEnum):
     observer = "observer"
 
 
-# Client profile kinds arrive in Phase 8. Until then Intake may not propose anything.
-PROFILE_KINDS: frozenset[str] = frozenset()
-EDITORS = frozenset({Role.assess_define, Role.person})
+COLLECTIONS = ("spec", "profile")
+# Who may propose and edit items in each collection (docs/ARCHITECTURE.md, Agents).
+EDITORS: dict[str, frozenset[Role]] = {
+    "spec": frozenset({Role.assess_define, Role.person}),
+    "profile": frozenset({Role.intake, Role.person}),
+}
 
 
 class LifecycleError(Exception):
@@ -80,7 +84,7 @@ class SpecStore(Protocol):
     def confirm(self, item_ids: Iterable[str], as_owner: str, by: str, via: str = "cli") -> list[Any]: ...
     def set_status(self, item_id: str, status: str) -> Any: ...
     def validate(self, version: int | str = "draft") -> list[Finding]: ...
-    def approve(self, by: str) -> VersionManifest: ...
+    def approve(self, by: str, require_all_confirmed: bool = True) -> VersionManifest: ...
     def diff(self, from_version: int | str, to_version: int | str = "draft") -> dict[str, Any]: ...
     def log_change(self, data: dict[str, Any]) -> Any: ...
     def record_result(self, data: dict[str, Any]) -> Any: ...
@@ -116,11 +120,18 @@ def _flatten(prefix: str, value: Any, out: dict[str, Any]) -> None:
 
 
 class FileSpecStore:
-    def __init__(self, record_dir: Path, role: Role, clock: Callable[[], datetime] | None = None) -> None:
+    def __init__(
+        self, record_dir: Path, role: Role, clock: Callable[[], datetime] | None = None, collection: str = "spec"
+    ) -> None:
+        if collection not in COLLECTIONS:
+            raise ValueError(f"collection must be one of {', '.join(COLLECTIONS)}")
         self.record = Path(record_dir)
         self.role = Role(role)
+        self.collection = collection
         self._clock = clock or (lambda: datetime.now(UTC))
-        self.spec_dir = self.record / "spec"
+        self._parse = parse_item if collection == "spec" else parse_profile_item
+        self._editors = EDITORS[collection]
+        self.spec_dir = self.record / collection
         self.draft_dir = self.spec_dir / "draft"
         self.versions_dir = self.spec_dir / "versions"
         self.events_path = self.spec_dir / "events.jsonl"
@@ -176,19 +187,28 @@ class FileSpecStore:
         path = self._items_dir(version) / f"{item_id}.json"
         if not path.exists():
             raise KeyError(f"item {item_id} is not in spec version {version}")
-        return parse_item(json.loads(path.read_text(encoding="utf-8")))
+        return self._parse(json.loads(path.read_text(encoding="utf-8")))
 
     def list_items(self, kind: str | None = None, status: str | None = None,
                    version: int | str = "draft") -> list[Any]:
-        items = [parse_item(raw) for raw in self.raw_items(version)]
+        items = [self._parse(raw) for raw in self.raw_items(version)]
         if kind:
             items = [i for i in items if i.kind == kind]
         if status:
             items = [i for i in items if i.status.value == status]
         return items
 
+    def ledger_rows(self) -> list[dict[str, Any]]:
+        path = self.record / "sources" / "ledger.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def _validate_raw(self, raw: list[dict[str, Any]]) -> list[Finding]:
+        if self.collection == "profile":
+            return validate_profile(raw, self.ledger_rows())
+        return validate_spec(raw)
+
     def validate(self, version: int | str = "draft") -> list[Finding]:
-        return validate_spec(self.raw_items(version))
+        return self._validate_raw(self.raw_items(version))
 
     def diff(self, from_version: int | str, to_version: int | str = "draft") -> dict[str, Any]:
         def load(version: int | str) -> dict[str, dict[str, Any]]:
@@ -232,13 +252,12 @@ class FileSpecStore:
 
     def propose_item(self, data: dict[str, Any]) -> Any:
         kind = data.get("kind")
-        allowed = self.role in EDITORS or (self.role == Role.intake and kind in PROFILE_KINDS)
-        if not allowed:
+        if self.role not in self._editors:
+            writers = "Intake or a person" if self.collection == "profile" else "Assess & Define or a person"
             raise LifecycleError("propose", (
-                f"{self.role.value} may not propose a {kind} item. New items come from Intake "
-                "(client profile items only), Assess & Define or a person"
+                f"{self.role.value} may not propose a {kind} item in the {self.collection}; {writers} does"
             ))
-        item = parse_item({**data, "status": "proposed", "confirmation": None, "version": self.draft_version()})
+        item = self._parse({**data, "status": "proposed", "confirmation": None, "version": self.draft_version()})
         if (self.draft_dir / f"{item.id}.json").exists():
             raise LifecycleError("propose", f"item {item.id} already exists; edit it with update_item")
         self._write_draft(item)
@@ -246,16 +265,17 @@ class FileSpecStore:
         return item
 
     def update_item(self, data: dict[str, Any]) -> Any:
-        if self.role not in EDITORS:
+        if self.role not in self._editors:
+            writers = "Intake or a person" if self.collection == "profile" else "Assess & Define or a person"
             raise LifecycleError("edit", (
-                f"{self.role.value} may not edit spec items. Assess & Define or a person edits an item, "
+                f"{self.role.value} may not edit {self.collection} items; {writers} edits an item, "
                 "which returns it to proposed"
             ))
         item_id = data.get("id")
         current = self.get_item(item_id)
         if data.get("kind") != current.kind:
             raise LifecycleError("edit", f"item {item_id} is a {current.kind}; its kind cannot change")
-        item = parse_item({**data, "status": "proposed", "confirmation": None, "version": self.draft_version()})
+        item = self._parse({**data, "status": "proposed", "confirmation": None, "version": self.draft_version()})
         self._write_draft(item)
         self._event("edit", item.id, previous_status=current.status.value)
         return item
@@ -289,7 +309,13 @@ class FileSpecStore:
 
     # --- approval ----------------------------------------------------------------------------
 
-    def approve(self, by: str) -> VersionManifest:
+    def approve(self, by: str, require_all_confirmed: bool = True) -> VersionManifest:
+        """Freeze the draft as the next numbered version.
+
+        Spec approval needs every item confirmed. Gate 1 freezes the client profile as it stands
+        (require_all_confirmed=False): the gate checks its own conditions first, and the client
+        confirms findings in the Assess & Define workshops that follow.
+        """
         if self.role != Role.person:
             raise LifecycleError("approve", (
                 f"only a person approves a spec version, through `epl spec approve`; {self.role.value} may not"
@@ -298,11 +324,11 @@ class FileSpecStore:
         if not raw:
             raise LifecycleError("approve", "the draft is empty")
         proposed = sorted(r["id"] for r in raw if r.get("status") == Status.proposed.value)
-        if proposed:
+        if proposed and require_all_confirmed:
             raise LifecycleError("approve", (
                 f"every item must be confirmed before approval; still proposed: {', '.join(proposed)}"
             ))
-        findings = validate_spec(raw)
+        findings = self._validate_raw(raw)
         if findings:
             raise LifecycleError("approve", (
                 f"validate_spec reports {len(findings)} finding(s); fix them first "
@@ -353,6 +379,9 @@ class FileSpecStore:
             raise LifecycleError("edit", "an item returns to proposed only when it is edited (update_item)")
         if target == Status.confirmed:
             raise LifecycleError("confirm", "only a person confirms an item, through `epl spec confirm`")
+        if self.collection == "profile":
+            rule = "build" if target == Status.built else "validate"
+            raise LifecycleError(rule, "client profile items are confirmed by their owner, never built or validated")
         if target == Status.built:
             self._check_build(item)
         else:
@@ -405,6 +434,8 @@ class FileSpecStore:
             raise LifecycleError(rule, f"{item_id} is not in spec version {latest}") from exc
 
     def log_change(self, data: dict[str, Any]) -> Any:
+        if self.collection != "spec":
+            raise LifecycleError("log_change", "the change log belongs to the spec, not the client profile")
         if self.role != Role.configuration:
             raise LifecycleError("log_change", f"only Configuration writes the change log; {self.role.value} may not")
         entry = parse_change_entry(data)
@@ -414,6 +445,8 @@ class FileSpecStore:
         return entry
 
     def record_result(self, data: dict[str, Any]) -> Any:
+        if self.collection != "spec":
+            raise LifecycleError("record_result", "test results belong to the spec, not the client profile")
         if self.role != Role.validation:
             raise LifecycleError("record_result", f"only Validation records test results; {self.role.value} may not")
         result = parse_test_result(data)

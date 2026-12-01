@@ -1,0 +1,16 @@
+{
+  "source": {
+    "source_id": "SRC-007",
+    "title": "https://lakecountyfl.gov/planning-and-zoning/impact-fees",
+    "uri": "https://lakecountyfl.gov/planning-and-zoning/impact-fees",
+    "source_class": "official",
+    "authority": "primary",
+    "document_type": null,
+    "status": "skipped_robots",
+    "retrieved_at": "2026-12-01T18:55:58+00:00",
+    "notes": "Not fetched: the site's robots.txt could not be read (HTTP 403), so the whole site is treated as disallowed. A site behind bot protection answers this way. Save the pages from a browser into the client inbox instead."
+  },
+  "text": "",
+  "total_lines": 0,
+  "next_start_line": null
+}

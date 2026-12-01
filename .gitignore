@@ -36,3 +36,6 @@ build/
 
 # Plugin runtime data in a development checkout (run-python.sh)
 plugin/epl-delivery/.data/
+
+# plugin eval run output
+plugin/epl-delivery/evals/results/

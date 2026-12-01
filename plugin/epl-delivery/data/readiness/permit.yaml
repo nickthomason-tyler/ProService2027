@@ -1,0 +1,140 @@
+# Readiness inputs for Permit Management (README.md in this folder).
+module: permit
+title: Permit Management
+inputs:
+  - id: permit-scope
+    input: Permit Management confirmed in scope, with any contract limit on permit types
+    needed_for: Which permit processes A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: permit}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: permit-process-owners
+    input: A named client owner for each permit process
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: permit}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: permit-types
+    input: Permit types and work classes offered, with expiration rules and whether each renews
+    needed_for: The list of record types and work classes
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheet Type & Workclass
+
+  - id: permit-fee-schedule
+    input: Adopted fee schedule and fee ordinance, plus any fee change expected to take effect during the project
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheets Fees and Adjustable Fees; AssessDefine2026/[Client] - Cashiering Survey.docx, section Fee Schedule Management
+
+  - id: permit-codes
+    input: Adopted building codes, local amendments and the development ordinances that set permit requirements
+    needed_for: Workflow rules and required reviews
+    owner: client
+    comes_from: Public code
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code)
+
+  - id: permit-forms
+    input: Current permit application forms and submittal checklists
+    needed_for: Custom fields and required submittal documents
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheets Custom Fields and Required Submittal Docs
+
+  - id: permit-review-list
+    input: Review list for permit submittals (review names, departments, teams or reviewers, days to review, resubmittal rules)
+    needed_for: Item reviews and submittals
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: review_list}
+      - profile: finding
+        where: {topic: reviews}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheet Item Review Submittals
+
+  - id: permit-inspection-list
+    input: Inspection list for permits (inspection types, IVR numbers, departments, recurring inspections)
+    needed_for: Inspection types
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: inspection_list}
+      - profile: finding
+        where: {topic: inspections}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheet Inspections; AssessDefine2026/[Client] - Inspection Survey.docx, inspection list question
+
+  - id: permit-workflow
+    input: Current permit process steps from intake to issuance and close-out, where the client has them documented
+    needed_for: Workflow templates
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: workflow_steps}
+    basis: AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheet Workflow
+
+  - id: permit-contractor-validation
+    input: Contractor license or certification types checked at application, and the contact types each work class requires
+    needed_for: Contact types and contractor validation
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: contacts}
+    basis: AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheets Contractor Validation and Contacts Per Workclass; AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet Land Management Contact Types
+
+  - id: permit-documents
+    input: Samples of documents issued today (permit card, inspection card, certificate of occupancy, conditions of approval)
+    needed_for: Document and report setup
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: documents}
+    basis: AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheet Document Generation
+
+  - id: permit-online
+    input: Permit types the public can apply for or pay online today, and those the client wants online
+    needed_for: Online services in Civic Access
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: online_settings}
+    basis: AssessDefine2026/EPL - Permit Module 2023 - [Process Name].xlsx, sheets Type & Workclass (Apply Online) and CSS Online

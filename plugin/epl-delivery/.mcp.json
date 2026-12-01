@@ -3,6 +3,10 @@
     "spec-store": {
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
       "args": ["-m", "epl_delivery.spec.server"]
+    },
+    "intake": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
+      "args": ["-m", "epl_delivery.intake.server"]
     }
   }
 }

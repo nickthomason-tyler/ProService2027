@@ -1,0 +1,179 @@
+{
+  "tools": [
+    {
+      "name": "tyl_epl_profile_item_get",
+      "description": "Get one client profile item by id, from the draft or a frozen profile version. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "description": "The profile item id, for example proc-building-residential",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "title": "profile_item_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "profile_item_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tyl_epl_profile_item_search",
+      "description": "List client profile items, optionally by kind and status. Returns id, kind, status, name, evidence state and confidence for each, and counts by kind, status and evidence state; report counts from these, never by tallying the list. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this kind: jurisdiction, scope_item, coverage, process, finding or open_question",
+            "title": "Kind"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this status: proposed or confirmed",
+            "title": "Status"
+          },
+          "version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "title": "profile_item_searchArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "profile_item_searchDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tyl_epl_profile_item_create",
+      "description": "Propose a new client profile item with its evidence (state, ledger source ids, rationale). It is stored as proposed; confidence follows from the evidence state. Side effects: writes one new item to the client profile draft. Refused unless your role may write the profile.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "additionalProperties": true,
+            "description": "The full item: id, kind, source, owner, process, evidence and kind-specific attributes",
+            "title": "Item",
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "title": "profile_item_createArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "profile_item_createDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tyl_epl_profile_item_update",
+      "description": "Replace an existing client profile item with an edited version. The item returns to proposed and its confirmation is cleared. Side effects: overwrites one item in the client profile draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "additionalProperties": true,
+            "description": "The full edited item, with the same id and kind",
+            "title": "Item",
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "title": "profile_item_updateArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "profile_item_updateDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tyl_epl_profile_checks_get",
+      "description": "Run the client profile checks (schema, references, duplicates, evidence sources, coverage of every EPL module and shared domain) and return every finding with its fix. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "title": "profile_checks_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "profile_checks_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

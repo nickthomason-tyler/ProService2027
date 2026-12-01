@@ -1,0 +1,106 @@
+# Readiness inputs for Code Management (README.md in this folder).
+module: code
+title: Code Management
+inputs:
+  - id: code-scope
+    input: Code Management confirmed in scope, with any contract limit on code case types
+    needed_for: Which code enforcement processes A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: code}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: code-process-owners
+    input: A named client owner for each code enforcement process
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: code}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: code-case-types
+    input: Code case types handled, and who each case type is assigned to by default
+    needed_for: The list of record types
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheet Type & Workclass
+
+  - id: code-violations
+    input: Ordinances enforced and the violation list cited from them (code section, description, corrective action, priority)
+    needed_for: Violations, workflow rules and notices
+    owner: client
+    comes_from: Public code, with the violation list from the client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code); AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheet Violations
+
+  - id: code-notices
+    input: Current notice and letter templates (courtesy notice, notice of violation, notice of hearing)
+    needed_for: Document generation
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: documents}
+    basis: AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheet Document Generation; AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheet Activities (Notice of Hearing Sent)
+
+  - id: code-inspection-list
+    input: Code inspection types, recurring inspections and the departments that perform them
+    needed_for: Inspection types
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: inspection_list}
+      - profile: finding
+        where: {topic: inspections}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheet Inspections
+
+  - id: code-fee-schedule
+    input: Code enforcement fee schedule
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheets Fees and Accounting
+
+  - id: code-forms
+    input: Complaint intake forms and the case data captured today
+    needed_for: Custom fields
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheet Custom Fields
+
+  - id: code-escalation-path
+    input: Enforcement escalation path (citations, hearings, abatement orders, liens)
+    needed_for: Workflow templates and activities
+    owner: client
+    comes_from: Public code and the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: workflow_steps}
+    basis: AssessDefine2026/EPL - Code Module 2022 - [Process Name].xlsx, sheet Workflow; AssessDefine2026/EPL - Global Decisions 2022.xlsx, sheets Activities (Citation Issued, Abatement Order Issued, Lien Filed with Recorder) and Hearing Statuses

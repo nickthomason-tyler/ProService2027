@@ -25,7 +25,11 @@ EXPECTED = {
     "tyl_epl_spec_item_get", "tyl_epl_spec_item_search", "tyl_epl_spec_item_create", "tyl_epl_spec_item_update",
     "tyl_epl_spec_checks_get", "tyl_epl_spec_diff_get", "tyl_epl_spec_status_update",
     "tyl_epl_spec_change_create", "tyl_epl_spec_result_create",
+    # client profile tools (Phase 8)
+    "tyl_epl_profile_item_get", "tyl_epl_profile_item_search", "tyl_epl_profile_item_create",
+    "tyl_epl_profile_item_update", "tyl_epl_profile_checks_get",
 }
+SPEC_TOOLS = {name for name in EXPECTED if name.startswith("tyl_epl_spec_")}
 
 
 def _call(record: Path, role: str, tool: str, args: dict[str, Any]) -> tuple[bool, Any]:
@@ -102,7 +106,7 @@ def test_every_tool_can_be_called(approved, record: Path, fence_items: list[dict
         is_error, payload = _call(record, role, tool, args)
         assert not is_error, f"{tool} as {role}: {payload}"
         called.add(tool)
-    assert called == EXPECTED
+    assert called == SPEC_TOOLS
     _, fee_list = _call(record, "observer", "tyl_epl_spec_item_search", {"kind": "fee"})
     assert len(fee_list["items"]) == 4
 
@@ -125,3 +129,47 @@ def test_the_change_log_tool_returns_an_acknowledgement_not_log_content(approved
     is_error, payload = _call(record, "configuration", "tyl_epl_spec_change_create", {"entry": change})
     assert not is_error
     assert set(payload) == {"recorded", "change_set_id", "spec_item_id"}
+
+
+PROFILE_ITEM = {
+    "id": "proc-fence-permits", "kind": "process",
+    "source": {"type": "web", "reference": "SRC-001", "captured": "2026-12-01"},
+    "owner": "client", "process": "Fence permitting",
+    "evidence": {"state": "Inferred", "refs": ["SRC-001"], "rationale": "A fence page links to a permit form"},
+    "attributes": {"process_id": "fence-permits", "module": "permit", "name": "Fence permits"},
+}
+
+
+def test_intake_writes_and_reads_profile_items_through_the_server(record: Path) -> None:
+    is_error, created = _call(record, "intake", "tyl_epl_profile_item_create", {"item": PROFILE_ITEM})
+    assert not is_error, created
+    assert created["status"] == "proposed" and created["confidence"] == "medium"
+    _, found = _call(record, "observer", "tyl_epl_profile_item_search", {"kind": "process"})
+    assert [i["id"] for i in found["items"]] == ["proc-fence-permits"]
+    _, got = _call(record, "observer", "tyl_epl_profile_item_get", {"item_id": "proc-fence-permits"})
+    assert got["attributes"]["name"] == "Fence permits"
+    edited = dict(got, attributes=dict(got["attributes"], purpose="Fence permits"))
+    is_error, updated = _call(record, "intake", "tyl_epl_profile_item_update", {"item": edited})
+    assert not is_error, updated
+    is_error, checks = _call(record, "observer", "tyl_epl_profile_checks_get", {})
+    assert not is_error and {f["check"] for f in checks["findings"]} >= {"coverage_complete", "evidence_sources"}
+
+
+def test_profile_search_returns_counts_so_a_report_never_tallies_by_hand(record: Path) -> None:
+    second = dict(PROFILE_ITEM, id="proc-pool-permits", attributes=dict(PROFILE_ITEM["attributes"],
+                  process_id="pool-permits", name="Pool permits"),
+                  evidence={"state": "Confirmed", "refs": ["SRC-001"]})
+    for item in (PROFILE_ITEM, second):
+        assert not _call(record, "intake", "tyl_epl_profile_item_create", {"item": item})[0]
+    _, found = _call(record, "observer", "tyl_epl_profile_item_search", {})
+    assert found["counts"] == {
+        "total": 2,
+        "by_kind": {"process": 2},
+        "by_status": {"proposed": 2},
+        "by_evidence_state": {"Confirmed": 1, "Inferred": 1},
+    }
+
+
+def test_assess_define_may_not_write_the_profile(record: Path) -> None:
+    is_error, payload = _call(record, "assess_define", "tyl_epl_profile_item_create", {"item": PROFILE_ITEM})
+    assert is_error and "[propose]" in payload

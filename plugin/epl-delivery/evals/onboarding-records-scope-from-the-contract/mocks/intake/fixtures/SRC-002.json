@@ -1,0 +1,16 @@
+{
+  "source": {
+    "source_id": "SRC-002",
+    "title": "Example_County_SOW_Exhibit_B.pdf",
+    "uri": "Example_County_SOW_Exhibit_B.pdf",
+    "source_class": "tyler_contract",
+    "authority": "primary",
+    "document_type": "sow",
+    "status": "ingested",
+    "retrieved_at": "2026-12-01T15:10:00+00:00",
+    "notes": ""
+  },
+  "text": "    1: --- page 1 ---\n    2: EXHIBIT B. STATEMENT OF WORK (SYNTHETIC TEST DOCUMENT)\n    3: Example County, Florida. EPL Permit Management and Plan Management implementation.\n    4: --- page 2 ---\n    5: Project phases: Initiate and Plan; Assess and Define; Build Solution; Production Readiness; Production; Off-boarding.\n    6: Client responsibilities: name a project manager and subject matter experts for permitting and planning.\n    7: Tyler responsibilities: project management, configuration consulting, conversion of one legacy system.\n    8: --- page 3 ---\n    9: Assumptions: the Client provides its current fee schedule, application forms and inspection list before Assess and Define.\n   10: Target go-live: TBD in the project schedule agreed at kickoff.",
+  "total_lines": 10,
+  "next_start_line": null
+}

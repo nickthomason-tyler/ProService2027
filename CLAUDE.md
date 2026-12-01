@@ -58,6 +58,17 @@ The spec store, for people (approval needs an interactive terminal):
 .tools/bin/uv run epl spec diff     --record clients/<id>/record --from 1 --to draft
 ```
 
+The client profile and Gate 1 (Phase 8), for people:
+
+```bash
+.tools/bin/uv run epl profile confirm --record clients/<id>/record --as tyler --by "<name>" jur-<client> scope-permit
+.tools/bin/uv run epl gate status     --record clients/<id>/record
+.tools/bin/uv run epl gate defer      --record clients/<id>/record --input <id> --owner client --reason "<why>" --by "<name>"
+.tools/bin/uv run epl gate approve    --record clients/<id>/record --gate 1 --by "<name>"   # interactive terminal only
+```
+
+Plugin evals: `claude plugin eval plugin/epl-delivery --no-publish` (always `--no-publish`, D26).
+
 The `spec-store` MCP server reads `EPL_CLIENT_RECORD` (the record directory) and `EPL_ROLE` (intake, assess_define, configuration, validation or observer; default observer) from the environment Claude Code starts with.
 
 Phase 0 read path (Nick's permission rule allows only these two forms):

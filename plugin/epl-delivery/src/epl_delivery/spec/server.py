@@ -20,6 +20,7 @@ import logging
 import os
 import sys
 import uuid
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any
@@ -33,11 +34,13 @@ from .models import SpecValidationError
 from .store import FileSpecStore, LifecycleError, Role
 
 SERVICE = "spec-store"
-VERSION = "0.0.2"
+VERSION = "0.0.3"
 TOOL_NAMES = (
     "tyl_epl_spec_item_get", "tyl_epl_spec_item_search", "tyl_epl_spec_item_create", "tyl_epl_spec_item_update",
     "tyl_epl_spec_checks_get", "tyl_epl_spec_diff_get", "tyl_epl_spec_status_update",
     "tyl_epl_spec_change_create", "tyl_epl_spec_result_create",
+    "tyl_epl_profile_item_get", "tyl_epl_profile_item_search", "tyl_epl_profile_item_create",
+    "tyl_epl_profile_item_update", "tyl_epl_profile_checks_get",
 )
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 WRITES = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
@@ -85,7 +88,9 @@ def _version(value: str) -> int | str:
     return "draft" if value == "draft" else int(value)
 
 
-def build_server(store: FileSpecStore | None) -> MCPServer:
+def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = None) -> MCPServer:
+    if profile is None and store is not None:
+        profile = FileSpecStore(store.record, store.role, collection="profile")
     server = MCPServer(
         name=SERVICE,
         version=VERSION,
@@ -236,6 +241,92 @@ def build_server(store: FileSpecStore | None) -> MCPServer:
         return {"recorded": True, "spec_item_id": recorded.spec_item_id, "check": recorded.check,
                 "passed": recorded.passed}
 
+    # --- client profile (Phase 8) -------------------------------------------------------------
+
+    @server.tool(
+        name="tyl_epl_profile_item_get",
+        description="Get one client profile item by id, from the draft or a frozen profile version. "
+        "Side effects: none (read only).",
+        annotations=READ_ONLY,
+    )
+    @_guarded("tyl_epl_profile_item_get", profile)
+    def profile_item_get(
+        item_id: Annotated[str, Field(description="The profile item id, for example proc-building-residential")],
+        version: Version = "draft",
+    ) -> dict[str, Any]:
+        return profile.get_item(item_id, _version(version)).model_dump(mode="json")
+
+    @server.tool(
+        name="tyl_epl_profile_item_search",
+        description="List client profile items, optionally by kind and status. Returns id, kind, status, name, "
+        "evidence state and confidence for each, and counts by kind, status and evidence state; report counts "
+        "from these, never by tallying the list. Side effects: none (read only).",
+        annotations=READ_ONLY,
+    )
+    @_guarded("tyl_epl_profile_item_search", profile)
+    def profile_item_search(
+        kind: Annotated[
+            str | None,
+            Field(description="Only this kind: jurisdiction, scope_item, coverage, process, finding or open_question"),
+        ] = None,
+        status: Annotated[str | None, Field(description="Only this status: proposed or confirmed")] = None,
+        version: Version = "draft",
+    ) -> dict[str, Any]:
+        items = profile.list_items(kind=kind, status=status, version=_version(version))
+
+        def tally(values: list[str]) -> dict[str, int]:
+            return dict(sorted(Counter(values).items()))
+
+        return {
+            "items": [
+                {"id": i.id, "kind": i.kind, "status": i.status.value, "name": i.display_name(),
+                 "evidence_state": i.evidence.state, "confidence": i.confidence.value}
+                for i in items
+            ],
+            "counts": {
+                "total": len(items),
+                "by_kind": tally([i.kind for i in items]),
+                "by_status": tally([i.status.value for i in items]),
+                "by_evidence_state": tally([i.evidence.state for i in items]),
+            },
+        }
+
+    @server.tool(
+        name="tyl_epl_profile_item_create",
+        description="Propose a new client profile item with its evidence (state, ledger source ids, rationale). "
+        "It is stored as proposed; confidence follows from the evidence state. Side effects: writes one new item "
+        "to the client profile draft. Refused unless your role may write the profile.",
+        annotations=WRITES,
+    )
+    @_guarded("tyl_epl_profile_item_create", profile)
+    def profile_item_create(
+        item: Annotated[dict[str, Any], Field(description="The full item: id, kind, source, owner, process, "
+                                                         "evidence and kind-specific attributes")],
+    ) -> dict[str, Any]:
+        return profile.propose_item(item).model_dump(mode="json")
+
+    @server.tool(
+        name="tyl_epl_profile_item_update",
+        description="Replace an existing client profile item with an edited version. The item returns to proposed "
+        "and its confirmation is cleared. Side effects: overwrites one item in the client profile draft.",
+        annotations=WRITES,
+    )
+    @_guarded("tyl_epl_profile_item_update", profile)
+    def profile_item_update(
+        item: Annotated[dict[str, Any], Field(description="The full edited item, with the same id and kind")],
+    ) -> dict[str, Any]:
+        return profile.update_item(item).model_dump(mode="json")
+
+    @server.tool(
+        name="tyl_epl_profile_checks_get",
+        description="Run the client profile checks (schema, references, duplicates, evidence sources, coverage of "
+        "every EPL module and shared domain) and return every finding with its fix. Side effects: none (read only).",
+        annotations=READ_ONLY,
+    )
+    @_guarded("tyl_epl_profile_checks_get", profile)
+    def profile_checks_get(version: Version = "draft") -> dict[str, Any]:
+        return {"findings": [f.model_dump() for f in profile.validate(_version(version))]}
+
     @server.custom_route("/health", methods=["GET"])
     async def health(request: Any) -> Any:
         from starlette.responses import JSONResponse
@@ -259,7 +350,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     record = os.environ.get("EPL_CLIENT_RECORD")
     store = FileSpecStore(Path(record), role) if record else None
-    server = build_server(store)
+    profile = FileSpecStore(Path(record), role, collection="profile") if record else None
+    server = build_server(store, profile)
     if args.transport == "stdio":
         server.run("stdio")
     else:

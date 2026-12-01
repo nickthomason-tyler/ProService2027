@@ -1,0 +1,16 @@
+{
+  "source": {
+    "source_id": "SRC-015",
+    "title": "Building_Fees_Internal_Copy.xlsx",
+    "uri": "Building_Fees_Internal_Copy.xlsx",
+    "source_class": "client_provided",
+    "authority": "primary",
+    "document_type": "fee_schedule",
+    "status": "ingested",
+    "retrieved_at": "2026-12-01T15:10:00+00:00",
+    "notes": ""
+  },
+  "text": "    1: --- sheet Building Fees ---\n    2: Fee | Rate | Basis | Notes\n    3: Residential Building Permit | 0.28 | per square foot under roof | Includes plan review and inspections\n    4: Residential Minimum Permit Fee | 100.00 | per permit |\n    5: Residential Walls and Fences | 0.13 | per linear foot |",
+  "total_lines": 5,
+  "next_start_line": null
+}

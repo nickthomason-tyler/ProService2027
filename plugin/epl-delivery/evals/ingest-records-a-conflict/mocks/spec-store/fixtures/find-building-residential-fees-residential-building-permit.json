@@ -1,0 +1,31 @@
+{
+  "id": "find-building-residential-fees-residential-building-permit",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-008 page 4",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-008"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "fees",
+    "name": "Residential building permit fee",
+    "details": {
+      "amount": "$0.26 per square foot",
+      "calculation": "Square footage under roof",
+      "notes": "Includes administration, plan review and inspections"
+    }
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

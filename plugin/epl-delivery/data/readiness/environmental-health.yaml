@@ -1,0 +1,129 @@
+# Readiness inputs for Environmental Health (README.md in this folder).
+module: environmental-health
+title: Environmental Health
+inputs:
+  - id: environmental-health-scope
+    input: Environmental Health confirmed in scope, with any contract limit on programs or permit types
+    needed_for: Which EH programs A&D covers
+    owner: tyler
+    comes_from: Tyler (contract and SOW)
+    required: true
+    satisfied_by:
+      - profile: scope_item
+        where: {module: environmental-health}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Contract, SOW, modules purchased); docs/design/epl-discovery.md sections 3.2 (scope_item) and 6
+
+  - id: environmental-health-process-owners
+    input: A named client owner for each EH program
+    needed_for: The owner field and confirmations
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: process
+        where: {module: environmental-health}
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+
+  - id: environmental-health-programs
+    input: EH programs in scope and their permit structure (renewing, non-renewing or inspection-only; work classes; annual permit and inspection volumes; validity period and renewal cycle)
+    needed_for: The list of permit types, work classes and renewal settings
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: case_types}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Permit and license types offered); ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, sections A (questions 1 to 4), B (questions 6 and 7) and D (questions 17 to 21.1)
+
+  - id: environmental-health-fee-schedule
+    input: EH fee schedule by program and work class, with the calculation basis, proration, discounts and late fees
+    needed_for: Fees and fee templates
+    owner: client
+    comes_from: Public site or the client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: fees}
+      - ledger: {document_type: fee_schedule}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section C (questions 12 to 16)
+
+  - id: environmental-health-codes
+    input: State and local health codes cited on inspections (code number, description, effective date)
+    needed_for: Code references in the violation libraries
+    owner: client
+    comes_from: Public code
+    required: true
+    satisfied_by:
+      - ledger: {document_type: ordinance}
+      - profile: finding
+        where: {topic: requirements}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code); AssessDefine2026/EPL - Environmental Health General 2022 - [Process Name].xlsx, sheet Code Reference
+
+  - id: environmental-health-inspections
+    input: Inspection types per program (triggers, risk tiers and frequencies, reinspection policy) and the current inspection report forms (violation items, scoring method, severity, ratings)
+    needed_for: Inspection types and violation libraries
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - ledger: {document_type: inspection_list}
+      - profile: finding
+        where: {topic: inspections}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Inspection and review lists); ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, sections E (questions 22 to 25) and F (questions 28 to 34); AssessDefine2026/EPL - Environmental Health General 2022 - [Process Name].xlsx, sheets Violation Item, Violation Library, Violation Library Ratings, Severity Types and Environmental Health Inspection
+
+  - id: environmental-health-forms
+    input: Current application and renewal forms, and the attachments required at application
+    needed_for: Custom fields, renewal fields and attachment types
+    owner: client
+    comes_from: The client or the public site
+    required: true
+    satisfied_by:
+      - ledger: {document_type: form}
+      - profile: finding
+        where: {topic: fields}
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section G (questions 37 to 39)
+
+  - id: environmental-health-reports
+    input: Current EH permit certificates and inspection reports the client needs in EPL (EPL does not ship them, so each one is scoped build work)
+    needed_for: Report scope and effort
+    owner: client
+    comes_from: The client
+    required: true
+    satisfied_by:
+      - profile: finding
+        where: {topic: documents}
+    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section I (questions 46 and 46.1)
+
+  - id: environmental-health-reviews
+    input: Reviews any EH program needs, and whether they are standard or electronic reviews
+    needed_for: Item reviews and eReviews scope
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - ledger: {document_type: review_list}
+      - profile: finding
+        where: {topic: reviews}
+    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section H (questions 42 to 43.4); optional because question 43 notes that many EH programs need no reviews
+
+  - id: environmental-health-state-reporting
+    input: State reporting or data exchange each program must support
+    needed_for: Integration scope and violation library choices
+    owner: client
+    comes_from: The client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: integrations}
+    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section A (question 5) and section I (question 47)
+
+  - id: environmental-health-online
+    input: Programs the public can apply for or renew online today, and those the client wants online
+    needed_for: Online services in Civic Access
+    owner: client
+    comes_from: Public site, confirmed by the client
+    required: false
+    satisfied_by:
+      - profile: finding
+        where: {topic: online_settings}
+    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section B (question 8)

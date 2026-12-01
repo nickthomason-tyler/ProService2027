@@ -478,8 +478,8 @@ class SpecValidationError(ValueError):
         super().__init__("; ".join(f"{e.field}: {e.message}" for e in errors))
 
 
-def _field_path(loc: tuple[Any, ...], strip_tag: bool) -> str:
-    parts = list(loc[1:] if strip_tag and loc and loc[0] in KINDS else loc)
+def _field_path(loc: tuple[Any, ...], strip_tag: bool, kinds: tuple[str, ...] = ()) -> str:
+    parts = list(loc[1:] if strip_tag and loc and loc[0] in (kinds or KINDS) else loc)
     path = ""
     for part in parts:
         if isinstance(part, int):
@@ -489,13 +489,13 @@ def _field_path(loc: tuple[Any, ...], strip_tag: bool) -> str:
     return path
 
 
-def _errors_from(exc: ValidationError, strip_tag: bool) -> list[FieldError]:
+def _errors_from(exc: ValidationError, strip_tag: bool, kinds: tuple[str, ...] = ()) -> list[FieldError]:
     out = []
     for err in exc.errors():
-        field = _field_path(tuple(err["loc"]), strip_tag)
+        field = _field_path(tuple(err["loc"]), strip_tag, kinds)
         if err["type"] == "union_tag_invalid":
             field = "kind"
-            message = f"unknown kind; expected one of: {', '.join(KINDS)}"
+            message = f"unknown kind; expected one of: {', '.join(kinds or KINDS)}"
         elif err["type"] == "union_tag_not_found":
             field = "kind"
             message = "kind is required"
