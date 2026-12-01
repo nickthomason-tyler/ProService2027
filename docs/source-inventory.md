@@ -247,6 +247,6 @@ Status as of 2026-11-30.
 11. Resolved: no purge of the CSProServices remote (Hygiene finding 1).
 12. Open: the CityView connection in its own `.env.cityview` file (not `.env`, which uses the same variable names), for R3.
 13. Resolved: Nick added a permission rule on 2026-12-01 that lets only `check` and `query --file` on the proving-queries folder run outside the network sandbox. Later phases need it widened, for example to the `epl-read` server once R1 builds it.
-14. Open: Nick signs in to the sandbox UI in the Playwright browser for the Phase 0 step 6 screenshot.
+14. Resolved: Nick signed in to the sandbox UI on 2026-12-01 (Microsoft sign-in through the Echo Okta preview). Credentials were entered by Nick, not by the build session.
 15. Open, for the Tyler AI team: does Foundry expose an endpoint in Anthropic Messages or Bedrock format that Claude Code can use as its gateway (O17)?
 16. Resolved: Nick replaced `AI_FOUNDRY_API_KEY` on 2026-12-01. The key authenticates without a tenant header and resolves to the `foundry` tenant (Tyler Technologies), with 14 Bedrock, 4 Google and 8 Azure models. `FOUNDRY_TENANT=dev` in `.env` is not needed and does not match the tenant.

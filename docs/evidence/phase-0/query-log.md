@@ -20,3 +20,5 @@ Every Phase 0 query against EPL, in order. Phase 0 is read-only, and every query
 | 14 | 2026-12-01 | `query --file proving-queries/09-release.sql` | REL-1, REL-2 | Succeeded. REL-2 reads one setting value, the server build number |
 
 No write was attempted. No other command of `epl_sql.py` was run. Every query ran through `query` or `check`, which reject anything but reads and run inside a rolled-back transaction.
+
+UI evidence: on 2026-12-01 Nick signed in to the sandbox UI in the Playwright browser. The build session never read or typed the credentials. `sandbox-login.png` captures the page header only.
