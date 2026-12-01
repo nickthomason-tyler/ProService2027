@@ -215,6 +215,8 @@ Found while comparing the sources with `docs/ARCHITECTURE.md`. Phase 0 step 7 ad
 10. **Hooks may not fire at `max_turns`.** Confirmed by the docs. The plan already treats Gate 3 and the validator as the real test of done (docs/en/agent-sdk/hooks).
 11. **WebSearch is not available on Bedrock.** Skills cannot rely on it; discovery uses the ported crawler. Model versions are pinned for consultants (docs/en/amazon-bedrock).
 12. **Plugin `userConfig` can hold secrets.** Values marked `sensitive` go to the operating system's secure store and reach MCP servers without passing through Bash. Recorded as O16 for R1 (docs/en/plugins-reference).
+13. **Custom field values span nine tables.** The knowledge pack describes one value table with 318 columns. The sandbox has `CUSTOMSAVERPERMITMANAGEMENT` with 419 columns plus tables 2 to 7, MS and WS. Which table the application uses for a new field is a Phase 4 question (docs/epl-schema-notes.md).
+14. **EPL settings tables hold credentials.** `SETTINGS` stores password-type settings as plain values. The read path denies the settings tables, and the fingerprint reads one named setting through fixed code.
 
 ## Hygiene findings
 
@@ -242,6 +244,7 @@ Status as of 2026-11-30.
 10. Resolved: the ECHO-CX `.env` sample finding was a false positive (Hygiene finding 3).
 11. Resolved: no purge of the CSProServices remote (Hygiene finding 1).
 12. Open: the CityView connection in its own `.env.cityview` file (not `.env`, which uses the same variable names), for R3.
-13. Open: how the build session reaches the Echo sandbox for Phase 0 step 4 and later phases. Either Nick runs the proving queries and saves the output to `inbox/phase-0-results/`, or Nick adds a permission rule that lets only the read-only `query` and `check` commands of `epl_sql.py` run outside the network sandbox (recommended).
+13. Resolved: Nick added a permission rule on 2026-12-01 that lets only `check` and `query --file` on the proving-queries folder run outside the network sandbox. Later phases need it widened, for example to the `epl-read` server once R1 builds it.
 14. Open: Nick signs in to the sandbox UI in the Playwright browser for the Phase 0 step 6 screenshot.
 15. Open, for the Tyler AI team: does Foundry expose an endpoint in Anthropic Messages or Bedrock format that Claude Code can use as its gateway (O17)?
+16. Open: the `AI_FOUNDRY_API_KEY` in `.env` returns 401 from Foundry (checked 2026-12-01). Nick confirms whether it is expired, revoked or needs a tenant header, and gives the exact address of the Foundry MCP he means.

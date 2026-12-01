@@ -59,7 +59,7 @@ Each item is needed by the phase in the last column. In every checkpoint report,
 
 Read-only. Nothing in EPL changes in this phase.
 
-Status on 2026-11-30: steps 1, 2, 3, 5 and 7 are done. Steps 4 and 6 are blocked because the build session's network sandbox cannot reach the Echo sandbox, and running outside it was denied. The proving queries for step 4 are ready in `docs/evidence/phase-0/proving-queries/`, and the step 5 proposal is `config/in_bounds_objects.proposed.yaml`. Resume by settling questions 13 and 14 in `docs/source-inventory.md`.
+Status on 2026-12-01: steps 1 to 5 and 7 are done. Step 4 ran on 2026-12-01 against the Echo sandbox (EnerGov 2026.1.1.17): `docs/epl-schema-notes.md` covers all six object kinds with proving queries, and every object in `config/in_bounds_objects.proposed.yaml` is proven except the column DDL's table choice. Step 6, the UI login screenshot, is open. The checkpoint, Nick's approval of the in-bounds object list, is open.
 
 Reuse: `CSProServices/knowledge/permitting/data-model.md` and `gotchas.md`, `ECHO-CX/ssrs/README.md` (schema corrections), `CSProServices/changes/2026-11-03-fence-1..5`, `CSProServices/spikes/`. Every fact taken from them is re-proven by a query before it goes into the schema notes.
 

@@ -8,9 +8,9 @@
 # Status: proposed. Nick approves or edits this list at the Phase 0 checkpoint. Development
 # reviews catalog scripts against it (O4). Nothing here is approved yet.
 #
-# Every object carries `proven: false` until Phase 0 step 4 proves it with a query against the
-# sandbox and records the fact in docs/epl-schema-notes.md. The sandbox was not reachable from
-# the build session on 2026-11-30 (tool network sandbox), so no object is proven yet.
+# `proven` cites the query in docs/epl-schema-notes.md that proved the object exists with the
+# columns the fence scripts use (run against the Echo sandbox on 2026-12-01, EnerGov 2026.1.1.17).
+# Setup API endpoints cannot be proven by a database query; Phase 4 proves them by calling them.
 #
 # Justifications cite the CSProServices knowledge pack (knowledge/permitting/...) as leads only.
 
@@ -19,106 +19,113 @@ tables:
     operations: [insert, delete]
     source: fence-5 apply.sql (1 insert), rollback.sql (1 delete)
     why: Creates the permit type itself.
-    proven: false
+    proven: PT-1, PT-3
   - name: PMPERMITWORKCLASS
     operations: [insert, delete]
     source: fence-5 apply.sql (1 insert), rollback.sql (1 delete)
     why: Creates the work class used by the new permit type.
-    proven: false
+    proven: PT-1, PT-3
   - name: PMPERMITTYPEWORKCLASS
     operations: [insert, delete]
     source: fence-5 apply.sql (2 inserts), rollback.sql (1 delete)
     why: Links the permit type to its work classes. The type and work class spine (knowledge/permitting/data-model.md).
-    proven: false
+    proven: PT-1, PT-3
   - name: PMCONTACTTYPEREF
     operations: [insert, delete]
     source: fence-5 apply.sql (1 insert), rollback.sql (1 delete)
     why: Required contact types for a type and work class pair (knowledge/permitting/build-sequence.md step 16).
-    proven: false
+    proven: PT-1, PT-3
   - name: ROLERECORDTYPEXREF
     operations: [delete]
     source: fence-5 rollback.sql (1 delete). Rows are created by SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE, not by a direct insert
     why: Role security rows that decide whether a permit type is visible at all (knowledge/permitting/gotchas.md item 21). Rollback must remove the rows the procedure created.
-    proven: false
+    proven: PT-1, PT-3, PR-2
   - name: WFTEMPLATE
     operations: [insert, delete]
     source: fence-4 apply.sql (1 insert), rollback.sql (1 delete)
     why: Creates the workflow template.
-    proven: false
+    proven: WF-1, WF-3
   - name: WFTEMPLATESTEP
     operations: [insert, delete]
     source: fence-4 apply.sql (3 inserts), rollback.sql (1 delete)
     why: Workflow template steps.
-    proven: false
+    proven: WF-1, WF-3
   - name: WFTEMPLATESTEPACTION
     operations: [insert, delete]
     source: fence-4 apply.sql (3 inserts), rollback.sql (1 delete through a join on WFTEMPLATESTEP)
     why: Actions placed on each workflow step.
-    proven: false
+    proven: WF-1, WF-3
   - name: CAFEETEMPLATE
     operations: [insert, delete]
     source: fence-3 apply.sql (1 insert), rollback.sql (1 delete)
     why: Creates the fee template.
-    proven: false
+    proven: FE-1, FE-3
   - name: CAFEETEMPLATEFEE
     operations: [insert, delete]
     source: fence-3 apply.sql (1 insert), rollback.sql (1 delete)
     why: Bridge from a fee template to its fees (ECHO-CX ssrs/README.md schema corrections).
-    proven: false
+    proven: FE-1, FE-3
   - name: CACONDITIONGROUP
     operations: [insert, delete]
     source: fence-3 apply.sql (1 insert), rollback.sql (1 delete)
     why: Root condition group that decides whether a template fee fires (knowledge/permitting/data-model.md).
-    proven: false
+    proven: FE-1, FE-3
   - name: CUSTOMFIELDLAYOUT
     operations: [insert, delete]
     source: fence-2 apply.sql (1 insert), rollback.sql (1 delete)
     why: Custom field layout for the permit type.
-    proven: false
+    proven: CF-1, CF-3
   - name: CUSTOMFIELD
     operations: [insert, delete]
     source: fence-2 apply.sql (4 inserts), rollback.sql (1 delete)
     why: Custom field definitions.
-    proven: false
+    proven: CF-1, CF-3
   - name: CUSTOMFIELDOBJECT
     operations: [insert, delete]
     source: fence-2 apply.sql (4 inserts), rollback.sql (1 delete)
     why: Places each field on the layout. Points to the field definition (ECHO-CX ssrs/README.md).
-    proven: false
+    proven: CF-1, CF-3
   - name: CUSTOMFIELDPICKLIST
     operations: [insert, delete]
     source: fence-2 apply.sql (2 inserts), rollback.sql (1 delete)
     why: Pick lists for list-type fields.
-    proven: false
+    proven: CF-1, CF-3
   - name: CUSTOMFIELDPICKLISTITEM
     operations: [insert, delete]
     source: fence-2 apply.sql (2 inserts), rollback.sql (1 delete)
     why: Pick list values.
-    proven: false
+    proven: CF-1, CF-3
+
+  - name: OBJECTCACHESTAGING
+    operations: [insert]
+    source: written only by USP_OBJECTCACHESTAGING_INSERT_BULK, never by a direct statement
+    why: The cache queue the application drains. Listed so the in-bounds check covers what the procedure writes.
+    proven: PR-2, FU-5
 
 procedures:
   - name: USP_OBJECTCACHESTAGING_INSERT_BULK
     source: every SQL apply.sql and rollback.sql in fence-2..5 (called once at the end with a list of cache class names)
     why: Queues cache invalidation so the application sees new configuration. Without it, new rows stay hidden until caches expire (knowledge/permitting/gotchas.md, write-patterns/cache-invalidation.md).
-    writes: OBJECTCACHESTAGING according to the knowledge pack. Unproven. Phase 0 reads the procedure definition to confirm every table it writes.
-    proven: false
+    writes: OBJECTCACHESTAGING only (column CLASSNAME). Input is a LONG_NAMES table-valued parameter.
+    proven: PR-1, PR-2, PR-3
   - name: SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE
     source: fence-5 apply.sql (1 call, module record type 1 = permit type)
     why: Creates role security for a new permit type, the same way the application does (knowledge/permitting/gotchas.md).
-    writes: ROLERECORDTYPEXREF according to the knowledge pack and the fence-5 rollback. Unproven. Phase 0 reads the procedure definition to confirm every table it writes.
-    proven: false
+    writes: ROLERECORDTYPEXREF only. Reads ROLEFORMSXREF and ROLES.
+    proven: PR-1, PR-2, PR-3
 
 ddl:
   - statement: ALTER TABLE CUSTOMSAVERPERMITMANAGEMENT ADD <column> <type> NULL
     source: fence-2 apply.sql (2 statements, one per new data field)
     why: Custom field values are stored one column per field in CUSTOMSAVERPERMITMANAGEMENT tables, named after the field (knowledge/permitting/config/custom-fields.md). Creating a data field requires adding its column.
     review: Flag for Development. DDL is not covered by a row comparison and needs its own write sequence (docs/ARCHITECTURE.md, Script catalog).
-    proven: false
+    open: Values span CUSTOMSAVERPERMITMANAGEMENT and tables 2 to 7 (CF-5, FU-7). The fence POC used the first table. Phase 4 must prove which table the application picks for a new field before this becomes a catalog operation.
+    proven: CF-5 (the tables exist); the table choice is not proven
   - statement: ALTER TABLE CUSTOMSAVERPERMITMANAGEMENT DROP COLUMN <column>
     source: fence-2 rollback.sql (2 statements, run only when no permit holds a value)
     why: Reverses the column add.
     review: Flag for Development. In the POC this runs through dynamic SQL (EXEC of a string). A catalog script must use a fixed statement with the column name as a validated parameter.
-    proven: false
+    proven: CF-5 (the tables exist)
 
 endpoints:
   # Setup API (decision O11). The application writes more than one row per call, which is why

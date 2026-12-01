@@ -185,7 +185,7 @@ Every environment has one SQL user, supplied by Nick in that environment's `.env
 | `system` | `epl` or `legacy_cityview`. Selects the server (`epl-read` or `legacy-read`) and the fingerprint check |
 | `kind` | `sandbox`, `test` or `implementation`. Nothing else is accepted |
 | `server`, `database` | Connection identifiers |
-| `fingerprint` | What the connection must observe before it runs anything. For EPL: server name, database name and the EnerGov app URL setting (the table is confirmed in Phase 0). For a legacy system: server name, database name and a system-specific marker |
+| `fingerprint` | What the connection must observe before it runs anything. For EPL: database name, the `ApplicationURL` setting and the `EnerGovEnterpriseServerBuild` setting, read by fixed server-side code (proven in Phase 0, see `docs/epl-schema-notes.md`). For a legacy system: server name, database name and a system-specific marker |
 | `env_file` | Path to the gitignored `.env` holding the SQL user for this environment |
 | `allow_draft_scripts` | `true` only for the sandbox |
 | `output_root` | Where consultant tools write for this client, under `clients/<id>/out/` |
@@ -200,7 +200,7 @@ Rules:
 
 | Tool | Accepts | Rules |
 | --- | --- | --- |
-| `query` | One ad hoc SELECT | Single statement. Only tables on an allowlist of configuration tables (contacts, users, global entity, and row-level permit and payment tables are denied). Row budget per session, not per call. Columns masked by source table and column |
+| `query` | One ad hoc SELECT | Single statement. Only tables on an allowlist of configuration tables (contacts, users, global entity, and row-level permit and payment tables are denied, and so are `SETTINGS`, `MIGRATIONSETTINGS`, `CLIENTCREDENTIALSETTINGS` and `CCAPISETTINGS`, which hold credentials in plain values; see `docs/epl-schema-notes.md`). Row budget per session, not per call. Columns masked by source table and column |
 | `run_named_query` | A query id and parameters from the plugin query library | The file's sha256 must match the library manifest. Files may hold several statements and result sets, but every statement still passes the lexer |
 | `describe_table` | A table name | Columns and types from `INFORMATION_SCHEMA` |
 | `get_object_state` | An object kind and key | Added in Phase 4. Returns configured state in the shape of the spec item |
