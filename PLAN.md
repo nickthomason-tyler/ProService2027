@@ -374,7 +374,7 @@ Done when
 - `epl gate approve --gate 1` records the approval, and `epl gate status` shows Gate 1 approved before Assess & Define work starts.
 - All Intake skills pass their evals.
 
-Checkpoint: Nick reviews one profile for accuracy against the source site.
+Checkpoint: Nick reviews one profile for accuracy against the source site. Passed on 2026-12-02: 10 of 10 fee findings checked against the adopted fee schedule were correct (D33). Phase 8 is complete.
 
 Status on 2026-12-02: step 2b (Phase 8b) is built (plugin 0.0.5, D29): `legacy-read`, the CityView adapter, the `legacy_profile` kind and the `legacy-profile` skill, with its evals passing. Its golden test, the live run on the registered CityView database, the one-time comparison (accepted, D31) and the `legacy-read` denial cases hold: Phase 8b is complete (`docs/evidence/phase-8b/checks.md`). Status on 2026-12-01: steps 1 to 5 are done except 2b (Phase 8b, after R1); step 2c is the minimal `epl gate`. Checkpoint answers are recorded as D27, which amends the two-runs line. Five Done-when lines hold; the amended two-runs line holds for in-scope processes and in part for out-of-scope ones (`docs/evidence/phase-8/checks.md`). Implementation calls are recorded in D26. Answered on 2026-12-02 (D30): the two-runs line counts as met for in-scope processes, stage 6 is Off-boarding, and the Word template is ported. The crawled fee schedule's document type and the evals-first note were decided as D31. Open: applying Nick's readiness checklist answers (`docs/evidence/phase-8/readiness-questions.md`).
 

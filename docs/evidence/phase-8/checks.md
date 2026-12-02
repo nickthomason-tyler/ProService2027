@@ -67,3 +67,7 @@ Still open:
 1. The eight readiness checklist questions: Nick answered them in `readiness-questions.md` on 2026-12-02; applying them is the next change.
 
 Decided on 2026-12-02 (D31): a crawled source can be given a document type by Intake, so a crawled fee schedule closes the fee schedule input; the evals-first rule stands without retrofitting the Phase 8 skills.
+
+## Checkpoint
+
+Passed on 2026-12-02 (D33): Nick checked 10 fee findings of the run 6 profile against the adopted fee schedule, and all 10 were correct.
