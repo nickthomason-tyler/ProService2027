@@ -1,0 +1,618 @@
+[
+  {
+    "code": "BLD",
+    "name": "Building",
+    "catalog_status": "Active",
+    "permit_count": 4,
+    "first_entered": "2024-01-10T09:15:00.000",
+    "last_entered": "2025-02-14T16:20:30.500",
+    "subtypes": [
+      {
+        "code": "COM",
+        "name": "Commercial",
+        "active": true,
+        "sub_permit_count": 1,
+        "last_used": "2024-06-20T10:00:00.000"
+      },
+      {
+        "code": "RES",
+        "name": "Residential",
+        "active": true,
+        "sub_permit_count": 2,
+        "last_used": "2025-02-14T16:25:00.000"
+      },
+      {
+        "code": "REV",
+        "name": "Revision",
+        "active": false,
+        "sub_permit_count": 0,
+        "last_used": null
+      }
+    ],
+    "work_classes": [
+      {
+        "code": "ADD",
+        "name": "Addition",
+        "active": true,
+        "permit_count": 2,
+        "last_used": "2025-02-14T16:20:30.500"
+      },
+      {
+        "code": "NEW",
+        "name": "New Construction",
+        "active": true,
+        "permit_count": 2,
+        "last_used": "2024-03-05T14:00:00.000"
+      }
+    ],
+    "fees": [
+      {
+        "code": "BPF",
+        "name": "Building Permit Fee",
+        "in_catalog": true,
+        "fee_records": 4,
+        "permits": 4,
+        "min_amount": "125.0000",
+        "max_amount": "450.0000",
+        "avg_amount": "271.25",
+        "total_amount": "1085.0000",
+        "first_used": "2024-01-10T09:30:00.000",
+        "last_used": "2025-02-14T16:30:00.000"
+      },
+      {
+        "code": "PLR",
+        "name": "Plan Review Fee",
+        "in_catalog": true,
+        "fee_records": 1,
+        "permits": 1,
+        "min_amount": "292.5000",
+        "max_amount": "292.5000",
+        "avg_amount": "292.50",
+        "total_amount": "292.5000",
+        "first_used": "2024-01-10T09:31:00.000",
+        "last_used": "2024-01-10T09:31:00.000"
+      }
+    ],
+    "inspections": [
+      {
+        "code": "FNL",
+        "name": "Final",
+        "active": false,
+        "in_catalog": true,
+        "inspections": 1,
+        "permits": 1,
+        "first_used": "2024-09-01T10:00:00.000",
+        "last_used": "2024-09-01T10:00:00.000"
+      },
+      {
+        "code": "FRM",
+        "name": "Framing",
+        "active": true,
+        "in_catalog": true,
+        "inspections": 1,
+        "permits": 1,
+        "first_used": "2024-02-15T08:00:00.000",
+        "last_used": "2024-02-15T08:00:00.000"
+      },
+      {
+        "code": "FTG",
+        "name": "Footing",
+        "active": true,
+        "in_catalog": true,
+        "inspections": 3,
+        "permits": 3,
+        "first_used": "2024-01-20T08:00:00.000",
+        "last_used": "2024-07-01T09:00:00.000"
+      }
+    ],
+    "fields_in_use": [
+      {
+        "table": "PRPermit",
+        "field": "Description",
+        "kind": "Standard",
+        "populated_records": 3,
+        "total_records": 4,
+        "pct_populated": 75.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "RecordID",
+        "kind": "Standard",
+        "populated_records": 4,
+        "total_records": 4,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "Type",
+        "kind": "Standard",
+        "populated_records": 4,
+        "total_records": 4,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "WorkClass",
+        "kind": "Standard",
+        "populated_records": 4,
+        "total_records": 4,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "attValuation",
+        "kind": "Custom (att*)",
+        "populated_records": 4,
+        "total_records": 4,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "attZone]Code",
+        "kind": "Custom (att*)",
+        "populated_records": 2,
+        "total_records": 4,
+        "pct_populated": 50.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "dateEntered",
+        "kind": "Standard",
+        "populated_records": 4,
+        "total_records": 4,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "PRPermitID",
+        "kind": "Standard",
+        "populated_records": 3,
+        "total_records": 3,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "RecordID",
+        "kind": "Standard",
+        "populated_records": 3,
+        "total_records": 3,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "Type",
+        "kind": "Standard",
+        "populated_records": 3,
+        "total_records": 3,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "attSquareFeet",
+        "kind": "Custom (att*)",
+        "populated_records": 2,
+        "total_records": 3,
+        "pct_populated": 66.7
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "dateEntered",
+        "kind": "Standard",
+        "populated_records": 3,
+        "total_records": 3,
+        "pct_populated": 100.0
+      }
+    ],
+    "issues": []
+  },
+  {
+    "code": "ELE",
+    "name": "Electrical",
+    "catalog_status": "Active",
+    "permit_count": 2,
+    "first_entered": "2024-04-01T10:00:00.000",
+    "last_entered": "2025-01-09T11:11:11.107",
+    "subtypes": [
+      {
+        "code": "COM",
+        "name": "Commercial",
+        "active": true,
+        "sub_permit_count": 1,
+        "last_used": "2024-04-01T10:05:00.000"
+      }
+    ],
+    "work_classes": [
+      {
+        "code": "SVC",
+        "name": "Service Upgrade",
+        "active": true,
+        "permit_count": 2,
+        "last_used": "2025-01-09T11:11:11.107"
+      }
+    ],
+    "fees": [
+      {
+        "code": "ELF",
+        "name": "Electrical Fee",
+        "in_catalog": true,
+        "fee_records": 2,
+        "permits": 2,
+        "min_amount": "75.0000",
+        "max_amount": "75.0000",
+        "avg_amount": "75.00",
+        "total_amount": "150.0000",
+        "first_used": "2024-04-01T10:15:00.000",
+        "last_used": "2025-01-09T11:20:00.000"
+      }
+    ],
+    "inspections": [
+      {
+        "code": "ELR",
+        "name": "Electrical Rough-In",
+        "active": true,
+        "in_catalog": true,
+        "inspections": 2,
+        "permits": 2,
+        "first_used": "2024-04-10T13:00:00.000",
+        "last_used": "2025-01-20T13:30:00.000"
+      }
+    ],
+    "fields_in_use": [
+      {
+        "table": "PRPermit",
+        "field": "Description",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 2,
+        "pct_populated": 50.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "RecordID",
+        "kind": "Standard",
+        "populated_records": 2,
+        "total_records": 2,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "Type",
+        "kind": "Standard",
+        "populated_records": 2,
+        "total_records": 2,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "WorkClass",
+        "kind": "Standard",
+        "populated_records": 2,
+        "total_records": 2,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "attValuation",
+        "kind": "Custom (att*)",
+        "populated_records": 1,
+        "total_records": 2,
+        "pct_populated": 50.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "dateEntered",
+        "kind": "Standard",
+        "populated_records": 2,
+        "total_records": 2,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "PRPermitID",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "RecordID",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "Type",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRSubPermit",
+        "field": "dateEntered",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      }
+    ],
+    "issues": []
+  },
+  {
+    "code": "DEM",
+    "name": "Demolition",
+    "catalog_status": "Inactive",
+    "permit_count": 1,
+    "first_entered": "2023-05-15T08:30:00.000",
+    "last_entered": "2023-05-15T08:30:00.000",
+    "subtypes": [],
+    "work_classes": [
+      {
+        "code": "DMO",
+        "name": "Full Demolition",
+        "active": false,
+        "permit_count": 0,
+        "last_used": null
+      }
+    ],
+    "fees": [
+      {
+        "code": "XLG",
+        "name": null,
+        "in_catalog": false,
+        "fee_records": 1,
+        "permits": 1,
+        "min_amount": "25.0000",
+        "max_amount": "25.0000",
+        "avg_amount": "25.00",
+        "total_amount": "25.0000",
+        "first_used": "2023-05-15T08:45:00.000",
+        "last_used": "2023-05-15T08:45:00.000"
+      }
+    ],
+    "inspections": [],
+    "fields_in_use": [
+      {
+        "table": "PRPermit",
+        "field": "Description",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "RecordID",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "Type",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "dateEntered",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      }
+    ],
+    "issues": [
+      {
+        "dataset": "Fee Usage",
+        "finding": "FeeCode absent from catalog",
+        "code": "XLG",
+        "affected_rows": 1,
+        "interpretation": "Historical usage retained; confirm mapping before implementation."
+      }
+    ]
+  },
+  {
+    "code": "OLD",
+    "name": "Not in permit type catalog",
+    "catalog_status": "Not in catalog",
+    "permit_count": 1,
+    "first_entered": "2022-11-30T15:00:00.000",
+    "last_entered": "2022-11-30T15:00:00.000",
+    "subtypes": [],
+    "work_classes": [],
+    "fees": [
+      {
+        "code": "XLG",
+        "name": null,
+        "in_catalog": false,
+        "fee_records": 1,
+        "permits": 1,
+        "min_amount": "40.0000",
+        "max_amount": "40.0000",
+        "avg_amount": "40.00",
+        "total_amount": "40.0000",
+        "first_used": "2022-11-30T15:05:00.000",
+        "last_used": "2022-11-30T15:05:00.000"
+      }
+    ],
+    "inspections": [
+      {
+        "code": "FNL",
+        "name": "Final",
+        "active": false,
+        "in_catalog": true,
+        "inspections": 1,
+        "permits": 1,
+        "first_used": "2022-12-15T10:00:00.000",
+        "last_used": "2022-12-15T10:00:00.000"
+      }
+    ],
+    "fields_in_use": [
+      {
+        "table": "PRPermit",
+        "field": "Description",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "RecordID",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "Type",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "WorkClass",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "attOccupantLoad",
+        "kind": "Custom (att*)",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "attZone]Code",
+        "kind": "Custom (att*)",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      },
+      {
+        "table": "PRPermit",
+        "field": "dateEntered",
+        "kind": "Standard",
+        "populated_records": 1,
+        "total_records": 1,
+        "pct_populated": 100.0
+      }
+    ],
+    "issues": [
+      {
+        "dataset": "Usage Combinations",
+        "finding": "Permit type absent from catalog",
+        "code": "OLD",
+        "affected_rows": 1,
+        "interpretation": "Retained under its own permit key; unassigned work classes can be intentional."
+      },
+      {
+        "dataset": "Fee Usage",
+        "finding": "FeeCode absent from catalog",
+        "code": "XLG",
+        "affected_rows": 1,
+        "interpretation": "Historical usage retained; confirm mapping before implementation."
+      },
+      {
+        "dataset": "Fee Usage",
+        "finding": "Permit type absent from catalog",
+        "code": "OLD",
+        "affected_rows": 1,
+        "interpretation": "Retained under its own permit key; unassigned work classes can be intentional."
+      },
+      {
+        "dataset": "Fee Items",
+        "finding": "Permit type absent from catalog",
+        "code": "OLD",
+        "affected_rows": 1,
+        "interpretation": "Retained under its own permit key; unassigned work classes can be intentional."
+      },
+      {
+        "dataset": "Inspection Usage",
+        "finding": "Permit type absent from catalog",
+        "code": "OLD",
+        "affected_rows": 1,
+        "interpretation": "Retained under its own permit key; unassigned work classes can be intentional."
+      },
+      {
+        "dataset": "Field Usage",
+        "finding": "Permit type absent from catalog",
+        "code": "OLD",
+        "affected_rows": 7,
+        "interpretation": "Retained under its own permit key; unassigned work classes can be intentional."
+      }
+    ]
+  },
+  {
+    "code": "(blank)",
+    "name": "Missing permit type code",
+    "catalog_status": "Not in catalog",
+    "permit_count": 0,
+    "first_entered": null,
+    "last_entered": null,
+    "subtypes": [],
+    "work_classes": [
+      {
+        "code": "TMP",
+        "name": "Temporary Structure",
+        "active": true,
+        "permit_count": 0,
+        "last_used": null
+      },
+      {
+        "code": "TMP",
+        "name": "Temporary Structure",
+        "active": true,
+        "permit_count": 0,
+        "last_used": null
+      }
+    ],
+    "fees": [],
+    "inspections": [],
+    "fields_in_use": [],
+    "issues": [
+      {
+        "dataset": "Work Classes",
+        "finding": "Duplicate source row",
+        "code": "(None, '(not assigned to a permit type)', 'TMP')",
+        "affected_rows": 2,
+        "interpretation": "Retained without deduplication."
+      },
+      {
+        "dataset": "Work Classes",
+        "finding": "Permit type absent from catalog",
+        "code": "(blank)",
+        "affected_rows": 2,
+        "interpretation": "Retained under its own permit key; unassigned work classes can be intentional."
+      }
+    ]
+  },
+  {
+    "code": "SGN",
+    "name": "Sign",
+    "catalog_status": "Active",
+    "permit_count": 0,
+    "first_entered": null,
+    "last_entered": null,
+    "subtypes": [],
+    "work_classes": [],
+    "fees": [],
+    "inspections": [],
+    "fields_in_use": [],
+    "issues": []
+  }
+]

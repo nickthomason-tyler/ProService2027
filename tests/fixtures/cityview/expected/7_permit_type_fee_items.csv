@@ -1,0 +1,7 @@
+﻿PermitTypeCode,PermitTypeDesc,FeeCode,FeeItemDescription,Records,MinAmount,MaxAmount,AvgAmount,LastUsed
+OLD,,XLG,Legacy fee,1,40.0000,40.0000,40.00,2022-11-30 15:05:00.000
+BLD,Building,BPF,Fee Schedule - New residential,2,300.0000,450.0000,375.00,2024-03-05 14:10:00.000
+BLD,Building,BPF,Fee Schedule - Addition,2,125.0000,210.0000,167.50,2025-02-14 16:30:00.000
+BLD,Building,PLR,Fee Schedule - Plan review,1,292.5000,292.5000,292.50,2024-01-10 09:31:00.000
+DEM,Demolition,XLG,Legacy fee,1,25.0000,25.0000,25.00,2023-05-15 08:45:00.000
+ELE,Electrical,ELF,Fee Schedule - Service,2,75.0000,75.0000,75.00,2025-01-09 11:20:00.000

@@ -1,0 +1,5 @@
+﻿FeeCode,FeeDesc,Active,flagPayable,FlagPayableOnWeb,PortalVisibility,TypeFilter,PrimaryUsePreBuilt,FeeDepositItem,FeeDepositType,FlagDisallowPartialPayments,Order,CalculationExpression,ExtendedDesc,DateEntered,DateModified,PermitFeeRecords,LastUsed
+BPF,Building Permit Fee,1,1,1,Public,PR,,0,,0,1,=SQFT * 0.25,Per square foot of floor area.,2019-03-01 08:00:00.000,2024-01-02 09:00:00.000,4,2025-02-14 16:30:00.000
+PLR,Plan Review Fee,1,1,0,Public,PR,,0,,0,2,BPF * 0.65,,2019-03-01 08:00:00.000,,1,2024-01-10 09:31:00.000
+ELF,Electrical Fee,1,1,1,Public,PR,,0,,0,3,75,,2019-03-01 08:00:00.000,,2,2025-01-09 11:20:00.000
+TEC,Technology Fee,0,0,0,Hidden,PR,,0,,0,4,,Retired 2023.,2019-03-01 08:00:00.000,2023-01-01 00:00:00.000,0,

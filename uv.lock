@@ -417,7 +417,7 @@ wheels = [
 
 [[package]]
 name = "epl-delivery"
-version = "0.0.4"
+version = "0.0.5"
 source = { editable = "plugin/epl-delivery" }
 dependencies = [
     { name = "mcp" },

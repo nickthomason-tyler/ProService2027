@@ -1,0 +1,34 @@
+﻿PermitTypeDesc,PermitTypeCode,Table,Field,FieldKind,PopulatedRecords,TotalRecords,PctPopulated
+,OLD,PRPermit,Description,Standard,1,1,100.0
+,OLD,PRPermit,RecordID,Standard,1,1,100.0
+,OLD,PRPermit,Type,Standard,1,1,100.0
+,OLD,PRPermit,WorkClass,Standard,1,1,100.0
+,OLD,PRPermit,attOccupantLoad,Custom (att*),1,1,100.0
+,OLD,PRPermit,attZone]Code,Custom (att*),1,1,100.0
+,OLD,PRPermit,dateEntered,Standard,1,1,100.0
+Building,BLD,PRPermit,Description,Standard,3,4,75.0
+Building,BLD,PRPermit,RecordID,Standard,4,4,100.0
+Building,BLD,PRPermit,Type,Standard,4,4,100.0
+Building,BLD,PRPermit,WorkClass,Standard,4,4,100.0
+Building,BLD,PRPermit,attValuation,Custom (att*),4,4,100.0
+Building,BLD,PRPermit,attZone]Code,Custom (att*),2,4,50.0
+Building,BLD,PRPermit,dateEntered,Standard,4,4,100.0
+Building,BLD,PRSubPermit,PRPermitID,Standard,3,3,100.0
+Building,BLD,PRSubPermit,RecordID,Standard,3,3,100.0
+Building,BLD,PRSubPermit,Type,Standard,3,3,100.0
+Building,BLD,PRSubPermit,attSquareFeet,Custom (att*),2,3,66.7
+Building,BLD,PRSubPermit,dateEntered,Standard,3,3,100.0
+Demolition,DEM,PRPermit,Description,Standard,1,1,100.0
+Demolition,DEM,PRPermit,RecordID,Standard,1,1,100.0
+Demolition,DEM,PRPermit,Type,Standard,1,1,100.0
+Demolition,DEM,PRPermit,dateEntered,Standard,1,1,100.0
+Electrical,ELE,PRPermit,Description,Standard,1,2,50.0
+Electrical,ELE,PRPermit,RecordID,Standard,2,2,100.0
+Electrical,ELE,PRPermit,Type,Standard,2,2,100.0
+Electrical,ELE,PRPermit,WorkClass,Standard,2,2,100.0
+Electrical,ELE,PRPermit,attValuation,Custom (att*),1,2,50.0
+Electrical,ELE,PRPermit,dateEntered,Standard,2,2,100.0
+Electrical,ELE,PRSubPermit,PRPermitID,Standard,1,1,100.0
+Electrical,ELE,PRSubPermit,RecordID,Standard,1,1,100.0
+Electrical,ELE,PRSubPermit,Type,Standard,1,1,100.0
+Electrical,ELE,PRSubPermit,dateEntered,Standard,1,1,100.0

@@ -123,3 +123,30 @@ def test_adding_an_entry_writes_a_registry_only_its_owner_can_write(tmp_path: Pa
     assert registry.load(path).get("echo-sandbox").kind == "sandbox"
     with pytest.raises(RegistryError, match="already registered"):
         registry.add(path, registry.Environment(**_entry()))
+
+
+def _legacy(**over: object) -> dict:
+    entry = _entry(id="example-cityview", system="legacy_cityview", kind="implementation", allow_draft_scripts=False,
+                   database="cityview_example", env_file="~/envs/cityview.env",
+                   fingerprint={"database": "cityview_example", "server_name": "LEGACYSQL01",
+                                "marker": "LookupPRTypePermit"})
+    entry.update(over)
+    return entry
+
+
+def test_a_cityview_entry_needs_its_database_server_name_and_marker(tmp_path: Path) -> None:
+    env = registry.load(_write(tmp_path, _legacy())).get("example-cityview")
+    assert (env.system, env.kind) == ("legacy_cityview", "implementation")
+    for missing in ("database", "server_name", "marker"):
+        entry = _legacy()
+        del entry["fingerprint"][missing]
+        with pytest.raises(RegistryError, match="fingerprint"):
+            registry.load(_write(tmp_path, entry))
+
+
+@pytest.mark.parametrize("marker", ["Lookup;DROP", "dbo.LookupPRTypePermit", "[x]", ""])
+def test_a_legacy_marker_is_a_bare_table_name(tmp_path: Path, marker: str) -> None:
+    entry = _legacy()
+    entry["fingerprint"]["marker"] = marker
+    with pytest.raises(RegistryError, match="marker|fingerprint"):
+        registry.load(_write(tmp_path, entry))

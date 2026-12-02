@@ -149,3 +149,39 @@ def test_a_fingerprint_mismatch_names_the_field_and_never_the_values(row: tuple,
     for value in row[1:3]:
         if value:
             assert value not in str(info.value)
+
+
+LEGACY_FP = {"database": "cityview_example", "server_name": "LEGACYSQL01", "marker": "LookupPRTypePermit"}
+
+
+def _legacy_env() -> Environment:
+    return _env(id="example-cityview", system="legacy_cityview", kind="implementation", allow_draft_scripts=False,
+                database="cityview_example", fingerprint=LEGACY_FP)
+
+
+def test_a_cityview_fingerprint_checks_database_server_and_marker_table() -> None:
+    cursor = _Cursor(("cityview_example", "LEGACYSQL01", 1, "svc_reader"))
+    assert connection.check_fingerprint(_legacy_env(), cursor) == "svc_reader"
+    sent = cursor.executed[0]
+    assert "@@SERVERNAME" in sent and "OBJECT_ID(N'dbo.LookupPRTypePermit', N'U')" in sent
+
+
+@pytest.mark.parametrize("row, field", [
+    (("cityview_other", "LEGACYSQL01", 1, "u"), "database"),
+    (("cityview_example", "OTHERSQL", 1, "u"), "server_name"),
+    (("cityview_example", "LEGACYSQL01", 0, "u"), "marker"),
+])
+def test_a_cityview_mismatch_names_the_field(row: tuple, field: str) -> None:
+    with pytest.raises(FingerprintMismatch, match=field):
+        connection.check_fingerprint(_legacy_env(), _Cursor(row))
+
+
+def test_the_older_trust_setting_name_is_read_too(tmp_path: Path) -> None:
+    text = GOOD.replace("SQLCMD_TRUST_SERVER_CERTIFICATE=true", "SQLCMD_TRUST_SERVER_CERT=true")
+    assert connection.credentials(_env(), _env_file(tmp_path, text)).trust_cert is True
+
+
+def test_windows_authentication_is_refused(tmp_path: Path) -> None:
+    text = GOOD + "export SQLCMD_USE_WINDOWS_AUTH=true\n"
+    with pytest.raises(ConnectionRefused, match="Windows"):
+        connection.credentials(_env(), _env_file(tmp_path, text))

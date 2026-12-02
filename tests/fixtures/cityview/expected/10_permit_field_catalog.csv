@@ -1,0 +1,15 @@
+﻿Table,Field,FieldKind,DataType,MaxLength,PopulatedRecords,TotalRecords,PctPopulated,PermitTypesUsingField
+PRPermit,RecordID,Standard,uniqueidentifier,,8,8,100.0,4
+PRPermit,Type,Standard,varchar,10,8,8,100.0,4
+PRPermit,WorkClass,Standard,varchar,10,7,8,87.5,3
+PRPermit,dateEntered,Standard,datetime,,8,8,100.0,4
+PRPermit,Description,Standard,nvarchar,-1,6,8,75.0,4
+PRPermit,attValuation,Custom (att*),decimal,,5,8,62.5,2
+PRPermit,attOccupantLoad,Custom (att*),int,,1,8,12.5,1
+PRPermit,attZone]Code,Custom (att*),varchar,20,3,8,37.5,2
+PRSubPermit,RecordID,Standard,uniqueidentifier,,4,4,100.0,2
+PRSubPermit,PRPermitID,Standard,uniqueidentifier,,4,4,100.0,2
+PRSubPermit,Type,Standard,varchar,10,4,4,100.0,2
+PRSubPermit,dateEntered,Standard,datetime,,4,4,100.0,2
+PRSubPermit,attSquareFeet,Custom (att*),int,,2,4,50.0,1
+PRSubPermit,attInspectionNotes,Custom (att*),nvarchar,500,0,4,0.0,0

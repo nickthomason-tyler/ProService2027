@@ -2,15 +2,31 @@
   "mcpServers": {
     "spec-store": {
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
-      "args": ["-m", "epl_delivery.spec.server"]
+      "args": [
+        "-m",
+        "epl_delivery.spec.server"
+      ]
     },
     "intake": {
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
-      "args": ["-m", "epl_delivery.intake.server"]
+      "args": [
+        "-m",
+        "epl_delivery.intake.server"
+      ]
     },
     "epl-read": {
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
-      "args": ["-m", "epl_delivery.read.server"]
+      "args": [
+        "-m",
+        "epl_delivery.read.server"
+      ]
+    },
+    "legacy-read": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
+      "args": [
+        "-m",
+        "epl_delivery.legacy.server"
+      ]
     }
   }
 }

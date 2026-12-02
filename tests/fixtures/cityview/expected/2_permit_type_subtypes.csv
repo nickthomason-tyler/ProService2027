@@ -1,0 +1,5 @@
+﻿PermitTypeCode,PermitTypeDesc,SubTypeCode,SubTypeDesc,SubTypeActive,PermitTypeActive,flagRequiresPlanCheck,flagAllowPublicPortal,SuffixCode,flagIsRevisionType,attReInspectionFee,ExtendedDescription,SubPermitCount,LastUsed
+BLD,Building,COM,Commercial,1,1,1,0,C,0,150.00,,1,2024-06-20 10:00:00.000
+BLD,Building,RES,Residential,1,1,1,1,R,0,75.00,One- and two-family dwellings.,2,2025-02-14 16:25:00.000
+BLD,Building,REV,Revision,0,1,0,0,V,1,,,0,
+ELE,Electrical,COM,Commercial,1,1,1,0,C,0,150.00,,1,2024-04-01 10:05:00.000

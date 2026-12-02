@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 EPL_READ_PREFIX = "mcp__plugin_epl-delivery_epl-read__"
+SERVER_LOGS = {EPL_READ_PREFIX: "epl-read.jsonl", "mcp__plugin_epl-delivery_legacy-read__": "legacy-read.jsonl"}
 EPL_READ_FIELDS = ("environment_id", "row_count", "correlation_id")
 SERVER_LOG = "epl-read.jsonl"
 MAX_INPUT_STRING = 500
@@ -86,11 +87,12 @@ def build_line(
         line["duration_ms"] = duration
     if reason is not None:
         line["reason"] = reason
-    if isinstance(tool, str) and tool.startswith(EPL_READ_PREFIX):
+    prefix = next((p for p in SERVER_LOGS if isinstance(tool, str) and tool.startswith(p)), None)
+    if prefix is not None:
         source = payload.get("error") if event == "post_failure" else payload.get("tool_response")
         fields = epl_read_fields(source)
         line.update(fields)
-        line["login"] = lookup_login(env.get("EPL_CLIENT_RECORD"), fields.get("correlation_id"))
+        line["login"] = lookup_login(env.get("EPL_CLIENT_RECORD"), fields.get("correlation_id"), SERVER_LOGS[prefix])
     return line
 
 
@@ -160,11 +162,12 @@ def epl_read_fields(response: Any) -> dict[str, Any]:
     return fields
 
 
-def lookup_login(record_dir: str | None, correlation_id: Any) -> str | None:
-    """The `login` the epl-read server logged for this correlation id, from its last 200 lines."""
+def lookup_login(record_dir: str | None, correlation_id: Any, log_name: str = SERVER_LOG) -> str | None:
+    """The `login` a database server (epl-read or legacy-read) logged for this correlation id, from its last
+    200 lines."""
     if not record_dir or not isinstance(correlation_id, str) or not correlation_id:
         return None
-    path = Path(record_dir) / "audit" / SERVER_LOG
+    path = Path(record_dir) / "audit" / log_name
     try:
         lines = _tail_lines(path, SERVER_LOG_TAIL)
     except OSError:

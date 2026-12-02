@@ -127,7 +127,7 @@ Checkpoint: report the layout and any change from the starting layout, recorded 
 
 Sandbox only. Nothing is released to consultants in this stage. Read the two hook references named in `docs/ARCHITECTURE.md` first.
 
-Status on 2026-12-02: steps 1 to 7 are built (plugin 0.0.4); implementation calls are recorded as D28. The O14 spike passed against the sandbox on the default transport, `pymssql`, after `mssql-python` could not load OpenSSL 3 on the build Mac (`docs/evidence/r1/o14-spike.md`). With a driver, rows arrive typed, so step 4's `\x1f` separator and column-count check fall away (D28). Nick registered the sandbox on 2026-12-02, the live `epl-read` checks passed, and with his go-ahead the write-seam test proved a write past the lexer is rolled back. All eleven Done-when lines hold (`docs/evidence/r1/checks.md`); the checkpoint is Nick's review of the denial evidence.
+Status on 2026-12-02: steps 1 to 7 are built (plugin 0.0.4); implementation calls are recorded as D28. The O14 spike passed against the sandbox on the default transport, `pymssql`, after `mssql-python` could not load OpenSSL 3 on the build Mac (`docs/evidence/r1/o14-spike.md`). With a driver, rows arrive typed, so step 4's `\x1f` separator and column-count check fall away (D28). Nick registered the sandbox on 2026-12-02, the live `epl-read` checks passed, and with his go-ahead the write-seam test proved a write past the lexer is rolled back. All eleven Done-when lines hold (`docs/evidence/r1/checks.md`). Checkpoint passed on 2026-12-02: Nick reviewed the denial evidence. R1 is complete.
 
 Reuse: the lexer and hash pinning in `CSProServices/connections/epl_sql.py` with `tests/test_epl_sql.py` (D11), `CSProServices/.claude/hooks/block_raw_sqlcmd.py` and its tests, sections 5A to 5D of `CSProServices/docs/Productization-Roadmap.md`.
 
@@ -376,7 +376,7 @@ Done when
 
 Checkpoint: Nick reviews one profile for accuracy against the source site.
 
-Status on 2026-12-01: steps 1 to 5 are done except 2b (Phase 8b, after R1); step 2c is the minimal `epl gate`. Checkpoint answers are recorded as D27, which amends the two-runs line. Five Done-when lines hold; the amended two-runs line holds for in-scope processes and in part for out-of-scope ones (`docs/evidence/phase-8/checks.md`). Implementation calls are recorded in D26. Open with Nick: the out-of-scope part of the two-runs line, stage 6's name, the readiness checklist questions and the Word template.
+Status on 2026-12-02: step 2b (Phase 8b) is built (plugin 0.0.5, D29): `legacy-read`, the CityView adapter, the `legacy_profile` kind and the `legacy-profile` skill, with its evals passing. Its golden test and the `legacy-read` denial cases hold; the one-time comparison waits on the CityView database being registered (`docs/evidence/phase-8b/checks.md`). Status on 2026-12-01: steps 1 to 5 are done except 2b (Phase 8b, after R1); step 2c is the minimal `epl gate`. Checkpoint answers are recorded as D27, which amends the two-runs line. Five Done-when lines hold; the amended two-runs line holds for in-scope processes and in part for out-of-scope ones (`docs/evidence/phase-8/checks.md`). Implementation calls are recorded in D26. Open with Nick: the out-of-scope part of the two-runs line, stage 6's name, the readiness checklist questions and the Word template.
 
 ## Phase 9: Assess & Define agent
 

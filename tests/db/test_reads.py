@@ -223,3 +223,28 @@ def test_a_bracketed_keyword_still_counts_as_a_table() -> None:
 
 def test_read_refused_is_the_reason_type_for_lexer_refusals() -> None:
     assert issubclass(reads.ReadRefused, Exception)
+
+
+def test_a_fixed_read_keeps_typed_values_passes_the_lexer_and_is_rolled_back() -> None:
+    conn = FakeConnection()
+    when = dt.datetime(2026, 12, 2, 9, 30)
+    conn.default_result = [(["a", "b"], [(decimal.Decimal("75.00"), when)])]
+    session = _session(conn, budget=1)
+    columns, rows = session.fixed_read("SELECT a, b FROM LookupGNFee", max_rows=10)
+    assert columns == ["a", "b"] and rows == [(decimal.Decimal("75.00"), when)]
+    assert conn.trancount == 0 and conn.rollbacks == 1
+    assert session.budget_remaining == 1  # fixed server reads write files, not model output
+
+
+def test_a_fixed_read_still_refuses_a_write() -> None:
+    conn = FakeConnection()
+    with pytest.raises(ReadRefused):
+        _session(conn).fixed_read("DELETE FROM LookupGNFee", max_rows=10)
+    assert conn.user_sql() == []
+
+
+def test_a_fixed_read_that_exceeds_its_row_cap_is_refused() -> None:
+    conn = FakeConnection()
+    conn.default_result = [(["n"], [(i,) for i in range(6)])]
+    with pytest.raises(ReadRefused, match="5 rows"):
+        _session(conn).fixed_read("SELECT n FROM LookupGNFee", max_rows=5)

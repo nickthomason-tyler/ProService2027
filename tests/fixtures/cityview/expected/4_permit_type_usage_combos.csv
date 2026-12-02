@@ -1,0 +1,9 @@
+﻿PermitTypeCode,PermitTypeDesc,WorkClassCode,WorkClassDesc,SubTypeCode,SubTypeDesc,Permits,FirstEntered,LastEntered
+OLD,,NEW,New Construction,,,1,2022-11-30 15:00:00.000,2022-11-30 15:00:00.000
+BLD,Building,ADD,Addition,COM,Commercial,1,2024-06-20 09:45:00.000,2024-06-20 09:45:00.000
+BLD,Building,ADD,Addition,RES,Residential,1,2025-02-14 16:20:30.500,2025-02-14 16:20:30.500
+BLD,Building,NEW,New Construction,,,1,2024-03-05 14:00:00.000,2024-03-05 14:00:00.000
+BLD,Building,NEW,New Construction,RES,Residential,1,2024-01-10 09:15:00.000,2024-01-10 09:15:00.000
+DEM,Demolition,,,,,1,2023-05-15 08:30:00.000,2023-05-15 08:30:00.000
+ELE,Electrical,SVC,Service Upgrade,,,1,2025-01-09 11:11:11.107,2025-01-09 11:11:11.107
+ELE,Electrical,SVC,Service Upgrade,COM,Commercial,1,2024-04-01 10:00:00.000,2024-04-01 10:00:00.000

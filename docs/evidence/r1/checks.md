@@ -26,4 +26,4 @@ The first live session bound to the sandbox lost the `epl-read` server: the agen
 
 ## Checkpoint
 
-Every Done-when line holds. Nick reviews the denial evidence: `live-denials.md`, `live-database.md` and this file.
+Every Done-when line holds. Passed on 2026-12-02: Nick reviewed the denial evidence (`live-denials.md`, `live-database.md` and this file).

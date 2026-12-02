@@ -1,0 +1,5 @@
+﻿PermitTypeCode,PermitTypeDesc,Active,AllowPublicPortal,PortalVisibility,PortalAllowScheduling,DefaultWorkClass,DefaultConstructionType,DefaultInspector,DefaultDepartment,DefaultOccupancyCode,DefaultBuildingUse,FlagAlarmPermitType,FlagBackflowPermitType,FlagSepticPermit,DateEntered,DateModified,ExtendedDescription,PermitCount,FirstPermitEntered,LastPermitEntered
+BLD,Building,1,1,Public,1,NEW,VB,,BUILDING,,,0,0,0,2019-03-01 08:00:00.000,2024-07-15 13:45:10.250,Residential and commercial building permits.  Example County.,4,2024-01-10 09:15:00.000,2025-02-14 16:20:30.500
+DEM,Demolition,0,0,Hidden,0,,,,BUILDING,,,0,0,0,2019-03-01 08:00:00.000,2021-12-31 17:00:00.000,,1,2023-05-15 08:30:00.000,2023-05-15 08:30:00.000
+ELE,Electrical,1,0,,0,,,,BUILDING,,,0,0,0,2019-03-01 08:00:00.000,,,2,2024-04-01 10:00:00.000,2025-01-09 11:11:11.107
+SGN,Sign,1,1,Public,1,,,,PLANNING,,,0,0,0,2020-05-04 09:30:00.000,,,0,,

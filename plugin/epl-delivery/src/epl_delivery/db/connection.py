@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from . import dotenv
-from .registry import Environment, RegistryError, split_server
+from .registry import MARKER, Environment, RegistryError, split_server
 
 
 class ConnectionRefused(Exception):
@@ -68,6 +68,9 @@ def credentials(env: Environment, env_file: Path) -> Credentials:
             f"the .env for {env.id!r} names a different database than its registry entry; only the registry "
             "decides where a connection goes"
         )
+    if _truthy(values.get("SQLCMD_USE_WINDOWS_AUTH")):
+        raise ConnectionRefused(f"the .env for {env.id!r} asks for Windows authentication, which is not supported; "
+                                "give a SQL user and password")
     user = values.get("SQLCMD_USER", "").strip()
     pw = values.get("SQLCMD_PASSWORD") or values.get("SQLCMDPASSWORD") or ""
     if not user:
@@ -78,7 +81,7 @@ def credentials(env: Environment, env_file: Path) -> Credentials:
     return Credentials(
         user=user, password=pw,
         encrypt=_truthy(values.get("SQLCMD_ENCRYPT", "true")),
-        trust_cert=_truthy(values.get("SQLCMD_TRUST_SERVER_CERTIFICATE")),
+        trust_cert=_truthy(values.get("SQLCMD_TRUST_SERVER_CERTIFICATE", values.get("SQLCMD_TRUST_SERVER_CERT"))),
         query_timeout=int(timeout) if timeout.isdigit() else 30,
     )
 
@@ -143,26 +146,41 @@ FINGERPRINT_SQL = (
 )
 
 
+def _legacy_sql(marker: str) -> str:
+    if not MARKER.match(marker):
+        raise FingerprintMismatch("the fingerprint marker must be a bare table name")
+    return (
+        "SELECT DB_NAME() AS database_name, @@SERVERNAME AS server_name, "
+        f"CASE WHEN OBJECT_ID(N'dbo.{marker}', N'U') IS NULL THEN 0 ELSE 1 END AS marker_present, "
+        "SUSER_SNAME() AS login"
+    )
+
+
+def read_fingerprint(cursor: Any, system: str = "epl", marker: str | None = None) -> tuple[dict[str, Any], str]:
+    """What this connection observes, by fixed code: (fingerprint values, SQL login). Only `epl env register`
+    shows the values, to the person registering the environment; everything else compares them. For a
+    legacy system the marker is a table that must exist; `marker` is its name when present, else empty."""
+    if system == "epl":
+        cursor.execute(FINGERPRINT_SQL)
+        database, application_url, server_build, login = cursor.fetchone()
+        return {"database": database, "application_url": application_url, "server_build": server_build}, str(login)
+    if system == "legacy_cityview":
+        cursor.execute(_legacy_sql(marker or ""))
+        database, server_name, present, login = cursor.fetchone()
+        return {"database": database, "server_name": server_name, "marker": marker if int(present) else ""}, str(login)
+    raise FingerprintMismatch(f"no fingerprint check for system {system!r}")
+
+
 def _norm(name: str, value: Any) -> str:
     text = "" if value is None else str(value).strip()
     if name == "application_url":
         text = text.rstrip("/")
-    return text.lower() if name in ("database", "application_url") else text
-
-
-def read_fingerprint(cursor: Any) -> tuple[dict[str, Any], str]:
-    """What this connection observes, by fixed code: (fingerprint values, SQL login). Only `epl env register`
-    shows the values, to the person registering the environment; everything else compares them."""
-    cursor.execute(FINGERPRINT_SQL)
-    database, application_url, server_build, login = cursor.fetchone()
-    return {"database": database, "application_url": application_url, "server_build": server_build}, str(login)
+    return text.lower() if name in ("database", "application_url", "server_name", "marker") else text
 
 
 def check_fingerprint(env: Environment, cursor: Any) -> str:
     """Compare what this connection observes with the registry. Returns the SQL login for the audit log."""
-    if env.system != "epl":
-        raise FingerprintMismatch(f"environment {env.id!r} is not an EPL environment")
-    observed, login = read_fingerprint(cursor)
+    observed, login = read_fingerprint(cursor, env.system, env.fingerprint.get("marker"))
     wrong = [k for k, v in observed.items() if _norm(k, v) != _norm(k, env.fingerprint.get(k))]
     if wrong:
         raise FingerprintMismatch(

@@ -91,6 +91,7 @@ SERVER_TOOLS = {
     "spec-store": "epl_delivery.spec.server",
     "intake": "epl_delivery.intake.server",
     "epl-read": "epl_delivery.read.server",
+    "legacy-read": "epl_delivery.legacy.server",
 }
 
 

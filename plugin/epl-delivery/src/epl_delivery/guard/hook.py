@@ -2,8 +2,8 @@
 
 `scripts/hooks/guard.py` calls `main(argv)` with the hook JSON on stdin and one event argument:
 
-- `pre` (PreToolUse): the Bash database-client deny, the `.env` deny, and the `epl-read` input
-  pre-check. A denial prints one line starting `[epl-delivery guard]` on stderr, appends a
+- `pre` (PreToolUse): the Bash database-client deny, the `.env` deny, and the `epl-read` and
+  `legacy-read` input pre-checks. A denial prints one line starting `[epl-delivery guard]` on stderr, appends a
   `pre_denied` audit line and exits 2.
 - `post` (PostToolUse) and `post_failure` (PostToolUseFailure): append one audit line, exit 0.
 
@@ -31,6 +31,10 @@ EVENTS = ("pre", "post", "post_failure")
 EPL_READ = "mcp__plugin_epl-delivery_epl-read__"
 EPL_READ_QUERY = EPL_READ + "tyl_epl_db_query_search"
 EPL_READ_NAMED_QUERY = EPL_READ + "tyl_epl_db_named_query_get"
+LEGACY_READ = "mcp__plugin_epl-delivery_legacy-read__"
+LEGACY_SYNC = LEGACY_READ + "tyl_epl_legacy_config_sync"
+LEGACY_ADAPTERS = ("cityview",)
+ENV_ID = re.compile(r"[a-z0-9][a-z0-9-]{1,62}")
 QUERY_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 TEST_RAISE_ENV = "EPL_GUARD_TEST_RAISE"
 _MAX_MESSAGE = 600
@@ -54,7 +58,25 @@ def check_pre(tool_name: Any, tool_input: Any) -> str | None:
         return _check_ad_hoc_sql(tool_input)
     if tool_name == EPL_READ_NAMED_QUERY:
         return _check_query_id(tool_input)
+    if tool_name.startswith(LEGACY_READ):
+        return _check_legacy(tool_name, tool_input)
     return envfile.check_tool(tool_name, tool_input)
+
+
+def _check_legacy(tool_name: str, tool_input: dict) -> str | None:
+    """legacy-read has one tool and no free-form input: an adapter name and an optional environment id."""
+    if tool_name != LEGACY_SYNC:
+        return "legacy-read serves only tyl_epl_legacy_config_sync"
+    unknown = sorted(set(tool_input) - {"adapter", "environment_id"})
+    if unknown:
+        return f"legacy-read takes only adapter and environment_id, not {', '.join(unknown)}"
+    adapter = tool_input.get("adapter", "cityview")
+    if adapter not in LEGACY_ADAPTERS:
+        return f"legacy-read has no adapter {adapter!r}; adapters: {', '.join(LEGACY_ADAPTERS)}"
+    env_id = tool_input.get("environment_id")
+    if env_id is not None and (not isinstance(env_id, str) or not ENV_ID.fullmatch(env_id)):
+        return "legacy-read takes an environment id of lowercase letters, digits and hyphens"
+    return None
 
 
 def _check_ad_hoc_sql(tool_input: dict) -> str | None:

@@ -139,7 +139,7 @@ Status is corrected against `docs/source-inventory.md`. Source paths are relativ
 | `epl-discovery` | Intake | Researches the client's public sources (site, code of ordinances, fee schedules, forms, GIS services) into a source log, coverage matrix and process inventory, written as `proposed` profile items | Built in Phase 8 (0.0.3) on the ported AssessDefine2026 crawler and ledger (D17), with the Process Discovery run sequence and evidence states. Uses the `intake` and `spec-store` servers | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/`, `Process Discovery /plugins/municipal-discovery/skills/municipal-process-discovery/` |
 | `epl-project-onboarding` | Intake | Turns the contract, SOW, RFP and requirements into a source-grounded Project Summary, a six-stage implementation plan and a welcome email with kickoff agenda (drafts for the PM) | Ported in Phase 8 (0.0.3) from the 2026-12-01 supply (the plan called it `pm-onboarding`): reads the source ledger, writes Markdown drafts under `clients/<id>/out/onboarding/`, records jurisdiction and scope items | `inbox/existing-skills/epl-project-onboarding/` |
 | `document-ingest` | Intake | Extracts the forms, fee schedules and ordinances the client sends | Built in Phase 8 (0.0.3) on the ported AssessDefine2026 ingest script (D9) | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/ingest.py`, `ECHO-CX/.claude/skills/eh-gather-requirements/` |
-| `legacy-profile` | Intake (R3 as a consultant tool) | Profiles record types, volumes and data quality in the legacy extract | Built for CityView, port on `legacy-read` (R3). Phase 8 rewires output to `spec-store` | `MiltonGA_DataExtract/SQL-CityView/extract_permit_config.py` |
+| `legacy-profile` | Intake (R3 as a consultant tool) | Profiles record types, volumes and data quality in the legacy extract | Built in Phase 8b (0.0.5) on `legacy-read` for CityView; writes `legacy_profile` items to `spec-store` (D29) | `MiltonGA_DataExtract/SQL-CityView/extract_permit_config.py` |
 | `readiness-check` | Intake | Scores input completeness against the checklist for each module | Built in Phase 8 (0.0.3). Eight checklists in `plugin/epl-delivery/data/readiness/` from the ARCHITECTURE readiness inputs table, the ECHO-CX discovery workbook and the AssessDefine2026 surveys and module workbooks | `ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv` |
 | Environmental Health domain skill | Assess & Define (and R3 consultant tool) | Regulatory domain knowledge for Environmental Health | Supplied 2026-12-01, port as `environmental-health-domain` (R3). Same references as ECHO-CX; the supplied SKILL.md is the newer version | `inbox/existing-skills/Environmental health domain-v1/skills/environmental-health-domain/` |
 | Domain skills, four verticals | Assess & Define | `land-development-domain`, `business-licensing-domain`, `code-enforcement-domain`, `professional-licensing-domain` | Supplied 2026-12-01, port in Phase 9 | `inbox/existing-skills/` |
@@ -191,7 +191,7 @@ The registry lives at user level, outside the repo and outside the plugin cache:
 | `system` | `epl` or `legacy_cityview`. Selects the server (`epl-read` or `legacy-read`) and the fingerprint check |
 | `kind` | `sandbox`, `test` or `implementation`. Nothing else is accepted |
 | `server`, `database` | Connection identifiers |
-| `fingerprint` | What the connection must observe before it runs anything. For EPL: database name, the `ApplicationURL` setting and the `EnerGovEnterpriseServerBuild` setting, read by fixed server-side code (proven in Phase 0, see `docs/epl-schema-notes.md`). For a legacy system: server name, database name and a system-specific marker |
+| `fingerprint` | What the connection must observe before it runs anything. For EPL: database name, the `ApplicationURL` setting and the `EnerGovEnterpriseServerBuild` setting, read by fixed server-side code (proven in Phase 0, see `docs/epl-schema-notes.md`). For CityView: database name, `@@SERVERNAME` and a marker table that must exist (`LookupPRTypePermit` by default), read by fixed server-side code (D29) |
 | `env_file` | Path to the gitignored `.env` holding the SQL user for this environment |
 | `allow_draft_scripts` | `true` only for the sandbox |
 | `output_root` | Where consultant tools write for this client, under `clients/<id>/out/` |
@@ -203,7 +203,7 @@ Rules:
 - A `.env` cannot register its own environment. Only the registry decides which environments exist, and where a connection goes: the `.env` supplies only the SQL user, its password and the TLS settings, and a `.env` that names a different server or database is refused.
 - A fingerprint mismatch refuses the connection before anything runs and names the fields, never the values. An upgrade changes the server build, so after one a person registers the environment again.
 - The database name is never evidence of what an environment is. The sandbox database is named `energov_prod`, so only the fingerprint counts.
-- `epl-read` and `legacy-read` bind to one environment per session.
+- `epl-read` binds to the one EPL environment in the client record's `client.json`; `legacy-read` to the legacy environments listed there (`legacy_environments`, added with `epl client init --legacy`), one per call.
 
 ### Read path
 
@@ -312,7 +312,7 @@ plugin/epl-delivery/          the central library, self-contained
   agents/intake.md  assess-define.md  configuration.md  validation.md  permit-<specialist>.md
   hooks/hooks.json
   scripts/hooks/
-  .mcp.json                   intake, spec-store, epl-read (built); legacy-read, epl-config
+  .mcp.json                   intake, spec-store, epl-read, legacy-read (built); epl-config
   data/                       module catalog, readiness checklists, epl-read table allowlist
   evals/<case>/               plugin eval cases and mocks (D26)
   knowledge/                  shared knowledge packs (permitting, environmental-health)

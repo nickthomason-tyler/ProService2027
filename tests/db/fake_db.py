@@ -38,6 +38,8 @@ class FakeCursor:
         text = sql.upper()
         if "ENERGOVENTERPRISESERVERBUILD" in text:
             self._load([(["database_name", "application_url", "server_build", "login"], [conn.fingerprint])])
+        elif "@@SERVERNAME" in text:
+            self._load([(["database_name", "server_name", "marker_present", "login"], [conn.legacy_fingerprint])])
         elif "BEGIN TRAN" in text:
             conn.trancount += 1
             self._load([])
@@ -48,6 +50,9 @@ class FakeCursor:
             self._load([])
         elif "@@TRANCOUNT" in text:
             self._load([(["trancount"], [(conn.trancount,)])])
+        elif conn.answer is not None:  # a scripted database answers every other read
+            columns, rows = conn.answer(sql)
+            self._load([(columns, rows)])
         elif "SYS.ALL_OBJECTS" in text:
             self._load([(["name"], [(n,) for n in conn.object_names])])
         elif "DESCRIBE_FIRST_RESULT_SET" in text:
@@ -91,8 +96,10 @@ class FakeConnection:
         self.columns: dict[str, list[tuple]] = {}
         self.fail_on: str | None = None
         self.writes_in_tran: list[str] | None = None
+        self.answer = None  # optional callable(sql) -> (columns, rows), such as a scripted legacy database
         self.closed = False
         self.fingerprint = ("energov_prod", "https://epl.example.com/", "2026.1.1.17", "svc_reader")
+        self.legacy_fingerprint = ("cityview_example", "LEGACYSQL01", 1, "svc_reader")
 
     def cursor(self) -> FakeCursor:
         return FakeCursor(self)
@@ -101,6 +108,6 @@ class FakeConnection:
         self.closed = True
 
     def user_sql(self) -> list[str]:
-        fixed = ("ENERGOVENTERPRISESERVERBUILD", "BEGIN TRAN", "ROLLBACK", "@@TRANCOUNT", "SYS.ALL_OBJECTS",
-                 "DESCRIBE_FIRST_RESULT_SET", "INFORMATION_SCHEMA", "SET NOCOUNT")
+        fixed = ("ENERGOVENTERPRISESERVERBUILD", "@@SERVERNAME", "BEGIN TRAN", "ROLLBACK", "@@TRANCOUNT",
+                 "SYS.ALL_OBJECTS", "DESCRIBE_FIRST_RESULT_SET", "INFORMATION_SCHEMA", "SET NOCOUNT")
         return [s for s, _ in self.executed if not any(f in s.upper() for f in fixed)]

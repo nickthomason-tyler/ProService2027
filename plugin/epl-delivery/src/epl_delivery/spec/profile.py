@@ -200,6 +200,29 @@ class OpenQuestionAttributes(Strict):
     blocks: list[ItemId] = Field(default_factory=list)
 
 
+Scalar = str | int | float | bool | None
+
+
+class LegacyProfileAttributes(Strict):
+    """One legacy record type as the legacy system shows it (Phase 8b): what is configured, how much it was
+    used, and the data quality issues the adapter found. Written by `legacy-read`, owned by the client."""
+
+    system: Literal["cityview"]
+    environment_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{1,62}$")
+    record_type_code: str = Field(min_length=1, max_length=100)
+    name: str = Field(min_length=1, max_length=200)
+    catalog_status: Literal["Active", "Inactive", "Not in catalog"]
+    permit_count: int = Field(ge=0)
+    first_entered: str | None = None
+    last_entered: str | None = None
+    subtypes: list[dict[str, Scalar]] = Field(default_factory=list)
+    work_classes: list[dict[str, Scalar]] = Field(default_factory=list)
+    fees: list[dict[str, Scalar]] = Field(default_factory=list)
+    inspections: list[dict[str, Scalar]] = Field(default_factory=list)
+    fields_in_use: list[dict[str, Scalar]] = Field(default_factory=list)
+    issues: list[dict[str, Scalar]] = Field(default_factory=list)
+
+
 class JurisdictionItem(ProfileItemBase):
     kind: Literal["jurisdiction"]
     attributes: JurisdictionAttributes
@@ -242,11 +265,17 @@ class OpenQuestionItem(ProfileItemBase):
         ]
 
 
-PROFILE_CLASSES = (JurisdictionItem, ScopeItem, CoverageItem, ProcessItem, FindingItem, OpenQuestionItem)
+class LegacyProfileItem(ProfileItemBase):
+    kind: Literal["legacy_profile"]
+    attributes: LegacyProfileAttributes
+
+
+PROFILE_CLASSES = (JurisdictionItem, ScopeItem, CoverageItem, ProcessItem, FindingItem, OpenQuestionItem,
+                   LegacyProfileItem)
 PROFILE_KINDS: tuple[str, ...] = tuple(c.model_fields["kind"].annotation.__args__[0] for c in PROFILE_CLASSES)
 
 ProfileItem = Annotated[
-    JurisdictionItem | ScopeItem | CoverageItem | ProcessItem | FindingItem | OpenQuestionItem,
+    JurisdictionItem | ScopeItem | CoverageItem | ProcessItem | FindingItem | OpenQuestionItem | LegacyProfileItem,
     Field(discriminator="kind"),
 ]
 _PROFILE_ITEM: TypeAdapter[Any] = TypeAdapter(ProfileItem)

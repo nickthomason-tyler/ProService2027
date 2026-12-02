@@ -1,0 +1,45 @@
+{
+  "tools": [
+    {
+      "name": "tyl_epl_legacy_config_sync",
+      "description": "Profile the client's legacy system (adapter cityview) into the client profile: one proposed legacy_profile item per legacy record type, with its volumes, subtypes, work classes, fees, inspections, fields in use and data quality issues. Every query is a fixed read, checked by the read-only lexer and rolled back, after the environment's fingerprint matches. Re-running on unchanged data changes nothing. Side effects: reads the bound legacy database; writes CSVs and a workbook under the client's out/ folder, appends the extract to the source ledger, and creates or updates legacy_profile items. Intake only. Returns counts, never row values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "adapter": {
+            "const": "cityview",
+            "default": "cityview",
+            "description": "The legacy system's adapter",
+            "title": "Adapter",
+            "type": "string"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A legacy environment bound to this client record; optional when only one is bound",
+            "title": "Environment Id"
+          }
+        },
+        "title": "config_syncArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "config_syncDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

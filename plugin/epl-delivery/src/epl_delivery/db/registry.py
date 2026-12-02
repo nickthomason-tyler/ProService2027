@@ -36,8 +36,9 @@ class System(StrEnum):
 
 FINGERPRINT_FIELDS = {
     System.epl: ("database", "application_url", "server_build"),
-    System.legacy_cityview: ("database", "marker"),
+    System.legacy_cityview: ("database", "server_name", "marker"),
 }
+MARKER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,127}$")
 DEFAULT_OUTPUT_ROOT = "clients/{client_id}/out"
 ID_PATTERN = r"^[a-z0-9][a-z0-9-]{1,62}$"
 
@@ -84,6 +85,8 @@ class Environment(BaseModel):
         missing = [f for f in FINGERPRINT_FIELDS[System(self.system)] if not self.fingerprint.get(f)]
         if missing:
             raise ValueError(f"fingerprint is missing {', '.join(missing)}")
+        if "marker" in self.fingerprint and not MARKER.match(self.fingerprint["marker"]):
+            raise ValueError("fingerprint marker must be a bare table name")
         return self
 
     @property

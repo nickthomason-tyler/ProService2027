@@ -1,0 +1,205 @@
+{
+  "_about": [
+    "Synthetic CityView database for Example County. Each entry is the result set one fixed read returns, keyed by its name in epl_delivery.legacy.cityview.QUERIES; usage:PRPermit and usage:PRSubPermit answer the generated per-column usage reads.",
+    "Typed values: {\"dt\": ...} is a datetime, {\"dec\": ...} a Decimal; JSON true/false are bit values.",
+    "Base data the result sets are derived from: permits P1-P8: P1 BLD/NEW 2024-01-10 09:15, P2 BLD/NEW 2024-03-05 14:00, P3 BLD/ADD 2024-06-20 09:45, P4 BLD/ADD 2025-02-14 16:20:30.500, P5 ELE/SVC 2024-04-01 10:00, P6 ELE/SVC 2025-01-09 11:11:11.106667, P7 DEM/(no work class) 2023-05-15 08:30, P8 OLD/NEW 2022-11-30 15:00 (type OLD is absent from the permit type catalog). Sub-permits: P1 RES, P3 COM, P4 RES, P5 COM. Fees: BPF on P1-P4, PLR on P1, ELF on P5-P6, XLG (absent from the fee catalog) on P7 and P8. Inspections: FTG on P1-P3, FRM on P1, FNL on P3 and P8, ELR on P5-P6.",
+    "Defects on purpose: work class TMP is entered twice and assigned to no permit type; DEM is inactive; SGN was never used; the two BPF rows of permit_type_fee_items tie on the ORDER BY; DefaultConstructionType comes back padded as char(5); a fee calculation starts with '='; PRPermit has a column whose name holds a ']'."
+  ],
+  "permit_types": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "Active", "AllowPublicPortal", "PortalVisibility",
+                "PortalAllowScheduling", "DefaultWorkClass", "DefaultConstructionType", "DefaultInspector",
+                "DefaultDepartment", "DefaultOccupancyCode", "DefaultBuildingUse", "FlagAlarmPermitType",
+                "FlagBackflowPermitType", "FlagSepticPermit", "DateEntered", "DateModified", "ExtendedDescription",
+                "PermitCount", "FirstPermitEntered", "LastPermitEntered"],
+    "rows": [
+      ["BLD", "Building", true, true, "Public", true, "NEW", "VB   ", null, "BUILDING", null, null, false, false, false,
+       {"dt": "2019-03-01 08:00:00"}, {"dt": "2024-07-15 13:45:10.250"},
+       "Residential and commercial building permits.  Example County.", 4,
+       {"dt": "2024-01-10 09:15:00"}, {"dt": "2025-02-14 16:20:30.500"}],
+      ["DEM", "Demolition", false, false, "Hidden", false, null, null, null, "BUILDING", null, null, false, false, false,
+       {"dt": "2019-03-01 08:00:00"}, {"dt": "2021-12-31 17:00:00"}, null, 1,
+       {"dt": "2023-05-15 08:30:00"}, {"dt": "2023-05-15 08:30:00"}],
+      ["ELE", "Electrical", true, false, null, false, null, null, null, "BUILDING", null, null, false, false, false,
+       {"dt": "2019-03-01 08:00:00"}, null, null, 2,
+       {"dt": "2024-04-01 10:00:00"}, {"dt": "2025-01-09 11:11:11.106667"}],
+      ["SGN", "Sign", true, true, "Public", true, null, null, null, "PLANNING", null, null, false, false, false,
+       {"dt": "2020-05-04 09:30:00"}, null, null, 0, null, null]
+    ]
+  },
+  "reinspection_fee_column": {"columns": [""], "rows": [[1]]},
+  "permit_type_subtypes": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "SubTypeCode", "SubTypeDesc", "SubTypeActive", "PermitTypeActive",
+                "flagRequiresPlanCheck", "flagAllowPublicPortal", "SuffixCode", "flagIsRevisionType",
+                "attReInspectionFee", "ExtendedDescription", "SubPermitCount", "LastUsed"],
+    "rows": [
+      ["BLD", "Building", "COM", "Commercial", true, true, true, false, "C", false, {"dec": "150.00"}, null, 1,
+       {"dt": "2024-06-20 10:00:00"}],
+      ["BLD", "Building", "RES", "Residential", true, true, true, true, "R", false, {"dec": "75.00"},
+       "One- and two-family dwellings.", 2, {"dt": "2025-02-14 16:25:00"}],
+      ["BLD", "Building", "REV", "Revision", false, true, false, false, "V", true, null, null, 0, null],
+      ["ELE", "Electrical", "COM", "Commercial", true, true, true, false, "C", false, {"dec": "150.00"}, null, 1,
+       {"dt": "2024-04-01 10:05:00"}]
+    ]
+  },
+  "permit_type_workclasses": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "WorkClassCode", "WorkClassDesc", "WorkClassActive",
+                "PermitTypeActive", "flagAllowPublicPortal", "RawRelatedPermitTypes", "PermitCount", "LastUsed"],
+    "rows": [
+      ["", "(not assigned to a permit type)", "TMP", "Temporary Structure", true, null, false, null, 0, null],
+      ["", "(not assigned to a permit type)", "TMP", "Temporary Structure", true, null, false, null, 0, null],
+      ["BLD", "Building", "ADD", "Addition", true, true, true, "BLD", 2, {"dt": "2025-02-14 16:20:30.500"}],
+      ["BLD", "Building", "NEW", "New Construction", true, true, true, "BLD", 2, {"dt": "2024-03-05 14:00:00"}],
+      ["DEM", "Demolition", "DMO", "Full Demolition", false, false, false, "DEM", 0, null],
+      ["ELE", "Electrical", "SVC", "Service Upgrade", true, true, false, "ELE", 2,
+       {"dt": "2025-01-09 11:11:11.106667"}]
+    ]
+  },
+  "permit_type_usage_combos": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "WorkClassCode", "WorkClassDesc", "SubTypeCode", "SubTypeDesc",
+                "Permits", "FirstEntered", "LastEntered"],
+    "rows": [
+      ["OLD", null, "NEW", "New Construction", null, null, 1,
+       {"dt": "2022-11-30 15:00:00"}, {"dt": "2022-11-30 15:00:00"}],
+      ["BLD", "Building", "ADD", "Addition", "COM", "Commercial", 1,
+       {"dt": "2024-06-20 09:45:00"}, {"dt": "2024-06-20 09:45:00"}],
+      ["BLD", "Building", "ADD", "Addition", "RES", "Residential", 1,
+       {"dt": "2025-02-14 16:20:30.500"}, {"dt": "2025-02-14 16:20:30.500"}],
+      ["BLD", "Building", "NEW", "New Construction", null, null, 1,
+       {"dt": "2024-03-05 14:00:00"}, {"dt": "2024-03-05 14:00:00"}],
+      ["BLD", "Building", "NEW", "New Construction", "RES", "Residential", 1,
+       {"dt": "2024-01-10 09:15:00"}, {"dt": "2024-01-10 09:15:00"}],
+      ["DEM", "Demolition", null, null, null, null, 1,
+       {"dt": "2023-05-15 08:30:00"}, {"dt": "2023-05-15 08:30:00"}],
+      ["ELE", "Electrical", "SVC", "Service Upgrade", null, null, 1,
+       {"dt": "2025-01-09 11:11:11.106667"}, {"dt": "2025-01-09 11:11:11.106667"}],
+      ["ELE", "Electrical", "SVC", "Service Upgrade", "COM", "Commercial", 1,
+       {"dt": "2024-04-01 10:00:00"}, {"dt": "2024-04-01 10:00:00"}]
+    ]
+  },
+  "fee_catalog": {
+    "columns": ["FeeCode", "FeeDesc", "Active", "flagPayable", "FlagPayableOnWeb", "PortalVisibility", "TypeFilter",
+                "PrimaryUsePreBuilt", "FeeDepositItem", "FeeDepositType", "FlagDisallowPartialPayments", "Order",
+                "CalculationExpression", "ExtendedDesc", "DateEntered", "DateModified", "PermitFeeRecords",
+                "LastUsed"],
+    "rows": [
+      ["BPF", "Building Permit Fee", true, true, true, "Public", "PR", null, false, null, false, 1, "=SQFT * 0.25",
+       "Per square foot of floor area.", {"dt": "2019-03-01 08:00:00"}, {"dt": "2024-01-02 09:00:00"}, 4,
+       {"dt": "2025-02-14 16:30:00"}],
+      ["PLR", "Plan Review Fee", true, true, false, "Public", "PR", null, false, null, false, 2, "BPF * 0.65", null,
+       {"dt": "2019-03-01 08:00:00"}, null, 1, {"dt": "2024-01-10 09:31:00"}],
+      ["ELF", "Electrical Fee", true, true, true, "Public", "PR", null, false, null, false, 3, "75", null,
+       {"dt": "2019-03-01 08:00:00"}, null, 2, {"dt": "2025-01-09 11:20:00"}],
+      ["TEC", "Technology Fee", false, false, false, "Hidden", "PR", null, false, null, false, 4, null,
+       "Retired 2023.", {"dt": "2019-03-01 08:00:00"}, {"dt": "2023-01-01 00:00:00"}, 0, null]
+    ]
+  },
+  "permit_type_fees": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "FeeCode", "FeeDesc", "FeeRecords", "Permits", "MinAmount",
+                "MaxAmount", "AvgAmount", "TotalAmount", "FirstUsed", "LastUsed"],
+    "rows": [
+      ["OLD", null, "XLG", null, 1, 1, {"dec": "40.0000"}, {"dec": "40.0000"}, {"dec": "40.00"}, {"dec": "40.0000"},
+       {"dt": "2022-11-30 15:05:00"}, {"dt": "2022-11-30 15:05:00"}],
+      ["BLD", "Building", "BPF", "Building Permit Fee", 4, 4, {"dec": "125.0000"}, {"dec": "450.0000"},
+       {"dec": "271.25"}, {"dec": "1085.0000"}, {"dt": "2024-01-10 09:30:00"}, {"dt": "2025-02-14 16:30:00"}],
+      ["BLD", "Building", "PLR", "Plan Review Fee", 1, 1, {"dec": "292.5000"}, {"dec": "292.5000"},
+       {"dec": "292.50"}, {"dec": "292.5000"}, {"dt": "2024-01-10 09:31:00"}, {"dt": "2024-01-10 09:31:00"}],
+      ["DEM", "Demolition", "XLG", null, 1, 1, {"dec": "25.0000"}, {"dec": "25.0000"}, {"dec": "25.00"},
+       {"dec": "25.0000"}, {"dt": "2023-05-15 08:45:00"}, {"dt": "2023-05-15 08:45:00"}],
+      ["ELE", "Electrical", "ELF", "Electrical Fee", 2, 2, {"dec": "75.0000"}, {"dec": "75.0000"}, {"dec": "75.00"},
+       {"dec": "150.0000"}, {"dt": "2024-04-01 10:15:00"}, {"dt": "2025-01-09 11:20:00"}]
+    ]
+  },
+  "fee_description_from": {"columns": [""], "rows": [[1]]},
+  "permit_type_fee_items": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "FeeCode", "FeeItemDescription", "Records", "MinAmount",
+                "MaxAmount", "AvgAmount", "LastUsed"],
+    "rows": [
+      ["OLD", null, "XLG", "Legacy fee", 1, {"dec": "40.0000"}, {"dec": "40.0000"}, {"dec": "40.00"},
+       {"dt": "2022-11-30 15:05:00"}],
+      ["BLD", "Building", "BPF", "Fee Schedule - New residential", 2, {"dec": "300.0000"}, {"dec": "450.0000"},
+       {"dec": "375.00"}, {"dt": "2024-03-05 14:10:00"}],
+      ["BLD", "Building", "BPF", "Fee Schedule - Addition", 2, {"dec": "125.0000"}, {"dec": "210.0000"},
+       {"dec": "167.50"}, {"dt": "2025-02-14 16:30:00"}],
+      ["BLD", "Building", "PLR", "Fee Schedule - Plan review", 1, {"dec": "292.5000"}, {"dec": "292.5000"},
+       {"dec": "292.50"}, {"dt": "2024-01-10 09:31:00"}],
+      ["DEM", "Demolition", "XLG", "Legacy fee", 1, {"dec": "25.0000"}, {"dec": "25.0000"}, {"dec": "25.00"},
+       {"dt": "2023-05-15 08:45:00"}],
+      ["ELE", "Electrical", "ELF", "Fee Schedule - Service", 2, {"dec": "75.0000"}, {"dec": "75.0000"},
+       {"dec": "75.00"}, {"dt": "2025-01-09 11:20:00"}]
+    ]
+  },
+  "inspection_catalog": {
+    "columns": ["InspectionCode", "InspectionDesc", "Active", "ResponsibleDepartment", "ResourceGroup", "Duration",
+                "DefaultDaysOperator", "DefaultDaysDue", "DefaultAssignedTo", "PortalVisibility",
+                "PortalAllowScheduling", "PortalSchedulingBufferMinutes", "PortalSchedulingCutoffTime",
+                "PortalSchedulingCutOffDays", "flagWorkloadReport", "BinderName", "SheetName", "Category",
+                "ExtendedDescription", "DateEntered", "DateModified", "PermitInspections", "LastUsed"],
+    "rows": [
+      ["ELR", "Electrical Rough-In", true, "BUILDING", "Electrical Inspectors", 37.5, "+", 1, null, "Public", true,
+       60, "16:00", 1, true, null, null, "Electrical", null, {"dt": "2019-03-01 08:00:00"}, null, 2,
+       {"dt": "2025-01-20 13:30:00"}],
+      ["FNL", "Final", false, "BUILDING", "Building Inspectors", 60, "+", 1, null, "Hidden", false, null, null, null,
+       false, null, null, "Final", null, {"dt": "2019-03-01 08:00:00"}, {"dt": "2024-12-31 12:00:00"}, 2,
+       {"dt": "2024-09-01 10:00:00"}],
+      ["FTG", "Footing", true, "BUILDING", "Building Inspectors", 30, "+", 1, null, "Public", true, 60, "16:00", 1,
+       true, null, null, "Structural", "Inspect before concrete is placed.", {"dt": "2019-03-01 08:00:00"}, null, 3,
+       {"dt": "2024-07-01 09:00:00"}],
+      ["FRM", "Framing", true, "BUILDING", "Building Inspectors", 45, "+", 2, null, "Public", true, 60, "16:00", 1,
+       true, null, null, "Structural", null, {"dt": "2019-03-01 08:00:00"}, null, 1, {"dt": "2024-02-15 08:00:00"}]
+    ]
+  },
+  "permit_type_inspections": {
+    "columns": ["PermitTypeCode", "PermitTypeDesc", "InspectionCode", "InspectionDesc", "InspectionTypeActive",
+                "Inspections", "Permits", "FirstUsed", "LastUsed"],
+    "rows": [
+      ["OLD", null, "FNL", "Final", false, 1, 1, {"dt": "2022-12-15 10:00:00"}, {"dt": "2022-12-15 10:00:00"}],
+      ["BLD", "Building", "FNL", "Final", false, 1, 1, {"dt": "2024-09-01 10:00:00"}, {"dt": "2024-09-01 10:00:00"}],
+      ["BLD", "Building", "FTG", "Footing", true, 3, 3, {"dt": "2024-01-20 08:00:00"}, {"dt": "2024-07-01 09:00:00"}],
+      ["BLD", "Building", "FRM", "Framing", true, 1, 1, {"dt": "2024-02-15 08:00:00"}, {"dt": "2024-02-15 08:00:00"}],
+      ["ELE", "Electrical", "ELR", "Electrical Rough-In", true, 2, 2, {"dt": "2024-04-10 13:00:00"},
+       {"dt": "2025-01-20 13:30:00"}]
+    ]
+  },
+  "permit_field_columns": {
+    "columns": ["TABLE_NAME", "COLUMN_NAME", "DATA_TYPE", "Len", "ORDINAL_POSITION"],
+    "rows": [
+      ["PRPermit", "RecordID", "uniqueidentifier", "", 1],
+      ["PRPermit", "Type", "varchar", "10", 2],
+      ["PRPermit", "WorkClass", "varchar", "10", 3],
+      ["PRPermit", "dateEntered", "datetime", "", 4],
+      ["PRPermit", "Description", "nvarchar", "-1", 5],
+      ["PRPermit", "attValuation", "decimal", "", 6],
+      ["PRPermit", "attOccupantLoad", "int", "", 7],
+      ["PRPermit", "attZone]Code", "varchar", "20", 8],
+      ["PRPermit", "_TimeStamp", "timestamp", "", 9],
+      ["PRPermit", "CV_INSERT_IDENTITY", "int", "", 10],
+      ["PRSubPermit", "RecordID", "uniqueidentifier", "", 1],
+      ["PRSubPermit", "PRPermitID", "uniqueidentifier", "", 2],
+      ["PRSubPermit", "Type", "varchar", "10", 3],
+      ["PRSubPermit", "dateEntered", "datetime", "", 4],
+      ["PRSubPermit", "attSquareFeet", "int", "", 5],
+      ["PRSubPermit", "attInspectionNotes", "nvarchar", "500", 6],
+      ["PRSubPermit", "_TimeStamp", "timestamp", "", 7]
+    ]
+  },
+  "usage:PRPermit": {
+    "columns": ["PT", "Total", "c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7"],
+    "rows": [
+      ["OLD", 1, 1, 1, 1, 1, 1, 0, 1, 1],
+      ["BLD", 4, 4, 4, 4, 4, 3, 4, 0, 2],
+      ["DEM", 1, 1, 1, 0, 1, 1, 0, 0, 0],
+      ["ELE", 2, 2, 2, 2, 2, 1, 1, 0, 0]
+    ]
+  },
+  "usage:PRSubPermit": {
+    "columns": ["PT", "Total", "c0", "c1", "c2", "c3", "c4", "c5"],
+    "rows": [
+      ["ELE", 1, 1, 1, 1, 1, 0, 0],
+      ["BLD", 3, 3, 3, 3, 3, 2, 0]
+    ]
+  },
+  "permit_type_names": {
+    "columns": ["Code", "Desc"],
+    "rows": [["BLD", "Building"], ["DEM", "Demolition"], ["ELE", "Electrical"], ["SGN", "Sign"]]
+  }
+}

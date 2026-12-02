@@ -1,7 +1,7 @@
 {
   "name": "epl-delivery",
   "displayName": "EPL Delivery",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Agents, skills, guardrails and tools that take a Tyler EPL client from source documents to a validated configuration in a sandbox, Test or Implementation environment.",
   "author": {
     "name": "Tyler Technologies EPL Client Experience"

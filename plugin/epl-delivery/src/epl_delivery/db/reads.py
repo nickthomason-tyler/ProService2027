@@ -104,7 +104,7 @@ class ReadSession:
         finally:
             cursor.close()
 
-    def _run_rolled_back(self, sql: str, params: tuple, max_rows: int) -> list[dict[str, Any]]:
+    def _run_rolled_back(self, sql: str, params: tuple, max_rows: int, raw: bool = False) -> list[dict[str, Any]]:
         """Run `sql` inside BEGIN TRAN ... ROLLBACK and return its result sets, at most `max_rows` rows in
         all. Never call this with input the lexer has not passed: it is the seam the live test uses to
         prove that a write past the lexer is rolled back."""
@@ -127,7 +127,8 @@ class ReadSession:
                     truncated = len(rows) > left
                     rows = rows[:left]
                     left -= len(rows)
-                    sets.append({"columns": columns, "rows": [[to_json(v) for v in r] for r in rows],
+                    sets.append({"columns": columns,
+                                 "rows": [tuple(r) for r in rows] if raw else [[to_json(v) for v in r] for r in rows],
                                  "truncated": truncated})
                 if not cursor.nextset():
                     break
@@ -218,6 +219,23 @@ class ReadSession:
         count = self._spend(sets)
         return {"result_sets": sets, "row_count": count, "truncated": any(s["truncated"] for s in sets),
                 "budget_remaining": self.budget_remaining}
+
+    # --- fixed server reads (legacy adapters) ---------------------------------------------------
+
+    def fixed_read(self, sql: str, max_rows: int) -> tuple[list[str], list[tuple]]:
+        """One fixed read from server code, such as a legacy adapter: lexer-checked, rolled back, typed values.
+        Its rows go to files and profile items, not to the model, so they do not spend the row budget; a read
+        that returns more than `max_rows` rows is refused instead of cut short."""
+        try:
+            sqllex.check_read_only(sql)
+        except sqllex.SqlRefused as exc:
+            raise ReadRefused(str(exc)) from exc
+        sets = self._run_rolled_back(sql, (), max_rows, raw=True)
+        if not sets:
+            return [], []
+        if sets[0]["truncated"]:
+            raise ReadRefused(f"a fixed read returned more than {max_rows} rows, so it was stopped")
+        return sets[0]["columns"], sets[0]["rows"]
 
     # --- describe -------------------------------------------------------------------------------
 

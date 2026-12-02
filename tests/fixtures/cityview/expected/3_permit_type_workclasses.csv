@@ -1,0 +1,7 @@
+﻿PermitTypeCode,PermitTypeDesc,WorkClassCode,WorkClassDesc,WorkClassActive,PermitTypeActive,flagAllowPublicPortal,RawRelatedPermitTypes,PermitCount,LastUsed
+,(not assigned to a permit type),TMP,Temporary Structure,1,,0,,0,
+,(not assigned to a permit type),TMP,Temporary Structure,1,,0,,0,
+BLD,Building,ADD,Addition,1,1,1,BLD,2,2025-02-14 16:20:30.500
+BLD,Building,NEW,New Construction,1,1,1,BLD,2,2024-03-05 14:00:00.000
+DEM,Demolition,DMO,Full Demolition,0,0,0,DEM,0,
+ELE,Electrical,SVC,Service Upgrade,1,1,0,ELE,2,2025-01-09 11:11:11.107

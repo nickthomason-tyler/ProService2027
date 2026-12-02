@@ -142,3 +142,62 @@ def test_the_registry_file_written_by_register_is_owner_writable_only(world, mon
     _register(world, monkeypatch, ["yes", "register echo-sandbox"])
     assert world["registry"].stat().st_mode & 0o022 == 0
     assert yaml.safe_load(world["registry"].read_text())["environments"][0]["id"] == "echo-sandbox"
+
+
+LEGACY_ENV = ('export SQLCMD_SERVER="legacy.example.com"\nexport SQLCMD_DATABASE="cityview_example"\n'
+              'export SQLCMD_USER="svc_reader"\nexport SQLCMD_PASSWORD="pw-1234"\n')
+
+
+def _register_legacy(world, monkeypatch, answers: list[str], present: int = 1) -> int:
+    (world["tmp"] / "cityview.env").write_text(LEGACY_ENV)
+
+    def connect(env, creds) -> FakeConnection:
+        conn = FakeConnection()
+        conn.legacy_fingerprint = ("cityview_example", "LEGACYSQL01", present, "svc_reader")
+        world["conns"].append(conn)
+        return conn
+
+    monkeypatch.setattr(environments, "CONNECT", connect)
+    monkeypatch.setattr(environments, "_interactive", lambda: True)
+    replies = iter(answers)
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(replies))
+    return cli.main(["env", "register", "--id", "example-cityview", "--system", "legacy_cityview", "--kind",
+                     "implementation", "--env-file", str(world["tmp"] / "cityview.env"), "--by", "Lead"])
+
+
+def test_a_cityview_database_registers_with_its_server_name_and_marker(world, monkeypatch, capsys) -> None:
+    assert _register_legacy(world, monkeypatch, ["yes", "register example-cityview"]) == 0
+    env = registry.load(world["registry"]).get("example-cityview")
+    assert env.system == "legacy_cityview" and env.allow_draft_scripts is False
+    assert env.fingerprint == {"database": "cityview_example", "server_name": "LEGACYSQL01",
+                               "marker": "LookupPRTypePermit"}
+
+
+def test_a_database_without_the_cityview_marker_is_not_registered(world, monkeypatch, capsys) -> None:
+    assert _register_legacy(world, monkeypatch, ["yes", "register example-cityview"], present=0) == 2
+    assert "LookupPRTypePermit" in capsys.readouterr().err and not world["registry"].exists()
+
+
+def test_client_init_binds_legacy_environments_and_adds_them_later(world, monkeypatch, capsys) -> None:
+    _register(world, monkeypatch, ["yes", "register echo-sandbox"])
+    _register_legacy(world, monkeypatch, ["yes", "register example-cityview"])
+    root = world["tmp"] / "work"
+    assert cli.main(["client", "init", "example-county", "--environment", "echo-sandbox", "--root", str(root)]) == 0
+    assert cli.main(["client", "init", "example-county", "--environment", "echo-sandbox", "--legacy",
+                     "example-cityview", "--root", str(root)]) == 0
+    binding = json.loads((root / "clients" / "example-county" / "record" / "client.json").read_text())
+    assert binding["environment_id"] == "echo-sandbox" and binding["legacy_environments"] == ["example-cityview"]
+
+
+def test_a_legacy_binding_must_name_a_legacy_environment(world, monkeypatch, capsys) -> None:
+    _register(world, monkeypatch, ["yes", "register echo-sandbox"])
+    code = cli.main(["client", "init", "example-county", "--environment", "echo-sandbox", "--legacy", "echo-sandbox",
+                     "--root", str(world["tmp"] / "work")])
+    assert code == 2 and "legacy" in capsys.readouterr().err
+
+
+def test_the_epl_binding_must_name_an_epl_environment(world, monkeypatch, capsys) -> None:
+    _register_legacy(world, monkeypatch, ["yes", "register example-cityview"])
+    code = cli.main(["client", "init", "example-county", "--environment", "example-cityview", "--root",
+                     str(world["tmp"] / "work")])
+    assert code == 2 and "EPL" in capsys.readouterr().err
