@@ -21,8 +21,9 @@ inputs:
     required: true
     satisfied_by:
       - profile: process
-        where: {module: environmental-health}
-    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+        where: {module: environmental-health, scope_status: in_scope}
+        every: true
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process); every in-scope process confirmed (Nick, D32)
 
   - id: environmental-health-programs
     input: EH programs in scope and their permit structure (renewing, non-renewing or inspection-only; work classes; annual permit and inspection volumes; validity period and renewal cycle)
@@ -88,11 +89,11 @@ inputs:
     needed_for: Report scope and effort
     owner: client
     comes_from: The client
-    required: true
+    required: false
     satisfied_by:
       - profile: finding
         where: {topic: documents}
-    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section I (questions 46 and 46.1)
+    basis: ECHO-CX/knowledge/environmental-health/deliverable-templates/discovery-workbook.csv, section I (questions 46 and 46.1); optional, because these reports do not ship with EPL and are scoped build work; discovery raises an open question when EH is in scope (Nick, D32)
 
   - id: environmental-health-reviews
     input: Reviews any EH program needs, and whether they are standard or electronic reviews

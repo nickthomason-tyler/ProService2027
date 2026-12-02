@@ -21,8 +21,9 @@ inputs:
     required: true
     satisfied_by:
       - profile: process
-        where: {module: code}
-    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+        where: {module: code, scope_status: in_scope}
+        every: true
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process); every in-scope process confirmed (Nick, D32)
 
   - id: code-case-types
     input: Code case types handled, and who each case type is assigned to by default

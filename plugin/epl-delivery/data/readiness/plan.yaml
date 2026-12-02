@@ -21,8 +21,9 @@ inputs:
     required: true
     satisfied_by:
       - profile: process
-        where: {module: plan}
-    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+        where: {module: plan, scope_status: in_scope}
+        every: true
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process); every in-scope process confirmed (Nick, D32)
 
   - id: plan-types
     input: Plan case types and work classes offered, with case and approval expiration periods

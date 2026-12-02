@@ -21,8 +21,9 @@ inputs:
     required: true
     satisfied_by:
       - profile: process
-        where: {module: permit}
-    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+        where: {module: permit, scope_status: in_scope}
+        every: true
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process); every in-scope process confirmed (Nick, D32)
 
   - id: permit-types
     input: Permit types and work classes offered, with expiration rules and whether each renews

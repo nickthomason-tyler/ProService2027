@@ -36,13 +36,13 @@ Paths in `basis` are relative to the repository root (`docs/...`) or to the fold
 - Owner is `tyler` for what Tyler holds (contract, SOW, RFP, scope, jurisdiction) and `client` for anything the jurisdiction owns, even when discovery finds it on a public site.
 - Every module file carries its scope (`scope_item` for the module) and named process owners (`process` for the module).
 - A row of the `docs/ARCHITECTURE.md` readiness inputs table is required for a module when the AssessDefine2026 `module_adapters.json` gives that module the matching collection, unless a module source marks it conditional. Then it is optional. Other inputs are required only where a source asks for them before A&D.
-- The Cashiering, GIS, Inspection, Integration and Legacy Data Surveys say they come before A&D, so they are shared inputs. The GeoRule Survey is signed during A&D, one per rule, so it is not a Gate 1 input.
+- The Cashiering, GIS, Inspection, Integration and Legacy Data Surveys say they come before A&D, so they are shared inputs. They are global decision surveys: they stay in `shared.yaml` and are never part of a module's or a process's inputs, though A&D may reference them (Nick, D32). The GeoRule Survey is signed during A&D, one per rule, so it is not a Gate 1 input.
 
 ## Known limits
 
-- A rule tests that at least one matching item exists. "An owner for each process" passes once one process in the module is confirmed.
+- A rule tests that at least one matching item is confirmed, unless it sets `every: true`: then every matching item in the module must be confirmed, and at least one must exist. Each module's process owners input uses it, so every in-scope process needs its confirmed owner (D32).
 - In a module file, a finding counts only when its process belongs to that module (the scorer resolves the finding's process). Ledger rows carry no module, so one fee schedule for the whole jurisdiction still closes every module's fee input.
-- `survey` is not used. A ledger row cannot say which of the six surveys it is, so one survey would close every survey input. Survey inputs use coverage rules instead.
+- `survey` is not used. A ledger row cannot say which of the surveys it is, and the surveys are global decisions rather than per-process inputs (D32), so survey inputs use coverage rules instead.
 - `open_question` and `other` are not used. An open question means the input is still missing, and `other` says nothing about what a file holds.
 
 ## Files
@@ -55,7 +55,7 @@ Paths in `basis` are relative to the repository root (`docs/...`) or to the fold
 | `code.yaml` | 8 | 1 | ARCHITECTURE baseline; Code Module 2022 workbook; Global Decisions 2022 |
 | `business-licensing.yaml` | 7 | 4 | ARCHITECTURE baseline; Business License Module 2022 workbook; Global Decisions 2022; module_adapters.json |
 | `professional-licensing.yaml` | 7 | 0 | ARCHITECTURE baseline; Global Decisions 2022 (license statuses); validation sheets of the Permit and Business License workbooks; module_adapters.json |
-| `environmental-health.yaml` | 8 | 3 | ARCHITECTURE baseline; ECHO-CX discovery workbook sections A to I; Environmental Health General 2022 workbook |
-| `project-management.yaml` | 7 | 0 | ARCHITECTURE baseline only (module_adapters.json for leaving out inspections) |
+| `environmental-health.yaml` | 7 | 4 | ARCHITECTURE baseline; ECHO-CX discovery workbook sections A to I; Environmental Health General 2022 workbook |
+| `project-management.yaml` | 4 | 3 | ARCHITECTURE baseline only (module_adapters.json for leaving out inspections) |
 
 The checklists for modules other than Permit start thin and grow with the domain skills in Phase 9.

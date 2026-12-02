@@ -2,6 +2,8 @@
 
 The readiness checklists (`plugin/epl-delivery/data/readiness/*.yaml`) decide what Gate 1 needs before Assess & Define starts. These eight questions came out of building them in Phase 8. Each says what the checklist does today, which inputs it touches, and what I recommend. Answer by number; "accept all eight" is enough if the recommendations suit.
 
+Nick answered on 2026-12-02, in the last column. Applied as D32: questions 1, 5, 6 and 7 changed the checklists, the crawler and the skills; 2, 4 and 8 keep what the checklist does; 3 keeps the surveys as global decisions in `shared.yaml`, not per-process inputs, instead of the recommendation.
+
 | # | Question | What the checklist does today | Recommendation | Your answer |
 | --- | --- | --- | --- | --- |
 | 1 | **Process owners.** How many processes must be confirmed before "an owner for each process" counts as provided? | It passes once one process in the module is confirmed (`permit-process-owners` and the same input in every module) | Require every in-scope process in the module to be confirmed, now that discovery inventories them all | All In Scope Processes|

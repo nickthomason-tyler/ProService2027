@@ -189,6 +189,28 @@ def test_file_sync_files_saved_pages_as_official_on_the_confirmed_domains(ready_
     assert (row.source_class, row.uri, row.document_type) == expected
 
 
+def test_a_saved_page_from_the_confirmed_code_library_is_official(record: Path) -> None:
+    library = "https://library.example-codes.com/fl/example_county"
+    jurisdiction = _jurisdiction()
+    jurisdiction["attributes"]["code_library_urls"] = [library]
+    FileSpecStore(record, Role.intake, collection="profile").propose_item(jurisdiction)
+    FileSpecStore(record, Role.person, collection="profile").confirm(["jur-example-county"], as_owner="tyler", by="PM")
+    inbox = record.parent / "inbox"
+    inbox.mkdir()
+    (inbox / "chapter6.html").write_text("<html><body><p>Chapter 6. Building permits are required.</p></body></html>")
+    (inbox / "other.html").write_text("<html><body><p>Another county.</p></body></html>")
+    error, text = _call(_server(record, "intake"), "tyl_epl_intake_file_sync",
+                        {"official_pages": {"other.html": "https://library.example-codes.com/fl/other_county/x"}})
+    assert error and "code library" in text
+    (inbox / "other.html").unlink()
+    error, out = _call(_server(record, "intake"), "tyl_epl_intake_file_sync",
+                       {"official_pages": {"chapter6.html": f"{library}/codes/code_of_ordinances?nodeId=CH6"},
+                        "document_types": {"chapter6.html": "ordinance"}})
+    assert not error, out
+    row = ledger.load_rows(record)[0]
+    assert (row.source_class.value, row.document_type) == ("official", "ordinance")
+
+
 def test_file_sync_refuses_a_saved_page_off_the_official_domains(ready_record: Path) -> None:
     inbox = ready_record.parent / "inbox"
     inbox.mkdir()

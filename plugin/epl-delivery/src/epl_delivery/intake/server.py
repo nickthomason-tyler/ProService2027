@@ -176,6 +176,7 @@ def build_server(
         jurisdiction = confirmed_jurisdiction().attributes
         result = crawler.crawl(
             record, jurisdiction.base_url, jurisdiction.official_domains, seed_urls=seed_urls,
+            official_prefixes=jurisdiction.code_library_urls,
             contextual_urls=contextual_urls, max_pages=max_pages, max_depth=max_depth,
             fetcher=fetcher_factory() if fetcher_factory else None,
         )
@@ -203,18 +204,20 @@ def build_server(
         official_pages: Annotated[dict[str, str], Field(
             description="File name to the official page URL it was saved from, for pages a person saved from a "
                         "browser because the site blocks the crawler. Each URL must be on the confirmed "
-                        "jurisdiction's official domains"
+                        "jurisdiction's official domains or under one of its code library paths"
         )] = {},  # noqa: B006
     ) -> dict[str, Any]:
         if not inbox.is_dir():
             raise IntakeRefused(f"no inbox for this client; put the files in {inbox.name}/ beside the record")
         if official_pages:
-            domains = confirmed_jurisdiction().attributes.official_domains
-            off = sorted(url for url in official_pages.values() if not crawler.on_official_domains(url, domains))
+            attributes = confirmed_jurisdiction().attributes
+            domains, libraries = attributes.official_domains, attributes.code_library_urls
+            off = sorted(url for url in official_pages.values() if not crawler.on_official(url, domains, libraries))
             if off:
                 raise IntakeRefused(
                     "official_pages must be pages on the confirmed official domains (" + ", ".join(domains)
-                    + "); not: " + ", ".join(off)
+                    + ")" + (" or code library paths (" + ", ".join(libraries) + ")" if libraries else "")
+                    + "; not: " + ", ".join(off)
                 )
         return _run_summary(ingest.ingest_files(record, inbox, document_types, official_pages))
 

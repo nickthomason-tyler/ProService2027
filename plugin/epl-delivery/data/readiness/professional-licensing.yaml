@@ -24,8 +24,9 @@ inputs:
     required: true
     satisfied_by:
       - profile: process
-        where: {module: professional-licensing}
-    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+        where: {module: professional-licensing, scope_status: in_scope}
+        every: true
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process); every in-scope process confirmed (Nick, D32)
 
   - id: professional-licensing-types
     input: Professional license and certification types issued, with expiration and renewal rules, including the types that permits and business licenses must check

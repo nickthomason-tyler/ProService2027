@@ -147,3 +147,64 @@ def test_readiness_needs_the_record(tmp_path: Path, checklists: Path) -> None:
     FileSpecStore(tmp_path / "r", Role.observer, collection="profile")
     report = readiness.calculate(tmp_path / "r", checklists)
     assert set(report.modules) == {"shared"} and report.missing_by_owner == {"tyler": ["shared-contract"]}
+
+
+def _process(item_id: str, scope_status: str = "in_scope") -> dict:
+    return {
+        "id": item_id, "kind": "process", "owner": "client", "process": "Building permitting",
+        "source": {"type": "web", "reference": "SRC-002", "captured": "2026-12-02"},
+        "evidence": {"state": "Confirmed", "refs": ["SRC-002"]},
+        "attributes": {"process_id": item_id.removeprefix("proc-"), "module": "permit", "name": item_id,
+                       "scope_status": scope_status},
+    }
+
+
+def test_every_in_scope_process_must_be_confirmed_for_process_owners(record: Path, tmp_path: Path, profile_as,
+                                                                      load_profile, profile_items) -> None:
+    # D32 question 1 (Nick, 2026-12-02): all in-scope processes, not just one.
+    folder = tmp_path / "every"
+    folder.mkdir()
+    (folder / "permit.yaml").write_text(yaml.safe_dump({"module": "permit", "title": "Permit", "inputs": [
+        {"id": "permit-process-owners", "input": "Owners", "needed_for": "Owners", "owner": "client",
+         "comes_from": "Client", "required": True, "basis": "test",
+         "satisfied_by": [{"profile": "process", "where": {"module": "permit", "scope_status": "in_scope"},
+                           "every": True}]}]}))
+    load_profile([i for i in profile_items if i["kind"] in ("jurisdiction", "scope_item")])
+    person = profile_as("person")
+    person.confirm(["jur-example-county", "scope-permit"], as_owner="tyler", by="PM")
+    intake = profile_as("intake")
+    for item in (_process("proc-fence"), _process("proc-pool"), _process("proc-sign", "out_of_scope")):
+        intake.propose_item(item)
+    status = lambda: _rows(readiness.calculate(record, folder), "permit")["permit-process-owners"]  # noqa: E731
+    assert status() == "missing"
+    person.confirm(["proc-fence"], as_owner="client", by="Client SME")
+    assert status() == "missing"  # one of two in-scope processes is not enough any more
+    person.confirm(["proc-pool"], as_owner="client", by="Client SME")
+    assert status() == "provided"  # the out-of-scope process does not count
+
+
+def test_an_every_rule_with_nothing_to_confirm_is_missing(record: Path, tmp_path: Path, profile_as, load_profile,
+                                                         profile_items) -> None:
+    folder = tmp_path / "none"
+    folder.mkdir()
+    (folder / "permit.yaml").write_text(yaml.safe_dump({"module": "permit", "title": "Permit", "inputs": [
+        {"id": "permit-process-owners", "input": "Owners", "needed_for": "Owners", "owner": "client",
+         "comes_from": "Client", "required": True, "basis": "test",
+         "satisfied_by": [{"profile": "process", "where": {"module": "permit", "scope_status": "in_scope"},
+                           "every": True}]}]}))
+    load_profile([i for i in profile_items if i["kind"] in ("jurisdiction", "scope_item")])
+    profile_as("person").confirm(["jur-example-county", "scope-permit"], as_owner="tyler", by="PM")
+    assert _rows(readiness.calculate(record, folder), "permit")["permit-process-owners"] == "missing"
+
+
+def test_the_shipped_checklists_carry_the_readiness_answers() -> None:
+    # D32: Nick's answers to the eight readiness questions (docs/evidence/phase-8/readiness-questions.md).
+    lists = readiness.load_checklists()
+    owners = [i for c in lists.values() for i in c.inputs if i.id.endswith("-process-owners")]
+    assert owners and all(r.every and r.where.get("scope_status") == "in_scope" for i in owners
+                          for r in i.satisfied_by)
+    pm = {i.id: i.required for i in lists["project-management"].inputs}
+    assert not pm["project-management-fee-schedule"] and not pm["project-management-forms"]
+    assert not pm["project-management-codes"]
+    eh = {i.id: i.required for i in lists["environmental-health"].inputs}
+    assert eh["environmental-health-reports"] is False

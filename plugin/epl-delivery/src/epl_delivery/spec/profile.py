@@ -139,6 +139,10 @@ class JurisdictionAttributes(Strict):
     jurisdiction_type: str = Field(min_length=1, max_length=50)
     base_url: str = Field(pattern=r"^https?://\S+$")
     official_domains: list[Annotated[str, Field(pattern=r"^[a-z0-9.-]+\.[a-z]{2,}$")]] = Field(min_length=1)
+    # The client's own library on a code publisher's site, such as Municode (D32): an https path, never a
+    # whole domain, so the crawl and saved pages are official there without reaching other jurisdictions.
+    code_library_urls: list[Annotated[str, Field(pattern=r"^https://[a-z0-9.-]+\.[a-z]{2,}/[^\s/]\S*$")]] = Field(
+        default_factory=list, max_length=10)
     known_departments: list[str] = Field(default_factory=list)
 
 

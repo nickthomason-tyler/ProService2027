@@ -20,7 +20,9 @@ Call `tyl_epl_profile_item_search` with kind `jurisdiction` and then with kind `
 
 Call `tyl_epl_intake_site_sync`. It crawls the confirmed official domains only, obeys robots.txt, reads public pages with GET requests, never signs in, and stops at its page and depth caps. Pass `seed_urls` for pages the base URL does not link to, such as the code library or the fee schedule. Pass `contextual_urls` only for named third-party pages you need; they are marked `contextual` and cannot confirm anything.
 
-If the official site's rows come back `skipped_robots` with a note that robots.txt could not be read, the site blocks automated access, often with a bot challenge. Do not try to get around it: no other user agent, no browser, no other route. Tell the consultant which pages were blocked and ask them to save those pages from their own browser into the client inbox and give you the URL of each. Then run `document-ingest`, passing each saved page and its URL in `official_pages`, so it is filed as an official source rather than a client file. Continue with whatever the crawl could fetch, such as documents on another official host.
+If the official site's rows come back `skipped_robots` with a note that robots.txt could not be read, the site blocks automated access, often with a bot challenge. Do not try to get around it: no other user agent, no browser, no other route. Tell the consultant which pages were blocked, by URL only: never say what a page you could not fetch contains, covers or links to, because you have not seen it. Ask them to save those pages from their own browser into the client inbox and give you the URL of each. Then run `document-ingest`, passing each saved page and its URL in `official_pages`, so it is filed as an official source rather than a client file. Continue with whatever the crawl could fetch, such as documents on another official host.
+
+Adopted codes often live on a code publisher's site, such as Municode, American Legal Publishing or eCode360. That library is a valid official source when it hosts the client's adopted code (D32). Take its address only from a link on the official site or from the consultant, never from a guess. When you have it, tell the consultant the URL down to the client's own path (the shape is `https://<publisher host>/<state>/<jurisdiction>`) and ask the project manager to add it to the jurisdiction's `code_library_urls` and confirm the jurisdiction again. When you have no address, say the code library was not found and ask the consultant for it. Once confirmed, pages under that path are crawled and filed as official, never the publisher's other jurisdictions. Code library pages often need a browser to render, so saved pages filed through `official_pages` with their URL are the usual route.
 
 Then call `tyl_epl_intake_source_search` to see the ledger, and read sources with `tyl_epl_intake_source_get`, which returns numbered lines you can cite.
 
@@ -49,6 +51,8 @@ Keep the client's own terms in names and details. Record what the source says, n
 ## 6. Open questions
 
 Create an `open_question` item for every material handoff, exception, owner, formula, deadline or decision the sources do not publish, and for every conflict between sources. Set `blocks` to the items that cannot be confirmed until it is answered.
+
+When Environmental Health is in scope, also raise one open question asking which current permit certificates and inspection reports the client needs in EPL: they do not ship with EPL and are scoped build work (D32).
 
 ## 7. Check and report
 

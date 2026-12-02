@@ -23,8 +23,9 @@ inputs:
     required: true
     satisfied_by:
       - profile: process
-        where: {module: project-management}
-    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process)
+        where: {module: project-management, scope_status: in_scope}
+        every: true
+    basis: docs/ARCHITECTURE.md readiness inputs table (A named owner per business process); every in-scope process confirmed (Nick, D32)
 
   - id: project-management-types
     input: Project types offered
@@ -42,36 +43,36 @@ inputs:
     needed_for: Fees and fee templates
     owner: client
     comes_from: Public site or the client
-    required: true
+    required: false
     satisfied_by:
       - profile: finding
         where: {topic: fees}
       - ledger: {document_type: fee_schedule}
-    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); baseline only
+    basis: docs/ARCHITECTURE.md readiness inputs table (Fee schedule); baseline only; optional for Project Management, whose projects often have none (Nick, D32)
 
   - id: project-management-codes
     input: Ordinances and code that set project requirements
     needed_for: Workflow rules and required reviews
     owner: client
     comes_from: Public code
-    required: true
+    required: false
     satisfied_by:
       - ledger: {document_type: ordinance}
       - profile: finding
         where: {topic: requirements}
-    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code); baseline only
+    basis: docs/ARCHITECTURE.md readiness inputs table (Ordinances and code); baseline only; optional for Project Management, whose projects often have none (Nick, D32)
 
   - id: project-management-forms
     input: Current project application forms
     needed_for: Custom fields
     owner: client
     comes_from: The client or the public site
-    required: true
+    required: false
     satisfied_by:
       - ledger: {document_type: form}
       - profile: finding
         where: {topic: fields}
-    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); baseline only
+    basis: docs/ARCHITECTURE.md readiness inputs table (Application forms); baseline only; optional for Project Management, whose projects often have none (Nick, D32)
 
   - id: project-management-review-list
     input: Review list for projects (who reviews, in what order)

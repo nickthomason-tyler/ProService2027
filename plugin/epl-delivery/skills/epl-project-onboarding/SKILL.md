@@ -315,7 +315,7 @@ Every item carries `source`, `owner`, `process` and `evidence` as well as its at
 }
 ```
 
-The `jurisdiction` item has the same envelope, with attributes `name`, `state`, `jurisdiction_type`, `base_url`, `official_domains` and `known_departments`.
+The `jurisdiction` item has the same envelope, with attributes `name`, `state`, `jurisdiction_type`, `base_url`, `official_domains`, `known_departments` and, when the documents name the client's code library on a publisher's site, `code_library_urls` (https URLs down to the client's own path, never a whole domain).
 
 Then tell the PM to review and confirm them: `epl profile confirm --as tyler --by "<name>" jur-<client-slug> scope-...`. You never confirm items yourself.
 

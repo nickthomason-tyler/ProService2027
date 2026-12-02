@@ -35,6 +35,9 @@ class Rule(Strict):
     profile: str | None = None
     where: dict[str, Any] = Field(default_factory=dict)
     ledger: dict[str, str] | None = None
+    # every: true means every matching item in the module must be confirmed, and at least one must exist
+    # (D32: an owner for each in-scope process), instead of any one confirmed item.
+    every: bool = False
 
 
 class ChecklistInput(Strict):
@@ -126,8 +129,17 @@ def _in_module(item: Any, module: str, process_module: dict[str, str]) -> bool:
 
 
 def _satisfied(
-    rule: Rule, module: str, confirmed: list[Any], process_module: dict[str, str], ledger: list[dict[str, Any]]
+    rule: Rule, module: str, confirmed: list[Any], process_module: dict[str, str], ledger: list[dict[str, Any]],
+    items: list[Any] | None = None,
 ) -> str | None:
+    if rule.profile and rule.every:
+        candidates = [i for i in (items or []) if i.kind == rule.profile and _matches(i, rule.where)
+                      and _in_module(i, module, process_module)]
+        confirmed_ids = {i.id for i in confirmed}
+        if candidates and all(i.id in confirmed_ids for i in candidates):
+            return f"all {len(candidates)} confirmed ({', '.join(sorted(i.id for i in candidates)[:3])}" + (
+                ", ..." if len(candidates) > 3 else "") + ")"
+        return None
     if rule.profile:
         for item in confirmed:
             if item.kind == rule.profile and _matches(item, rule.where) and _in_module(item, module, process_module):
@@ -158,7 +170,7 @@ def calculate(record: Path, checklist_dir: Path | None = None) -> Report:
     for module in modules:
         rows = []
         for entry in lists[module].inputs:
-            matches = (_satisfied(r, module, confirmed, process_module, ledger) for r in entry.satisfied_by)
+            matches = (_satisfied(r, module, confirmed, process_module, ledger, items) for r in entry.satisfied_by)
             source = next((s for s in matches if s), None)
             if source:
                 status = "provided"

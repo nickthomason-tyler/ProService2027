@@ -141,6 +141,28 @@ def _on_domains(url: str, domains: frozenset[str]) -> bool:
     return any(host == domain or host.endswith("." + domain) for domain in domains)
 
 
+def _under_prefix(url: str, prefixes: tuple[str, ...]) -> bool:
+    """True when url is at or below one of the code library paths (D32): https only, the same host, and the
+    path equal to the prefix or below it at a slash, so /fl/example_county never matches /fl/example_county_2."""
+    parts = urllib.parse.urlsplit(url)
+    for prefix in prefixes:
+        p = urllib.parse.urlsplit(prefix)
+        base = p.path.rstrip("/")
+        if (parts.scheme == p.scheme == "https" and (parts.hostname or "") == (p.hostname or "").lower()
+                and base and (parts.path.rstrip("/") == base or parts.path.startswith(base + "/"))):
+            return True
+    return False
+
+
+def on_official(url: str, official_domains: Iterable[str], official_prefixes: Iterable[str] = ()) -> bool:
+    """True when url is on the official domains, or at or below one of the jurisdiction's code library paths."""
+    normalized = normalize_url(url)
+    if normalized is None:
+        return False
+    domains = frozenset(_domain(d) for d in official_domains)
+    return _on_domains(normalized, domains) or _under_prefix(normalized, tuple(official_prefixes))
+
+
 def on_official_domains(url: str, official_domains: Iterable[str]) -> bool:
     """True when url is http(s) and its host is one of the official domains or a subdomain of one."""
     normalized = normalize_url(url)
@@ -346,9 +368,10 @@ class _LinkParser(HTMLParser):
 
 class _Crawl:
     def __init__(self, record_dir: Path, domains: frozenset[str], contextual: set[str], fetcher: Fetcher,
-                 obey_robots: bool) -> None:
+                 obey_robots: bool, prefixes: tuple[str, ...] = ()) -> None:
         self.record_dir = record_dir
         self.domains = domains
+        self.prefixes = prefixes
         self.contextual = contextual
         self.fetcher = fetcher
         self.obey_robots = obey_robots
@@ -368,7 +391,8 @@ class _Crawl:
         final = normalize_url(target)
         if final is None or looks_like_sign_in(final):
             return False
-        return _on_domains(final, self.domains) or _site(final) == _site(requested)
+        return (_on_domains(final, self.domains) or _under_prefix(final, self.prefixes)
+                or _site(final) == _site(requested))
 
     def robots_allows(self, url: str) -> bool:
         parts = urllib.parse.urlsplit(url)
@@ -488,6 +512,7 @@ def crawl(
     max_depth: int = 2,
     obey_robots: bool = True,
     fetcher: Fetcher | None = None,
+    official_prefixes: Iterable[str] = (),
 ) -> RunResult:
     """Crawl from the seeds (or the base URL) into `<record>/sources/`. Returns the rows in crawl order.
 
@@ -499,13 +524,14 @@ def crawl(
     domains = frozenset(d for d in (_domain(value) for value in official_domains) if d)
     if not domains:
         raise ValueError("At least one official domain is required.")
+    prefixes = tuple(p for p in (normalize_url(v) for v in official_prefixes) if p)
     seeds = [_required_url(url, "seed URL") for url in (list(seed_urls) or [base_url])]
     for seed in seeds:
-        if not _on_domains(seed, domains):
-            raise ValueError(f"Seed URL is not on the official domains: {seed}")
+        if not (_on_domains(seed, domains) or _under_prefix(seed, prefixes)):
+            raise ValueError(f"Seed URL is not on the official domains or code library paths: {seed}")
     contextual = [_required_url(url, "contextual URL") for url in contextual_urls]
 
-    run = _Crawl(Path(record_dir), domains, set(contextual), fetcher or NetworkFetcher(), obey_robots)
+    run = _Crawl(Path(record_dir), domains, set(contextual), fetcher or NetworkFetcher(), obey_robots, prefixes)
     queue: deque[tuple[str, int]] = deque()
     seen: set[str] = set()
     done: set[str] = set()
@@ -527,7 +553,7 @@ def crawl(
             seen.add(final)
         if depth < depth_cap and url not in run.contextual:
             for link in links:
-                if _on_domains(link, domains):
+                if _on_domains(link, domains) or _under_prefix(link, prefixes):
                     enqueue(link, depth + 1)
     return RunResult(rows=run.rows, added=run.added)
 
