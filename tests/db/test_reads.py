@@ -65,12 +65,12 @@ def test_a_transaction_that_did_not_open_stops_the_read() -> None:
             cur = super().cursor()
             original = cur.execute
 
-            def execute(sql, *params):
+            def execute(sql, params=None):
                 if "BEGIN TRAN" in sql.upper():
-                    self.executed.append((sql, params))
+                    self.executed.append((sql, tuple(params or ())))
                     cur._load([])
                     return cur
-                return original(sql, *params)
+                return original(sql, params)
 
             cur.execute = execute
             return cur

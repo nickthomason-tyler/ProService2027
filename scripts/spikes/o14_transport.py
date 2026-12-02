@@ -1,4 +1,4 @@
-"""O14 spike (R1 step 3): can the mssql-python driver serve epl-read and Phase 4?
+"""O14 spike (R1 step 3): can the default driver (pymssql, D28) serve epl-read and Phase 4?
 
 Runs against the sandbox in the repo's .env (the only target before the registry exists, CLAUDE.md),
 through the R1 connection layer, with reads only, each inside a transaction that is rolled back. Prints
@@ -75,13 +75,13 @@ def main() -> int:
     second = [d[0] for d in cur.description] if cur.nextset() else []
     check("several result sets in one call", (first, second) == (["a"], ["b", "c"]))
 
-    cur.execute("DECLARE @p nvarchar(4000) = ?; SELECT @p AS echoed;", "x'; DELETE FROM CAFEE --")
+    cur.execute("DECLARE @p nvarchar(4000) = %s; SELECT @p AS echoed;", ("x'; DELETE FROM CAFEE --",))
     check("parameters are bound, not spliced", cur.fetchone()[0] == "x'; DELETE FROM CAFEE --")
 
     cur.execute("SELECT is_hidden, name, source_table, source_column "
-                "FROM sys.dm_exec_describe_first_result_set(?, NULL, 1) ORDER BY column_ordinal;",
-                "SELECT NAME, LASTCHANGEDBY AS who FROM CAFEE")
-    described = [tuple(r) for r in cur.fetchall()]
+                "FROM sys.dm_exec_describe_first_result_set(%s, NULL, 1) ORDER BY column_ordinal;",
+                ("SELECT NAME, LASTCHANGEDBY AS who FROM CAFEE",))
+    described = [tuple(r) for r in cur.fetchall() if not r[0]]  # browse mode adds hidden key columns
     check("result columns trace to source table and column (masking)",
           [(r[2], r[3]) for r in described] == [("CAFEE", "NAME"), ("CAFEE", "LASTCHANGEDBY")],
           f"{[(r[1], r[2], r[3]) for r in described]}")

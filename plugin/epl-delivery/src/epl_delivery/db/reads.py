@@ -53,11 +53,11 @@ _ROLLBACK = "IF @@TRANCOUNT > 0 ROLLBACK TRAN;"
 _CATALOG = "SELECT DISTINCT UPPER(name) FROM sys.all_objects;"
 _DESCRIBE_RESULT = (
     "SELECT is_hidden, name, source_table, source_column "
-    "FROM sys.dm_exec_describe_first_result_set(?, NULL, 1) ORDER BY column_ordinal;"
+    "FROM sys.dm_exec_describe_first_result_set(%s, NULL, 1) ORDER BY column_ordinal;"
 )
 _COLUMNS = (
     "SELECT c.COLUMN_NAME, c.DATA_TYPE, c.CHARACTER_MAXIMUM_LENGTH, c.IS_NULLABLE "
-    "FROM INFORMATION_SCHEMA.COLUMNS c WHERE c.TABLE_SCHEMA = N'dbo' AND c.TABLE_NAME = ? ORDER BY c.ORDINAL_POSITION;"
+    "FROM INFORMATION_SCHEMA.COLUMNS c WHERE c.TABLE_SCHEMA = N'dbo' AND c.TABLE_NAME = %s ORDER BY c.ORDINAL_POSITION;"
 )
 
 
@@ -96,7 +96,10 @@ class ReadSession:
         """Fixed server-side code, never user input: catalog reads, describes."""
         cursor = self.conn.cursor()
         try:
-            cursor.execute(sql, *params)
+            if params:
+                cursor.execute(sql, tuple(params))
+            else:
+                cursor.execute(sql)
             return [tuple(r) for r in cursor.fetchall()] if cursor.description else []
         finally:
             cursor.close()
@@ -112,7 +115,10 @@ class ReadSession:
             opened = cursor.fetchone()
             if not opened or int(opened[0]) < 1:
                 raise ReadRefused("the read transaction did not open, so nothing was run")
-            cursor.execute(sql, *params)
+            if params:
+                cursor.execute(sql, tuple(params))  # pyformat (%s) placeholders, bound by the driver
+            else:
+                cursor.execute(sql)  # no parameters, so a % in the text is sent as written
             sets, left = [], max_rows
             while True:
                 if cursor.description:

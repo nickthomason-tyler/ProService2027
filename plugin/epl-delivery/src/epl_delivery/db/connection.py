@@ -1,4 +1,10 @@
-"""Connections to a registered environment (R1, O14 decided as D28: the mssql-python driver).
+"""Connections to a registered environment (R1, O14 decided as D28).
+
+The default transport is `pymssql`, whose wheel bundles FreeTDS and OpenSSL 3, so it needs nothing else on
+the machine. Microsoft's `mssql-python` is the alternative (`EPL_SQL_DRIVER=mssql-python`) where its bundled
+ODBC driver can load OpenSSL 1.0, 1.1 or 3.0, which on macOS means at Homebrew's unversioned `openssl` path;
+on a Mac where that path holds OpenSSL 4 it cannot connect. Both are DB-API drivers with pyformat
+parameters (`%s`), so the read path is the same on either.
 
 The registry decides the server and database; the environment's `.env` supplies only the SQL user, its
 password and the TLS settings. A `.env` that names a different server or database is refused, so a
@@ -9,6 +15,7 @@ leave the server: a mismatch names the fields, not the values.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -88,25 +95,44 @@ def connection_string(env: Environment, creds: Credentials) -> str:
     )
 
 
-Connect = Callable[..., Any]
+Connect = Callable[[Environment, Credentials], Any]
+DRIVERS = ("pymssql", "mssql-python")
 
 
-def _default_connect(conn_str: str, *, autocommit: bool, timeout: int) -> Any:
+def _pymssql(env: Environment, creds: Credentials) -> Any:
+    if not creds.trust_cert:
+        raise ConnectionRefused(
+            f"the .env for {env.id!r} asks for server certificate verification, which the pymssql transport does not "
+            "do; use EPL_SQL_DRIVER=mssql-python on a machine where it can load OpenSSL 3"
+        )
+    import pymssql
+
+    settings = {
+        "server": env.host, "port": str(env.port), "database": env.database, "user": creds.user,
+        "login_timeout": creds.login_timeout, "timeout": creds.query_timeout, "autocommit": True,
+        "encryption": "require" if creds.encrypt else "off", "tds_version": "7.4", "appname": "epl-delivery",
+    }
+    settings["password"] = creds.password
+    return pymssql.connect(**settings)
+
+
+def _mssql_python(env: Environment, creds: Credentials) -> Any:
     import mssql_python
 
-    return mssql_python.connect(conn_str, autocommit=autocommit, timeout=timeout)
+    conn = mssql_python.connect(connection_string(env, creds), autocommit=True, timeout=creds.login_timeout)
+    conn.timeout = creds.query_timeout
+    return conn
 
 
 def open_connection(env: Environment, creds: Credentials, connect: Connect | None = None) -> Any:
     """Autocommit on, so the only transaction is the explicit BEGIN TRAN that the read path opens and
     always rolls back."""
-    conn = (connect or _default_connect)(connection_string(env, creds), autocommit=True,
-                                         timeout=creds.login_timeout)
-    try:
-        conn.timeout = creds.query_timeout
-    except AttributeError:
-        pass
-    return conn
+    if connect is None:
+        driver = os.environ.get("EPL_SQL_DRIVER", "pymssql")
+        if driver not in DRIVERS:
+            raise ConnectionRefused(f"EPL_SQL_DRIVER must be one of {', '.join(DRIVERS)}")
+        connect = _pymssql if driver == "pymssql" else _mssql_python
+    return connect(env, creds)
 
 
 FINGERPRINT_SQL = (

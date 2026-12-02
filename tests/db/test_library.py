@@ -26,7 +26,7 @@ def _library(tmp_path: Path, sql: str = SQL, **over: object) -> Path:
 def test_a_pinned_query_binds_its_parameters(tmp_path: Path) -> None:
     query = library.load(_library(tmp_path)).get("permit-type-list")
     sql, values = query.bind({"NameLike": "F%"})
-    assert sql.startswith("DECLARE @NameLike nvarchar(4000) = ?;\n")
+    assert sql.startswith("DECLARE @NameLike nvarchar(4000) = %s;\n")
     assert sql.endswith(SQL) and values == ("F%",)
 
 
@@ -71,7 +71,20 @@ def test_parameter_values_are_bound_so_quotes_cannot_escape(tmp_path: Path) -> N
 def test_parameter_types_map_to_sql_types(tmp_path: Path, ptype: str, value: object, declared: str) -> None:
     lib = _library(tmp_path, parameters=[{"name": "P", "type": ptype, "description": "p"}])
     sql, values = library.load(lib).get("permit-type-list").bind({"P": value})
-    assert sql.startswith(f"DECLARE @P {declared} = ?;") and values == (value,)
+    assert sql.startswith(f"DECLARE @P {declared} = %s;") and values == (value,)
+
+
+def test_a_percent_sign_in_the_query_text_is_escaped_when_parameters_are_bound(tmp_path: Path) -> None:
+    # DB-API pyformat drivers read % as a placeholder when parameters are passed (D28).
+    sql = "SELECT NAME FROM PMPERMITTYPE WHERE NAME LIKE N'%Fence%' AND NAME LIKE @NameLike;\n"
+    bound, _ = library.load(_library(tmp_path, sql=sql)).get("permit-type-list").bind({})
+    assert bound.endswith("LIKE N'%%Fence%%' AND NAME LIKE @NameLike;\n")
+
+
+def test_a_query_without_parameters_is_sent_as_written(tmp_path: Path) -> None:
+    sql = "SELECT NAME FROM PMPERMITTYPE WHERE NAME LIKE N'%Fence%';\n"
+    bound, values = library.load(_library(tmp_path, sql=sql, parameters=[])).get("permit-type-list").bind({})
+    assert (bound, values) == (sql, ())
 
 
 def test_the_shipped_library_matches_its_manifest() -> None:

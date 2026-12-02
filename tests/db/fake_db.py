@@ -6,8 +6,6 @@ result sets for user SQL. It never touches a network.
 
 from __future__ import annotations
 
-from typing import Any
-
 OBJECT_NAMES = ["PMPERMITTYPE", "PMPERMITWORKCLASS", "CAFEE", "SETTINGS", "USERS", "PMPERMIT", "COLUMNS", "TABLES"]
 
 
@@ -31,8 +29,9 @@ class FakeCursor:
         self._rows = list(rows)
         return True
 
-    def execute(self, sql: str, *params: Any) -> FakeCursor:
+    def execute(self, sql: str, params: tuple | None = None) -> FakeCursor:
         conn = self.conn
+        params = tuple(params or ())
         conn.executed.append((sql, params))
         if conn.fail_on and conn.fail_on in sql:
             raise RuntimeError(f"simulated failure on {conn.fail_on}")

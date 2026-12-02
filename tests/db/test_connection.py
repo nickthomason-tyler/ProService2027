@@ -78,13 +78,43 @@ def test_the_connection_string_uses_the_registry_target_and_braces_secrets(tmp_p
     assert "Encrypt=yes;" in text and "TrustServerCertificate=yes;" in text
 
 
+def test_pymssql_is_the_default_driver_and_gets_the_registry_target(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("EPL_SQL_DRIVER", raising=False)
+    seen: dict = {}
+
+    class FakeModule:
+        @staticmethod
+        def connect(**kwargs):
+            seen.update(kwargs)
+            return object()
+
+    monkeypatch.setitem(__import__("sys").modules, "pymssql", FakeModule)
+    connection.open_connection(_env(), connection.credentials(_env(), _env_file(tmp_path, GOOD)))
+    assert (seen["server"], seen["port"], seen["database"], seen["user"]) == (
+        "db.example.com", "1433", "energov_prod", "svc_reader")
+    assert (seen["encryption"], seen["autocommit"], seen["tds_version"]) == ("require", True, "7.4")
+
+
+def test_pymssql_refuses_an_environment_that_asks_for_certificate_verification(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("EPL_SQL_DRIVER", raising=False)
+    text = GOOD.replace("SQLCMD_TRUST_SERVER_CERTIFICATE=true", "SQLCMD_TRUST_SERVER_CERTIFICATE=false")
+    with pytest.raises(ConnectionRefused, match="certificate"):
+        connection.open_connection(_env(), connection.credentials(_env(), _env_file(tmp_path, text)))
+
+
+def test_an_unknown_driver_is_refused(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("EPL_SQL_DRIVER", "sqlcmd")
+    with pytest.raises(ConnectionRefused, match="EPL_SQL_DRIVER"):
+        connection.open_connection(_env(), connection.credentials(_env(), _env_file(tmp_path, GOOD)))
+
+
 class _Cursor:
     def __init__(self, row: tuple) -> None:
         self.row = row
         self.description = [(c,) for c in ("database_name", "application_url", "server_build", "login")]
         self.executed: list[str] = []
 
-    def execute(self, sql: str, *params: object) -> _Cursor:
+    def execute(self, sql: str, params: tuple | None = None) -> _Cursor:
         self.executed.append(sql)
         return self
 

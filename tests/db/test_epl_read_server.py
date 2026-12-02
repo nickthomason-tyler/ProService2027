@@ -33,8 +33,8 @@ class Connector:
         self.connections: list[FakeConnection] = []
         self.prepare = lambda conn: None
 
-    def __call__(self, conn_str: str, *, autocommit: bool, timeout: int) -> FakeConnection:
-        assert autocommit is True
+    def __call__(self, env, creds) -> FakeConnection:
+        assert env.id == "echo-sandbox" and creds.user == "svc_reader"
         conn = FakeConnection()
         self.prepare(conn)
         self.connections.append(conn)
@@ -251,15 +251,15 @@ def test_database_errors_never_show_the_server_or_login(world: dict[str, Any]) -
             cur = super().cursor()
             original = cur.execute
 
-            def execute(sql, *params):
+            def execute(sql, params=None):
                 if "FROM CAFEE" in sql:
                     raise RuntimeError("Login failed for user 'svc_reader' on db.example.com")
-                return original(sql, *params)
+                return original(sql, params)
 
             cur.execute = execute
             return cur
 
-    world["connect"] = lambda conn_str, *, autocommit, timeout: Leaky()
+    world["connect"] = lambda env, creds: Leaky()
     is_error, text = _call(_server(world), "tyl_epl_db_query_search", {"sql": "SELECT NAME FROM CAFEE"})
     assert is_error and "svc_reader" not in text and "db.example.com" not in text and "<redacted>" in text
 
@@ -294,7 +294,7 @@ def test_named_queries_are_listed_and_run_with_bound_parameters(world: dict[str,
     assert "permit-type-list" in {q["id"] for q in listing["queries"]}
     assert not is_error and out["query_id"] == "permit-type-list"
     sent = [(s, p) for s, p in world["connect"].connections[0].executed if "PMPERMITTYPE" in s]
-    assert sent[-1][0].startswith("DECLARE @NameLike nvarchar(4000) = ?;") and sent[-1][1] == ("F%",)
+    assert sent[-1][0].startswith("DECLARE @NameLike nvarchar(4000) = %s;") and sent[-1][1] == ("F%",)
 
 
 def test_a_named_query_whose_file_changed_is_refused(world: dict[str, Any]) -> None:

@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.10",
     "mssql-python>=1.19",
+    "pymssql>=2.3",
     "openpyxl>=3.1",
     "pydantic>=2.7",
     "pypdf>=5",

@@ -23,7 +23,7 @@ def world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     monkeypatch.setenv("EPL_REGISTRY", str(reg))
     conns: list[FakeConnection] = []
 
-    def connect(conn_str: str, *, autocommit: bool, timeout: int) -> FakeConnection:
+    def connect(env, creds) -> FakeConnection:
         conns.append(FakeConnection())
         return conns[-1]
 
@@ -87,7 +87,7 @@ def test_check_reports_a_match_or_names_the_mismatched_fields(world, monkeypatch
     assert cli.main(["env", "check", "echo-sandbox"]) == 0
     assert "matches" in capsys.readouterr().out
 
-    def other(conn_str: str, *, autocommit: bool, timeout: int) -> FakeConnection:
+    def other(env, creds) -> FakeConnection:
         conn = FakeConnection()
         conn.fingerprint = ("energov_prod", "https://epl.example.com/", "2026.2.0.1", "svc_reader")
         return conn

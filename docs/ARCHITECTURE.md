@@ -212,7 +212,7 @@ Tool names follow the Tyler namespace, whose actions are a fixed list, so the fo
 | Tool | Accepts | Rules |
 | --- | --- | --- |
 | `query` | One ad hoc SELECT | Single statement. Only tables on an allowlist of configuration tables (contacts, users, global entity, and row-level permit and payment tables are denied, and so are `SETTINGS`, `MIGRATIONSETTINGS`, `CLIENTCREDENTIALSETTINGS` and `CCAPISETTINGS`, which hold credentials in plain values; see `docs/epl-schema-notes.md`). Every name in the query is compared with the database's object catalog, so a table reached through a subquery, view, function or system view counts too; bare reserved keywords are skipped. Row budget per session, not per call. Columns masked by source table and column (`sys.dm_exec_describe_first_result_set`); a masked column used inside an expression is refused |
-| `run_named_query` | A query id and parameters from the plugin query library | The file's sha256 must match the library manifest. Files may hold several statements and result sets, but every statement still passes the lexer. Parameters are declared in the manifest and bound by the driver (`DECLARE @Name <type> = ?;`), never spliced into the text |
+| `run_named_query` | A query id and parameters from the plugin query library | The file's sha256 must match the library manifest. Files may hold several statements and result sets, but every statement still passes the lexer. Parameters are declared in the manifest and bound by the driver (`DECLARE @Name <type> = %s;`), never spliced into the text |
 | `describe_table` | A table name | Columns and types from `INFORMATION_SCHEMA` |
 | `get_object_state` | An object kind and key | Added in Phase 4. Returns configured state in the shape of the spec item |
 
@@ -229,7 +229,7 @@ Besides writes, the lexer rejects:
 
 Three- and four-part names are refused in every form, including `schema.table.column`, because a lexer cannot tell them from `database.schema.table`. Library queries use aliases.
 
-The transport is the `mssql-python` driver (O14, decided as D28), so rows arrive typed and nothing is parsed from text; the `\x1f` separator and column-count check that a sqlcmd transport needed fall away. Every read runs on a connection in autocommit mode inside an explicit `BEGIN TRAN` that is always rolled back, and the read stops if `@@TRANCOUNT` shows the transaction did not open.
+The transport is a Python DB-API driver, `pymssql` by default and `mssql-python` where it can load OpenSSL 3 (O14, decided as D28), so rows arrive typed and nothing is parsed from text; the `\x1f` separator and column-count check that a sqlcmd transport needed fall away. Every read runs on a connection in autocommit mode inside an explicit `BEGIN TRAN` that is always rolled back, and the read stops if `@@TRANCOUNT` shows the transaction did not open.
 
 ### Credentials
 

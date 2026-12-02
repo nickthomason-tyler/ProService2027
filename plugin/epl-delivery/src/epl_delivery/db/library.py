@@ -2,8 +2,9 @@
 
 Each query is a reviewed `.sql` file pinned by its sha256 in `queries/manifest.json`. A file that no longer
 matches its pinned hash is refused, so a reviewed query cannot change without a new review. Parameters
-are declared in the manifest and bound by the driver: the server prepends `DECLARE @Name <type> = ?;`
-for each one and passes the values separately, so a value can never become SQL.
+are declared in the manifest and bound by the driver: the server prepends `DECLARE @Name <type> = %s;`
+for each one and passes the values separately, so a value can never become SQL. With parameters, a `%`
+in the query text is doubled, because pyformat drivers read `%` as a placeholder.
 """
 
 from __future__ import annotations
@@ -70,9 +71,11 @@ class NamedQuery:
                 value = p.default
             else:
                 raise LibraryError(f"query {self.id} needs a value for {p.name}")
-            declares.append(f"DECLARE @{p.name} {SQL_TYPES[p.type]} = ?;\n")
+            declares.append(f"DECLARE @{p.name} {SQL_TYPES[p.type]} = %s;\n")
             bound.append(value)
-        return "".join(declares) + self.text, tuple(bound)
+        if not bound:
+            return self.text, ()
+        return "".join(declares) + self.text.replace("%", "%%"), tuple(bound)
 
 
 class Library:
