@@ -127,7 +127,7 @@ Checkpoint: report the layout and any change from the starting layout, recorded 
 
 Sandbox only. Nothing is released to consultants in this stage. Read the two hook references named in `docs/ARCHITECTURE.md` first.
 
-Status on 2026-12-02: steps 1 to 7 are built (plugin 0.0.4); implementation calls are recorded as D28. The O14 spike passed against the sandbox on the default transport, `pymssql`, after `mssql-python` could not load OpenSSL 3 on the build Mac (`docs/evidence/r1/o14-spike.md`). With a driver, rows arrive typed, so step 4's `\x1f` separator and column-count check fall away (D28). Nick registered the sandbox on 2026-12-02 and the live `epl-read` checks passed. Ten of the eleven Done-when lines hold; the write-seam line waits on Nick's go-ahead (`docs/evidence/r1/checks.md`).
+Status on 2026-12-02: steps 1 to 7 are built (plugin 0.0.4); implementation calls are recorded as D28. The O14 spike passed against the sandbox on the default transport, `pymssql`, after `mssql-python` could not load OpenSSL 3 on the build Mac (`docs/evidence/r1/o14-spike.md`). With a driver, rows arrive typed, so step 4's `\x1f` separator and column-count check fall away (D28). Nick registered the sandbox on 2026-12-02, the live `epl-read` checks passed, and with his go-ahead the write-seam test proved a write past the lexer is rolled back. All eleven Done-when lines hold (`docs/evidence/r1/checks.md`); the checkpoint is Nick's review of the denial evidence.
 
 Reuse: the lexer and hash pinning in `CSProServices/connections/epl_sql.py` with `tests/test_epl_sql.py` (D11), `CSProServices/.claude/hooks/block_raw_sqlcmd.py` and its tests, sections 5A to 5D of `CSProServices/docs/Productization-Roadmap.md`.
 
