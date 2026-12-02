@@ -130,7 +130,7 @@ Required sections:
 - Section 5: Stage 3 - Prepare Solution (Months 4-10)
 - Section 6: Stage 4 - Production Readiness (Months 9-14)
 - Section 7: Stage 5 - Production (Months 13-16)
-- Section 8: Stage 6 - Close (Months 15-18)
+- Section 8: Stage 6 - Off-boarding (Months 15-18)
 - Section 9: Project Governance
 - Section 10: Change Control
 - Section 11: Risks and Mitigation
@@ -196,7 +196,7 @@ Control Point 5 Deliverables:
 - Transition Memo delivered to Client Services
 - Post Go-Live support period completed
 
-Stage 6 - Close
+Stage 6 - Off-boarding
 Work Packages:
 - Phase Closeout (if multi-phase)
 - Project Closeout

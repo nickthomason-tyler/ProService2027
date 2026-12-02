@@ -142,7 +142,7 @@ Never rename, reorder, merge, or omit stages.
 | 3 | Prepare Solution | Months 4-10 |
 | 4 | Production Readiness | Months 9-14 |
 | 5 | Production | Months 13-16 |
-| 6 | Close | Months 15-18 |
+| 6 | Off-boarding | Months 15-18 |
 
 The reference month ranges are methodology guidance, not automatically approved contractual dates.
 
