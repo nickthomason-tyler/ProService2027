@@ -150,3 +150,18 @@ def test_a_legacy_marker_is_a_bare_table_name(tmp_path: Path, marker: str) -> No
     entry["fingerprint"]["marker"] = marker
     with pytest.raises(RegistryError, match="marker|fingerprint"):
         registry.load(_write(tmp_path, entry))
+
+
+def test_a_baseline_sandbox_never_takes_draft_scripts(tmp_path: Path) -> None:
+    # D33: a clean sandbox registered as the reference baseline stays clean.
+    env = registry.load(_write(tmp_path, _entry(id="epl-baseline", purpose="baseline", allow_draft_scripts=False)))
+    assert env.get("epl-baseline").purpose == "baseline"
+    assert registry.load(_write(tmp_path, _entry())).get("echo-sandbox").purpose == "build"
+    with pytest.raises(RegistryError, match="baseline"):
+        registry.load(_write(tmp_path, _entry(id="epl-baseline", purpose="baseline", allow_draft_scripts=True)))
+
+
+def test_a_baseline_must_be_an_epl_sandbox(tmp_path: Path) -> None:
+    with pytest.raises(RegistryError, match="baseline"):
+        registry.load(_write(tmp_path, _entry(id="client-test", kind="test", purpose="baseline",
+                                              allow_draft_scripts=False)))

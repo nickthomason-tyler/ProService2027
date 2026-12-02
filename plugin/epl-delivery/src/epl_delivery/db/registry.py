@@ -13,7 +13,7 @@ import os
 import re
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
@@ -59,6 +59,9 @@ class Environment(BaseModel):
     allow_draft_scripts: bool = False
     output_root: str = DEFAULT_OUTPUT_ROOT
     row_budget: int = Field(default=5000, ge=1, le=100_000)
+    # build: an environment work happens in. baseline: a clean EPL sandbox whose configuration is the
+    # reference A&D compares clients against (D33); it never takes draft scripts or catalog writes.
+    purpose: Literal["build", "baseline"] = "build"
 
     @field_validator("registered_on", mode="before")
     @classmethod
@@ -82,6 +85,10 @@ class Environment(BaseModel):
             )
         if self.allow_draft_scripts and self.kind != Kind.sandbox.value:
             raise ValueError("allow_draft_scripts may be true only for a sandbox")
+        if self.purpose == "baseline" and (self.kind != Kind.sandbox.value or self.system != System.epl.value):
+            raise ValueError("a baseline must be an EPL sandbox")
+        if self.purpose == "baseline" and self.allow_draft_scripts:
+            raise ValueError("a baseline sandbox never takes draft scripts, so allow_draft_scripts must be false")
         missing = [f for f in FINGERPRINT_FIELDS[System(self.system)] if not self.fingerprint.get(f)]
         if missing:
             raise ValueError(f"fingerprint is missing {', '.join(missing)}")

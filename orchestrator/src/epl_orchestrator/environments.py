@@ -2,7 +2,7 @@
 
     epl env register --id ID --kind sandbox|test|implementation --env-file PATH --by NAME
                      [--system epl|legacy_cityview] [--server HOST,PORT] [--database DB]
-                     [--marker TABLE]                                          interactive terminal only
+                     [--marker TABLE] [--purpose build|baseline]               interactive terminal only
     epl env list                                                              ids, kinds and databases
     epl env check ID                                                          does the fingerprint match?
     epl client init CLIENT_ID --environment ENV_ID [--legacy ENV_ID ...] [--root DIR]
@@ -64,7 +64,7 @@ def _register(args: argparse.Namespace) -> int:
     draft = registry.Environment(
         id=args.id, system=args.system, kind=args.kind, server=server, database=database, env_file=str(env_file),
         fingerprint=placeholder, scope_confirmed=True, registered_by=args.by, registered_on=date.today().isoformat(),
-        allow_draft_scripts=args.kind == "sandbox",
+        allow_draft_scripts=args.kind == "sandbox" and args.purpose != "baseline", purpose=args.purpose,
     )
     creds = connection.credentials(draft, env_file)
     conn = connection.open_connection(draft, creds, CONNECT)
@@ -77,7 +77,9 @@ def _register(args: argparse.Namespace) -> int:
     if marker and observed.get("marker") != marker:
         return _err(f"the database has no {marker} table, so it is not a {args.system} database; nothing was "
                     "registered")
-    print(f"Environment {args.id}: {args.system}, kind {args.kind}")
+    print(f"Environment {args.id}: {args.system}, kind {args.kind}"
+          + (", the reference baseline (never takes draft scripts or catalog writes)" if args.purpose == "baseline"
+             else ""))
     print(f"  server {draft.host},{draft.port}, database {database}, SQL login {login}")
     print("  The connection observed this fingerprint, which every later connection must match:")
     for key, value in observed.items():
@@ -100,7 +102,8 @@ def _register(args: argparse.Namespace) -> int:
 def _list(args: argparse.Namespace) -> int:
     reg = registry.load(registry.default_path())
     for env in reg.environments.values():
-        print(f"{env.id}\t{env.system}\t{env.kind}\t{env.database}\tregistered by {env.registered_by} on "
+        purpose = "\tbaseline" if env.purpose == "baseline" else ""
+        print(f"{env.id}\t{env.system}\t{env.kind}{purpose}\t{env.database}\tregistered by {env.registered_by} on "
               f"{env.registered_on}")
     return 0
 
@@ -177,6 +180,8 @@ def add_parsers(top: argparse._SubParsersAction) -> None:
     p.add_argument("--id", required=True)
     p.add_argument("--system", choices=[s.value for s in registry.System], default="epl")
     p.add_argument("--marker", help="for a legacy system, a table its database must have (default: the system's)")
+    p.add_argument("--purpose", choices=["build", "baseline"], default="build",
+                   help="baseline: a clean EPL sandbox whose configuration is the A&D reference; never written to")
     p.add_argument("--kind", choices=[k.value for k in registry.Kind], required=True)
     p.add_argument("--env-file", required=True, help="the gitignored .env holding this environment's SQL user")
     p.add_argument("--server", help="host,port (default: SQLCMD_SERVER and SQLCMD_PORT in the .env)")

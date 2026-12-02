@@ -201,3 +201,12 @@ def test_the_epl_binding_must_name_an_epl_environment(world, monkeypatch, capsys
     code = cli.main(["client", "init", "example-county", "--environment", "example-cityview", "--root",
                      str(world["tmp"] / "work")])
     assert code == 2 and "EPL" in capsys.readouterr().err
+
+
+def test_register_marks_a_clean_sandbox_as_the_baseline_without_draft_scripts(world, monkeypatch, capsys) -> None:
+    code = _register(world, monkeypatch, ["yes", "register echo-sandbox"], "--purpose", "baseline")
+    assert code == 0
+    env = registry.load(world["registry"]).get("echo-sandbox")
+    assert (env.purpose, env.allow_draft_scripts) == ("baseline", False)
+    capsys.readouterr()
+    assert cli.main(["env", "list"]) == 0 and "baseline" in capsys.readouterr().out

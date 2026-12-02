@@ -17,7 +17,7 @@ The spec model built in Phase 2 covers Permitting only (ten object kinds, D24). 
 
 1. **Read the frozen profile** (profile version 1 from Gate 1): processes, findings by topic, open questions, legacy profiles, the ledger.
 2. **Map each in-scope process** (`process-mapping`): As-Is from the findings and the legacy profile; To-Be as a proposal for the workshop.
-3. **Check what exists** (`fit-gap`): the bound environment through `epl-read` for reuse candidates, and the reference baseline once D33 is decided.
+3. **Check what exists** (`fit-gap`): the bound environment through `epl-read` for reuse candidates, and the baseline records exported from the clean reference sandbox (D33).
 4. **Draft the spec** (`spec-authoring`): one item per object, each tied to the findings it came from, with its fit-gap status.
 5. **Log every open point** (`decision-log`): gaps, conflicts, values the sources do not give, and each departure from the baseline.
 6. **Check** with `validate_spec`, including the setup-guide rules (section 6).
@@ -71,7 +71,7 @@ Each item carries a `fit_gap` block, in the ECHO-CX terms (decision 2):
 
 With `baseline_ref`, `baseline_value`, `client_value` and `reason` for every departure from the baseline.
 
-- **The baseline sits behind an interface** (D33). Until Nick decides what the reference configuration export is, `fit-gap` compares against the objects in the bound environment only, says so on every item ("compared with the sandbox, not the reference baseline"), and raises no departures. The Done-when line about departures waits on D33.
+- **The baseline is a clean EPL sandbox** (D33), registered with `--purpose baseline` so it never takes draft scripts or writes. Its configuration is exported once through `epl-read` into baseline records in spec format, stamped with its EnerGov build. `fit-gap` compares each item with those records, and with the client's bound environment for reuse candidates. A new EPL release means a new export.
 - **Reuse comes first**, as in `permit-intake`: an existing object of the same name and meaning is reused; otherwise the closest one is copied.
 
 ## 6. Setup-guide rules as checks (D18)
@@ -134,7 +134,7 @@ The Markdown onboarding drafts (D25) move to the same generator.
 | # | Decision | Recommendation | Alternatives |
 | --- | --- | --- | --- |
 | 1 | Where the decision log lives | A new spec kind, `decision`, that blocks spec items; Gate 2 needs each answered or deferred by a person | A&D writes profile open questions, which breaks the Gate 1 freeze; or a separate file outside the spec |
-| 2 | How fit-gap is recorded | A `fit_gap` block on each item, compared with the bound environment until D33 decides the baseline | Separate fit-gap records; or decisions only |
+| 2 | How fit-gap is recorded | A `fit_gap` block on each item, compared with the baseline records exported from the clean sandbox (D33) | Separate fit-gap records; or decisions only |
 | 3 | Values the sources do not give | A `TBD` value allowed only while a decision blocks the item; Gate 2 refuses any `TBD` | Hold the item back until the value is known; or loosen the required fields |
 | 4 | Who reviews a setup-guide rule into a blocking check | A person, recorded with name and date, like the in-bounds list | Development reviews them; or all stay warnings |
 | 5 | The three rules that require a fee template and a layout on every work class | Draft warnings; a work class without fees says why in `notes` | Make both fields required; or mark the rules not applicable |
@@ -152,4 +152,4 @@ My calls, unless Nick says otherwise:
 - Profile topics with no spec kind today (requirements, automations, online settings, integrations) appear in the documentation and the decision log, not in the spec.
 
 Open:
-- The reference configuration export (D33), which fills the baseline interface in section 5.
+- Registering the clean baseline sandbox (D33), then the first export.
