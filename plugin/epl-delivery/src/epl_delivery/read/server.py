@@ -13,6 +13,8 @@ is also enforced here (D20), so the server holds with no hooks at all:
 - every read inside a transaction that is always rolled back;
 - the fingerprint checked on every connection before anything runs;
 - a row budget per session;
+- one call at a time on the connection: the server runs tools in worker threads, and the driver (FreeTDS)
+  cannot share a connection between threads, so a lock serializes every call (found live in R1);
 - one audit line per call in `<record>/audit/epl-read.jsonl`, with inputs, row count, a result hash, the
   OS user and the SQL login, never the result itself.
 
@@ -31,6 +33,7 @@ import logging
 import os
 import re
 import sys
+import threading
 import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -179,10 +182,16 @@ def build_server(record: Path | None, role: str = "observer", registry_path: Pat
         ),
     )
 
+    one_at_a_time = threading.Lock()
+
     def guarded(name: str, db: bool = True) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         def wrap(fn: Callable[..., Any]) -> Callable[..., Any]:
             @functools.wraps(fn)
             def run(*args: Any, **kwargs: Any) -> Any:
+                with one_at_a_time:
+                    return _run(*args, **kwargs)
+
+            def _run(*args: Any, **kwargs: Any) -> Any:
                 ctx = kwargs.pop("ctx", None)
                 headers = getattr(ctx, "headers", None) if ctx is not None else None
                 correlation_id = (headers or {}).get("x-correlation-id") or str(uuid.uuid4())

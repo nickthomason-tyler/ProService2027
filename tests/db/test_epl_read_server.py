@@ -321,3 +321,59 @@ def test_table_get_describes_columns(world: dict[str, Any]) -> None:
 def test_the_server_never_runs_as_a_person(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("EPL_ROLE", "person")
     assert read_server.main([]) == 2
+
+
+def test_concurrent_calls_never_share_the_connection_at_the_same_time(world: dict[str, Any]) -> None:
+    # Found live in R1: an agent sent two epl-read calls in parallel, the server ran them in two threads on
+    # one connection, and the driver (FreeTDS) took the process down. Calls must use the connection one at
+    # a time.
+    import threading
+    import time
+
+    class Exclusive(FakeConnection):
+        def __init__(self) -> None:
+            super().__init__()
+            self.busy = threading.Lock()
+            self.overlaps = 0
+
+        def cursor(self):
+            cur = super().cursor()
+            original = cur.execute
+
+            def execute(sql, params=None):
+                if not self.busy.acquire(blocking=False):
+                    self.overlaps += 1
+                    raise RuntimeError("two threads used the connection at once")
+                try:
+                    time.sleep(0.02)
+                    return original(sql, params)
+                finally:
+                    self.busy.release()
+
+            cur.execute = execute
+            return cur
+
+    conns: list[Exclusive] = []
+
+    def connect(env, creds) -> Exclusive:
+        conns.append(Exclusive())
+        return conns[-1]
+
+    server = _server(world, connect=connect)
+
+    async def go() -> list[bool]:
+        async with Client(server) as client:
+            await client.call_tool("tyl_epl_db_environment_get", {})
+            results: list[bool] = []
+
+            async def one(sql: str) -> None:
+                results.append((await client.call_tool("tyl_epl_db_query_search", {"sql": sql})).is_error)
+
+            async with anyio.create_task_group() as tg:
+                for sql in ("SELECT NAME FROM CAFEE", "SELECT NAME FROM PMPERMITTYPE", "SELECT NAME FROM CAFEE"):
+                    tg.start_soon(one, sql)
+            return results
+
+    results = anyio.run(go)
+    assert results == [False, False, False]
+    assert len(conns) == 1 and conns[0].overlaps == 0

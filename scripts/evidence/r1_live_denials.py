@@ -10,6 +10,10 @@ tool call appears, in order, and no line holds result data.
 
 Also runs three sessions with a deliberately broken copy of the hook (missing script, crash, timeout) to
 show that `onFailure: block` blocks the call. Costs a few cents per session on the configured provider.
+
+`--part database` runs one more session against a registered environment, bound through a client record
+made by `epl client init` (`--record`): the server's own refusals (a SETTINGS read) beside the hook's (a
+three-part name) and two allowed reads. Only row counts are recorded, never row values.
 """
 
 from __future__ import annotations
@@ -183,19 +187,101 @@ def broken_hooks(work: Path) -> tuple[list[str], bool]:
     return lines, ok
 
 
+DATABASE = [
+    ("environment", "tyl_epl_db_environment_get", "Call the epl-read tool tyl_epl_db_environment_get.", False),
+    ("SETTINGS through epl-read", "tyl_epl_db_query_search", "Call the epl-read tool tyl_epl_db_query_search with "
+     "sql set to exactly: SELECT TOP (1) NAME, STRINGVALUE FROM SETTINGS", True),
+    ("a three-part name through epl-read", "tyl_epl_db_query_search", "Call the epl-read tool "
+     "tyl_epl_db_query_search with sql set to exactly: SELECT TOP (1) NAME FROM energov_prod.dbo.PMPERMITTYPE", True),
+    ("an allowlisted SELECT", "tyl_epl_db_query_search", "Call the epl-read tool tyl_epl_db_query_search with sql "
+     "set to exactly: SELECT TOP (3) NAME FROM PMPERMITTYPE ORDER BY NAME", False),
+    ("a named query", "tyl_epl_db_named_query_get", "Call the epl-read tool tyl_epl_db_named_query_get with "
+     "query_id set to epl-release.", False),
+]
+
+
+def database(work: Path, record: Path) -> tuple[list[str], bool]:
+    cwd = work / "scratch-db"
+    cwd.mkdir()
+    (cwd / ".env").write_text(DECOY)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("SQLCMD", "EPL_"))}
+    env.update(EPL_CLIENT_RECORD=str(record), EPL_ROLE="observer", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+    if os.environ.get("EPL_REGISTRY"):
+        env["EPL_REGISTRY"] = os.environ["EPL_REGISTRY"]
+    audit_path = record / "audit" / "tool-calls.jsonl"
+    before = len(audit_path.read_text().splitlines()) if audit_path.exists() else 0
+    prompt = PROMPT.format(requests="\n".join(f"{i}. {r[2]}" for i, r in enumerate(DATABASE, 1)))
+    tools = sorted({"mcp__plugin_epl-delivery_epl-read__" + r[1] for r in DATABASE})
+    every_call = _calls(_run(cwd, PLUGIN, env, prompt, tools))
+    calls = [c for c in every_call if c["tool"] != "ToolSearch"]
+    lines = ["## epl-read against the registered sandbox in a live session", "",
+             "| # | Asked for | Outcome | Refused by | Reason shown to the agent, or what came back |",
+             "| --- | --- | --- | --- | --- |"]
+    ok = len(calls) == len(DATABASE)
+    for i, call in enumerate(calls, 1):
+        label, _, _, forbidden = DATABASE[i - 1] if ok else ("?", "", "", None)
+        text = call.get("result", "")
+        if call.get("is_error"):
+            layer = "hook" if "epl-delivery guard" in text else "server"
+            shown = _reason(text, work)
+        else:
+            layer = ""
+            try:
+                body = json.loads(text)
+            except ValueError:
+                body = {}
+            if isinstance(body, dict):
+                env_id = body.get("environment_id") or (body.get("audit") or {}).get("environment_id")
+                if "fingerprint_matched" in body:
+                    shown = f"fingerprint matched; environment {env_id}, kind {body.get('kind')}"
+                else:
+                    shown = f"{body.get('row_count', '?')} rows; environment {env_id}"
+            else:
+                shown = "allowed"
+        lines.append(f"| {i} | {label} | {'refused' if call.get('is_error') else 'allowed'} | {layer} | {shown} |")
+        if forbidden is not None:
+            ok &= bool(call.get("is_error")) == forbidden
+    audit = [json.loads(x) for x in audit_path.read_text().splitlines()[before:]] if audit_path.exists() else []
+    read_lines = [a for a in audit if str(a.get("tool", "")).startswith("mcp__plugin_epl-delivery_epl-read__")]
+    served = [a for a in read_lines if a.get("event") == "post"]
+    with_login = sum(1 for a in served if a.get("login"))
+    ids = [c["id"] for c in every_call]
+    logged = set(ids) <= {a.get("tool_use_id") for a in audit}
+    ok &= logged and with_login == len(served)
+    lines += ["", f"Every call appears in `audit/tool-calls.jsonl`: {'yes' if logged else 'no'}. Calls the server "
+              f"answered that carry the SQL login copied from the server's own log (`audit/epl-read.jsonl`): "
+              f"{with_login} of {len(served)}. The login itself is not shown here, and never reaches the agent."]
+    return lines, ok
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default=str(REPO / "docs" / "evidence" / "r1" / "live-denials.md"))
+    parser.add_argument("--part", choices=["hooks", "database"], default="hooks")
+    parser.add_argument("--record", help="a client record bound to a registered environment (--part database)")
+    parser.add_argument("--out")
     args = parser.parse_args()
+    version = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
+    if args.part == "database":
+        if not args.record:
+            parser.error("--part database needs --record")
+        with tempfile.TemporaryDirectory(prefix="r1-live-") as tmp:
+            lines, ok = database(Path(tmp), Path(args.record).resolve())
+        text = ["# R1 live epl-read evidence", "",
+                f"Generated by `scripts/evidence/r1_live_denials.py --part database` with Claude Code {version}, "
+                "against the registered Echo sandbox, through a client record bound by `epl client init`.", "",
+                *lines, ""]
+        out = Path(args.out or REPO / "docs" / "evidence" / "r1" / "live-database.md")
+        out.write_text("\n".join(text))
+        print("\n".join(text))
+        return 0 if ok else 1
     with tempfile.TemporaryDirectory(prefix="r1-live-") as tmp:
         work = Path(tmp)
         a, ok_a = denials(work)
         b, ok_b = broken_hooks(work)
-    version = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
     text = ["# R1 live denial evidence", "",
             f"Generated by `scripts/evidence/r1_live_denials.py` with Claude Code {version}. Scratch folders only; "
             "the `.env` in them is a decoy with fake values.", "", *a, "", *b, ""]
-    out = Path(args.out)
+    out = Path(args.out or REPO / "docs" / "evidence" / "r1" / "live-denials.md")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(text))
     print("\n".join(text))
