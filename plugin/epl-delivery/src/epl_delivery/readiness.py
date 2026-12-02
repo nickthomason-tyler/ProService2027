@@ -20,6 +20,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
+from .intake import ledger as intake_ledger
 from .spec.store import FileSpecStore, Role
 
 CHECKLIST_DIR = Path(__file__).resolve().parents[2] / "data" / "readiness"
@@ -144,7 +145,7 @@ def calculate(record: Path, checklist_dir: Path | None = None) -> Report:
     items = store.list_items()
     confirmed = [i for i in items if i.status.value == "confirmed"]
     process_module = {i.id: i.attributes.module for i in items if i.kind == "process"}
-    ledger = store.ledger_rows()
+    ledger = intake_ledger.with_classifications(record, store.ledger_rows())  # crawled sources Intake typed (D31)
     lists = load_checklists(checklist_dir)
     deferrals = load_deferrals(record)
     in_scope = {i.attributes.module for i in confirmed if i.kind == "scope_item" and i.attributes.in_scope}

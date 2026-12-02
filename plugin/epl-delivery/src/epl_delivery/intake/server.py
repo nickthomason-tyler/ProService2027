@@ -45,6 +45,7 @@ VERSION = "0.0.5"
 TOOL_NAMES = (
     "tyl_epl_intake_site_sync", "tyl_epl_intake_file_sync", "tyl_epl_intake_source_search",
     "tyl_epl_intake_source_get", "tyl_epl_intake_coverage_refresh", "tyl_epl_intake_ready_calculate",
+    "tyl_epl_intake_source_update",
 )
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 WRITES = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False)
@@ -68,11 +69,13 @@ def _audit(tool: str, role: str, outcome: str, **extra: Any) -> None:
     }))
 
 
-def _summary(row: ledger.LedgerRow) -> dict[str, Any]:
+def _summary(row: ledger.LedgerRow, classified: dict[str, str] | None = None) -> dict[str, Any]:
+    typed = (classified or {}).get(row.source_id) if not row.document_type else None
     return {
         "source_id": row.source_id, "title": row.title, "uri": row.uri, "source_class": row.source_class.value,
-        "authority": row.authority.value, "document_type": row.document_type, "status": row.status.value,
-        "retrieved_at": row.retrieved_at, "notes": row.notes,
+        "authority": row.authority.value, "document_type": row.document_type or typed,
+        "document_type_from": "ingest" if row.document_type else ("intake classification" if typed else None),
+        "status": row.status.value, "retrieved_at": row.retrieved_at, "notes": row.notes,
     }
 
 
@@ -235,6 +238,7 @@ def build_server(
         latest_only: bool = True,
     ) -> dict[str, Any]:
         rows = ledger.load_rows(record)
+        classified = ledger.document_types(record)
         if latest_only:
             latest: dict[str, ledger.LedgerRow] = {}
             for row in rows:
@@ -246,9 +250,29 @@ def build_server(
             if (not needle or needle in r.title.lower() or needle in r.uri.lower())
             and (source_class is None or r.source_class.value == source_class)
             and (status is None or r.status.value == status)
-            and (document_type is None or r.document_type == document_type)
+            and (document_type is None or (r.document_type or classified.get(r.source_id)) == document_type)
         ]
-        return {"sources": [_summary(r) for r in rows]}
+        return {"sources": [_summary(r, classified) for r in rows]}
+
+    @server.tool(
+        name="tyl_epl_intake_source_update",
+        description=(
+            "Record the document type of a source the crawl found, after reading it: fee_schedule, ordinance, form, "
+            "inspection_list, review_list, gis_service or other, with the reason (what in the source shows its "
+            "type). Only for an ingested source with no type yet; contracts, SOWs and client files get their type "
+            "at ingest. Readiness then counts the source toward its input. Side effects: appends the classification "
+            "to the client's sources/classifications.json; the ledger itself is not changed. Intake only."
+        ),
+        annotations=WRITES,
+    )
+    @guarded("tyl_epl_intake_source_update", writes=True)
+    def source_update(
+        source_id: Annotated[str, Field(description="A ledger id, such as SRC-004")],
+        document_type: Annotated[str, Field(description="fee_schedule, ordinance, form, inspection_list, review_list, "
+                                                        "gis_service or other")],
+        reason: Annotated[str, Field(description="What in the source shows its type, such as its title on page 1")],
+    ) -> dict[str, Any]:
+        return ledger.classify(record, source_id, document_type, reason=reason, by=role.value)
 
     @server.tool(
         name="tyl_epl_intake_source_get",

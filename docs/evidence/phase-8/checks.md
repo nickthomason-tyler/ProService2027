@@ -64,6 +64,6 @@ Answered on 2026-12-02 and recorded as D30: the two-runs line counts as met for 
 
 Still open:
 
-1. The eight readiness checklist questions, resent on 2026-12-01 with a recommendation each.
-2. A crawled fee schedule has no document type, so it cannot satisfy a ledger rule such as `document_type: fee_schedule`; only a confirmed fee finding closes that input. Recommendation given on 2026-12-02.
-3. The skill authoring rule asks for evals and a baseline before the skill body. In Phase 8 the skills were written first and the evals after. Recommendation given on 2026-12-02.
+1. The eight readiness checklist questions: Nick answered them in `readiness-questions.md` on 2026-12-02; applying them is the next change.
+
+Decided on 2026-12-02 (D31): a crawled source can be given a document type by Intake, so a crawled fee schedule closes the fee schedule input; the evals-first rule stands without retrofitting the Phase 8 skills.

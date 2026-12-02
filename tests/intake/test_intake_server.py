@@ -31,6 +31,7 @@ CLAUDE_PREFIX = "mcp__plugin_epl-delivery_intake__"
 EXPECTED = {
     "tyl_epl_intake_site_sync", "tyl_epl_intake_file_sync", "tyl_epl_intake_source_search",
     "tyl_epl_intake_source_get", "tyl_epl_intake_coverage_refresh", "tyl_epl_intake_ready_calculate",
+    "tyl_epl_intake_source_update",
 }
 FIXTURE_ITEMS = Path(__file__).resolve().parents[1] / "fixtures" / "profile" / "items.json"
 
@@ -275,6 +276,53 @@ def test_ready_calculate_reports_missing_inputs_by_owner(ready_record: Path, che
     _call(_server(ready_record, "intake"), "tyl_epl_intake_file_sync", {"document_types": {"contract.txt": "contract"}})
     after = _call(_server(ready_record, "observer", checklists=checklists), "tyl_epl_intake_ready_calculate")[1]
     assert after["gate1_ready"] is True and after["score"] > report["score"]
+
+
+# --- document types for crawled sources (D31) ------------------------------------------------
+
+
+def _crawled_fee_schedule(record: Path) -> str:
+    row, _ = ledger.add_source(record, title="FY 2025 adopted fee schedule", uri="https://example.gov/fees.pdf",
+                               source_class="official", status="ingested", content=b"%PDF", suffix=".pdf",
+                               text="--- page 1 ---\nAdopted fee schedule")
+    return row.source_id
+
+
+def test_a_crawled_fee_schedule_classified_by_intake_closes_the_fee_schedule_input(ready_record: Path) -> None:
+    folder = ready_record.parent / "readiness"
+    folder.mkdir()
+    (folder / "permit.yaml").write_text(yaml.safe_dump({"module": "permit", "title": "Permit", "inputs": [
+        {"id": "permit-fee-schedule", "input": "Fee schedule", "needed_for": "Fees", "owner": "client",
+         "comes_from": "Client", "required": True, "satisfied_by": [{"ledger": {"document_type": "fee_schedule"}}],
+         "basis": "test"}]}))
+    source_id = _crawled_fee_schedule(ready_record)
+    before = _call(_server(ready_record, "observer", checklists=folder), "tyl_epl_intake_ready_calculate")[1]
+    assert before["missing_by_owner"] == {"client": ["permit-fee-schedule"]}
+    error, out = _call(_server(ready_record, "intake"), "tyl_epl_intake_source_update",
+                       {"source_id": source_id, "document_type": "fee_schedule",
+                        "reason": "Page 1 is titled Adopted FY 2025 Fee Schedule"})
+    assert not error, out
+    assert out["source_id"] == source_id and out["document_type"] == "fee_schedule"
+    after = _call(_server(ready_record, "observer", checklists=folder), "tyl_epl_intake_ready_calculate")[1]
+    assert after["missing_by_owner"] == {} and after["gate1_ready"] is True
+    found = _call(_server(ready_record, "observer"), "tyl_epl_intake_source_search",
+                  {"document_type": "fee_schedule"})[1]
+    assert [s["source_id"] for s in found["sources"]] == [source_id]
+    assert found["sources"][0]["document_type"] == "fee_schedule"
+
+
+def test_only_intake_may_classify_a_source(ready_record: Path) -> None:
+    source_id = _crawled_fee_schedule(ready_record)
+    error, text = _call(_server(ready_record, "observer"), "tyl_epl_intake_source_update",
+                        {"source_id": source_id, "document_type": "fee_schedule", "reason": "x"})
+    assert error and "[role]" in text
+
+
+def test_classifying_a_contract_type_is_refused(ready_record: Path) -> None:
+    source_id = _crawled_fee_schedule(ready_record)
+    error, text = _call(_server(ready_record, "intake"), "tyl_epl_intake_source_update",
+                        {"source_id": source_id, "document_type": "contract", "reason": "x"})
+    assert error and "document_type" in text
 
 
 # --- determinism (Phase 8 Done when: two runs on the fixture produce the same item set) -------

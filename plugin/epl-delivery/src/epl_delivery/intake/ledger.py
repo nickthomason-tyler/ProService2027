@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from enum import StrEnum
 from pathlib import Path
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -228,3 +229,55 @@ def _atomic_write(path: Path, data: bytes) -> None:
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
+
+
+# --- document types for sources the crawl found (D31) -------------------------------------------------
+# A crawled page or PDF arrives with no document type, so an official fee schedule could not close the fee
+# schedule input. Intake records the type it read the source as; the ledger itself stays append-only and
+# untouched, and every classification is kept with who made it and why.
+
+CLASSIFICATIONS = "sources/classifications.json"
+CLASSIFIABLE_TYPES = frozenset({"fee_schedule", "ordinance", "form", "inspection_list", "review_list", "gis_service",
+                                "other"})
+
+
+def _classifications(record: Path) -> list[dict[str, str]]:
+    path = record / CLASSIFICATIONS
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def classify(record_dir: Path | str, source_id: str, document_type: str, *, reason: str, by: str) -> dict[str, str]:
+    """Record the document type of an ingested source that has none. Refuses a source whose type was set at
+    ingest, and types a public source cannot be (contracts, SOWs and legacy extracts have their own paths)."""
+    record = Path(record_dir)
+    if document_type not in CLASSIFIABLE_TYPES:
+        raise ValueError(
+            f"document_type must be one of {', '.join(sorted(CLASSIFIABLE_TYPES))}; contracts, SOWs and legacy "
+            "extracts get their type when they are ingested"
+        )
+    if not reason.strip():
+        raise ValueError("give the reason: what in the source shows its type")
+    try:
+        row = get_row(record, source_id)
+    except KeyError as exc:
+        raise ValueError(f"no ledger row {source_id}") from exc
+    if row.status is not SourceStatus.ingested:
+        raise ValueError(f"{source_id} was not ingested ({row.status.value}), so there is nothing to classify")
+    if row.document_type:
+        raise ValueError(f"{source_id} already has the document type {row.document_type} from ingest")
+    entry = {"source_id": source_id, "document_type": document_type, "reason": reason.strip()[:500], "by": by,
+             "at": now_iso()}
+    entries = _classifications(record) + [entry]
+    _atomic_write(record / CLASSIFICATIONS, (json.dumps(entries, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+    return entry
+
+
+def document_types(record_dir: Path | str) -> dict[str, str]:
+    """The latest classification per source id."""
+    return {e["source_id"]: e["document_type"] for e in _classifications(Path(record_dir))}
+
+
+def with_classifications(record_dir: Path | str, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ledger rows as dicts, with a classified source's document type filled in."""
+    types = document_types(record_dir)
+    return [{**r, "document_type": r.get("document_type") or types.get(r.get("source_id"))} for r in rows]

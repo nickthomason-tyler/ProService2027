@@ -172,3 +172,54 @@ def test_model_accepts_a_good_row_and_tyler_contract_class() -> None:
         _valid_row(source_class="contextual", authority="secondary", status="skipped_robots",
                    checksum_sha256="", snapshot_path="", text_path="")
     )
+
+
+# --- document types for sources the crawl found (D31) -------------------------------------------
+
+def _crawled(record: Path, uri: str = "https://www.example.gov/fees.pdf") -> ledger.LedgerRow:
+    row, _ = ledger.add_source(record, title="FY 2025 fee schedule", uri=uri, source_class="official",
+                               status="ingested", content=b"%PDF", suffix=".pdf", text="Fees")
+    return row
+
+
+def test_a_crawled_source_gets_a_document_type_without_rewriting_the_ledger(record: Path) -> None:
+    row = _crawled(record)
+    before = ledger.ledger_path(record).read_text()
+    entry = ledger.classify(record, row.source_id, "fee_schedule", reason="Adopted FY 2025 fee schedule", by="intake")
+    assert ledger.ledger_path(record).read_text() == before
+    assert (entry["source_id"], entry["document_type"], entry["by"]) == (row.source_id, "fee_schedule", "intake")
+    assert ledger.document_types(record) == {row.source_id: "fee_schedule"}
+    rows = ledger.with_classifications(record, [r.model_dump(mode="json") for r in ledger.load_rows(record)])
+    assert rows[0]["document_type"] == "fee_schedule"
+
+
+def test_the_latest_classification_wins_and_every_one_is_kept(record: Path) -> None:
+    row = _crawled(record)
+    ledger.classify(record, row.source_id, "form", reason="first look", by="intake")
+    ledger.classify(record, row.source_id, "fee_schedule", reason="read it", by="intake")
+    assert ledger.document_types(record)[row.source_id] == "fee_schedule"
+    assert len(json.loads((record / ledger.CLASSIFICATIONS).read_text())) == 2
+
+
+def test_a_source_that_already_has_a_type_is_not_reclassified(record: Path) -> None:
+    row, _ = ledger.add_source(record, title="contract.pdf", uri="contract.pdf", source_class="tyler_contract",
+                               status="ingested", content=b"x", suffix=".pdf", text="Contract",
+                               document_type="contract")
+    with pytest.raises(ValueError, match="already"):
+        ledger.classify(record, row.source_id, "fee_schedule", reason="x", by="intake")
+
+
+@pytest.mark.parametrize("document_type", ["contract", "sow", "legacy_extract", "survey", "Fee Schedule", ""])
+def test_only_types_a_public_source_can_be_are_accepted(record: Path, document_type: str) -> None:
+    row = _crawled(record)
+    with pytest.raises(ValueError):
+        ledger.classify(record, row.source_id, document_type, reason="x", by="intake")
+
+
+def test_an_unknown_or_unread_source_is_refused(record: Path) -> None:
+    with pytest.raises(ValueError, match="SRC-404"):
+        ledger.classify(record, "SRC-404", "fee_schedule", reason="x", by="intake")
+    blocked, _ = ledger.add_source(record, title="x", uri="https://www.example.gov/x", source_class="official",
+                                   status="skipped_robots", notes="robots")
+    with pytest.raises(ValueError, match="ingested"):
+        ledger.classify(record, blocked.source_id, "form", reason="x", by="intake")
