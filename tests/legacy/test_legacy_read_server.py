@@ -278,3 +278,25 @@ def test_the_real_cityview_adapter_runs_end_to_end_through_the_server(world: dic
     assert out["control"] == cityview.extract(FakeCityView(load_results())).prepared["control"]
     text = ledger.read_text(world["record"], out["ledger"]["source_id"])
     assert all(f"--- {name} ---" in text for name, _, _ in cityview.FILES)
+
+
+def test_rows_returned_in_another_order_are_the_same_extract(world: dict[str, Any]) -> None:
+    # Found live in Phase 8b: an ORDER BY with ties returned the inspection catalog in another order on a
+    # re-run, so the ledger saw a changed source and every item went back to proposed.
+    class Reordered(FakeAdapter):
+        def __init__(self, rows: list[str]) -> None:
+            super().__init__()
+            self.rows = rows
+
+        def write_csvs(self, extract, folder: Path) -> list[Path]:
+            folder.mkdir(parents=True, exist_ok=True)
+            path = folder / "8_inspection_catalog.csv"
+            path.write_text("Code,Desc\n" + "".join(f"{r}\n" for r in self.rows))
+            return [path]
+
+    world["adapter"] = Reordered(["FTG,Footing", "FRM,Framing"])
+    _, first = _call(_server(world))
+    world["adapter"] = Reordered(["FRM,Framing", "FTG,Footing"])
+    _, second = _call(_server(world))
+    assert second["ledger"] == {"source_id": first["ledger"]["source_id"], "added": False}
+    assert second["items"] == {"created": 0, "updated": 0, "unchanged": 2}

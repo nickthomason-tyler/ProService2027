@@ -37,6 +37,7 @@ The repo consolidates work from CSProServices, ECHO-CX, MiltonGA_DataExtract and
 - `docs/source-inventory.md`: every source asset, its disposition and its known defects. Keep it current as items arrive in `inbox/`.
 - `docs/provenance.md`: one row per ported file.
 - `docs/epl-schema-notes.md`: you write this in Phase 0 and keep it current.
+- `docs/legacy-schema-notes.md`: the same for legacy systems' databases (CityView from Phase 8b).
 
 ## Commands
 

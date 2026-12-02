@@ -146,6 +146,8 @@ _DUPLICATE_KEYS: dict[str, tuple[str, Callable[[Any], tuple[str, ...]]]] = {
     "process": ("attributes.name", lambda a: (a.module, a.name)),
     "finding": ("attributes.name", lambda a: (a.process, a.topic, a.name)),
     "open_question": ("attributes.question", lambda a: (a.question,)),
+    # Phase 8b: one item per legacy record type in each legacy environment.
+    "legacy_profile": ("attributes.record_type_code", lambda a: (a.environment_id, a.record_type_code)),
 }
 
 

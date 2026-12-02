@@ -19,10 +19,12 @@ It never returns row values to the agent, only counts. One audit line per call g
 from __future__ import annotations
 
 import argparse
+import csv
 import fcntl
 import getpass
 import hashlib
 import importlib
+import io
 import json
 import logging
 import os
@@ -112,9 +114,17 @@ def _bound_legacy(record: Path, requested: str | None) -> str:
 
 
 def _extract_text(paths: list[Path]) -> str:
+    """The extract as one citable text: each file's header, then its rows sorted. Sorting makes the text, and
+    so the ledger checksum, independent of the order the database returned tied rows in (found live: the
+    inspection catalog's ORDER BY has ties). The CSV files on disk keep the database's order."""
     parts = []
     for path in sorted(paths, key=lambda p: int(p.name.split("_")[0]) if p.name[0].isdigit() else 999):
-        parts.append(f"--- {path.name} ---\n" + path.read_text(encoding="utf-8-sig"))
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            rows = list(csv.reader(fh))
+        buffer = io.StringIO()
+        writer = csv.writer(buffer, lineterminator="\n")
+        writer.writerows(rows[:1] + sorted(rows[1:]))
+        parts.append(f"--- {path.name} ---\n" + buffer.getvalue())
     return "\n".join(parts)
 
 

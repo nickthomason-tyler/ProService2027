@@ -58,3 +58,21 @@ def test_a_negative_volume_is_refused() -> None:
     data["attributes"]["permit_count"] = -1
     with pytest.raises(SpecValidationError):
         parse_profile_item(data)
+
+
+def test_every_profile_kind_has_a_duplicate_key() -> None:
+    # Found live in Phase 8b: profile checks raised KeyError on the first legacy_profile item.
+    from epl_delivery.spec.validate import _DUPLICATE_KEYS
+
+    assert set(PROFILE_KINDS) <= set(_DUPLICATE_KEYS)
+
+
+def test_profile_checks_run_on_legacy_items_and_catch_a_duplicate_record_type(tmp_path) -> None:
+    from epl_delivery.spec.store import FileSpecStore, Role
+
+    store = FileSpecStore(tmp_path / "record", Role.intake, collection="profile")
+    store.propose_item(_item())
+    assert [f for f in store.validate() if f.check == "duplicates"] == []
+    store.propose_item(_item(id="legacy-example-cityview-bld-res-2"))
+    dupes = [f for f in store.validate() if f.check == "duplicates"]
+    assert [f.item_id for f in dupes] == ["legacy-example-cityview-bld-res-2"]
