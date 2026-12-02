@@ -90,6 +90,7 @@ def test_every_mcp_server_runs_a_launcher_inside_the_plugin() -> None:
 SERVER_TOOLS = {
     "spec-store": "epl_delivery.spec.server",
     "intake": "epl_delivery.intake.server",
+    "epl-read": "epl_delivery.read.server",
 }
 
 

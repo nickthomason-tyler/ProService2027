@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "note": "Reviewed read queries for epl-read. A file that no longer matches its sha256 is refused; a changed query needs a new review and a new pin (docs/ARCHITECTURE.md, Read path).",
+  "queries": [
+    {
+      "id": "permit-type-list",
+      "file": "permit-type-list.sql",
+      "sha256": "5b3d2b5f496d9824024ed25bbd1a6cc1af10768934ee58a250b24cf841c43e34",
+      "description": "Permit types whose name matches a LIKE pattern, with their prefix and id.",
+      "proven": [
+        "PT-1"
+      ],
+      "parameters": [
+        {
+          "name": "NameLike",
+          "type": "string",
+          "description": "SQL LIKE pattern on the permit type name, such as Fence% (default: every type)",
+          "default": "%"
+        }
+      ]
+    },
+    {
+      "id": "permit-type-work-classes",
+      "file": "permit-type-work-classes.sql",
+      "sha256": "eb26f7814fe85a505c801e5a3df715fb06a23da05492d61065f4d9313d667a65",
+      "description": "The work classes of one permit type, with the workflow template and fee template each pair uses.",
+      "proven": [
+        "PT-1",
+        "PT-3",
+        "WF-1",
+        "FE-1"
+      ],
+      "parameters": [
+        {
+          "name": "PermitType",
+          "type": "string",
+          "description": "The permit type's exact name"
+        }
+      ]
+    },
+    {
+      "id": "epl-release",
+      "file": "epl-release.sql",
+      "sha256": "7f963cc093727ed528e6f9e8732d0a11da05c7561323d8ba0bd3ad16b544e6fb",
+      "description": "The EnerGov releases applied to this environment, newest first (at most 5).",
+      "proven": [
+        "REL-1",
+        "FU-1"
+      ],
+      "parameters": []
+    }
+  ]
+}

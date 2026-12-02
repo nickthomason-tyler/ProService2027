@@ -1,0 +1,13 @@
+{
+  "session_id": "r1-fixture-session",
+  "transcript_path": "/Users/example/.claude/projects/-Users-example-ProServices2027/r1-fixture-session.jsonl",
+  "cwd": "/Users/example/ProServices2027",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python3 /Users/example/CSProServices/connections/epl_sql.py --env /Users/example/ProServices2027/.env query --file /Users/example/ProServices2027/docs/evidence/phase-0/proving-queries/pt-1.sql",
+    "description": "Run a Phase 0 proving query"
+  },
+  "tool_use_id": "toolu_01R1Fixture0005"
+}

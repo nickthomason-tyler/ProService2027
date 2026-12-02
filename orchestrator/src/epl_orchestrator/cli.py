@@ -3,6 +3,8 @@
     epl spec    propose|list|validate|diff|confirm|approve   the configuration spec
     epl profile propose|list|validate|diff|confirm           the client profile (Phase 8)
     epl gate    status|defer|approve                         gates (Phase 8: Gate 1)
+    epl env     register|list|check                          the environment registry (R1)
+    epl client  init                                         bind a client record to one environment (R1)
 
     epl spec propose  --record DIR --file items.json
     epl spec validate --record DIR [--version V]
@@ -30,6 +32,8 @@ from pathlib import Path
 from epl_delivery import readiness
 from epl_delivery.spec.models import SpecValidationError
 from epl_delivery.spec.store import FileSpecStore, LifecycleError, Role
+
+from . import environments
 
 
 class GateError(Exception):
@@ -298,12 +302,13 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--gate", type=int, required=True)
     p.add_argument("--by", required=True, help="the name of the person approving")
     p.set_defaults(run=_gate_approve)
+    environments.add_parsers(top)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    if not args.record:
+    if getattr(args, "needs_record", True) and not args.record:
         print("epl: --record is required (or set EPL_CLIENT_RECORD)", file=sys.stderr)
         return 2
     try:
@@ -313,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     except KeyError as exc:
         print(f"epl: {exc.args[0] if exc.args else exc}", file=sys.stderr)
+        return 2
+    except environments.ERRORS as exc:
+        print(f"epl: {exc}", file=sys.stderr)
         return 2
 
 

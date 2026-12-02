@@ -1,0 +1,12 @@
+{
+  "session_id": "r1-fixture-session",
+  "transcript_path": "/Users/example/.claude/projects/-Users-example-ProServices2027/r1-fixture-session.jsonl",
+  "cwd": "/Users/example/ProServices2027",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "mcp__plugin_epl-delivery_epl-read__tyl_epl_db_query_search",
+  "tool_input": {
+    "sql": "SELECT NAME FROM PMPERMITTYPE"
+  },
+  "tool_use_id": "toolu_01R1Fixture0012"
+}

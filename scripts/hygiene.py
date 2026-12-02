@@ -48,6 +48,7 @@ class Config:
     denylist: list[str] = field(default_factory=list)
     guid_allowed_under: list[str] = field(default_factory=list)
     denylist_path_exception_files: list[str] = field(default_factory=list)
+    ipv4_allowed_in: list[str] = field(default_factory=list)
 
 
 def load_config(repo: Path) -> Config:
@@ -65,6 +66,7 @@ def load_config(repo: Path) -> Config:
         denylist=denylist,
         guid_allowed_under=list(settings.get("guid_allowed_under", [])),
         denylist_path_exception_files=list(settings.get("denylist_path_exception_files", [])),
+        ipv4_allowed_in=list(settings.get("ipv4_allowed_in", [])),
     )
 
 
@@ -95,7 +97,7 @@ def scan_text(path: str, text: str, config: Config) -> list[Finding]:
         for pattern in extra:
             for m in pattern.finditer(line):
                 findings.append(Finding(path, number, "pattern", _excerpt(m)))
-        for m in IPV4_RE.finditer(line):
+        for m in ([] if path in config.ipv4_allowed_in else IPV4_RE.finditer(line)):
             if not m.group(0).startswith("127.") and m.group(0) != "0.0.0.0":  # loopback and unspecified
                 findings.append(Finding(path, number, "ipv4", _excerpt(m)))
         if not guid_allowed:

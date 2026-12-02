@@ -1,0 +1,69 @@
+# Tables an ad hoc SELECT through epl-read (tyl_epl_db_query_search) may read: configuration only.
+# Anything not listed under `tables` is refused, whether or not it is under `never`; `never` only gives
+# the reason for the tables most likely to be asked for. Every table cites the query in
+# docs/epl-schema-notes.md that proved it. Named library queries are reviewed and pinned, so this list
+# applies to ad hoc reads only. Adding a table needs a proving query and review, like the in-bounds list.
+
+version: 1
+
+tables:
+  # Permit type and work class
+  - {name: PMPERMITTYPE, proven: PT-1}
+  - {name: PMPERMITWORKCLASS, proven: PT-1}
+  - {name: PMPERMITTYPEWORKCLASS, proven: PT-1}
+  - {name: PMCONTACTTYPEREF, proven: PT-1}
+  - {name: ROLERECORDTYPEXREF, proven: PT-1}
+  - {name: PMPERMITSTATUS, proven: PT-1}
+  - {name: MODULERECORDTYPE, proven: "PT-3, FU-4"}
+  - {name: LANDMANAGEMENTCONTACTTYPE, proven: PT-3}
+  # Custom field
+  - {name: CUSTOMFIELDLAYOUT, proven: CF-1}
+  - {name: CUSTOMFIELDOBJECT, proven: CF-1}
+  - {name: CUSTOMFIELD, proven: CF-1}
+  - {name: CUSTOMFIELDPICKLIST, proven: CF-1}
+  - {name: CUSTOMFIELDPICKLISTITEM, proven: CF-1}
+  - {name: CUSTOMFIELDTYPE, proven: CF-1}
+  - {name: CUSTOMFIELDLAYOUTCONTROLTYPE, proven: CF-1}
+  - {name: CUSTOMFIELDMODULES, proven: "CF-3, FU-4"}
+  # Workflow
+  - {name: WFTEMPLATE, proven: WF-1}
+  - {name: WFTEMPLATESTEP, proven: WF-1}
+  - {name: WFTEMPLATESTEPACTION, proven: WF-1}
+  - {name: WFSTEP, proven: WF-1}
+  - {name: WFACTION, proven: WF-1}
+  - {name: WFACTIONTYPE, proven: "WF-3, FU-4"}
+  - {name: WFSTEPTYPE, proven: "WF-3, FU-4"}
+  - {name: WFENTITY, proven: "WF-3, FU-4"}
+  # Fee
+  - {name: CAFEETEMPLATE, proven: FE-1}
+  - {name: CAFEETEMPLATEFEE, proven: FE-1}
+  - {name: CAFEETEMPLATEFEEINPUT, proven: FE-1}
+  - {name: CAFEE, proven: FE-1}
+  - {name: CAFEESETUP, proven: FE-1}
+  - {name: CASCHEDULE, proven: FE-1}
+  - {name: CACONDITIONGROUP, proven: FE-1}
+  - {name: CACONDITION, proven: FE-1}
+  - {name: CAFEEGLACCOUNTXREF, proven: FE-1}
+  - {name: CAEXPRESSION, proven: FE-3}
+  - {name: CACOMPUTATIONTYPE, proven: "FE-3, FU-4"}
+  - {name: CAENTITY, proven: "FE-3, FU-4"}
+  - {name: CAFEETEMPLATEINPUTTYPE, proven: "FE-3, FU-4"}
+  # Inspection type
+  - {name: IMINSPECTIONTYPE, proven: IN-1}
+  # Review type
+  - {name: PLSUBMITTALTYPE, proven: RV-1}
+  - {name: PLITEMREVIEWTYPE, proven: RV-1}
+  - {name: PLSUBMITTALTYPEITEMREVIEWTYPEX, proven: RV-1}
+  # Environment
+  - {name: RELEASEHISTORY, proven: "REL-1, FU-1"}
+
+never:
+  - {name: SETTINGS, reason: "holds credentials in plain values (ENV-3, FU-3); the fingerprint reads one named setting through fixed server code"}
+  - {name: MIGRATIONSETTINGS, reason: "holds credentials in plain values (ENV-3)"}
+  - {name: CLIENTCREDENTIALSETTINGS, reason: "holds credentials in plain values (ENV-3)"}
+  - {name: CCAPISETTINGS, reason: "holds credentials in plain values (ENV-3)"}
+  - {name: USERS, reason: "staff identities, not configuration (PT-3)"}
+  - {name: CUSTOMSAVERPERMITMANAGEMENT, reason: "custom field values of permit records, not configuration (CF-5)"}
+
+masks:
+  - {table: "*", column: LASTCHANGEDBY, reason: "a staff user id; configuration reads do not need who changed a row"}

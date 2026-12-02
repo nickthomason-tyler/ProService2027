@@ -20,3 +20,7 @@ guid_allowed_under = ["tests/fixtures/"]
 
 # In these files, a denylisted name may appear only inside a source path written as `code/with/slash`.
 denylist_path_exception_files = ["docs/source-inventory.md"]
+
+# Files where a dotted quad is a package version, not an address: uv.lock records the ODBC package that
+# the mssql-python driver bundles, R1. Host names, GUIDs and secrets are still scanned there.
+ipv4_allowed_in = ["uv.lock"]

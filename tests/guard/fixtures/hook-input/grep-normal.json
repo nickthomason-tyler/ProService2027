@@ -1,0 +1,15 @@
+{
+  "session_id": "r1-fixture-session",
+  "transcript_path": "/Users/example/.claude/projects/-Users-example-ProServices2027/r1-fixture-session.jsonl",
+  "cwd": "/Users/example/ProServices2027",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Grep",
+  "tool_input": {
+    "pattern": "sqlcmd",
+    "path": "/Users/example/ProServices2027/docs",
+    "glob": "*.md",
+    "output_mode": "files_with_matches"
+  },
+  "tool_use_id": "toolu_01R1Fixture0016"
+}

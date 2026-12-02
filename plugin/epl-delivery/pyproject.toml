@@ -1,10 +1,11 @@
 [project]
 name = "epl-delivery"
-version = "0.0.3"
+version = "0.0.4"
 description = "Python code bundled with the epl-delivery Claude Code plugin: spec store, MCP servers, catalog, guards"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.10",
+    "mssql-python>=1.19",
     "openpyxl>=3.1",
     "pydantic>=2.7",
     "pypdf>=5",

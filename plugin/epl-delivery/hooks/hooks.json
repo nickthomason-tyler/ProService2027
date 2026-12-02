@@ -1,3 +1,47 @@
 {
-  "hooks": {}
+  "description": "epl-delivery guards (R1): deny database clients, drivers, connection strings and .env access outside epl-read, pre-check epl-read input, and audit every tool call. Every handler fails closed.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Read|Grep|Edit|Write|MultiEdit|NotebookEdit|mcp__plugin_epl-delivery_epl-read__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh",
+            "args": ["pre"],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh",
+            "args": ["post"],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh",
+            "args": ["post_failure"],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
 }

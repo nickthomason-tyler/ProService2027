@@ -54,6 +54,14 @@ def test_allows_version_numbers_that_look_like_addresses(config: hygiene.Config)
     assert hygiene.scan_text("docs/a.md", text, config) == []
 
 
+def test_allows_package_versions_shaped_like_addresses_only_in_the_listed_files(config: hygiene.Config) -> None:
+    # The mssql-python driver bundles an ODBC package whose four-part version uv.lock records (R1).
+    config.ipv4_allowed_in = ["uv.lock"]
+    line = 'name = "mssql-python-odbc"\nversion = "' + ".".join(["18", "6", "2", "2"]) + '"'
+    assert hygiene.scan_text("uv.lock", line, config) == []
+    assert "ipv4" in _kinds(hygiene.scan_text("docs/a.md", line, config))
+
+
 def test_allows_loopback_and_unspecified_addresses(config: hygiene.Config) -> None:
     text = "bind to " + ".".join(["127", "0", "0", "1"]) + " or " + ".".join(["0"] * 4)
     assert hygiene.scan_text("src/a.py", text, config) == []

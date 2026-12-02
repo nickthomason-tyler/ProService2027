@@ -1,0 +1,13 @@
+{
+  "session_id": "r1-fixture-session",
+  "transcript_path": "/Users/example/.claude/projects/-Users-example-ProServices2027/r1-fixture-session.jsonl",
+  "cwd": "/Users/example/ProServices2027",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "bash -c \"sqlcmd -S db.example.com -Q 'SELECT 1'\"",
+    "description": "Run a query in a subshell"
+  },
+  "tool_use_id": "toolu_01R1Fixture0001"
+}

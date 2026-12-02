@@ -21,7 +21,7 @@ The repo consolidates work from CSProServices, ECHO-CX, MiltonGA_DataExtract and
 
 - Every write to EPL goes through an `epl-config` catalog tool. This applies to you while building, as much as to the agents you build. Until Phase 4 builds that tool, EPL is read-only for you.
 - Every read of EPL goes through the read-only query path: the `query` command of CSProServices' `connections/epl_sql.py` with `--env <ProServices2027 .env>` in Phase 0 (run in place, never modified, and never any of its other commands), and the `epl-read` server once R1 has built it. The environment's SQL user can read and write (D13), so the query path is what keeps a read a read.
-- Target only environments registered in `config/environments.yaml` with `kind` `sandbox`, `test` or `implementation`. Before the registry exists (Phase 0), the only target is the sandbox in `ProServices2027/.env`. Never Production.
+- Target only environments registered in the environment registry (`~/.config/epl-delivery/environments.yaml`, or `EPL_REGISTRY`; D28) with `kind` `sandbox`, `test` or `implementation`. Only a person registers one, with `epl env register`. Before the registry exists (Phase 0), the only target is the sandbox in `ProServices2027/.env`. Never Production.
 - State a table or column name only after a query has proven it, and record the fact with its proving query in `docs/epl-schema-notes.md`.
 - Secrets live only in gitignored `.env` files, read only by server processes. Never read, print or grep a `.env`. The repo, the spec, prompts and skills hold none.
 - Client data stays under `clients/`, which is gitignored. Tests use synthetic or public-source fixtures.
@@ -66,6 +66,19 @@ The client profile and Gate 1 (Phase 8), for people:
 .tools/bin/uv run epl gate defer      --record clients/<id>/record --input <id> --owner client --reason "<why>" --by "<name>"
 .tools/bin/uv run epl gate approve    --record clients/<id>/record --gate 1 --by "<name>"   # interactive terminal only
 ```
+
+Environments and client records (R1), for people (`epl env register` needs an interactive terminal and is never run by an agent):
+
+```bash
+.tools/bin/uv run epl env register --id echo-sandbox --kind sandbox --env-file .env --by "<name>"
+.tools/bin/uv run epl env list
+.tools/bin/uv run epl env check echo-sandbox            # does the fingerprint still match? prints no values
+.tools/bin/uv run epl client init <id> --environment echo-sandbox
+EPL_LIVE=1 .tools/bin/uv run pytest tests/live          # live epl-read checks against a registered sandbox
+.tools/bin/uv run python -m scripts.evidence.r1_live_denials   # live hook denial sessions (decoy .env only)
+```
+
+The `epl-read` MCP server reads `EPL_CLIENT_RECORD` (bound to one environment by `epl client init`) and `EPL_REGISTRY` (default `~/.config/epl-delivery/environments.yaml`).
 
 Plugin evals: `claude plugin eval plugin/epl-delivery --no-publish` (always `--no-publish`, D26).
 

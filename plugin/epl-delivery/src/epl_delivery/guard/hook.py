@@ -1,0 +1,138 @@
+"""Hook entry point for the plugin's guards (R1, docs/ARCHITECTURE.md "Hooks").
+
+`scripts/hooks/guard.py` calls `main(argv)` with the hook JSON on stdin and one event argument:
+
+- `pre` (PreToolUse): the Bash database-client deny, the `.env` deny, and the `epl-read` input
+  pre-check. A denial prints one line starting `[epl-delivery guard]` on stderr, appends a
+  `pre_denied` audit line and exits 2.
+- `post` (PostToolUse) and `post_failure` (PostToolUseFailure): append one audit line, exit 0.
+
+It fails closed: unreadable stdin, an unknown event or any internal error prints a reason on
+stderr and exits 2, which blocks the call on PreToolUse. Setting `EPL_GUARD_TEST_RAISE=1` makes
+the pre-check raise, so tests can prove that path; it can only make the guard stricter.
+
+Every check here is also enforced inside the server it protects (D20).
+
+Standard library only, Python 3.9 (the hooks run it with the system python3).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from typing import Any
+
+from epl_delivery.guard import audit, bash, envfile
+
+PREFIX = "[epl-delivery guard]"
+EVENTS = ("pre", "post", "post_failure")
+EPL_READ = "mcp__plugin_epl-delivery_epl-read__"
+EPL_READ_QUERY = EPL_READ + "tyl_epl_db_query_search"
+EPL_READ_NAMED_QUERY = EPL_READ + "tyl_epl_db_named_query_get"
+QUERY_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
+TEST_RAISE_ENV = "EPL_GUARD_TEST_RAISE"
+_MAX_MESSAGE = 600
+
+
+class _BadInput(Exception):
+    """The hook input could not be read as a JSON object."""
+
+
+def check_pre(tool_name: Any, tool_input: Any) -> str | None:
+    """Return why a PreToolUse call is denied, or None to let it through."""
+    if os.environ.get(TEST_RAISE_ENV) == "1":
+        raise RuntimeError(f"{TEST_RAISE_ENV}=1 made the check raise (test seam)")
+    if not isinstance(tool_name, str) or not tool_name:
+        return "the hook input has no tool name"
+    if not isinstance(tool_input, dict):
+        return "the hook input has no tool_input object"
+    if tool_name == "Bash":
+        return bash.check_command(tool_input.get("command")) or envfile.check_tool(tool_name, tool_input)
+    if tool_name == EPL_READ_QUERY:
+        return _check_ad_hoc_sql(tool_input)
+    if tool_name == EPL_READ_NAMED_QUERY:
+        return _check_query_id(tool_input)
+    return envfile.check_tool(tool_name, tool_input)
+
+
+def _check_ad_hoc_sql(tool_input: dict) -> str | None:
+    sql = tool_input.get("sql")
+    if not isinstance(sql, str):
+        return "epl-read query_search takes the SQL as a string"
+    # Imported here, not at the top: only this tool needs the lexer, and a lexer that fails to
+    # import then blocks only epl-read queries (fail closed) instead of every tool call.
+    from epl_delivery.guard import sqllex
+
+    try:
+        sqllex.check_ad_hoc(sql)
+    except sqllex.SqlRefused as exc:
+        return f"epl-read refuses this SQL: {exc}"
+    return None
+
+
+def _check_query_id(tool_input: dict) -> str | None:
+    query_id = tool_input.get("query_id")
+    if not isinstance(query_id, str) or not QUERY_ID.fullmatch(query_id):
+        return "epl-read named queries take a query_id of lowercase letters, digits and hyphens, at most 64 characters"
+    return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else list(argv)
+    event = args[0] if args else None
+    payload: Any = None
+    try:
+        if event not in EVENTS:
+            return _block(f"unknown hook event {event!r} (expected pre, post or post_failure), so the call is blocked")
+        payload = _read_payload()
+        if event == "pre":
+            return _pre(payload)
+        audit.record(event, payload)
+        return 0
+    except _BadInput as exc:
+        return _block(f"unreadable hook input, so the call is blocked: {exc}")
+    except BaseException as exc:  # fail closed on anything, including SystemExit from a dependency
+        message = f"internal error, so the call is blocked: {type(exc).__name__}: {exc}"
+        if event == "pre" and isinstance(payload, dict):
+            message += _audit_denial(payload, message)
+        return _block(message)
+
+
+def _read_payload() -> dict:
+    raw = sys.stdin.buffer.read()
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise _BadInput(f"not UTF-8 JSON ({exc})") from exc
+    if not isinstance(payload, dict):
+        raise _BadInput("not a JSON object")
+    return payload
+
+
+def _pre(payload: dict) -> int:
+    tool = payload.get("tool_name")
+    reason = check_pre(tool, payload.get("tool_input"))
+    if reason is None:
+        return 0
+    message = f"{tool} denied: {reason}"
+    return _block(message + _audit_denial(payload, message))
+
+
+def _audit_denial(payload: dict, reason: str) -> str:
+    """Append the `pre_denied` line. Returns a note for stderr if the line could not be written."""
+    try:
+        audit.record("pre_denied", payload, reason=reason)
+    except Exception as exc:
+        return f" (audit line not written: {type(exc).__name__}: {exc})"
+    return ""
+
+
+def _block(message: str) -> int:
+    line = " ".join(message.split())
+    if len(line) > _MAX_MESSAGE:
+        line = line[: _MAX_MESSAGE - 3] + "..."
+    sys.stderr.write(f"{PREFIX} {line}\n")
+    sys.stderr.flush()
+    return 2

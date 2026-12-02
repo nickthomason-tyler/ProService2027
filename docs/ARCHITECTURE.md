@@ -183,7 +183,7 @@ Every environment has one SQL user, supplied by Nick in that environment's `.env
 
 ### Environment registry
 
-`config/environments.yaml` in this repo. For an installed plugin the registry lives at user level, outside the repo and outside the plugin cache. A lead owns it, and consultants can only read it.
+The registry lives at user level, outside the repo and outside the plugin cache: `~/.config/epl-delivery/environments.yaml`, or the path in `EPL_REGISTRY` (D28). The repo holds only `config/environments.example.yaml`. A lead owns the registry, and consultants can only read it: the loader refuses a file that other users can write. A person adds an entry with `epl env register` in an interactive terminal, which shows the fingerprint the connection observes and asks for the scope confirmation and a typed phrase.
 
 | Field | Meaning |
 | --- | --- |
@@ -195,19 +195,24 @@ Every environment has one SQL user, supplied by Nick in that environment's `.env
 | `env_file` | Path to the gitignored `.env` holding the SQL user for this environment |
 | `allow_draft_scripts` | `true` only for the sandbox |
 | `output_root` | Where consultant tools write for this client, under `clients/<id>/out/` |
+| `row_budget` | Rows `epl-read` returns per session before it refuses more. Default 5000 |
+| `scope_confirmed`, `registered_by`, `registered_on` | The person's confirmation that the SQL user is scoped to this one database with no production grants, who registered the environment, and when. An entry without the confirmation is refused |
 
 Rules:
 
-- A `.env` cannot register its own environment. Only the registry decides which environments exist.
+- A `.env` cannot register its own environment. Only the registry decides which environments exist, and where a connection goes: the `.env` supplies only the SQL user, its password and the TLS settings, and a `.env` that names a different server or database is refused.
+- A fingerprint mismatch refuses the connection before anything runs and names the fields, never the values. An upgrade changes the server build, so after one a person registers the environment again.
 - The database name is never evidence of what an environment is. The sandbox database is named `energov_prod`, so only the fingerprint counts.
 - `epl-read` and `legacy-read` bind to one environment per session.
 
 ### Read path
 
+Tool names follow the Tyler namespace, whose actions are a fixed list, so the four tools are `tyl_epl_db_query_search` (`query`), `tyl_epl_db_named_query_get` (`run_named_query`), `tyl_epl_db_table_get` (`describe_table`) and, added in R1, `tyl_epl_db_named_query_search` (the library listing) and `tyl_epl_db_environment_get` (the binding and fingerprint status) (D28).
+
 | Tool | Accepts | Rules |
 | --- | --- | --- |
-| `query` | One ad hoc SELECT | Single statement. Only tables on an allowlist of configuration tables (contacts, users, global entity, and row-level permit and payment tables are denied, and so are `SETTINGS`, `MIGRATIONSETTINGS`, `CLIENTCREDENTIALSETTINGS` and `CCAPISETTINGS`, which hold credentials in plain values; see `docs/epl-schema-notes.md`). Row budget per session, not per call. Columns masked by source table and column |
-| `run_named_query` | A query id and parameters from the plugin query library | The file's sha256 must match the library manifest. Files may hold several statements and result sets, but every statement still passes the lexer |
+| `query` | One ad hoc SELECT | Single statement. Only tables on an allowlist of configuration tables (contacts, users, global entity, and row-level permit and payment tables are denied, and so are `SETTINGS`, `MIGRATIONSETTINGS`, `CLIENTCREDENTIALSETTINGS` and `CCAPISETTINGS`, which hold credentials in plain values; see `docs/epl-schema-notes.md`). Every name in the query is compared with the database's object catalog, so a table reached through a subquery, view, function or system view counts too; bare reserved keywords are skipped. Row budget per session, not per call. Columns masked by source table and column (`sys.dm_exec_describe_first_result_set`); a masked column used inside an expression is refused |
+| `run_named_query` | A query id and parameters from the plugin query library | The file's sha256 must match the library manifest. Files may hold several statements and result sets, but every statement still passes the lexer. Parameters are declared in the manifest and bound by the driver (`DECLARE @Name <type> = ?;`), never spliced into the text |
 | `describe_table` | A table name | Columns and types from `INFORMATION_SCHEMA` |
 | `get_object_state` | An object kind and key | Added in Phase 4. Returns configured state in the shape of the spec item |
 
@@ -218,10 +223,13 @@ Besides writes, the lexer rejects:
 - `COMMIT`
 - `xp_cmdshell`
 - `OPENROWSET`, `OPENQUERY` and `OPENDATASOURCE`
-- `EXEC` of anything outside the in-bounds procedure list
+- `EXEC` of any procedure: the in-bounds procedures are writes, so the read path refuses them all (D28)
+- ODBC escape braces (`{call ...}`), which a driver can turn into a procedure call without `EXEC`
 - sqlcmd commands
 
-Results are parsed on the `\x1f` separator, and the parser checks the column count on every row.
+Three- and four-part names are refused in every form, including `schema.table.column`, because a lexer cannot tell them from `database.schema.table`. Library queries use aliases.
+
+The transport is the `mssql-python` driver (O14, decided as D28), so rows arrive typed and nothing is parsed from text; the `\x1f` separator and column-count check that a sqlcmd transport needed fall away. Every read runs on a connection in autocommit mode inside an explicit `BEGIN TRAN` that is always rolled back, and the read stops if `@@TRANCOUNT` shows the transaction did not open.
 
 ### Credentials
 
@@ -238,7 +246,7 @@ Results are parsed on the `\x1f` separator, and the parser checks the column cou
 | `PreToolUse` | Every `epl-config` tool | The calling agent's role may write. Validation and consultant tools may not | Deny |
 | `PreToolUse` | `Bash` | The command reaches a database some other way: `sqlcmd`, `bcp`, `bash -c` wrapping either, a driver import, a connection string, or the `epl_sql.py` command line | Deny |
 | `PreToolUse` | `Read`, `Grep`, `Bash` | The call touches a `.env` file | Deny |
-| `PostToolUse` | Every tool | Append one line to the audit log: tool, inputs, row count, a sha256 of the result, OS user, `SUSER_SNAME()`, environment id, session id, time. Never the result itself. One locked append per line, because specialists run in parallel. For writes, compare rows changed with rows expected | Log, and flag a mismatch to the agent |
+| `PostToolUse`, `PostToolUseFailure` | Every tool | Append one line to `audit/tool-calls.jsonl` in the client record (a denied call gets a `pre_denied` line from the PreToolUse guard): tool, inputs, row count, a sha256 of the result, OS user, `SUSER_SNAME()`, environment id, session id, time. Never the result itself. One locked append per line, because specialists run in parallel. For writes, compare rows changed with rows expected | Log, and flag a mismatch to the agent |
 | `Stop`, `SubagentStop` | An agent tries to finish | No open failures inside the cap, and no write missing from the change log | Block, with the reason |
 
 Hooks do not fail closed by default. A command hook that exits with any code other than 2, cannot start, or times out lets the tool call through. So every hook on a write or database matcher sets `"onFailure": "block"`, which makes a failure block the call the way exit code 2 does (Claude Code v2.1.295 or later). The guard scripts also exit 2 on any internal error. In the Agent SDK, the same setting is `on_failure="block"` on the `HookMatcher` (Python Agent SDK v0.2.177 or later). The plugin manifest's `engines` field sets the minimum Claude Code version, so an older client cannot load the plugin with hooks that fail open.
@@ -251,6 +259,7 @@ Facts about hooks that the design depends on, checked against https://code.claud
 - MCP tools from a plugin are named `mcp__plugin_<plugin-name>_<server-name>__<tool>`. A matcher written against the bare server name never fires. Read the real tool names from a live session before writing matchers.
 - Hook input carries `agent_id` and `agent_type` when the call comes from a subagent. The role check uses them.
 - Hooks may not fire when an agent hits its `max_turns` limit, because the session ends first. Gate 3 and the validator remain the real test of done.
+- Proven live on Claude Code 2.1.327 (R1, `docs/evidence/r1/live-denials.md`): with `onFailure: block`, a hook script that is missing, exits 1 or times out blocks the call, and the agent sees the reason. A matcher with regex characters is an unanchored regex, so the plugin's PreToolUse matcher is anchored with `^(...)$` (D28).
 
 ### Script catalog
 
@@ -303,8 +312,8 @@ plugin/epl-delivery/          the central library, self-contained
   agents/intake.md  assess-define.md  configuration.md  validation.md  permit-<specialist>.md
   hooks/hooks.json
   scripts/hooks/
-  .mcp.json                   intake, spec-store (built); epl-read, legacy-read, epl-config
-  data/                       module catalog, readiness checklists
+  .mcp.json                   intake, spec-store, epl-read (built); legacy-read, epl-config
+  data/                       module catalog, readiness checklists, epl-read table allowlist
   evals/<case>/               plugin eval cases and mocks (D26)
   knowledge/                  shared knowledge packs (permitting, environmental-health)
   queries/                    read query library with a sha256 manifest

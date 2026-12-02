@@ -7,6 +7,10 @@
     "intake": {
       "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
       "args": ["-m", "epl_delivery.intake.server"]
+    },
+    "epl-read": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
+      "args": ["-m", "epl_delivery.read.server"]
     }
   }
 }

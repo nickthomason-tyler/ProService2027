@@ -16,9 +16,15 @@ Version 0.0.3 adds Intake (Phase 8):
 - Four skills: `epl-project-onboarding`, `epl-discovery`, `document-ingest` and `readiness-check`, and the `intake` agent.
 - Gate 1 is a person's decision in the `epl gate` command line, never a tool.
 
+Version 0.0.4 adds the read-only guardrails (R1):
+
+- The `epl-read` MCP server reads the one EPL environment a client record is bound to (`epl client init`). Ad hoc reads take one SELECT on configuration tables only; reviewed named queries cover the rest. Every read runs inside a transaction that is always rolled back, the environment's fingerprint is checked on every connection, rows count against a budget per session, and settings, users and record tables are never readable.
+- Hooks deny database clients, driver imports and `.env` access from the session, and write one audit line per tool call under the client record, never the result itself.
+- Environments exist only when a person registers them with `epl env register`; Production is never registered.
+
 Components still to come, in the build order recorded in the repository's `PLAN.md`:
 
-1. Read-only guardrails and the `epl-read` server (R1).
-2. The legacy profile (Phase 8b) and Assess & Define through the A&D documentation (Phase 9).
+1. The legacy profile (Phase 8b) and Assess & Define through the A&D documentation (Phase 9).
+2. Consultant tools for Permitting (R2) and Environmental Health (R3), then the write path.
 
-When asked what the plugin can do today, answer from this page: the spec store, the client profile and Intake are available, and no tool reads or writes EPL yet.
+When asked what the plugin can do today, answer from this page: the spec store, the client profile, Intake and read-only EPL access are available, and no tool writes EPL yet.
