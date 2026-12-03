@@ -1,0 +1,5 @@
+# Who reviewed which setup-guide rule, and when. Written only by `epl rules review`, run by a person in an
+# interactive terminal (D34 decision 4). A rule not listed here is `draft`: it gives a warning. A reviewed
+# rule gives an error. Do not edit by hand.
+version: 1
+rules: {}

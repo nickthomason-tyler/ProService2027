@@ -1,0 +1,2405 @@
+[
+ {
+  "id": "wc-air-quality-emergency-generator",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-air-quality",
+   "name": "Emergency Generator",
+   "workflow": "wf-air-quality",
+   "fee_template": "ft-air-quality",
+   "renewal_fee_template": "ft-air-quality",
+   "custom_field_layout": "cfl-air-quality-program",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-air-quality-gas-station",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-air-quality",
+   "name": "Gas Station",
+   "workflow": "wf-air-quality",
+   "fee_template": "ft-air-quality",
+   "renewal_fee_template": "ft-air-quality",
+   "custom_field_layout": "cfl-air-quality-program",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-air-quality-operating-permit",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-air-quality",
+   "name": "Operating Permit",
+   "workflow": "wf-air-quality",
+   "fee_template": "ft-air-quality",
+   "renewal_fee_template": "ft-air-quality",
+   "custom_field_layout": "cfl-air-quality-program",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-accessory-structure",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Accessory Structure",
+   "workflow": "wf-building-non-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-addition",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Addition",
+   "workflow": "wf-building-non-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "online_custom_field_layout": "cfl-building-c-tenant-improvement-online",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Alteration",
+   "workflow": "wf-building-non-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "online_custom_field_layout": "cfl-building-c-tenant-improvement-online",
+   "allow_online": true,
+   "online_address_required": true
+  }
+ },
+ {
+  "id": "wc-building-non-residential-fence",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Fence",
+   "workflow": "wf-building-non-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-foundation-only",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Foundation Only",
+   "workflow": "wf-building-non-residential-foundation-only",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-new",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "New",
+   "workflow": "wf-building-non-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "online_custom_field_layout": "cfl-building-c-tenant-improvement-online",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Repair",
+   "workflow": "wf-building-non-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-roof",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Roof",
+   "workflow": "wf-building-non-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-non-residential-shell-building",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-non-residential",
+   "name": "Shell Building",
+   "workflow": "wf-building-non-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-c",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-accessory-structure",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Accessory Structure",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo",
+   "online_custom_field_layout": "cfl-css-building-online-r-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-addition",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Addition",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo",
+   "online_custom_field_layout": "cfl-css-building-online-r-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Alteration",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo",
+   "online_custom_field_layout": "cfl-css-building-online-r-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-deck",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Deck",
+   "workflow": "wf-building-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-driveway",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Driveway",
+   "workflow": "wf-building-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-driveway-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-fence",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Fence",
+   "workflow": "wf-building-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-block-wall-fence-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-manufactured-home",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Manufactured Home",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo",
+   "online_custom_field_layout": "cfl-css-building-online-r-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-modular-home",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Modular Home",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-new-multi-family",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "New Multi Family",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo",
+   "online_custom_field_layout": "cfl-building-r-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-new-single-family",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "New Single Family",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo-test",
+   "online_custom_field_layout": "cfl-building-r-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Repair",
+   "workflow": "wf-building-residential",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-building-permit-residential-tyler-demo",
+   "online_custom_field_layout": "cfl-css-building-online-r-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-retaining-wall",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Retaining Wall",
+   "workflow": "wf-building-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-block-wall-fence-tyler-demo",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-building-residential-roof",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-building-residential",
+   "name": "Roof",
+   "workflow": "wf-building-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-roof-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-demolition-non-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-demolition",
+   "name": "Non-Residential",
+   "workflow": "wf-demolition",
+   "fee_template": "ft-demolition",
+   "custom_field_layout": "cfl-demolition",
+   "online_custom_field_layout": "cfl-demolition-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-demolition-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-demolition",
+   "name": "Residential",
+   "workflow": "wf-demolition",
+   "fee_template": "ft-demolition",
+   "custom_field_layout": "cfl-demolition",
+   "online_custom_field_layout": "cfl-demolition-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-non-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-non-residential",
+   "name": "Alteration",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-non-residential-new-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-non-residential",
+   "name": "New Construction",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-non-residential-pool",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-non-residential",
+   "name": "Pool",
+   "workflow": "wf-electrical-simple",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-non-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-non-residential",
+   "name": "Repair",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-non-residential-service-change",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-non-residential",
+   "name": "Service Change",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-non-residential-sign",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-non-residential",
+   "name": "Sign",
+   "workflow": "wf-electrical-simple",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-residential",
+   "name": "Alteration",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-residential-new-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-residential",
+   "name": "New Construction",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-residential-pool",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-residential",
+   "name": "Pool",
+   "workflow": "wf-electrical-simple",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-residential",
+   "name": "Repair",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-residential-service-change",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-residential",
+   "name": "Service Change",
+   "workflow": "wf-electrical",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-electrical-residential-sign",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-electrical-residential",
+   "name": "Sign",
+   "workflow": "wf-electrical-simple",
+   "fee_template": "ft-electrical",
+   "custom_field_layout": "cfl-electrical",
+   "online_custom_field_layout": "cfl-electrical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-environmental-health-daycare-facility",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-environmental-health",
+   "name": "Daycare Facility",
+   "workflow": "wf-br-environmental-health-permits",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-br-eh-permits",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-environmental-health-massage-parlor",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-environmental-health",
+   "name": "Massage Parlor",
+   "workflow": "wf-br-environmental-health-permits",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-br-eh-permits",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-environmental-health-tattoo-and-body-art",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-environmental-health",
+   "name": "Tattoo and Body Art",
+   "workflow": "wf-br-environmental-health-permits",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-br-eh-permits",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-fire-fire-alarm",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-fire",
+   "name": "Fire Alarm",
+   "workflow": "wf-fire-alarm",
+   "fee_template": "ft-fire",
+   "custom_field_layout": "cfl-fire-alarm-install-newport",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-fire-fire-operational",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-fire",
+   "name": "Fire Operational",
+   "workflow": "wf-fire-operational",
+   "fee_template": "ft-fire-operational",
+   "custom_field_layout": "cfl-fire-operational",
+   "online_custom_field_layout": "cfl-fire-permit-operational-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-fire-fire-suppression",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-fire",
+   "name": "Fire Suppression",
+   "workflow": "wf-fire-suppression",
+   "fee_template": "ft-fire",
+   "custom_field_layout": "cfl-fire-alarm-suppression",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-fire-fireworks",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-fire",
+   "name": "Fireworks",
+   "workflow": "wf-fire-operational",
+   "fee_template": "ft-fireworks-permit",
+   "custom_field_layout": "cfl-fireworks-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-bakery",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Bakery",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-caterer",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Caterer",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-day-care-kitchen",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Day Care Kitchen",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-deli",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Deli",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-food-truck",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Food Truck",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-grocery",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Grocery",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-new",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "New",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "renewal_fee_template": "ft-food-facility-renew",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-food-establishment-seafood-market",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-food-establishment",
+   "name": "Seafood Market",
+   "workflow": "wf-food",
+   "fee_template": "ft-food-facility",
+   "custom_field_layout": "cfl-food-establishment-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-grading-non-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-grading",
+   "name": "Non-Residential",
+   "workflow": "wf-grading",
+   "fee_template": "ft-grading",
+   "custom_field_layout": "cfl-grading",
+   "online_custom_field_layout": "cfl-grading-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-grading-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-grading",
+   "name": "Residential",
+   "workflow": "wf-grading",
+   "fee_template": "ft-grading",
+   "custom_field_layout": "cfl-grading",
+   "online_custom_field_layout": "cfl-grading-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-hazardous-waste-generator-large",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-hazardous-waste-generator",
+   "name": "Large",
+   "workflow": "wf-environmental-health-permits",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-hazardous-waste-generator",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-hazardous-waste-generator-small",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-hazardous-waste-generator",
+   "name": "Small",
+   "workflow": "wf-environmental-health-permits",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-hazardous-waste-generator",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-hazardous-waste-generator-very-small",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-hazardous-waste-generator",
+   "name": "Very Small",
+   "workflow": "wf-environmental-health-permits",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-hazardous-waste-generator",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-industrial-waste-permit-automotive",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-industrial-waste-permit",
+   "name": "Automotive",
+   "workflow": "wf-industrial-waste",
+   "fee_template": "ft-industrial-waste",
+   "renewal_fee_template": "ft-industrial-waste",
+   "custom_field_layout": "cfl-industrial-waste",
+   "allow_online": true,
+   "online_address_required": true
+  }
+ },
+ {
+  "id": "wc-industrial-waste-permit-food-establishment",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-industrial-waste-permit",
+   "name": "Food Establishment ",
+   "workflow": "wf-industrial-waste",
+   "fee_template": "ft-industrial-waste",
+   "renewal_fee_template": "ft-industrial-waste",
+   "custom_field_layout": "cfl-industrial-waste",
+   "allow_online": true,
+   "online_address_required": true
+  }
+ },
+ {
+  "id": "wc-mechanical-non-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-non-residential",
+   "name": "Alteration",
+   "workflow": "wf-mechanical",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-non-residential-hvac-changeout",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-non-residential",
+   "name": "HVAC Changeout",
+   "workflow": "wf-mechanical-simple",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-non-residential-hvac-new-installation",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-non-residential",
+   "name": "HVAC New Installation",
+   "workflow": "wf-mechanical-simple",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-non-residential-new-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-non-residential",
+   "name": "New Construction",
+   "workflow": "wf-mechanical",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-non-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-non-residential",
+   "name": "Repair",
+   "workflow": "wf-mechanical",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-residential",
+   "name": "Alteration",
+   "workflow": "wf-mechanical",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-residential-hvac-changeout",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-residential",
+   "name": "HVAC Changeout",
+   "workflow": "wf-mechanical-simple",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-residential-hvac-new-installation",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-residential",
+   "name": "HVAC New Installation",
+   "workflow": "wf-mechanical-simple",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-residential-new-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-residential",
+   "name": "New Construction",
+   "workflow": "wf-mechanical",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-mechanical-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-mechanical-residential",
+   "name": "Repair",
+   "workflow": "wf-mechanical",
+   "fee_template": "ft-mechanical",
+   "custom_field_layout": "cfl-mechanical",
+   "online_custom_field_layout": "cfl-mechanical-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-non-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-non-residential",
+   "name": "Alteration",
+   "workflow": "wf-plumbing",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-non-residential-new-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-non-residential",
+   "name": "New Construction",
+   "workflow": "wf-plumbing",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-non-residential-pool",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-non-residential",
+   "name": "Pool",
+   "workflow": "wf-plumbing-pool",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-non-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-non-residential",
+   "name": "Repair",
+   "workflow": "wf-plumbing",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-non-residential-water-heater",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-non-residential",
+   "name": "Water Heater",
+   "workflow": "wf-plumbing-simple",
+   "fee_template": "ft-water-heater",
+   "custom_field_layout": "cfl-water-heater",
+   "online_custom_field_layout": "cfl-water-heater",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-residential-alteration",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-residential",
+   "name": "Alteration",
+   "workflow": "wf-plumbing",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-residential-new-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-residential",
+   "name": "New Construction",
+   "workflow": "wf-plumbing",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-residential-pool",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-residential",
+   "name": "Pool",
+   "workflow": "wf-plumbing-pool",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-residential-repair",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-residential",
+   "name": "Repair",
+   "workflow": "wf-plumbing",
+   "fee_template": "ft-plumbing",
+   "custom_field_layout": "cfl-plumbing",
+   "online_custom_field_layout": "cfl-plumbing-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-plumbing-residential-water-heater",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-plumbing-residential",
+   "name": "Water Heater",
+   "workflow": "wf-plumbing-simple",
+   "fee_template": "ft-water-heater",
+   "custom_field_layout": "cfl-water-heater",
+   "online_custom_field_layout": "cfl-water-heater",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-pool-non-residential-above-ground",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-pool-non-residential",
+   "name": "Above Ground",
+   "workflow": "wf-pool-non-residential-above-ground",
+   "fee_template": "ft-pool",
+   "custom_field_layout": "cfl-pool",
+   "online_custom_field_layout": "cfl-pool-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-pool-non-residential-in-ground",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-pool-non-residential",
+   "name": "In Ground",
+   "workflow": "wf-pool-non-residential-in-ground",
+   "fee_template": "ft-pool",
+   "custom_field_layout": "cfl-pool",
+   "online_custom_field_layout": "cfl-pool-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-pool-residential-above-ground",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-pool-residential",
+   "name": "Above Ground",
+   "workflow": "wf-pool-residential-above-ground",
+   "fee_template": "ft-pool",
+   "custom_field_layout": "cfl-pool",
+   "online_custom_field_layout": "cfl-pool-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-pool-residential-in-ground",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-pool-residential",
+   "name": "In Ground",
+   "workflow": "wf-pool-residential-in-ground",
+   "fee_template": "ft-pool",
+   "custom_field_layout": "cfl-pool",
+   "online_custom_field_layout": "cfl-pool-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-public-right-of-way-right-of-way-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-public-right-of-way",
+   "name": "Right-of-Way Construction",
+   "workflow": "wf-public-right-of-way",
+   "fee_template": "ft-public-right-of-way",
+   "custom_field_layout": "cfl-backoffice-public-row",
+   "allow_online": true,
+   "online_address_required": true
+  }
+ },
+ {
+  "id": "wc-right-of-way-right-of-way-construction",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-right-of-way",
+   "name": "Right-of-Way Construction",
+   "workflow": "wf-right-of-way",
+   "fee_template": "ft-right-of-way",
+   "custom_field_layout": "cfl-right-of-way-construction",
+   "online_custom_field_layout": "cfl-right-of-way-construction-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-right-of-way-right-of-way-permanent-use",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-right-of-way",
+   "name": "Right-of-Way Permanent Use",
+   "workflow": "wf-right-of-way",
+   "fee_template": "ft-right-of-way",
+   "custom_field_layout": "cfl-right-of-way-use",
+   "online_custom_field_layout": "cfl-right-of-way-use-css",
+   "allow_online": false,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-right-of-way-right-of-way-temporary-use",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-right-of-way",
+   "name": "Right-of-Way Temporary Use",
+   "workflow": "wf-right-of-way",
+   "fee_template": "ft-right-of-way",
+   "custom_field_layout": "cfl-right-of-way-use",
+   "online_custom_field_layout": "cfl-right-of-way-use-css",
+   "allow_online": false,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-septic-permit-commercial",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-septic-permit",
+   "name": "Commercial",
+   "workflow": "wf-septic",
+   "fee_template": "ft-blank-permit-mgmt",
+   "custom_field_layout": "cfl-septic-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-septic-permit-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-septic-permit",
+   "name": "Residential",
+   "workflow": "wf-septic",
+   "fee_template": "ft-blank-permit-mgmt",
+   "custom_field_layout": "cfl-septic-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-shoreline-permit-new",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-shoreline-permit",
+   "name": "New",
+   "workflow": "wf-shoreline-permit",
+   "fee_template": "ft-shoreline-permit",
+   "custom_field_layout": "cfl-shoreline-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-sign-banner",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-sign",
+   "name": "Banner",
+   "workflow": "wf-sign",
+   "fee_template": "ft-sign",
+   "custom_field_layout": "cfl-sign",
+   "online_custom_field_layout": "cfl-sign-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-sign-billboard",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-sign",
+   "name": "Billboard",
+   "workflow": "wf-sign",
+   "fee_template": "ft-sign",
+   "custom_field_layout": "cfl-sign",
+   "online_custom_field_layout": "cfl-sign-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-sign-freestanding",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-sign",
+   "name": "Freestanding",
+   "workflow": "wf-sign",
+   "fee_template": "ft-sign",
+   "custom_field_layout": "cfl-sign",
+   "online_custom_field_layout": "cfl-sign-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-sign-monument",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-sign",
+   "name": "Monument",
+   "workflow": "wf-sign",
+   "fee_template": "ft-sign",
+   "custom_field_layout": "cfl-sign",
+   "online_custom_field_layout": "cfl-sign-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-sign-temporary",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-sign",
+   "name": "Temporary",
+   "workflow": "wf-sign",
+   "fee_template": "ft-sign",
+   "custom_field_layout": "cfl-sign",
+   "online_custom_field_layout": "cfl-sign-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-sign-wall-mounted",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-sign",
+   "name": "Wall Mounted",
+   "workflow": "wf-sign",
+   "fee_template": "ft-sign",
+   "custom_field_layout": "cfl-sign",
+   "online_custom_field_layout": "cfl-sign-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-site-drinking-water",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-site",
+   "name": "Drinking Water ",
+   "workflow": "wf-special-event-permit",
+   "fee_template": "ft-site-permit",
+   "renewal_fee_template": "ft-site-permit",
+   "custom_field_layout": "cfl-utility-connection-domestic-water",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-site-waste-water",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-site",
+   "name": "Waste Water",
+   "workflow": "wf-special-event-permit",
+   "fee_template": "ft-site-permit",
+   "renewal_fee_template": "ft-site-permit",
+   "custom_field_layout": "cfl-utility-connection-sanitary-sewer",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-special-event-temporary",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-special-event",
+   "name": "Temporary",
+   "workflow": "wf-special-event-permit",
+   "fee_template": "ft-special-event",
+   "custom_field_layout": "cfl-special-event",
+   "online_custom_field_layout": "cfl-special-event",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-stormwater-npdes-general",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-stormwater",
+   "name": "NPDES - General",
+   "workflow": "wf-stormwater-general-npdes",
+   "fee_template": "ft-stormwater",
+   "custom_field_layout": "cfl-stormwater",
+   "online_custom_field_layout": "cfl-stormwater-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-stormwater-npdes-individual",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-stormwater",
+   "name": "NPDES - Individual",
+   "workflow": "wf-stormwater-individual-npdes",
+   "fee_template": "ft-stormwater",
+   "custom_field_layout": "cfl-stormwater",
+   "online_custom_field_layout": "cfl-stormwater-css",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-tree-permit-new",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-tree-permit",
+   "name": "New",
+   "workflow": "wf-building-residential-simple",
+   "fee_template": "ft-building",
+   "custom_field_layout": "cfl-tree-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-underground-storage-tank-piping-installation-or-replaceme",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-underground-storage-tank",
+   "name": "Piping Installation or Replacement",
+   "workflow": "wf-ust",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-underground-storage-tank",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-underground-storage-tank-tank-installation-or-replacement",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-underground-storage-tank",
+   "name": "Tank Installation or Replacement",
+   "workflow": "wf-ust",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-underground-storage-tank",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-underground-storage-tank-under-dispenser-containment-inst",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-underground-storage-tank",
+   "name": "Under Dispenser Containment Installation",
+   "workflow": "wf-ust",
+   "fee_template": "ft-br-environmental-health",
+   "custom_field_layout": "cfl-underground-storage-tank",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-utility-connection-multiple-connections",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-utility-connection",
+   "name": "Multiple Connections",
+   "workflow": "wf-utility-connection-multi",
+   "fee_template": "ft-utility-connection",
+   "custom_field_layout": "cfl-utility-connection-multi",
+   "online_custom_field_layout": "cfl-water-permit-css",
+   "allow_online": false,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-well-permit-non-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-well-permit",
+   "name": "Non-Residential",
+   "workflow": "wf-environmental-health-permits",
+   "fee_template": "ft-blank-permit-mgmt",
+   "custom_field_layout": "cfl-well-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-well-permit-public",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-well-permit",
+   "name": "Public",
+   "workflow": "wf-environmental-health-permits",
+   "fee_template": "ft-blank-permit-mgmt",
+   "custom_field_layout": "cfl-well-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ },
+ {
+  "id": "wc-well-permit-residential",
+  "kind": "work_class",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "permit_type": "pt-well-permit",
+   "name": "Residential",
+   "workflow": "wf-environmental-health-permits",
+   "fee_template": "ft-blank-permit-mgmt",
+   "custom_field_layout": "cfl-well-permit",
+   "allow_online": true,
+   "online_address_required": false
+  }
+ }
+]

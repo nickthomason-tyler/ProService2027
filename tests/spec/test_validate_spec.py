@@ -18,7 +18,13 @@ def _findings(store, check: str) -> list:
 
 
 def test_the_fence_spec_passes_every_check(loaded, store_as) -> None:
-    assert store_as("observer").validate() == []
+    findings = store_as("observer").validate()
+    assert [f for f in findings if f.severity == "error"] == []
+    # Only the two default-status rules warn: the fixture names no default permit status, and draft rules warn.
+    assert {(f.severity, f.rule.split(" (")[0]) for f in findings} == {
+        ("warning", "permit-default-status-from-onboarding"),
+        ("warning", "permit-default-online-status-from-onboarding"),
+    }
 
 
 def test_schema_check_catches_a_record_that_does_not_match_its_model(loaded, store_as, record: Path) -> None:

@@ -28,13 +28,17 @@ EXPECTED = {
     # client profile tools (Phase 8)
     "tyl_epl_profile_item_get", "tyl_epl_profile_item_search", "tyl_epl_profile_item_create",
     "tyl_epl_profile_item_update", "tyl_epl_profile_checks_get",
+    # baseline records of the clean sandbox (Phase 9, D33)
+    "tyl_epl_baseline_obj_get", "tyl_epl_baseline_obj_search",
 }
 SPEC_TOOLS = {name for name in EXPECTED if name.startswith("tyl_epl_spec_")}
 
 
-def _call(record: Path, role: str, tool: str, args: dict[str, Any]) -> tuple[bool, Any]:
+def _call(record: Path, role: str, tool: str, args: dict[str, Any], baseline_root: Path | None = None,
+          ) -> tuple[bool, Any]:
     async def go() -> tuple[bool, Any]:
-        async with Client(build_server(FileSpecStore(record, Role(role)))) as client:
+        server = build_server(FileSpecStore(record, Role(role)), baseline_root=baseline_root)
+        async with Client(server) as client:
             result = await client.call_tool(tool, args)
             text = result.content[0].text if result.content else ""
             try:
@@ -173,3 +177,54 @@ def test_profile_search_returns_counts_so_a_report_never_tallies_by_hand(record:
 def test_assess_define_may_not_write_the_profile(record: Path) -> None:
     is_error, payload = _call(record, "assess_define", "tyl_epl_profile_item_create", {"item": PROFILE_ITEM})
     assert is_error and "[propose]" in payload
+
+
+# --- baseline tools (Phase 9) ----------------------------------------------------------------------
+
+
+def _baseline_root(tmp: Path) -> Path:
+    import sys
+    from datetime import date
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "baseline"))
+    from epl_delivery.baseline import export
+    from epl_delivery.baseline.build import build
+    from test_build import raw
+
+    built = build(raw(), environment="epl-baseline", build="2026.1.1.17", captured=date(2026, 12, 2))
+    export.write(built, tmp / "baseline", environment="epl-baseline", build_version="2026.1.1.17",
+                 captured=date(2026, 12, 2))
+    return tmp / "baseline"
+
+
+def test_baseline_search_finds_objects_by_kind_and_name(record: Path, tmp_path: Path) -> None:
+    root = _baseline_root(tmp_path)
+    error, out = _call(record, "assess_define", "tyl_epl_baseline_obj_search",
+                       {"kind": "permit_type", "name_contains": "fence"}, root)
+    assert not error and out["build"] == "2026.1.1.17" and out["total"] == 1
+    assert out["items"] == [{"id": "pt-fence", "kind": "permit_type", "name": "Fence"}]
+    error, out = _call(record, "observer", "tyl_epl_baseline_obj_search", {"kind": "fee"}, root)
+    assert not error and out["total"] == 2 and [i["name"] for i in out["items"]] == ["Permit Fee", "Plan Review"]
+
+
+def test_baseline_get_returns_the_whole_item_and_refuses_an_unknown_id(record: Path, tmp_path: Path) -> None:
+    root = _baseline_root(tmp_path)
+    error, out = _call(record, "assess_define", "tyl_epl_baseline_obj_get", {"item_id": "wf-fence-workflow"}, root)
+    assert not error and out["kind"] == "workflow" and out["attributes"]["steps"][0]["name"] == "Application"
+    error, out = _call(record, "assess_define", "tyl_epl_baseline_obj_get", {"item_id": "pt-nope"}, root)
+    assert error and "pt-nope" in out
+
+
+def test_baseline_tools_say_when_nothing_was_exported(record: Path, tmp_path: Path) -> None:
+    error, out = _call(record, "observer", "tyl_epl_baseline_obj_search", {"kind": "fee"}, tmp_path / "none")
+    assert error and "export" in out
+
+
+def test_baseline_tools_are_read_only_and_need_no_bound_record() -> None:
+    async def go() -> list[Any]:
+        async with Client(build_server(None)) as client:
+            return (await client.list_tools()).tools
+
+    tools = {t.name: t for t in anyio.run(go)}
+    for name in ("tyl_epl_baseline_obj_get", "tyl_epl_baseline_obj_search"):
+        assert tools[name].annotations.read_only_hint is True

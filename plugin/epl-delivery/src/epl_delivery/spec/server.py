@@ -30,6 +30,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
+from ..baseline import load as baseline_load
 from .models import SpecValidationError
 from .store import FileSpecStore, LifecycleError, Role
 
@@ -41,6 +42,7 @@ TOOL_NAMES = (
     "tyl_epl_spec_change_create", "tyl_epl_spec_result_create",
     "tyl_epl_profile_item_get", "tyl_epl_profile_item_search", "tyl_epl_profile_item_create",
     "tyl_epl_profile_item_update", "tyl_epl_profile_checks_get",
+    "tyl_epl_baseline_obj_get", "tyl_epl_baseline_obj_search",
 )
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 WRITES = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
@@ -88,7 +90,27 @@ def _version(value: str) -> int | str:
     return "draft" if value == "draft" else int(value)
 
 
-def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = None) -> MCPServer:
+def _baseline_guard(name: str, role: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """Baseline records are plugin reference data: no client record is needed, and nothing is written."""
+
+    def wrap(fn: Callable[..., Any]) -> Callable[..., Any]:
+        @functools.wraps(fn)
+        def run(*args: Any, **kwargs: Any) -> Any:
+            try:
+                out = fn(*args, **kwargs)
+            except (baseline_load.BaselineMissing, KeyError) as exc:
+                _audit(name, role, "refused")
+                raise ToolError(str(exc.args[0]) if isinstance(exc, KeyError) and exc.args else str(exc)) from exc
+            _audit(name, role, "ok")
+            return out
+
+        return run
+
+    return wrap
+
+
+def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = None,
+                 baseline_root: Path | None = None) -> MCPServer:
     if profile is None and store is not None:
         profile = FileSpecStore(store.record, store.role, collection="profile")
     server = MCPServer(
@@ -326,6 +348,54 @@ def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = No
     @_guarded("tyl_epl_profile_checks_get", profile)
     def profile_checks_get(version: Version = "draft") -> dict[str, Any]:
         return {"findings": [f.model_dump() for f in profile.validate(_version(version))]}
+
+    # --- baseline records of the clean sandbox (Phase 9, D33) ---------------------------------
+
+    role_name = store.role.value if store else "unbound"
+
+    @server.tool(
+        name="tyl_epl_baseline_obj_search",
+        description=(
+            "Find objects in the baseline: the configuration of a clean EPL sandbox, exported for one EnerGov "
+            "build. Filter by kind and by part of the name. Returns id, kind and name, and the build. The "
+            "baseline holds only what the export maps; an absent value means not exported, not not set. "
+            "Side effects: none (read only)."
+        ),
+        annotations=READ_ONLY,
+    )
+    @_baseline_guard("tyl_epl_baseline_obj_search", role_name)
+    def baseline_obj_search(
+        kind: Annotated[str | None, Field(description="Only this kind, for example permit_type or fee")] = None,
+        name_contains: Annotated[str | None, Field(description="Part of the name, ignoring case")] = None,
+        build: Annotated[str | None, Field(description="An EnerGov build such as 2026.1.1.17; default latest")] = None,
+        limit: Annotated[int, Field(description="Most items to return, 1 to 200", ge=1, le=200)] = 50,
+    ) -> dict[str, Any]:
+        baseline = baseline_load.load(build, baseline_root)
+        needle = " ".join((name_contains or "").split()).casefold()
+        found = [i for i in baseline.items if (not kind or i.kind == kind)
+                 and (not needle or needle in " ".join(i.display_name().split()).casefold())]
+        found.sort(key=lambda i: (i.kind, i.display_name().casefold(), i.id))
+        return {"build": baseline.build, "total": len(found), "truncated": len(found) > limit,
+                "items": [{"id": i.id, "kind": i.kind, "name": i.display_name()} for i in found[:limit]]}
+
+    @server.tool(
+        name="tyl_epl_baseline_obj_get",
+        description=(
+            "Get one baseline object with all its mapped attributes, such as a workflow's steps and actions or a "
+            "fee template's fees by reference. An absent value means not exported, not not set. "
+            "Side effects: none (read only)."
+        ),
+        annotations=READ_ONLY,
+    )
+    @_baseline_guard("tyl_epl_baseline_obj_get", role_name)
+    def baseline_obj_get(
+        item_id: Annotated[str, Field(description="The baseline item id, for example wc-building-residential-new")],
+        build: Annotated[str | None, Field(description="An EnerGov build such as 2026.1.1.17; default latest")] = None,
+    ) -> dict[str, Any]:
+        baseline = baseline_load.load(build, baseline_root)
+        if item_id not in baseline.by_id:
+            raise KeyError(f"no baseline object {item_id} in build {baseline.build}; search by name first")
+        return baseline.by_id[item_id].model_dump(mode="json", exclude_none=True)
 
     @server.custom_route("/health", methods=["GET"])
     async def health(request: Any) -> Any:

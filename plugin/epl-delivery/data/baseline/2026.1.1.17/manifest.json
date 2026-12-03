@@ -1,0 +1,50 @@
+{
+ "build": "2026.1.1.17",
+ "environment": "epl-baseline",
+ "captured": "2026-12-02",
+ "exported_at": "2026-12-03T02:14:41+00:00",
+ "tool_version": "1",
+ "counts": {
+  "custom_field": 1526,
+  "custom_field_layout": 59,
+  "fee": 489,
+  "fee_template": 125,
+  "inspection_type": 93,
+  "permit_type": 33,
+  "pick_list": 179,
+  "review_type": 37,
+  "work_class": 111,
+  "workflow": 42
+ },
+ "skipped": 89,
+ "reads": [
+  "actions",
+  "controls",
+  "fee_templates",
+  "fees",
+  "inspection_types",
+  "layouts",
+  "pairs",
+  "permit_types",
+  "pick_list_values",
+  "review_bridge",
+  "review_types",
+  "statuses",
+  "steps",
+  "work_classes",
+  "workflows"
+ ],
+ "files": {
+  "custom_field.json": "4b313821e74a2c730b2674fa1e7ac5276e12300f75f5f1ea6f6a00b0aa54819e",
+  "custom_field_layout.json": "fbd151ccd3c06cd1ec310a9af99eb250e14f35d3c336580524c9171b9c1ebb51",
+  "fee.json": "bfd98378d5af5d5e49e4c7a3418e544882267e9c7e377c80922ed161b8b810fb",
+  "fee_template.json": "3ef6342be918cc387c592af858796d851c8d6eb7bb9a380e608fc64461427f9c",
+  "inspection_type.json": "3d24ff391d46e6b3edcbe86c099056f958765b129b22f85b8948a28f1e8384c3",
+  "permit_type.json": "3471e53d8db617520d90dd80d98a67ada6a8cffa79d4bbb15b9b4b8a1caf85e8",
+  "pick_list.json": "7ac8af90ee46a5f1bf725550478990512c73cbabd5120dcfccc0a9314ff97c32",
+  "review_type.json": "c4cacb891a53e10adc431615b7181cc83f88d6b775d5af09dab87627b3736b03",
+  "work_class.json": "2a05fb301c360bae04355648b15bd33817157d7ea71c9d9f7822f5c065a813c7",
+  "workflow.json": "c45504c2c1ad21a2251cfc13077c99b62c087151874785c77e6442e4e069af27",
+  "skipped.json": "893c54e775bd25b862d6763c7e70c80c19d258613e573d7cee1999aebf43f9ac"
+ }
+}

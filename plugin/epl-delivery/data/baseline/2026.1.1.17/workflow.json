@@ -1,0 +1,5350 @@
+[
+ {
+  "id": "wf-air-quality",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Air Quality",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Pre-Application Meeting",
+       "action_type": "Hold Hearing",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 3,
+       "name": "Post Public Notice",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 4,
+       "name": "Environmental Health Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-environmental-health-review"
+      },
+      {
+       "order": 5,
+       "name": "Fuel Tank",
+       "action_type": "Create Object Case",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issuance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Approval from Building & Safety",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Ongoing Compliance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Air Quality Site Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-air-quality-site-inspection"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-br-environmental-health-permits",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "BR_ Environmental Health Permits",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Environmental Health Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-environmental-health-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Site Inspection",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Site Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-permit-site-inspection"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Ongoing Compliance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Environmental Health ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-environmental-health"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-building-non-residential",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Non-Residential)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": false,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-non-residential"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      },
+      {
+       "order": 4,
+       "name": "Fire Suppression",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-fire"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 3,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 4,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-building-non-residential-foundation-only",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Non-Residential, Foundation Only)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-non-residential"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      },
+      {
+       "order": 4,
+       "name": "Fire Suppression",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-fire"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 3,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 4,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-building-non-residential-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Non-Residential, Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-non-residential"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      },
+      {
+       "order": 4,
+       "name": "Fire Suppression",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-fire"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 3,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 4,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-building-residential",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Residential)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Permit Revision",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Building Review (Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-residential"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": false,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-building-review-residential"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-residential"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-residential"
+      },
+      {
+       "order": 4,
+       "name": "Fire Suppression",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-fire"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 3,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 4,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-building-residential-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Residential, Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-residential"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-residential"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-residential"
+      },
+      {
+       "order": 4,
+       "name": "Fire Suppression",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-fire"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 3,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 4,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-combo-building-non-residential",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Combo Building (Non-Residential)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Building Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Permit Revision",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Electrical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Temporary Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-temporary-service"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Permanent Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-permanent-service"
+      },
+      {
+       "order": 3,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 4,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Mechanical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "Plumbing Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 8,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      },
+      {
+       "order": 3,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-final-mechanical"
+      },
+      {
+       "order": 4,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-final-plumbing"
+      },
+      {
+       "order": 5,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 6,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 7,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 9,
+     "name": "Fire Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Alarm Acceptance Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      },
+      {
+       "order": 2,
+       "name": "Fire Suppression Device Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 10,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-combo-building-non-residential-foundation-only",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Combo Building (Non-Residential, Foundation Only)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Building Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Permit Revision",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Electrical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Temporary Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-temporary-service"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Permanent Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-permanent-service"
+      },
+      {
+       "order": 3,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 4,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Mechanical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "Plumbing Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 8,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      },
+      {
+       "order": 3,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-mechanical"
+      },
+      {
+       "order": 4,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-plumbing"
+      },
+      {
+       "order": 5,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 6,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 7,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 9,
+     "name": "Fire Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Alarm Acceptance Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      },
+      {
+       "order": 2,
+       "name": "Fire Suppression Device Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 10,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-combo-building-non-residential-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Combo Building (Non-Residential, Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Building Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Non-Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Electrical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Temporary Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-temporary-service"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Permanent Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-permanent-service"
+      },
+      {
+       "order": 3,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 4,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Mechanical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Plumbing Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      },
+      {
+       "order": 3,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-mechanical"
+      },
+      {
+       "order": 4,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-plumbing"
+      },
+      {
+       "order": 5,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 6,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 7,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 8,
+     "name": "Fire Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Alarm Acceptance Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      },
+      {
+       "order": 2,
+       "name": "Fire Suppression Device Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 9,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-combo-building-residential",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Combo Building (Residential)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Building Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Permit Revision",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Building Review (Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-residential"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Electrical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Temporary Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-temporary-service"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Permanent Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-permanent-service"
+      },
+      {
+       "order": 3,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 4,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Mechanical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "Plumbing Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 8,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      },
+      {
+       "order": 3,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-final-mechanical"
+      },
+      {
+       "order": 4,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-final-plumbing"
+      },
+      {
+       "order": 5,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 6,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 7,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 9,
+     "name": "Fire Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Alarm Acceptance Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      },
+      {
+       "order": 2,
+       "name": "Fire Suppression Device Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 10,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-combo-building-residential-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Combo Building (Residential, Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Building Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      },
+      {
+       "order": 2,
+       "name": "Foundation Wall",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-foundation-wall"
+      },
+      {
+       "order": 3,
+       "name": "Concrete Slab",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-concrete-slab"
+      },
+      {
+       "order": 4,
+       "name": "Floor Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-floor-framing"
+      },
+      {
+       "order": 5,
+       "name": "Wall Framing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-wall-framing"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Building Review (Residential)",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-building-review-residential"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Electrical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Temporary Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-temporary-service"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Permanent Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-permanent-service"
+      },
+      {
+       "order": 3,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 4,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Mechanical Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Plumbing Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      },
+      {
+       "order": 2,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      },
+      {
+       "order": 3,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "it-final-mechanical"
+      },
+      {
+       "order": 4,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "it-final-plumbing"
+      },
+      {
+       "order": 5,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      },
+      {
+       "order": 6,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 7,
+       "name": "Final Planning/Zoning",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": true,
+       "sub_record": "it-final-planning-zoning"
+      }
+     ]
+    },
+    {
+     "order": 8,
+     "name": "Fire Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Alarm Acceptance Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      },
+      {
+       "order": 2,
+       "name": "Fire Suppression Device Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 9,
+     "name": "Certificate of Occupancy",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Temporary Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      },
+      {
+       "order": 2,
+       "name": "Certificate of Occupancy",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-demolition",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Demolition",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Demolition Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-demolition-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Demolition",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-demolition"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-electrical",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Temporary Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-temporary-service"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Permanent Service",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-permanent-service"
+      },
+      {
+       "order": 3,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 4,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-electrical-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical (Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Electrical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-electrical-rough"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Electrical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-electrical"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-environmental-health-permits",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Environmental Health Permits",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Environmental Health Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-environmental-health-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Site Inspection",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Site Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-permit-site-inspection"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-fire-alarm",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire (Alarm)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Fire Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-fire-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Electrical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      },
+      {
+       "order": 3,
+       "name": "Mechanical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-non-residential"
+      },
+      {
+       "order": 4,
+       "name": "Mechanical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-residential"
+      },
+      {
+       "order": 5,
+       "name": "Plumbing (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      },
+      {
+       "order": 6,
+       "name": "Plumbing (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Alarm Acceptance Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-fire-operational",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire (Operational)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Fire Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-fire-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Business License Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Add Fire Operational Inspection Case",
+       "action_type": "Permit Activity",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-fire-suppression",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire (Suppression)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Fire Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-fire-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Electrical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      },
+      {
+       "order": 3,
+       "name": "Mechanical (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-non-residential"
+      },
+      {
+       "order": 4,
+       "name": "Mechanical (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-mechanical-residential"
+      },
+      {
+       "order": 5,
+       "name": "Plumbing (Non-Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      },
+      {
+       "order": 6,
+       "name": "Plumbing (Residential, New)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fire Suppression Device Test",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-fire-alarm-acceptance-test"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Fire",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-fire"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-food",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Food",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Application Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Food Facility",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-food-facility"
+      },
+      {
+       "order": 2,
+       "name": "Risk Determination For Facility",
+       "action_type": "Permit Activity",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issuance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Approval from Building and Safety",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Final Business Registration",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-final-business-registration"
+      },
+      {
+       "order": 3,
+       "name": "Public Health Operating Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Ongoing Compliance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Risk Factor 1",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-risk-factor-1-2"
+      },
+      {
+       "order": 2,
+       "name": "Risk Factor 2",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-risk-factor-2"
+      },
+      {
+       "order": 3,
+       "name": "Risk Factor 3",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-risk-factor-3-2"
+      },
+      {
+       "order": 4,
+       "name": "Risk Factor 4",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-risk-factor-4-2"
+      },
+      {
+       "order": 5,
+       "name": "Appeal Reinspection Request",
+       "action_type": "Inspection",
+       "auto_fill": false,
+       "auto_receive": false,
+       "sub_record": "it-appeal-inspection"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-grading",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Grading Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-grading-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Grading Pre-Construction",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-grading-pre-construction"
+      },
+      {
+       "order": 2,
+       "name": "Grading In-Progress",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-grading-in-progress"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-industrial-waste",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Industrial Waste",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Environmental Health Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "rt-environmental-health-review"
+      },
+      {
+       "order": 3,
+       "name": "FOG-Grease Interceptor",
+       "action_type": "Create Object Case",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issuance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Approval from Building & Safety",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Ongoing Compliance",
+     "actions": [
+      {
+       "order": 1,
+       "name": " Fat/Oil/Grease Interceptor Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-fat-oil-grease-interceptor-inspection"
+      },
+      {
+       "order": 2,
+       "name": "Fat, Oil, Grease Work Order",
+       "action_type": "Create Work Order",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-mechanical",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-mechanical"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-mechanical-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical (Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Mechanical Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-underground"
+      },
+      {
+       "order": 2,
+       "name": "Mechanical Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-mechanical-rough"
+      },
+      {
+       "order": 3,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-mechanical"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Mechanical",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-mechanical"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-plumbing",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-plumbing"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-plumbing-pool",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing (Pool)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-plumbing"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-plumbing-simple",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing (Simple)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing Utility",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-utility"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing Underground",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-underground"
+      },
+      {
+       "order": 3,
+       "name": "Plumbing Rough",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-plumbing-rough"
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Plumbing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-plumbing"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-pool-non-residential-above-ground",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool (Non-Residential, Above Ground)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Pool Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-pool-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Plumbing (Non-Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Electrical (Non-Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Pool Bonding",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-bonding"
+      },
+      {
+       "order": 2,
+       "name": "Pool Deck",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-deck"
+      },
+      {
+       "order": 3,
+       "name": "Pool Barrier",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-barrier"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Pool",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-pool"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-pool-non-residential-in-ground",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool (Non-Residential, In Ground)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Pool Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-pool-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing (Non-Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-non-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Pool Reinforcing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-reinforcing"
+      },
+      {
+       "order": 2,
+       "name": "Pool Bonding",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-bonding"
+      },
+      {
+       "order": 3,
+       "name": "Pool Barrier",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-barrier"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Pool",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-pool"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-pool-residential-above-ground",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool (Residential, Above Ground)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Pool Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-pool-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing (Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Pool Bonding",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-bonding"
+      },
+      {
+       "order": 2,
+       "name": "Pool Deck",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-deck"
+      },
+      {
+       "order": 3,
+       "name": "Pool Barrier",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-barrier"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Pool",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-pool"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-pool-residential-in-ground",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool (Residential, In Ground)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Pool Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-pool-review"
+      },
+      {
+       "order": 3,
+       "name": "Pool Site Inspection",
+       "action_type": "Create Work Order",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      },
+      {
+       "order": 2,
+       "name": "Plumbing (Residential, Pool)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-plumbing-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Pool Reinforcing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-reinforcing"
+      },
+      {
+       "order": 2,
+       "name": "Pool Bonding",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-bonding"
+      },
+      {
+       "order": 3,
+       "name": "Pool Barrier",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-pool-barrier"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Pool",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-pool"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-public-right-of-way",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Public Right-of-Way",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Application Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Invoice Fees",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-right-of-way",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right of Way",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Right of Way Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-right-of-way-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Engineering Site",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-engineering-site"
+      },
+      {
+       "order": 2,
+       "name": "Excavation In-Progress",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-excavation-in-progress"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Engineering ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-engineering"
+      },
+      {
+       "order": 2,
+       "name": "Construction Acceptance",
+       "action_type": "Create Work Order",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-septic",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Septic ",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Environmental Health Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-environmental-health-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Site Inspection",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Septic Evaluation",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-septic-evaluation"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-shoreline-permit",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Shoreline Permit",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Application Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Site Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-permit-site-inspection"
+      },
+      {
+       "order": 2,
+       "name": "Shoreline Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-shoreline-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Construction Approval",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Construction Approval",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Post-Construction Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Boat Dock Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-boat-dock-inspection"
+      },
+      {
+       "order": 2,
+       "name": "Final Building",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-building"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Final Agreement",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Agreement",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-sign",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sign",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Sign Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-sign-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Trade Permits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Electrical (Non-Residential, Sign)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-non-residential"
+      },
+      {
+       "order": 2,
+       "name": "Electrical (Residential, Sign)",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-electrical-residential"
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Building Site",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-building-site"
+      },
+      {
+       "order": 2,
+       "name": "Footing",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-footing"
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Sign",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-sign"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-special-event-permit",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Special Event Permit",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Special Event Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-special-event-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Site Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-permit-site-inspection"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-stormwater-general-npdes",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater (General NPDES)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Identify need for general permit",
+       "action_type": "Permit Activity",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Effluent Limits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Develop technology-based effluent limits ",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Develop water quality-based effluent limits",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 3,
+       "name": "Compare water quality & technology effluent limits",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Monitoring and Conditions",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Develop monitoring requirements for each pollutant",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Develop special conditions",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 3,
+       "name": "Develop standard conditions",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Fact Sheet",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fact Sheet",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Stormwater",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-stormwater"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-stormwater-individual-npdes",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater (Individual NPDES)",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Effluent Limits",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Develop technology-based effluent limits ",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Develop water quality-based effluent limits",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 3,
+       "name": "Compare water quality & technology effluent limits",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Monitoring and Conditions",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Develop monitoring requirements for each pollutant",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Develop special conditions",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 3,
+       "name": "Develop standard conditions",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Fact Sheet",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Fact Sheet",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "Final Inspections",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Final Stormwater",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-final-stormwater"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-ust",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "UST",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Application Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": false,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "UST Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-ust-review"
+      },
+      {
+       "order": 3,
+       "name": " Site / Establishment",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issue Permit",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Ongoing Compliance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Ongoing Compliance Inspection",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "it-tank-compliance-inspection"
+      },
+      {
+       "order": 2,
+       "name": "UST Double Wall ",
+       "action_type": "Inspection",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "it-ust-double-wall"
+      },
+      {
+       "order": 3,
+       "name": "UST Certification / Modification",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-utility-connection",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Confirm Application Completeness",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "New Service",
+       "action_type": "Create Work Order",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wf-utility-connection-multi",
+  "kind": "workflow",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Multi",
+   "action": "new",
+   "steps": [
+    {
+     "order": 1,
+     "name": "Design Review",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Utility Review",
+       "action_type": "Receive Submittal",
+       "auto_fill": true,
+       "auto_receive": true,
+       "sub_record": "rt-utility-review"
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "Issuance",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Issue Permit",
+       "action_type": "Create Report",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Approved for Construction ",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "Construction Phase",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Domestic Water Approval ",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 2,
+       "name": "Fire Protection Approval",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 3,
+       "name": "Sanitary Sewer Approval ",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 4,
+       "name": "Stormwater Approval",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      },
+      {
+       "order": 5,
+       "name": "Trash Collection Approval",
+       "action_type": "Generic Action",
+       "auto_fill": true,
+       "auto_receive": false
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "Post-Construction Phase",
+     "actions": [
+      {
+       "order": 1,
+       "name": "Sign-off for CO ",
+       "action_type": "Create Sub Permit",
+       "auto_fill": true,
+       "auto_receive": false,
+       "sub_record": "pt-certificate-of-occupancy"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

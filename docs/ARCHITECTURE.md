@@ -97,7 +97,7 @@ The spec-store server enforces these by role. An agent that asks for a transitio
 - A fee names a permit type that exists. A workflow step names an inspection or review type that exists.
 - No two items of one kind duplicate each other, within or across departments.
 - Every item taken from a public website is `proposed` until a person confirms it.
-- From Phase 9, the setup-guide rules (D18). Each carries its guide citation and a status. A `draft` rule reports a warning. A `reviewed` rule is a failure like any other check.
+- From Phase 9, the setup-guide rules (D18). The 22 rules are data in `plugin/epl-delivery/data/rules/setup-rules.yaml`; each carries its guide citation (`Finding.rule`, the rule id and the guide file) and a status. A `draft` rule reports a warning. A `reviewed` rule is a failure like any other check. Rules the spec model already enforces keep their error and gain the citation. Only `epl rules review`, in an interactive terminal, moves a rule to `reviewed`, recording who and when in `review-status.yaml`. Three rules wait on model fields and are not checked yet. `epl spec approve` ignores warnings and refuses on errors, and `epl spec validate` exits 1 only on errors.
 
 Each check reports the item id, the field and what would fix it.
 

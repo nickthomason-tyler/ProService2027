@@ -28,8 +28,11 @@ def _confirm_everything(record: Path) -> None:
 
 
 def test_validate_passes_on_the_fence_spec(record: Path, capsys) -> None:
+    # The fixture names no default permit status, so two draft setup-guide rules warn; a warning does not fail.
     assert _run("spec", "validate", "--record", str(record)) == 0
-    assert "0 finding(s)" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "2 finding(s): 0 error(s), 2 warning(s)" in out
+    assert "warning [setup_rule]" in out and "rule: permit-default-status-from-onboarding" in out
 
 
 def test_validate_fails_with_findings(record: Path, capsys) -> None:

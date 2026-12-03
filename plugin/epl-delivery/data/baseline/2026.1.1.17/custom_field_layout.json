@@ -1,0 +1,887 @@
+[
+ {
+  "id": "cfl-air-quality-program",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Air Quality Program"
+  }
+ },
+ {
+  "id": "cfl-backoffice-public-row",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Backoffice - Public ROW"
+  }
+ },
+ {
+  "id": "cfl-block-wall-fence-tyler-demo",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Block Wall / Fence - Tyler Demo"
+  }
+ },
+ {
+  "id": "cfl-br-eh-permits",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "BR_EH Permits"
+  }
+ },
+ {
+  "id": "cfl-building",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building"
+  }
+ },
+ {
+  "id": "cfl-building-c",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (C)"
+  }
+ },
+ {
+  "id": "cfl-building-c-tenant-improvement-online",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (C) - Tenant Improvement Online"
+  }
+ },
+ {
+  "id": "cfl-building-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building - CSS"
+  }
+ },
+ {
+  "id": "cfl-building-permit-residential-tyler-demo",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Permit Residential - Tyler Demo"
+  }
+ },
+ {
+  "id": "cfl-building-permit-residential-tyler-demo-test",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Permit Residential - Tyler Demo test"
+  }
+ },
+ {
+  "id": "cfl-building-r-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (R) - CSS"
+  }
+ },
+ {
+  "id": "cfl-css-building-online-r-tyler-demo",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "CSS Building - Online (R) Tyler Demo"
+  }
+ },
+ {
+  "id": "cfl-demolition",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Demolition"
+  }
+ },
+ {
+  "id": "cfl-demolition-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Demolition - CSS"
+  }
+ },
+ {
+  "id": "cfl-driveway-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Driveway Permit"
+  }
+ },
+ {
+  "id": "cfl-electrical",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical"
+  }
+ },
+ {
+  "id": "cfl-electrical-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical - CSS"
+  }
+ },
+ {
+  "id": "cfl-fire-alarm-install-newport",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Alarm- Install- Newport"
+  }
+ },
+ {
+  "id": "cfl-fire-alarm-suppression",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire (Alarm/Suppression)"
+  }
+ },
+ {
+  "id": "cfl-fire-operational",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire (Operational)"
+  }
+ },
+ {
+  "id": "cfl-fire-permit-operational-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Permit (Operational) - CSS"
+  }
+ },
+ {
+  "id": "cfl-fireworks-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fireworks Permit"
+  }
+ },
+ {
+  "id": "cfl-food-establishment-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Food Establishment Permit"
+  }
+ },
+ {
+  "id": "cfl-garage-sale-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Garage Sale Permit"
+  }
+ },
+ {
+  "id": "cfl-grading",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading"
+  }
+ },
+ {
+  "id": "cfl-grading-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading - CSS"
+  }
+ },
+ {
+  "id": "cfl-hazardous-waste-generator",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazardous Waste Generator"
+  }
+ },
+ {
+  "id": "cfl-industrial-waste",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Industrial Waste"
+  }
+ },
+ {
+  "id": "cfl-mechanical",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical"
+  }
+ },
+ {
+  "id": "cfl-mechanical-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical - CSS"
+  }
+ },
+ {
+  "id": "cfl-permit-mgmt-default",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Permit Mgmt. Default"
+  }
+ },
+ {
+  "id": "cfl-plumbing",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing"
+  }
+ },
+ {
+  "id": "cfl-plumbing-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing - CSS"
+  }
+ },
+ {
+  "id": "cfl-pool",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool"
+  }
+ },
+ {
+  "id": "cfl-pool-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool - CSS"
+  }
+ },
+ {
+  "id": "cfl-right-of-way-construction",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right-of-Way (Construction)"
+  }
+ },
+ {
+  "id": "cfl-right-of-way-construction-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right-of-Way (Construction) - CSS"
+  }
+ },
+ {
+  "id": "cfl-right-of-way-use",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right-of-Way (Use)"
+  }
+ },
+ {
+  "id": "cfl-right-of-way-use-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right-of-Way (Use) - CSS"
+  }
+ },
+ {
+  "id": "cfl-roof-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Roof Permit "
+  }
+ },
+ {
+  "id": "cfl-septic-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Septic Permit"
+  }
+ },
+ {
+  "id": "cfl-shoreline-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Shoreline Permit"
+  }
+ },
+ {
+  "id": "cfl-sign",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sign"
+  }
+ },
+ {
+  "id": "cfl-sign-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sign - CSS"
+  }
+ },
+ {
+  "id": "cfl-special-event",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Special Event"
+  }
+ },
+ {
+  "id": "cfl-stormwater",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater"
+  }
+ },
+ {
+  "id": "cfl-stormwater-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater - CSS"
+  }
+ },
+ {
+  "id": "cfl-transportation",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Transportation"
+  }
+ },
+ {
+  "id": "cfl-tree-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tree Permit"
+  }
+ },
+ {
+  "id": "cfl-underground-storage-tank",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Underground Storage Tank"
+  }
+ },
+ {
+  "id": "cfl-utility-connection-domestic-water",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Domestic Water"
+  }
+ },
+ {
+  "id": "cfl-utility-connection-fire-protection",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Fire Protection"
+  }
+ },
+ {
+  "id": "cfl-utility-connection-multi",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Multi"
+  }
+ },
+ {
+  "id": "cfl-utility-connection-sanitary-sewer",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Sanitary Sewer"
+  }
+ },
+ {
+  "id": "cfl-utility-connection-solid-waste",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Solid Waste"
+  }
+ },
+ {
+  "id": "cfl-utility-connection-stormwater-service",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection Stormwater Service"
+  }
+ },
+ {
+  "id": "cfl-water-heater",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water Heater"
+  }
+ },
+ {
+  "id": "cfl-water-permit-css",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water Permit - CSS"
+  }
+ },
+ {
+  "id": "cfl-well-permit",
+  "kind": "custom_field_layout",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Well Permit"
+  }
+ }
+]

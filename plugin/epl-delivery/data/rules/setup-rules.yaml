@@ -1,0 +1,200 @@
+# The 22 machine-checkable setup-guide rules (D18, D34), rewritten as validate_spec checks keyed to spec kinds.
+#
+# Ported from AssessDefine2026 setup_rules.json (generated 2026-09-15; see docs/provenance.md): the 9
+# dependencyRules and the 13 validationCitations. The rule ids are the source's own ids, so a finding traces
+# back to it. `guide_file` and `guide_year` name the Tyler setup guide the rule comes from, as the source
+# records them; the source gives no page numbers and none are invented here. Statements are written for this
+# repo, not copied from the guides.
+#
+# group:
+#   enforced            the spec model already refuses the item; the finding gains the citation (always an error)
+#   new_check           a setup_checks check added in Phase 9
+#   model_conflict      a rule the spec model deliberately does not require (D34 decision 5); a work class that
+#                       lacks the link says why in `notes`
+#   needs_model_change  waits on a model field; default and online status were added in Phase 9
+#
+# How a rule is implemented, one of:
+#   check:        a function in spec/setup_checks.py
+#   covered_by:   rules whose checks together cover it
+#   enforcement:  schema (the model refuses the item) or structure (the model has no place for the violation)
+# A rule with none of these is not implemented; `needs` says what it waits for.
+#
+# Status is not kept here. Every rule is `draft` until a person reviews it with `epl rules review`, which
+# records who and when in review-status.yaml. A draft rule gives a warning; a reviewed rule gives an error.
+version: 1
+rules:
+  - id: dep-type-workclass-workclasses-required
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [permit_type]
+    group: new_check
+    statement: A permit type needs at least one work class before anything downstream is set up.
+    check: permit_type_has_work_class
+
+  - id: dep-type-workclass-links-required
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [work_class]
+    group: model_conflict
+    statement: A work class should link a workflow, a fee template and a custom field layout.
+    covered_by: [permit-workclass-link-workflow, permit-workclass-link-fees, permit-workclass-link-layout]
+
+  - id: dep-workflow-upstream-workclass-required
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow]
+    group: new_check
+    statement: Workflow setup follows permit type and work class setup, so a spec with workflows has work classes.
+    check: workflows_after_work_classes
+
+  - id: dep-workflow-template-name-required
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow]
+    group: enforced
+    statement: A workflow template has a name.
+    enforcement: schema
+
+  - id: dep-fees-upstream-workclass-required
+    guide_file: FeeSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [fee_template, fee]
+    group: new_check
+    statement: Fee setup depends on work classes, so a spec with fee templates has work classes.
+    check: fees_after_work_classes
+
+  - id: dep-fees-definitions-required
+    guide_file: FeeSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [fee_template, fee]
+    group: new_check
+    statement: A new fee template has at least one fee.
+    check: fee_template_has_fee
+
+  - id: dep-custom-fields-workflow-required
+    guide_file: CustomFieldsSetupGuide-2021.docx
+    guide_year: 2021
+    kinds: [custom_field_layout, workflow]
+    group: needs_model_change
+    statement: Custom field definitions line up with where the workflow uses them.
+    needs: The spec has no link from a workflow action to the custom fields it reads or fills. Phase 11.
+
+  - id: dep-custom-fields-fields-required
+    guide_file: CustomFieldsSetupGuide-2021.docx
+    guide_year: 2021
+    kinds: [custom_field_layout, custom_field]
+    group: new_check
+    statement: A new custom field layout has at least one field.
+    check: layout_has_field
+
+  - id: dep-workflow-inspection-statuses-optional
+    guide_file: InspectionSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow, inspection_type]
+    group: needs_model_change
+    statement: Inspection workflows are stronger when every inspection status set is configured (optional in the guide).
+    needs: The spec has no inspection status sets. Phase 11.
+
+  - id: permit-workclass-link-workflow
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [work_class]
+    group: enforced
+    statement: A work class links a workflow template.
+    enforcement: schema
+
+  - id: permit-workclass-link-fees
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [work_class]
+    group: model_conflict
+    statement: A work class links a fee template, or says in its notes why it has no fees.
+    check: work_class_links_fee_template
+
+  - id: permit-workclass-link-layout
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [work_class]
+    group: model_conflict
+    statement: A work class links a custom field layout, or says in its notes why it has none.
+    check: work_class_links_layout
+
+  - id: workflow-step-required
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow]
+    group: enforced
+    statement: A new or copied workflow has at least one step.
+    enforcement: schema
+
+  - id: workflow-action-parent-required
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow]
+    group: enforced
+    statement: An action belongs to a step.
+    enforcement: schema
+
+  - id: workflow-action-parent-exists
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow]
+    group: enforced
+    statement: The step an action belongs to exists.
+    enforcement: structure
+
+  - id: workflow-step-needs-action
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow]
+    group: enforced
+    statement: A step has at least one action.
+    enforcement: schema
+
+  - id: workflow-submittal-reference-required
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow, review_type]
+    group: enforced
+    statement: A Receive Submittal action names the review type it receives.
+    check: workflow_sub_records
+
+  - id: workflow-inspection-reference-required
+    guide_file: WorkflowSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [workflow, inspection_type]
+    group: enforced
+    statement: An Inspection action names the inspection type it schedules.
+    check: workflow_sub_records
+
+  - id: fees-adjustable-tier-required
+    guide_file: FeeSetupGuide-2023.docx
+    guide_year: 2023
+    kinds: [fee]
+    group: needs_model_change
+    statement: An adjustable fee has its tiers.
+    needs: The spec has no adjustable fee tiers. Phase 11.
+
+  - id: permit-default-status-from-onboarding
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [permit_type]
+    group: needs_model_change
+    statement: A permit type names its default status, taken from onboarding rather than guessed.
+    check: permit_type_default_status
+
+  - id: permit-default-online-status-from-onboarding
+    guide_file: PermitManagementSetupGuide-2025.docx
+    guide_year: 2025
+    kinds: [permit_type]
+    group: needs_model_change
+    statement: A permit type available online names its default online status, taken from onboarding.
+    check: permit_type_default_online_status
+
+  - id: custom-fields-tab-control-recommended
+    guide_file: CustomFieldsSetupGuide-2021.docx
+    guide_year: 2021
+    kinds: [custom_field_layout, custom_field]
+    group: new_check
+    statement: A layout that uses tabs uses at least two; fields all on one tab are flagged.
+    check: layout_fields_on_one_tab

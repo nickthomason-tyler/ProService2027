@@ -6,6 +6,7 @@
     epl env     register|list|check                          the environment registry (R1)
     epl client  init                                         bind a client record to one environment (R1)
     epl decision list|answer|defer                           A&D decisions, answered by a person (Phase 9)
+    epl rules   list|review                                  setup-guide rules; a person reviews one (Phase 9)
 
     epl spec propose  --record DIR --file items.json
     epl spec validate --record DIR [--version V]
@@ -34,7 +35,7 @@ from epl_delivery import readiness
 from epl_delivery.spec.models import SpecValidationError
 from epl_delivery.spec.store import FileSpecStore, LifecycleError, Role
 
-from . import environments
+from . import baseline, environments, rules
 
 
 class GateError(Exception):
@@ -75,9 +76,11 @@ def _list(args: argparse.Namespace) -> int:
 def _validate(args: argparse.Namespace) -> int:
     findings = _store(args).validate(_version(args.version))
     for f in findings:
-        print(f"{f.item_id}  {f.field}  [{f.check}] {f.message}\n    fix: {f.fix}")
-    print(f"{len(findings)} finding(s)")
-    return 1 if findings else 0
+        cited = f"  rule: {f.rule}" if f.rule else ""
+        print(f"{f.item_id}  {f.field}  {f.severity} [{f.check}] {f.message}\n    fix: {f.fix}{cited}")
+    errors = sum(f.severity == "error" for f in findings)
+    print(f"{len(findings)} finding(s): {errors} error(s), {len(findings) - errors} warning(s)")
+    return 1 if errors else 0  # a warning is shown but does not fail the run (D34)
 
 
 def _diff(args: argparse.Namespace) -> int:
@@ -352,6 +355,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--by", required=True, help="the name of the person deferring")
     p.set_defaults(run=_decision_defer)
     environments.add_parsers(top)
+    baseline.add_parsers(top)
+    rules.add_parsers(top)
     return parser
 
 
@@ -368,7 +373,7 @@ def main(argv: list[str] | None = None) -> int:
     except KeyError as exc:
         print(f"epl: {exc.args[0] if exc.args else exc}", file=sys.stderr)
         return 2
-    except environments.ERRORS as exc:
+    except (*environments.ERRORS, *baseline.ERRORS, *rules.ERRORS) as exc:
         print(f"epl: {exc}", file=sys.stderr)
         return 2
 

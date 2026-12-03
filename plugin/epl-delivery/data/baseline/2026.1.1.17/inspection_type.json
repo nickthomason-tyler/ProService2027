@@ -1,0 +1,1478 @@
+[
+ {
+  "id": "it-accessibility-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Accessibility Code Enforcement",
+   "description": "Accessibility Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-accessibility-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Accessibility Complaint Investigation",
+   "description": "Accessibility Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-air-quality",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Air Quality"
+  }
+ },
+ {
+  "id": "it-air-quality-site-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Air Quality Site Inspection",
+   "description": "Air Quality Site Inspection"
+  }
+ },
+ {
+  "id": "it-animal-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Animal Code Enforcement",
+   "description": "Animal Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-animal-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Animal Complaint Investigation",
+   "description": "Animal Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-appeal-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Appeal Inspection"
+  }
+ },
+ {
+  "id": "it-boat-dock-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Boat Dock Inspection"
+  }
+ },
+ {
+  "id": "it-building-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Code Enforcement",
+   "description": "Building Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-building-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Complaint Investigation",
+   "description": "Building Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-building-site",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Site",
+   "description": "Building Site Inspection"
+  }
+ },
+ {
+  "id": "it-business-registration",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Business Registration",
+   "description": "Business Registration Inspection"
+  }
+ },
+ {
+  "id": "it-child-care",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Child Care",
+   "description": "Child Care"
+  }
+ },
+ {
+  "id": "it-commercial-pool",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Commercial Pool ",
+   "description": "Commercial Pool"
+  }
+ },
+ {
+  "id": "it-concrete-slab",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Concrete Slab",
+   "description": "Concrete Slab Inspection"
+  }
+ },
+ {
+  "id": "it-electrical-permanent-service",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical Permanent Service",
+   "description": "Electrical Permanent Service Inspection"
+  }
+ },
+ {
+  "id": "it-electrical-rough",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical Rough",
+   "description": "Electrical Rough Inspection"
+  }
+ },
+ {
+  "id": "it-electrical-temporary-service",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical Temporary Service",
+   "description": "Electrical Temporary Service Inspection"
+  }
+ },
+ {
+  "id": "it-electrical-underground",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical Underground",
+   "description": "Electrical Underground Inspection"
+  }
+ },
+ {
+  "id": "it-elevator-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Elevator Inspection",
+   "description": "Elevator Inspection"
+  }
+ },
+ {
+  "id": "it-engineering-site",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Engineering Site",
+   "description": "Engineering Site Inspection"
+  }
+ },
+ {
+  "id": "it-environmental-health",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Environmental Health",
+   "description": "Environmental Health Inspection in the Permit Module."
+  }
+ },
+ {
+  "id": "it-environmental-health-2",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Environmental Health ",
+   "description": "generic OP inspection"
+  }
+ },
+ {
+  "id": "it-environmental-health-pool",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Environmental Health Pool",
+   "description": "operational permit inspection"
+  }
+ },
+ {
+  "id": "it-excavation-in-progress",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Excavation In-Progress",
+   "description": "Excavation In-Progress Inspection"
+  }
+ },
+ {
+  "id": "it-fat-oil-grease-interceptor-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fat/Oil/Grease Interceptor Inspection",
+   "description": "Fat/Oil/Grease Interceptor Inspection"
+  }
+ },
+ {
+  "id": "it-final-building",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Building",
+   "description": "Final Building Inspection"
+  }
+ },
+ {
+  "id": "it-final-business-registration",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Business Registration"
+  }
+ },
+ {
+  "id": "it-final-demolition",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Demolition",
+   "description": "Final Demolition Inspection"
+  }
+ },
+ {
+  "id": "it-final-electrical",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Electrical",
+   "description": "Final Electrical Inspection"
+  }
+ },
+ {
+  "id": "it-final-engineering",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Engineering",
+   "description": "Final Engineering Inspection"
+  }
+ },
+ {
+  "id": "it-final-fire",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Fire",
+   "description": "Final Fire Inspection"
+  }
+ },
+ {
+  "id": "it-final-mechanical",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Mechanical",
+   "description": "Final Mechanical Inspection"
+  }
+ },
+ {
+  "id": "it-final-planning-zoning",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Planning/Zoning",
+   "description": "Final Planning/Zoning Inspection"
+  }
+ },
+ {
+  "id": "it-final-plumbing",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Plumbing",
+   "description": "Final Plumbing Inspection"
+  }
+ },
+ {
+  "id": "it-final-pool",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Pool",
+   "description": "Final Pool Inspection"
+  }
+ },
+ {
+  "id": "it-final-sign",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Sign",
+   "description": "Final Sign Inspection"
+  }
+ },
+ {
+  "id": "it-final-stormwater",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Stormwater",
+   "description": "Final Stormwater Inspection"
+  }
+ },
+ {
+  "id": "it-fire-alarm-acceptance-test",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Alarm Acceptance Test",
+   "description": "Fire Alarm Acceptance Test Inspection"
+  }
+ },
+ {
+  "id": "it-fire-and-life-safety",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire and Life Safety",
+   "description": "Fire and Life Safety"
+  }
+ },
+ {
+  "id": "it-fire-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Code Enforcement",
+   "description": "Fire Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-fire-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Complaint Investigation",
+   "description": "Fire Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-fire-safety-bl",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Safety (BL)",
+   "description": "Fire Safety - Business License"
+  }
+ },
+ {
+  "id": "it-fire-suppression-device-test",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Suppression Device Test",
+   "description": "Fire Suppression Device Test Inspection"
+  }
+ },
+ {
+  "id": "it-floor-framing",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Floor Framing",
+   "description": "Floor Framing Inspection"
+  }
+ },
+ {
+  "id": "it-footing",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Footing",
+   "description": "Footing Inspection"
+  }
+ },
+ {
+  "id": "it-foundation-wall",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Foundation Wall",
+   "description": "Foundation Wall Inspection"
+  }
+ },
+ {
+  "id": "it-grading-in-progress",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading In-Progress",
+   "description": "Grading In-Progress Inspection"
+  }
+ },
+ {
+  "id": "it-grading-pre-construction",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading Pre-Construction",
+   "description": "Grading Pre-Construction Inspection"
+  }
+ },
+ {
+  "id": "it-health-sanitation-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Health & Sanitation Code Enforcement",
+   "description": "Health & Sanitation Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-health-sanitation-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Health & Sanitation Complaint Investigation",
+   "description": "Health & Sanitation Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-massage-establishment",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Massage Establishment",
+   "description": "Massage Establishment"
+  }
+ },
+ {
+  "id": "it-mechanical-rough",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical Rough",
+   "description": "Mechanical Rough Inspection"
+  }
+ },
+ {
+  "id": "it-mechanical-underground",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical Underground",
+   "description": "Mechanical Underground Inspection"
+  }
+ },
+ {
+  "id": "it-permit-site-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Permit Site Inspection"
+  }
+ },
+ {
+  "id": "it-plumbing-rough",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing Rough",
+   "description": "Plumbing Rough Inspection"
+  }
+ },
+ {
+  "id": "it-plumbing-underground",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing Underground",
+   "description": "Plumbing Underground Inspection"
+  }
+ },
+ {
+  "id": "it-plumbing-utility",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing Utility",
+   "description": "Plumbing Utility Inspection"
+  }
+ },
+ {
+  "id": "it-pool-barrier",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool Barrier",
+   "description": "Pool Barrier Inspection"
+  }
+ },
+ {
+  "id": "it-pool-bonding",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool Bonding",
+   "description": "Pool Bonding Inspection"
+  }
+ },
+ {
+  "id": "it-pool-deck",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool Deck",
+   "description": "Pool Deck Inspection"
+  }
+ },
+ {
+  "id": "it-pool-reinforcing",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool Reinforcing",
+   "description": "Pool Reinforcing Inspection"
+  }
+ },
+ {
+  "id": "it-property-maintenance-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Property Maintenance Code Enforcement",
+   "description": "Property Maintenance Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-property-maintenance-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Property Maintenance Complaint Investigation",
+   "description": "Property Maintenance Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-recurring-business-licensing",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Recurring Business Licensing",
+   "description": "Recurring Business Licensing Inspection"
+  }
+ },
+ {
+  "id": "it-recurring-fire-operational",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Recurring Fire Operational",
+   "description": "Recurring Fire Operational Inspection"
+  }
+ },
+ {
+  "id": "it-recurring-fire-operational-business",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Recurring Fire Operational Business",
+   "description": "Recurring Fire Operational Business"
+  }
+ },
+ {
+  "id": "it-rental-property-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Rental Property Inspection"
+  }
+ },
+ {
+  "id": "it-retail-food",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Retail Food",
+   "description": "Retail Food"
+  }
+ },
+ {
+  "id": "it-risk-factor-1",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 1"
+  }
+ },
+ {
+  "id": "it-risk-factor-1-2",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 1",
+   "description": "permit"
+  }
+ },
+ {
+  "id": "it-risk-factor-2",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 2",
+   "description": "permit"
+  }
+ },
+ {
+  "id": "it-risk-factor-2-2",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 2"
+  }
+ },
+ {
+  "id": "it-risk-factor-3",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 3"
+  }
+ },
+ {
+  "id": "it-risk-factor-3-2",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 3",
+   "description": "permit"
+  }
+ },
+ {
+  "id": "it-risk-factor-4",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 4"
+  }
+ },
+ {
+  "id": "it-risk-factor-4-2",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Risk Factor 4",
+   "description": "permit"
+  }
+ },
+ {
+  "id": "it-septic-evaluation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Septic Evaluation"
+  }
+ },
+ {
+  "id": "it-site-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Site Inspection",
+   "description": "Planning Site Inspection"
+  }
+ },
+ {
+  "id": "it-stormwater-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater Code Enforcement",
+   "description": "Stormwater Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-stormwater-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater Complaint Investigation",
+   "description": "Stormwater Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-subdivision-site-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Subdivision Site Inspection",
+   "description": "Subdivision Site Inspection"
+  }
+ },
+ {
+  "id": "it-tank-compliance-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tank Compliance Inspection",
+   "description": "Tank Compliance Inspection"
+  }
+ },
+ {
+  "id": "it-tattoo-establishment",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tattoo Establishment",
+   "description": "Tattoo Establishment"
+  }
+ },
+ {
+  "id": "it-temporary-food",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Temporary Food",
+   "description": "Temporary Food"
+  }
+ },
+ {
+  "id": "it-ust-double-wall",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "UST Double Wall ",
+   "description": "UST Double Wall"
+  }
+ },
+ {
+  "id": "it-vector-inspection",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Vector Inspection",
+   "description": "Vector"
+  }
+ },
+ {
+  "id": "it-vegetation-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Vegetation Code Enforcement",
+   "description": "Vegetation Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-vegetation-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Vegetation Complaint Investigation",
+   "description": "Vegetation Complaint Investigation Inspection"
+  }
+ },
+ {
+  "id": "it-wall-framing",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Wall Framing",
+   "description": "Wall Framing Inspection"
+  }
+ },
+ {
+  "id": "it-water-quality-sampling",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water Quality Sampling"
+  }
+ },
+ {
+  "id": "it-zoning-code-enforcement",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Zoning Code Enforcement",
+   "description": "Zoning Code Enforcement Inspection"
+  }
+ },
+ {
+  "id": "it-zoning-complaint-investigation",
+  "kind": "inspection_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Zoning Complaint Investigation",
+   "description": "Zoning Complaint Investigation Inspection"
+  }
+ }
+]

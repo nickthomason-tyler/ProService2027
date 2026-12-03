@@ -1,0 +1,686 @@
+[
+ {
+  "id": "pt-air-quality",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Air Quality",
+   "prefix": "AIR",
+   "days_until_expire": 360,
+   "days_until_expire_from_last_inspection": 90,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-building-non-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Non-Residential)",
+   "prefix": "BLDC",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-building-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building (Residential)",
+   "prefix": "BLDR",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-certificate-of-occupancy",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Certificate of Occupancy",
+   "prefix": "CO",
+   "available_online": true,
+   "default_status_existing": "Issued",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-demolition",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Demolition",
+   "prefix": "DEMO",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-electrical-non-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical (Non-Residential)",
+   "prefix": "ELEC",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-electrical-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Electrical (Residential)",
+   "prefix": "ELER",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-environmental-health",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Environmental Health",
+   "prefix": "ENVH",
+   "days_until_expire": 0,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-fire",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire",
+   "prefix": "FIRE",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted"
+  }
+ },
+ {
+  "id": "pt-food-establishment",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Food Establishment",
+   "prefix": "FOOD",
+   "days_until_expire": 365,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-garage-sale",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Garage Sale",
+   "prefix": "GAR",
+   "days_until_expire": 1,
+   "available_online": false,
+   "default_status_existing": "Issued"
+  }
+ },
+ {
+  "id": "pt-grading",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading",
+   "prefix": "GRADE",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-hazardous-waste-generator",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazardous Waste Generator",
+   "prefix": "HWG",
+   "days_until_expire": 365,
+   "days_until_expire_from_last_inspection": 365,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-industrial-waste-permit",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Industrial Waste Permit",
+   "prefix": "INDWA",
+   "days_until_expire": 365,
+   "days_until_expire_from_last_inspection": 365,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-mechanical-non-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical (Non-Residential)",
+   "prefix": "MECC",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted"
+  }
+ },
+ {
+  "id": "pt-mechanical-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Mechanical (Residential)",
+   "prefix": "MECR",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-plumbing-non-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing (Non-Residential)",
+   "prefix": "PLMC",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-plumbing-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Plumbing (Residential)",
+   "prefix": "PLMR",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-pool-non-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool (Non-Residential)",
+   "prefix": "POOLC",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-pool-residential",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool (Residential)",
+   "prefix": "POOLR",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-public-right-of-way",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "*Public Right-Of-Way",
+   "prefix": "PROW-",
+   "days_until_expire": 0,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-right-of-way",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right-of-Way",
+   "prefix": "ROW",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-septic-permit",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Septic Permit",
+   "prefix": "SEP",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-shoreline-permit",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Shoreline Permit",
+   "prefix": "SHORE",
+   "days_until_expire": 365,
+   "days_until_expire_from_last_inspection": 365,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-sign",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sign",
+   "prefix": "SIGN",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-site",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Site",
+   "prefix": "SITE",
+   "days_until_expire": 360,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-special-event",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Special Event",
+   "prefix": "SPEC",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-stormwater",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Stormwater",
+   "prefix": "STORM",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-transportation",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Transportation",
+   "prefix": "TRANS",
+   "days_until_expire": 365,
+   "days_until_expire_from_last_inspection": 365,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-tree-permit",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tree Permit",
+   "prefix": "TREE",
+   "days_until_expire": 0,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-underground-storage-tank",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Underground Storage Tank",
+   "prefix": "UST",
+   "days_until_expire": 365,
+   "days_until_expire_from_last_inspection": 365,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-utility-connection",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Connection",
+   "prefix": "UTILITY",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "Submitted",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ },
+ {
+  "id": "pt-well-permit",
+  "kind": "permit_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Well Permit",
+   "prefix": "WELL",
+   "days_until_expire": 180,
+   "days_until_expire_from_last_inspection": 180,
+   "available_online": true,
+   "default_status_existing": "In Review",
+   "default_online_status_existing": "Submitted - Online"
+  }
+ }
+]

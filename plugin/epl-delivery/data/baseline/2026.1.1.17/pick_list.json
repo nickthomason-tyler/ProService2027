@@ -1,0 +1,7925 @@
+[
+ {
+  "id": "pl-applicant-doing-business-as",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Applicant doing business as",
+   "values": [
+    {
+     "value": "Corporation",
+     "order": 1
+    },
+    {
+     "value": "Individual",
+     "order": 2
+    },
+    {
+     "value": "Partnership",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-billing-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Billing Type",
+   "values": [
+    {
+     "value": "Seasonal",
+     "order": 1
+    },
+    {
+     "value": "Year-Round",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-billing-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Billing Type",
+   "values": [
+    {
+     "value": "Seasonal",
+     "order": 1
+    },
+    {
+     "value": "Year-Round",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-billing-type-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Billing Type",
+   "values": [
+    {
+     "value": "Seasonal",
+     "order": 1
+    },
+    {
+     "value": "Year-Round",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-building-occupancy",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Occupancy",
+   "values": [
+    {
+     "value": "A-1  Theaters, Concert Halls",
+     "order": 1
+    },
+    {
+     "value": "A-2  Restaurants, Night Clubs",
+     "order": 2
+    },
+    {
+     "value": "A-3  Churches, Gymnasiums",
+     "order": 3
+    },
+    {
+     "value": "A-4  Arenas, Skating Rinks",
+     "order": 4
+    },
+    {
+     "value": "A-5  Bleachers, Grandstands, Stadiums",
+     "order": 5
+    },
+    {
+     "value": "B  Office, Professional",
+     "order": 6
+    },
+    {
+     "value": "E  K-12, Day Care",
+     "order": 7
+    },
+    {
+     "value": "F-1  Industrial Moderate-Hazard",
+     "order": 8
+    },
+    {
+     "value": "F-2  Industrial Low-Hazard",
+     "order": 9
+    },
+    {
+     "value": "H-1  Detonation Hazard Materials",
+     "order": 10
+    },
+    {
+     "value": "H-2  Deflagration Hazard Material",
+     "order": 11
+    },
+    {
+     "value": "H-3  Readily Flammable Materials",
+     "order": 12
+    },
+    {
+     "value": "H-4  Health Hazard Materials",
+     "order": 13
+    },
+    {
+     "value": "H-5  Semiconductor Fabrication",
+     "order": 14
+    },
+    {
+     "value": "I-1 Institutional",
+     "order": 15
+    },
+    {
+     "value": "I-2  Hospitals, Nursing Homes",
+     "order": 16
+    },
+    {
+     "value": "I-3  Prisons, Jails",
+     "order": 17
+    },
+    {
+     "value": "I-4  Adult and Child Day Care",
+     "order": 18
+    },
+    {
+     "value": "M  Stores, Markets, Gas Station",
+     "order": 19
+    },
+    {
+     "value": "R-1  Transient Residential",
+     "order": 20
+    },
+    {
+     "value": "R-2  Multi-Family",
+     "order": 21
+    },
+    {
+     "value": "R-3  1 & 2 Family Dwellings",
+     "order": 22
+    },
+    {
+     "value": "S-1  Storage, Mod Hazard",
+     "order": 23
+    },
+    {
+     "value": "S-2  Storage, Low Hazard",
+     "order": 24
+    },
+    {
+     "value": "U  Utility/Misc Structures",
+     "order": 25
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-building-occupancy-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Occupancy",
+   "values": [
+    {
+     "value": "A-1  Theaters, Concert Halls",
+     "order": 1
+    },
+    {
+     "value": "A-2  Restaurants, Night Clubs",
+     "order": 2
+    },
+    {
+     "value": "A-3  Churches, Gymnasiums",
+     "order": 3
+    },
+    {
+     "value": "A-4  Arenas, Skating Rinks",
+     "order": 4
+    },
+    {
+     "value": "A-5  Bleachers, Grandstands, Stadiums",
+     "order": 5
+    },
+    {
+     "value": "B  Office, Professional",
+     "order": 6
+    },
+    {
+     "value": "E  K-12, Day Care",
+     "order": 7
+    },
+    {
+     "value": "F-1  Industrial Moderate-Hazard",
+     "order": 8
+    },
+    {
+     "value": "F-2  Industrial Low-Hazard",
+     "order": 9
+    },
+    {
+     "value": "H-1  Detonation Hazard Materials",
+     "order": 10
+    },
+    {
+     "value": "H-2  Deflagration Hazard Material",
+     "order": 11
+    },
+    {
+     "value": "H-3  Readily Flammable Materials",
+     "order": 12
+    },
+    {
+     "value": "H-4  Health Hazard Materials",
+     "order": 13
+    },
+    {
+     "value": "H-5  Semiconductor Fabrication",
+     "order": 14
+    },
+    {
+     "value": "I-1 Institutional",
+     "order": 15
+    },
+    {
+     "value": "I-2  Hospitals, Nursing Homes",
+     "order": 16
+    },
+    {
+     "value": "I-3  Prisons, Jails",
+     "order": 17
+    },
+    {
+     "value": "I-4  Adult and Child Day Care",
+     "order": 18
+    },
+    {
+     "value": "M  Stores, Markets, Gas Station",
+     "order": 19
+    },
+    {
+     "value": "R-1  Transient Residential",
+     "order": 20
+    },
+    {
+     "value": "R-2  Multi-Family",
+     "order": 21
+    },
+    {
+     "value": "R-3  1 & 2 Family Dwellings",
+     "order": 22
+    },
+    {
+     "value": "S-1  Storage, Mod Hazard",
+     "order": 23
+    },
+    {
+     "value": "S-2  Storage, Low Hazard",
+     "order": 24
+    },
+    {
+     "value": "U  Utility/Misc Structures",
+     "order": 25
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-building-occupancy-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Occupancy",
+   "values": [
+    {
+     "value": "A-1  Theaters, Concert Halls",
+     "order": 1
+    },
+    {
+     "value": "A-2  Restaurants, Night Clubs",
+     "order": 2
+    },
+    {
+     "value": "A-3  Churches, Gymnasiums",
+     "order": 3
+    },
+    {
+     "value": "A-4  Arenas, Skating Rinks",
+     "order": 4
+    },
+    {
+     "value": "A-5  Bleachers, Grandstands, Stadiums",
+     "order": 5
+    },
+    {
+     "value": "B  Office, Professional",
+     "order": 6
+    },
+    {
+     "value": "E  K-12, Day Care",
+     "order": 7
+    },
+    {
+     "value": "F-1  Industrial Moderate-Hazard",
+     "order": 8
+    },
+    {
+     "value": "F-2  Industrial Low-Hazard",
+     "order": 9
+    },
+    {
+     "value": "H-1  Detonation Hazard Materials",
+     "order": 10
+    },
+    {
+     "value": "H-2  Deflagration Hazard Material",
+     "order": 11
+    },
+    {
+     "value": "H-3  Readily Flammable Materials",
+     "order": 12
+    },
+    {
+     "value": "H-4  Health Hazard Materials",
+     "order": 13
+    },
+    {
+     "value": "H-5  Semiconductor Fabrication",
+     "order": 14
+    },
+    {
+     "value": "I-1 Institutional",
+     "order": 15
+    },
+    {
+     "value": "I-2  Hospitals, Nursing Homes",
+     "order": 16
+    },
+    {
+     "value": "I-3  Prisons, Jails",
+     "order": 17
+    },
+    {
+     "value": "I-4  Adult and Child Day Care",
+     "order": 18
+    },
+    {
+     "value": "M  Stores, Markets, Gas Station",
+     "order": 19
+    },
+    {
+     "value": "R-1  Transient Residential",
+     "order": 20
+    },
+    {
+     "value": "R-2  Multi-Family",
+     "order": 21
+    },
+    {
+     "value": "R-3  1 & 2 Family Dwellings",
+     "order": 22
+    },
+    {
+     "value": "S-1  Storage, Mod Hazard",
+     "order": 23
+    },
+    {
+     "value": "S-2  Storage, Low Hazard",
+     "order": 24
+    },
+    {
+     "value": "U  Utility/Misc Structures",
+     "order": 25
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-building-occupancy-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Occupancy",
+   "values": [
+    {
+     "value": "A-1  Theaters, Concert Halls",
+     "order": 1
+    },
+    {
+     "value": "A-2  Restaurants, Night Clubs",
+     "order": 2
+    },
+    {
+     "value": "A-3  Churches, Gymnasiums",
+     "order": 3
+    },
+    {
+     "value": "A-4  Arenas, Skating Rinks",
+     "order": 4
+    },
+    {
+     "value": "A-5  Bleachers, Grandstands, Stadiums",
+     "order": 5
+    },
+    {
+     "value": "B  Office, Professional",
+     "order": 6
+    },
+    {
+     "value": "E  K-12, Day Care",
+     "order": 7
+    },
+    {
+     "value": "F-1  Industrial Moderate-Hazard",
+     "order": 8
+    },
+    {
+     "value": "F-2  Industrial Low-Hazard",
+     "order": 9
+    },
+    {
+     "value": "H-1  Detonation Hazard Materials",
+     "order": 10
+    },
+    {
+     "value": "H-2  Deflagration Hazard Material",
+     "order": 11
+    },
+    {
+     "value": "H-3  Readily Flammable Materials",
+     "order": 12
+    },
+    {
+     "value": "H-4  Health Hazard Materials",
+     "order": 13
+    },
+    {
+     "value": "H-5  Semiconductor Fabrication",
+     "order": 14
+    },
+    {
+     "value": "I-1 Institutional",
+     "order": 15
+    },
+    {
+     "value": "I-2  Hospitals, Nursing Homes",
+     "order": 16
+    },
+    {
+     "value": "I-3  Prisons, Jails",
+     "order": 17
+    },
+    {
+     "value": "I-4  Adult and Child Day Care",
+     "order": 18
+    },
+    {
+     "value": "M  Stores, Markets, Gas Station",
+     "order": 19
+    },
+    {
+     "value": "R-1  Transient Residential",
+     "order": 20
+    },
+    {
+     "value": "R-2  Multi-Family",
+     "order": 21
+    },
+    {
+     "value": "R-3  1 & 2 Family Dwellings",
+     "order": 22
+    },
+    {
+     "value": "S-1  Storage, Mod Hazard",
+     "order": 23
+    },
+    {
+     "value": "S-2  Storage, Low Hazard",
+     "order": 24
+    },
+    {
+     "value": "U  Utility/Misc Structures",
+     "order": 25
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-campus-project",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Campus Project?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-class-of-work",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Class of Work",
+   "values": [
+    {
+     "value": "Transplanting",
+     "order": 1
+    },
+    {
+     "value": "Tree Removal",
+     "order": 2
+    },
+    {
+     "value": "Trimming",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-component-failure-tank-d-box-etc",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Component failure (tank, d-box etc.)",
+   "values": [
+    {
+     "value": "Failed property transfer inspection",
+     "order": 1
+    },
+    {
+     "value": "Order of abatement",
+     "order": 2
+    },
+    {
+     "value": "Land acquisition",
+     "order": 3
+    },
+    {
+     "value": "Pool Installation",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-construction-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Construction Type",
+   "values": [
+    {
+     "value": "I-A",
+     "order": 1
+    },
+    {
+     "value": "I-B",
+     "order": 2
+    },
+    {
+     "value": "II-A",
+     "order": 3
+    },
+    {
+     "value": "II-B",
+     "order": 4
+    },
+    {
+     "value": "III-A",
+     "order": 5
+    },
+    {
+     "value": "III-B",
+     "order": 6
+    },
+    {
+     "value": "IV",
+     "order": 7
+    },
+    {
+     "value": "V-A",
+     "order": 8
+    },
+    {
+     "value": "V-B",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-construction-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Construction Type",
+   "values": [
+    {
+     "value": "VB",
+     "order": 1
+    },
+    {
+     "value": "VA",
+     "order": 2
+    },
+    {
+     "value": "IV",
+     "order": 3
+    },
+    {
+     "value": "IIIA",
+     "order": 4
+    },
+    {
+     "value": "IIIB",
+     "order": 5
+    },
+    {
+     "value": "IIA",
+     "order": 6
+    },
+    {
+     "value": "IIB",
+     "order": 7
+    },
+    {
+     "value": "IA",
+     "order": 8
+    },
+    {
+     "value": "IB",
+     "order": 9
+    },
+    {
+     "value": "Not Applicable",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-construction-type-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Construction Type",
+   "values": [
+    {
+     "value": "VB",
+     "order": 1
+    },
+    {
+     "value": "VA",
+     "order": 2
+    },
+    {
+     "value": "IV",
+     "order": 3
+    },
+    {
+     "value": "IIIA",
+     "order": 4
+    },
+    {
+     "value": "IIIB",
+     "order": 5
+    },
+    {
+     "value": "IIA",
+     "order": 6
+    },
+    {
+     "value": "IIB",
+     "order": 7
+    },
+    {
+     "value": "IA",
+     "order": 8
+    },
+    {
+     "value": "IB",
+     "order": 9
+    },
+    {
+     "value": "Not Applicable",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-construction-type-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Construction Type",
+   "values": [
+    {
+     "value": "I-A",
+     "order": 1
+    },
+    {
+     "value": "I-B",
+     "order": 2
+    },
+    {
+     "value": "II-A",
+     "order": 3
+    },
+    {
+     "value": "II-B",
+     "order": 4
+    },
+    {
+     "value": "III-A",
+     "order": 5
+    },
+    {
+     "value": "III-B",
+     "order": 6
+    },
+    {
+     "value": "IV",
+     "order": 7
+    },
+    {
+     "value": "V-A",
+     "order": 8
+    },
+    {
+     "value": "V-B",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-construction-type-5",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Construction Type",
+   "values": [
+    {
+     "value": "I-A",
+     "order": 1
+    },
+    {
+     "value": "I-B",
+     "order": 2
+    },
+    {
+     "value": "II-A",
+     "order": 3
+    },
+    {
+     "value": "II-B",
+     "order": 4
+    },
+    {
+     "value": "III-A",
+     "order": 5
+    },
+    {
+     "value": "III-B",
+     "order": 6
+    },
+    {
+     "value": "IV",
+     "order": 7
+    },
+    {
+     "value": "V-A",
+     "order": 8
+    },
+    {
+     "value": "V-B",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-construction-type-6",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Construction Type",
+   "values": [
+    {
+     "value": "I-A",
+     "order": 1
+    },
+    {
+     "value": "I-B",
+     "order": 2
+    },
+    {
+     "value": "II-A",
+     "order": 3
+    },
+    {
+     "value": "II-B",
+     "order": 4
+    },
+    {
+     "value": "III-A",
+     "order": 5
+    },
+    {
+     "value": "III-B",
+     "order": 6
+    },
+    {
+     "value": "IV",
+     "order": 7
+    },
+    {
+     "value": "V-A",
+     "order": 8
+    },
+    {
+     "value": "V-B",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-copy-of-photo-id",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Copy of Photo ID",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-cu-ft-of-compressed-gases",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "cu. ft. of compressed gases",
+   "values": [
+    {
+     "value": "200 - 1,500 cu. ft.",
+     "order": 1
+    },
+    {
+     "value": "1,501 - 10,000 cu. ft.",
+     "order": 2
+    },
+    {
+     "value": "10,001 - 20,000 cu. ft.",
+     "order": 3
+    },
+    {
+     "value": "> 20,000 cu. ft.",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-days-of-operation",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Days of Operation",
+   "values": [
+    {
+     "value": "Monday",
+     "order": 1
+    },
+    {
+     "value": "Tuesday",
+     "order": 2
+    },
+    {
+     "value": "Wednesday",
+     "order": 3
+    },
+    {
+     "value": "Thursday",
+     "order": 4
+    },
+    {
+     "value": "Friday",
+     "order": 5
+    },
+    {
+     "value": "Saturday",
+     "order": 6
+    },
+    {
+     "value": "Sunday",
+     "order": 7
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-days-of-operation-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Days of Operation",
+   "values": [
+    {
+     "value": "Sunday",
+     "order": 1
+    },
+    {
+     "value": "Monday",
+     "order": 2
+    },
+    {
+     "value": "Tuesday",
+     "order": 3
+    },
+    {
+     "value": "Wednesday",
+     "order": 4
+    },
+    {
+     "value": "Thursday",
+     "order": 5
+    },
+    {
+     "value": "Friday",
+     "order": 6
+    },
+    {
+     "value": "Saturday",
+     "order": 7
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-dba-papers",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "DBA Papers",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-device-required",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Device Required",
+   "values": [
+    {
+     "value": "Air Gap",
+     "order": 1
+    },
+    {
+     "value": "Non-Testable Dual Check",
+     "order": 2
+    },
+    {
+     "value": "None",
+     "order": 3
+    },
+    {
+     "value": "RPZ",
+     "order": 4
+    },
+    {
+     "value": "Testable DCVA",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-device-required-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Device Required",
+   "values": [
+    {
+     "value": "Air Gap",
+     "order": 1
+    },
+    {
+     "value": "Non-Testable Dual Check",
+     "order": 2
+    },
+    {
+     "value": "None",
+     "order": 3
+    },
+    {
+     "value": "RPZ",
+     "order": 4
+    },
+    {
+     "value": "Testable DCVA",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-device-required-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Device Required",
+   "values": [
+    {
+     "value": "Air Gap",
+     "order": 1
+    },
+    {
+     "value": "Non-Testable Dual Check",
+     "order": 2
+    },
+    {
+     "value": "None",
+     "order": 3
+    },
+    {
+     "value": "RPZ",
+     "order": 4
+    },
+    {
+     "value": "Testable DCVA",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-device-required-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Device Required",
+   "values": [
+    {
+     "value": "Air Gap",
+     "order": 1
+    },
+    {
+     "value": "Non-Testable Dual Check",
+     "order": 2
+    },
+    {
+     "value": "None",
+     "order": 3
+    },
+    {
+     "value": "RPZ",
+     "order": 4
+    },
+    {
+     "value": "Testable DCVA",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-device-required-5",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Device Required",
+   "values": [
+    {
+     "value": "Air Gap",
+     "order": 1
+    },
+    {
+     "value": "Non-Testable Dual Check",
+     "order": 2
+    },
+    {
+     "value": "None",
+     "order": 3
+    },
+    {
+     "value": "RPZ",
+     "order": 4
+    },
+    {
+     "value": "Testable DCVA",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-distribution",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Distribution",
+   "values": [
+    {
+     "value": "Local",
+     "order": 1
+    },
+    {
+     "value": "National",
+     "order": 2
+    },
+    {
+     "value": "State",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-do-you-have-a-grease-trap-grease-removal-device",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Do you have a grease trap grease removal device?",
+   "values": [
+    {
+     "value": "No",
+     "order": 1
+    },
+    {
+     "value": "Yes",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-does-this-facility-have-any-other-equipment",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Does this facility have any other equipment?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-dumpster-size",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Dumpster Size",
+   "values": [
+    {
+     "value": "10Y",
+     "order": 1
+    },
+    {
+     "value": "20Y",
+     "order": 2
+    },
+    {
+     "value": "30Y",
+     "order": 3
+    },
+    {
+     "value": "40Y",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-dumpster-size-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Dumpster Size",
+   "values": [
+    {
+     "value": "10Y",
+     "order": 1
+    },
+    {
+     "value": "20Y",
+     "order": 2
+    },
+    {
+     "value": "30Y",
+     "order": 3
+    },
+    {
+     "value": "40Y",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-end-time-am-pm",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "End Time AM/PM",
+   "values": [
+    {
+     "value": "AM",
+     "order": 1
+    },
+    {
+     "value": "PM",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-end-time-am-pm-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "End Time AM/PM",
+   "values": [
+    {
+     "value": "AM",
+     "order": 1
+    },
+    {
+     "value": "PM",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-excavation-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Excavation Type",
+   "values": [
+    {
+     "value": "Boring",
+     "order": 1
+    },
+    {
+     "value": "Chamber",
+     "order": 2
+    },
+    {
+     "value": "Hole",
+     "order": 3
+    },
+    {
+     "value": "Pole",
+     "order": 4
+    },
+    {
+     "value": "Trench",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-excavation-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Excavation Type",
+   "values": [
+    {
+     "value": "Boring",
+     "order": 1
+    },
+    {
+     "value": "Chamber",
+     "order": 2
+    },
+    {
+     "value": "Hole",
+     "order": 3
+    },
+    {
+     "value": "Pole",
+     "order": 4
+    },
+    {
+     "value": "Trench",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-exhaust-hood-specifications",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Exhaust Hood Specifications",
+   "values": [
+    {
+     "value": "Type 1",
+     "order": 1
+    },
+    {
+     "value": "Type 2",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-existing-building-permit",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Existing Building Permit",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-federal-id-ein",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Federal ID/EIN",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-fireclass",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "FireClass",
+   "values": [
+    {
+     "value": "Class A",
+     "order": 1
+    },
+    {
+     "value": "Class B",
+     "order": 2
+    },
+    {
+     "value": "Class C",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-food-establishment-or-serving-food",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Food Establishment or Serving Food",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-gallons-of-liquid",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Gallons of Liquid",
+   "values": [
+    {
+     "value": "55 - 550 Gallons",
+     "order": 1
+    },
+    {
+     "value": "551 - 2,750 Gallons",
+     "order": 2
+    },
+    {
+     "value": "2751 - 5,500 Gallons",
+     "order": 3
+    },
+    {
+     "value": "> 5,500 Gallons",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-handle-ready-to-eat-foods-with-bare-hands",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Handle ready-to-eat foods with bare hands?:",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-hazard",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazard",
+   "values": [
+    {
+     "value": "High",
+     "order": 1
+    },
+    {
+     "value": "Low",
+     "order": 2
+    },
+    {
+     "value": "Moderate",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-hazard-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazard",
+   "values": [
+    {
+     "value": "High",
+     "order": 1
+    },
+    {
+     "value": "Low",
+     "order": 2
+    },
+    {
+     "value": "Moderate",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-hazard-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazard",
+   "values": [
+    {
+     "value": "High",
+     "order": 1
+    },
+    {
+     "value": "Low",
+     "order": 2
+    },
+    {
+     "value": "Moderate",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-hazard-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazard",
+   "values": [
+    {
+     "value": "High",
+     "order": 1
+    },
+    {
+     "value": "Low",
+     "order": 2
+    },
+    {
+     "value": "Moderate",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-hazard-5",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazard",
+   "values": [
+    {
+     "value": "High",
+     "order": 1
+    },
+    {
+     "value": "Low",
+     "order": 2
+    },
+    {
+     "value": "Moderate",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-hazardous-materials-range",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Hazardous Materials Range",
+   "values": [
+    {
+     "value": "Range #1",
+     "order": 1
+    },
+    {
+     "value": "Range #2",
+     "order": 2
+    },
+    {
+     "value": "Range #3",
+     "order": 3
+    },
+    {
+     "value": "Range #4",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-highfirehazard",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "HighFireHazard",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-irrigation-system-to-be-installed",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Irrigation System to be installed:",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-irrigation-system-to-be-installed-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Irrigation System to be installed:",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-is-this-a-high-rise-building",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Is this a high rise building?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-is-this-a-high-rise-building-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Is this a high rise building?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-is-this-a-transfer-from-a-prior-authorization",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Is this a transfer from a prior authorization?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-is-this-an-aqn-application-for-a-new-gas-station",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Is this an AQN application for a new gas station?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-land-based",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Land-Based",
+   "values": [
+    {
+     "value": "Vegetation Modification",
+     "order": 1
+    },
+    {
+     "value": "Land-based Recreational Facilities",
+     "order": 2
+    },
+    {
+     "value": "Access Path",
+     "order": 3
+    },
+    {
+     "value": "Other/Exeption",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-llc-ltd-inc",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "LLC, LTD, INC",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-located-within-bid",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Located within BID",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-5",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-6",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-7",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-8",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-material-9",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Material",
+   "values": [
+    {
+     "value": "Cast Iron",
+     "order": 1
+    },
+    {
+     "value": "Copper",
+     "order": 2
+    },
+    {
+     "value": "Ductile Iron",
+     "order": 3
+    },
+    {
+     "value": "HDPE",
+     "order": 4
+    },
+    {
+     "value": "PVC",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-meter-sizes",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Meter Sizes",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "1”",
+     "order": 3
+    },
+    {
+     "value": "2”",
+     "order": 4
+    },
+    {
+     "value": "3”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "5/8”",
+     "order": 7
+    },
+    {
+     "value": "6”",
+     "order": 8
+    },
+    {
+     "value": "8”",
+     "order": 9
+    },
+    {
+     "value": "¾”",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-meter-sizes-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Meter Sizes",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "1”",
+     "order": 3
+    },
+    {
+     "value": "2”",
+     "order": 4
+    },
+    {
+     "value": "3”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "5/8”",
+     "order": 7
+    },
+    {
+     "value": "6”",
+     "order": 8
+    },
+    {
+     "value": "8”",
+     "order": 9
+    },
+    {
+     "value": "¾”",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-meter-sizes-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Meter Sizes",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "1”",
+     "order": 3
+    },
+    {
+     "value": "2”",
+     "order": 4
+    },
+    {
+     "value": "3”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "5/8”",
+     "order": 7
+    },
+    {
+     "value": "6”",
+     "order": 8
+    },
+    {
+     "value": "8”",
+     "order": 9
+    },
+    {
+     "value": "¾”",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-meter-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Meter Type",
+   "values": [
+    {
+     "value": "Compound",
+     "order": 1
+    },
+    {
+     "value": "Displacement",
+     "order": 2
+    },
+    {
+     "value": "Fireline",
+     "order": 3
+    },
+    {
+     "value": "Mag",
+     "order": 4
+    },
+    {
+     "value": "Turbine",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-meter-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Meter Type",
+   "values": [
+    {
+     "value": "Compound",
+     "order": 1
+    },
+    {
+     "value": "Displacement",
+     "order": 2
+    },
+    {
+     "value": "Fireline",
+     "order": 3
+    },
+    {
+     "value": "Mag",
+     "order": 4
+    },
+    {
+     "value": "Turbine",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-meter-type-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Meter Type",
+   "values": [
+    {
+     "value": "Compund",
+     "order": 1
+    },
+    {
+     "value": "Displacement",
+     "order": 2
+    },
+    {
+     "value": "Fireline",
+     "order": 3
+    },
+    {
+     "value": "Mag",
+     "order": 4
+    },
+    {
+     "value": "Turbine",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-nature-of-work",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Nature of Work",
+   "values": [
+    {
+     "value": "Repair",
+     "order": 1
+    },
+    {
+     "value": "Replacement",
+     "order": 2
+    },
+    {
+     "value": "New",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-new-or-repair-utility",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "New or Repair Utility?",
+   "values": [
+    {
+     "value": "New",
+     "order": 1
+    },
+    {
+     "value": "Repair",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-new-or-repair-utility-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "New or Repair Utility?",
+   "values": [
+    {
+     "value": "New",
+     "order": 1
+    },
+    {
+     "value": "Repair",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-bedrooms",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Bedrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-bedrooms-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Bedrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-bedrooms-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Bedrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-bedrooms-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Bedrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-buildings-units",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Buildings/Units:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5",
+     "order": 5
+    },
+    {
+     "value": "6",
+     "order": 6
+    },
+    {
+     "value": "7",
+     "order": 7
+    },
+    {
+     "value": "8",
+     "order": 8
+    },
+    {
+     "value": "9",
+     "order": 9
+    },
+    {
+     "value": "10+",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-buildings-units-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Buildings/Units:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5",
+     "order": 5
+    },
+    {
+     "value": "6",
+     "order": 6
+    },
+    {
+     "value": "7",
+     "order": 7
+    },
+    {
+     "value": "8",
+     "order": 8
+    },
+    {
+     "value": "9",
+     "order": 9
+    },
+    {
+     "value": "10+",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-buildings-units-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Buildings/Units:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5",
+     "order": 5
+    },
+    {
+     "value": "6",
+     "order": 6
+    },
+    {
+     "value": "7",
+     "order": 7
+    },
+    {
+     "value": "8",
+     "order": 8
+    },
+    {
+     "value": "9",
+     "order": 9
+    },
+    {
+     "value": "10+",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-full-bathrooms",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Full Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-full-bathrooms-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Full Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-full-bathrooms-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Full Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-full-bathrooms-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Full Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-half-bathrooms",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Half Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-half-bathrooms-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Half Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-half-bathrooms-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Half Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "10+",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "9",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-half-bathrooms-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Half Bathrooms:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "9",
+     "order": 2
+    },
+    {
+     "value": "2",
+     "order": 3
+    },
+    {
+     "value": "3",
+     "order": 4
+    },
+    {
+     "value": "4",
+     "order": 5
+    },
+    {
+     "value": "5",
+     "order": 6
+    },
+    {
+     "value": "6",
+     "order": 7
+    },
+    {
+     "value": "7",
+     "order": 8
+    },
+    {
+     "value": "8",
+     "order": 9
+    },
+    {
+     "value": "10+",
+     "order": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-kitchens",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Kitchens:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4+",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-stories",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Stories:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5+",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-stories-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Stories:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5+",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-stories-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Stories:",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5+",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-number-of-stories-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Number of Stories",
+   "values": [
+    {
+     "value": "1",
+     "order": 1
+    },
+    {
+     "value": "2",
+     "order": 2
+    },
+    {
+     "value": "3",
+     "order": 3
+    },
+    {
+     "value": "4",
+     "order": 4
+    },
+    {
+     "value": "5+",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-occupancy-group",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Occupancy Group",
+   "values": [
+    {
+     "value": "A-1  Theaters, Concert Halls",
+     "order": 1
+    },
+    {
+     "value": "A-2  Restaurants, Night Clubs",
+     "order": 2
+    },
+    {
+     "value": "A-3  Churches, Gymnasiums",
+     "order": 3
+    },
+    {
+     "value": "A-4  Arenas, Skating Rinks",
+     "order": 4
+    },
+    {
+     "value": "A-5  Bleachers, Grandstands, Stadiums",
+     "order": 5
+    },
+    {
+     "value": "B  Office, Professional",
+     "order": 6
+    },
+    {
+     "value": "E  K-12, Day Care",
+     "order": 7
+    },
+    {
+     "value": "F-1  Industrial Moderate-Hazard",
+     "order": 8
+    },
+    {
+     "value": "F-2  Industrial Low-Hazard",
+     "order": 9
+    },
+    {
+     "value": "H-1  Detonation Hazard Materials",
+     "order": 10
+    },
+    {
+     "value": "H-2  Deflagration Hazard Material",
+     "order": 11
+    },
+    {
+     "value": "H-3  Readily Flammable Materials",
+     "order": 12
+    },
+    {
+     "value": "H-4  Health Hazard Materials",
+     "order": 13
+    },
+    {
+     "value": "H-5  Semiconductor Fabrication",
+     "order": 14
+    },
+    {
+     "value": "I-2  Hospitals, Nursing Homes",
+     "order": 15
+    },
+    {
+     "value": "I-2.1 Ambulatory Health Care",
+     "order": 16
+    },
+    {
+     "value": "I-3  Prisons, Jails",
+     "order": 17
+    },
+    {
+     "value": "I-4  Adult and Child Day Care",
+     "order": 18
+    },
+    {
+     "value": "L  Laboratory",
+     "order": 19
+    },
+    {
+     "value": "M  Stores, Markets, Gas Station",
+     "order": 20
+    },
+    {
+     "value": "R-1  Transient Residential",
+     "order": 21
+    },
+    {
+     "value": "R-2  Multi-Family",
+     "order": 22
+    },
+    {
+     "value": "R-2.1 Residential Care Facilities",
+     "order": 23
+    },
+    {
+     "value": "R-3  1 & 2 Family Dwellings",
+     "order": 24
+    },
+    {
+     "value": "R-3.1 Res. Care Facility < 6 Clients",
+     "order": 25
+    },
+    {
+     "value": "R-4  Res. Care Facility >6 Clients",
+     "order": 26
+    },
+    {
+     "value": "S-1  Storage, Mod Hazard",
+     "order": 27
+    },
+    {
+     "value": "S-2  Storage, Low Hazard",
+     "order": 28
+    },
+    {
+     "value": "U  Utility/Misc Structures",
+     "order": 29
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-offer-raw-or-undercooked-foods-of-animal-origin",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Offer raw or undercooked foods of animal origin?",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-outside-storage-or-display",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Outside Storage or Display",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-permit-activity",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Permit Activity",
+   "values": [
+    {
+     "value": "Construction",
+     "order": 1
+    },
+    {
+     "value": "Industrial",
+     "order": 2
+    },
+    {
+     "value": "Municipal",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-permit-activity-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Permit Activity",
+   "values": [
+    {
+     "value": "Construction",
+     "order": 1
+    },
+    {
+     "value": "Industrial",
+     "order": 2
+    },
+    {
+     "value": "Municipal",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-pounds-of-solids",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pounds of Solids",
+   "values": [
+    {
+     "value": "500 - 5,000 Pounds",
+     "order": 1
+    },
+    {
+     "value": "5,001 - 25,000 Pounds",
+     "order": 2
+    },
+    {
+     "value": "25,001 - 50,000 Pounds",
+     "order": 3
+    },
+    {
+     "value": "> 50,000 Pounds",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-pressure-zone",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pressure Zone",
+   "values": [
+    {
+     "value": "BK - Buckeye",
+     "order": 1
+    },
+    {
+     "value": "CA - Cascasde",
+     "order": 2
+    },
+    {
+     "value": "EN - Enterprise",
+     "order": 3
+    },
+    {
+     "value": "FT - Foothill",
+     "order": 4
+    },
+    {
+     "value": "H9 - Hill 900",
+     "order": 5
+    },
+    {
+     "value": "HD - Hilltop/Dana",
+     "order": 6
+    },
+    {
+     "value": "SC - Summit City",
+     "order": 7
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-process-points",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Process Points",
+   "values": [
+    {
+     "value": "Process 0:  Storage Only",
+     "order": 1
+    },
+    {
+     "value": "Process 1:  No Cooking",
+     "order": 2
+    },
+    {
+     "value": "Process 2:  Same Day Service",
+     "order": 3
+    },
+    {
+     "value": "Process 3:  Complex Food Process",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-purchased-business",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Purchased Business",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-restaurant",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Restaurant",
+   "values": [
+    {
+     "value": "500 Sq. Ft. or less",
+     "order": 1
+    },
+    {
+     "value": "501 - 1,999 sq. Ft.",
+     "order": 2
+    },
+    {
+     "value": "2,000 - 3,999 Sq. Ft.",
+     "order": 3
+    },
+    {
+     "value": "4,000 - 9,999 Sq. Ft.",
+     "order": 4
+    },
+    {
+     "value": "10,000 - Sq. Ft. or more",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-right-of-way-being-used",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right of Way Being Used",
+   "values": [
+    {
+     "value": "Alley",
+     "order": 1
+    },
+    {
+     "value": "Bike Lane",
+     "order": 2
+    },
+    {
+     "value": "Driving Lane",
+     "order": 3
+    },
+    {
+     "value": "Parking Lane",
+     "order": 4
+    },
+    {
+     "value": "Sidewalk",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-right-of-way-being-used-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right of Way Being Used",
+   "values": [
+    {
+     "value": "Alley",
+     "order": 1
+    },
+    {
+     "value": "Bike Lane",
+     "order": 2
+    },
+    {
+     "value": "Driving Lane",
+     "order": 3
+    },
+    {
+     "value": "Parking Lane",
+     "order": 4
+    },
+    {
+     "value": "Sidewalk",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-right-of-way-being-used-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right-of-Way Being Used",
+   "values": [
+    {
+     "value": "Alley",
+     "order": 1
+    },
+    {
+     "value": "Bike Lane",
+     "order": 2
+    },
+    {
+     "value": "Driving Lane",
+     "order": 3
+    },
+    {
+     "value": "Parking Lane",
+     "order": 4
+    },
+    {
+     "value": "Sidewalk",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-right-of-way-being-used-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right of Way Being Used",
+   "values": [
+    {
+     "value": "Alley",
+     "order": 1
+    },
+    {
+     "value": "Bike Lane",
+     "order": 2
+    },
+    {
+     "value": "Driving Lane",
+     "order": 3
+    },
+    {
+     "value": "Parking Lane",
+     "order": 4
+    },
+    {
+     "value": "Sidewalk",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sales-tax-certificate-required",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sales Tax Certificate Required",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-seating-and-risk-assessment",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Seating and Risk Assessment",
+   "values": [
+    {
+     "value": "RESTAURANT (0-30) SEATS LOW RISK",
+     "order": 1
+    },
+    {
+     "value": "RESTAURANT (0-30) SEATS MODERATE RISK",
+     "order": 2
+    },
+    {
+     "value": "RESTAURANT (0-30) SEATS HIGH RISK",
+     "order": 3
+    },
+    {
+     "value": "RESTAURANT (31-60) SEATS LOW RISK",
+     "order": 4
+    },
+    {
+     "value": "RESTAURANT (31-60) SEATS MODERATE RISK",
+     "order": 5
+    },
+    {
+     "value": "RESTAURANT (31-60) SEATS HIGH RISK",
+     "order": 6
+    },
+    {
+     "value": "RESTAURANT (61-150) SEATS LOW RISK",
+     "order": 7
+    },
+    {
+     "value": "RESTAURANT (61-150) SEATS MODERATE RISK",
+     "order": 8
+    },
+    {
+     "value": "RESTAURANT (61-150) SEATS HIGH RISK",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-serve-fresh-produce-that-requires-in-house-washing",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Serve fresh produce that requires in-house washing",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-4",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-5",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-6",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-7",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-8",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-size-9",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Size",
+   "values": [
+    {
+     "value": "1.5”",
+     "order": 1
+    },
+    {
+     "value": "10”",
+     "order": 2
+    },
+    {
+     "value": "12”",
+     "order": 3
+    },
+    {
+     "value": "1”,",
+     "order": 4
+    },
+    {
+     "value": "2”",
+     "order": 5
+    },
+    {
+     "value": "4”",
+     "order": 6
+    },
+    {
+     "value": "6”",
+     "order": 7
+    },
+    {
+     "value": "8”",
+     "order": 8
+    },
+    {
+     "value": "¾”",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Type",
+   "values": [
+    {
+     "value": "Gravity",
+     "order": 1
+    },
+    {
+     "value": "Pressure",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-service-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Service Type",
+   "values": [
+    {
+     "value": "Gravity",
+     "order": 1
+    },
+    {
+     "value": "Pressure",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-services-provided",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Services Provided",
+   "values": [
+    {
+     "value": "Alcohol Served",
+     "order": 1
+    },
+    {
+     "value": "Buffet",
+     "order": 2
+    },
+    {
+     "value": "Carry Out",
+     "order": 3
+    },
+    {
+     "value": "Cater",
+     "order": 4
+    },
+    {
+     "value": "Dogs Allowed on Patio",
+     "order": 5
+    },
+    {
+     "value": "Donates Food",
+     "order": 6
+    },
+    {
+     "value": "Mobile Vendor Commissary",
+     "order": 7
+    },
+    {
+     "value": "Sit Down",
+     "order": 8
+    },
+    {
+     "value": "Smoking Allowed",
+     "order": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewer-service",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sewer Service",
+   "values": [
+    {
+     "value": "No Service",
+     "order": 1
+    },
+    {
+     "value": "City Service",
+     "order": 2
+    },
+    {
+     "value": "County Service",
+     "order": 3
+    },
+    {
+     "value": "Septic",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewer-service-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sewer Service",
+   "values": [
+    {
+     "value": "No Service",
+     "order": 1
+    },
+    {
+     "value": "City Service",
+     "order": 2
+    },
+    {
+     "value": "County Service",
+     "order": 3
+    },
+    {
+     "value": "Septic",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewer-service-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sewer Service",
+   "values": [
+    {
+     "value": "No Service",
+     "order": 1
+    },
+    {
+     "value": "City Service",
+     "order": 2
+    },
+    {
+     "value": "County Service",
+     "order": 3
+    },
+    {
+     "value": "Septic",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewerchargesqfeetdescr1",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerChargeSqFeetDescr1",
+   "values": [
+    {
+     "value": "Bakery-Wholesale  - .6 HE",
+     "order": 1
+    },
+    {
+     "value": "Barber Shop - .8 HE",
+     "order": 2
+    },
+    {
+     "value": "Churches - .2 HE",
+     "order": 3
+    },
+    {
+     "value": "Convention/Conference etc. Rooms - .2 HE",
+     "order": 4
+    },
+    {
+     "value": "City, County, Federal Buildings - .8 HE",
+     "order": 5
+    },
+    {
+     "value": "Department, Retail, Commercial Buildings - .2 HE",
+     "order": 6
+    },
+    {
+     "value": "Dental and Medical Offices - .8 HE",
+     "order": 7
+    },
+    {
+     "value": "Health Clubs - .8 HE",
+     "order": 8
+    },
+    {
+     "value": "Dry Cleaners - 2.0 HE",
+     "order": 9
+    },
+    {
+     "value": "Professional office - .8 HE",
+     "order": 10
+    },
+    {
+     "value": "Large 24-hour Chain Restaurants - 5.5 HE",
+     "order": 11
+    },
+    {
+     "value": "Large (>2500 sq.ft.) Restaurants - 3.5 HE",
+     "order": 12
+    },
+    {
+     "value": "Small (<2500 sq.ft.) Restaurants - 2.0 HE",
+     "order": 13
+    },
+    {
+     "value": "Deli w/o OGI requirements - .6 HE",
+     "order": 14
+    },
+    {
+     "value": "Supermarkets - 1.0 HE",
+     "order": 15
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewerchargesqfeetdescr2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerChargeSqFeetDescr2",
+   "values": [
+    {
+     "value": "Bakery-Wholesale  - .6 HE",
+     "order": 1
+    },
+    {
+     "value": "Barber Shop - .8 HE",
+     "order": 2
+    },
+    {
+     "value": "Churches - .2 HE",
+     "order": 3
+    },
+    {
+     "value": "Convention/Conference etc. Rooms - .2 HE",
+     "order": 4
+    },
+    {
+     "value": "City, County, Federal Buildings - .8 HE",
+     "order": 5
+    },
+    {
+     "value": "Department, Retail, Commercial Buildings - .2 HE",
+     "order": 6
+    },
+    {
+     "value": "Dental and Medical Offices - .8 HE",
+     "order": 7
+    },
+    {
+     "value": "Health Clubs - .8 HE",
+     "order": 8
+    },
+    {
+     "value": "Dry Cleaners - 2.0 HE",
+     "order": 9
+    },
+    {
+     "value": "Professional office - .8 HE",
+     "order": 10
+    },
+    {
+     "value": "Large 24-hour Chain Restaurants - 5.5 HE",
+     "order": 11
+    },
+    {
+     "value": "Large (>2500 sq.ft.) Restaurants - 3.5 HE",
+     "order": 12
+    },
+    {
+     "value": "Small (<2500 sq.ft.) Restaurants - 2.0 HE",
+     "order": 13
+    },
+    {
+     "value": "Deli w/o OGI requirements - .6 HE",
+     "order": 14
+    },
+    {
+     "value": "Supermarkets - 1.0 HE",
+     "order": 15
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewerchargesqfeetdescr3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerChargeSqFeetDescr3",
+   "values": [
+    {
+     "value": "Bakery-Wholesale  - .6 HE",
+     "order": 1
+    },
+    {
+     "value": "Barber Shop - .8 HE",
+     "order": 2
+    },
+    {
+     "value": "Churches - .2 HE",
+     "order": 3
+    },
+    {
+     "value": "Convention/Conference etc. Rooms - .2 HE",
+     "order": 4
+    },
+    {
+     "value": "City, County, Federal Buildings - .8 HE",
+     "order": 5
+    },
+    {
+     "value": "Department, Retail, Commercial Buildings - .2 HE",
+     "order": 6
+    },
+    {
+     "value": "Dental and Medical Offices - .8 HE",
+     "order": 7
+    },
+    {
+     "value": "Health Clubs - .8 HE",
+     "order": 8
+    },
+    {
+     "value": "Dry Cleaners - 2.0 HE",
+     "order": 9
+    },
+    {
+     "value": "Professional office - .8 HE",
+     "order": 10
+    },
+    {
+     "value": "Large 24-hour Chain Restaurants - 5.5 HE",
+     "order": 11
+    },
+    {
+     "value": "Large (>2500 sq.ft.) Restaurants - 3.5 HE",
+     "order": 12
+    },
+    {
+     "value": "Small (<2500 sq.ft.) Restaurants - 2.0 HE",
+     "order": 13
+    },
+    {
+     "value": "Deli w/o OGI requirements - .6 HE",
+     "order": 14
+    },
+    {
+     "value": "Supermarkets - 1.0 HE",
+     "order": 15
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewerchargeunitdescr1",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerChargeUnitDescr1",
+   "values": [
+    {
+     "value": "Single Family Dwelling, Mobile Homes  - 1.0 HE",
+     "order": 1
+    },
+    {
+     "value": "Multi-Family Residential - .74 HE",
+     "order": 2
+    },
+    {
+     "value": "Mobile home and RV Parks - .74 HE",
+     "order": 3
+    },
+    {
+     "value": "Bars without dinning facilities - 2.0 HE",
+     "order": 4
+    },
+    {
+     "value": "Beauty Salon - .5 HE",
+     "order": 5
+    },
+    {
+     "value": "Self-service Car Wash  - 1.0 HE",
+     "order": 6
+    },
+    {
+     "value": "Automatic Car Wash - 16.8 HE",
+     "order": 7
+    },
+    {
+     "value": "Small Wash Pad - 1.0 HE",
+     "order": 8
+    },
+    {
+     "value": "Large Wash Pad - 2.0 He",
+     "order": 9
+    },
+    {
+     "value": "Convalescent Homes, Care Facilities - .4 HE",
+     "order": 10
+    },
+    {
+     "value": "Hospitals - 1.0 HE",
+     "order": 11
+    },
+    {
+     "value": "Industrial, Light (Dry) - .1 HE",
+     "order": 12
+    },
+    {
+     "value": "Self-serve Laundromat - .5 HE",
+     "order": 13
+    },
+    {
+     "value": "Laundry (Industrial) - 17.5 HE",
+     "order": 14
+    },
+    {
+     "value": "Motels without Dining Facilities - .74 HE",
+     "order": 15
+    },
+    {
+     "value": "Mortuaries - 1.0 HE",
+     "order": 16
+    },
+    {
+     "value": "Pizza Parlors - 6.5 HE",
+     "order": 17
+    },
+    {
+     "value": "Fast Food Establishment (Major) - 10.0 HE",
+     "order": 18
+    },
+    {
+     "value": "Fast Food Establishment (Local) - 2.0 HE",
+     "order": 19
+    },
+    {
+     "value": "Elementry/Pre-school/Day Care - .02 HE",
+     "order": 20
+    },
+    {
+     "value": "Secondary School - .04",
+     "order": 21
+    },
+    {
+     "value": "Service Station w/ mini-mart @ 500' - 5.7 HE",
+     "order": 22
+    },
+    {
+     "value": "Service Station w/ mini-mart @ other - 1.6 HE",
+     "order": 23
+    },
+    {
+     "value": "Service Station w/ fast food - 10.0 HE",
+     "order": 24
+    },
+    {
+     "value": "RV Dump Station - 1.0 HE",
+     "order": 25
+    },
+    {
+     "value": "Theaters/ Outside Bleachers / Seating  - .02 HE",
+     "order": 26
+    },
+    {
+     "value": "Small Convenience Markets - 1.0 HE",
+     "order": 27
+    },
+    {
+     "value": "Warehouse Building w/ minimal office - 1.0 HE",
+     "order": 28
+    },
+    {
+     "value": "Warehouse within other uses - 0.0 HE",
+     "order": 29
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewerchargeunitdescr2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerChargeUnitDescr2",
+   "values": [
+    {
+     "value": "Single Family Dwelling, Mobile Homes  - 1.0 HE",
+     "order": 1
+    },
+    {
+     "value": "Multi-Family Residential - .74 HE",
+     "order": 2
+    },
+    {
+     "value": "Mobile home and RV Parks - .74 HE",
+     "order": 3
+    },
+    {
+     "value": "Bars without dinning facilities - 2.0 HE",
+     "order": 4
+    },
+    {
+     "value": "Beauty Salon - .5 HE",
+     "order": 5
+    },
+    {
+     "value": "Self-service Car Wash  - 1.0 HE",
+     "order": 6
+    },
+    {
+     "value": "Automatic Car Wash - 16.8 HE",
+     "order": 7
+    },
+    {
+     "value": "Small Wash Pad - 1.0 HE",
+     "order": 8
+    },
+    {
+     "value": "Large Wash Pad - 2.0 He",
+     "order": 9
+    },
+    {
+     "value": "Convalescent Homes, Care Facilities - .4 HE",
+     "order": 10
+    },
+    {
+     "value": "Hospitals - 1.0 HE",
+     "order": 11
+    },
+    {
+     "value": "Industrial, Light (Dry) - .1 HE",
+     "order": 12
+    },
+    {
+     "value": "Self-serve Laundromat - .5 HE",
+     "order": 13
+    },
+    {
+     "value": "Laundry (Industrial) - 17.5 HE",
+     "order": 14
+    },
+    {
+     "value": "Motels without Dining Facilities - .74 HE",
+     "order": 15
+    },
+    {
+     "value": "Mortuaries - 1.0 HE",
+     "order": 16
+    },
+    {
+     "value": "Pizza Parlors - 6.5 HE",
+     "order": 17
+    },
+    {
+     "value": "Fast Food Establishment (Major) - 10.0 HE",
+     "order": 18
+    },
+    {
+     "value": "Fast Food Establishment (Local) - 2.0 HE",
+     "order": 19
+    },
+    {
+     "value": "Elementry/Pre-school/Day Care - .02 HE",
+     "order": 20
+    },
+    {
+     "value": "Secondary School - .04",
+     "order": 21
+    },
+    {
+     "value": "Service Station w/ mini-mart @ 500' - 5.7 HE",
+     "order": 22
+    },
+    {
+     "value": "Service Station w/ mini-mart @ other - 1.6 HE",
+     "order": 23
+    },
+    {
+     "value": "Service Station w/ fast food - 10.0 HE",
+     "order": 24
+    },
+    {
+     "value": "RV Dump Station - 1.0 HE",
+     "order": 25
+    },
+    {
+     "value": "Theaters/ Outside Bleachers / Seating  - .02 HE",
+     "order": 26
+    },
+    {
+     "value": "Small Convenience Markets - 1.0 HE",
+     "order": 27
+    },
+    {
+     "value": "Warehouse Building w/ minimal office - 1.0 HE",
+     "order": 28
+    },
+    {
+     "value": "Warehouse within other uses - 0.0 HE",
+     "order": 29
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewerchargeunitdescr3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerChargeUnitDescr3",
+   "values": [
+    {
+     "value": "Single Family Dwelling, Mobile Homes  - 1.0 HE",
+     "order": 1
+    },
+    {
+     "value": "Multi-Family Residential - .74 HE",
+     "order": 2
+    },
+    {
+     "value": "Mobile home and RV Parks - .74 HE",
+     "order": 3
+    },
+    {
+     "value": "Bars without dinning facilities - 2.0 HE",
+     "order": 4
+    },
+    {
+     "value": "Beauty Salon - .5 HE",
+     "order": 5
+    },
+    {
+     "value": "Self-service Car Wash  - 1.0 HE",
+     "order": 6
+    },
+    {
+     "value": "Automatic Car Wash - 16.8 HE",
+     "order": 7
+    },
+    {
+     "value": "Small Wash Pad - 1.0 HE",
+     "order": 8
+    },
+    {
+     "value": "Large Wash Pad - 2.0 He",
+     "order": 9
+    },
+    {
+     "value": "Convalescent Homes, Care Facilities - .4 HE",
+     "order": 10
+    },
+    {
+     "value": "Hospitals - 1.0 HE",
+     "order": 11
+    },
+    {
+     "value": "Industrial, Light (Dry) - .1 HE",
+     "order": 12
+    },
+    {
+     "value": "Self-serve Laundromat - .5 HE",
+     "order": 13
+    },
+    {
+     "value": "Laundry (Industrial) - 17.5 HE",
+     "order": 14
+    },
+    {
+     "value": "Motels without Dining Facilities - .74 HE",
+     "order": 15
+    },
+    {
+     "value": "Mortuaries - 1.0 HE",
+     "order": 16
+    },
+    {
+     "value": "Pizza Parlors - 6.5 HE",
+     "order": 17
+    },
+    {
+     "value": "Fast Food Establishment (Major) - 10.0 HE",
+     "order": 18
+    },
+    {
+     "value": "Fast Food Establishment (Local) - 2.0 HE",
+     "order": 19
+    },
+    {
+     "value": "Elementry/Pre-school/Day Care - .02 HE",
+     "order": 20
+    },
+    {
+     "value": "Secondary School - .04",
+     "order": 21
+    },
+    {
+     "value": "Service Station w/ mini-mart @ 500' - 5.7 HE",
+     "order": 22
+    },
+    {
+     "value": "Service Station w/ mini-mart @ other - 1.6 HE",
+     "order": 23
+    },
+    {
+     "value": "Service Station w/ fast food - 10.0 HE",
+     "order": 24
+    },
+    {
+     "value": "RV Dump Station - 1.0 HE",
+     "order": 25
+    },
+    {
+     "value": "Theaters/ Outside Bleachers / Seating  - .02 HE",
+     "order": 26
+    },
+    {
+     "value": "Small Convenience Markets - 1.0 HE",
+     "order": 27
+    },
+    {
+     "value": "Warehouse Building w/ minimal office - 1.0 HE",
+     "order": 28
+    },
+    {
+     "value": "Warehouse within other uses - 0.0 HE",
+     "order": 29
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewercreditsqfeetdescr1",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerCreditSqFeetDescr1",
+   "values": [
+    {
+     "value": "Bakery-Wholesale  - .6 HE",
+     "order": 1
+    },
+    {
+     "value": "Barber Shop - .8 HE",
+     "order": 2
+    },
+    {
+     "value": "Churches - .2 HE",
+     "order": 3
+    },
+    {
+     "value": "Convention/Conference etc. Rooms - .2 HE",
+     "order": 4
+    },
+    {
+     "value": "City, County, Federal Buildings - .8 HE",
+     "order": 5
+    },
+    {
+     "value": "Department, Retail, Commercial Buildings - .2 HE",
+     "order": 6
+    },
+    {
+     "value": "Dental and Medical Offices - .8 HE",
+     "order": 7
+    },
+    {
+     "value": "Health Clubs - .8 HE",
+     "order": 8
+    },
+    {
+     "value": "Dry Cleaners - 2.0 HE",
+     "order": 9
+    },
+    {
+     "value": "Professional office - .8 HE",
+     "order": 10
+    },
+    {
+     "value": "Large 24-hour Chain Restaurants - 5.5 HE",
+     "order": 11
+    },
+    {
+     "value": "Large (>2500 sq.ft.) Restaurants - 3.5 HE",
+     "order": 12
+    },
+    {
+     "value": "Small (<2500 sq.ft.) Restaurants - 2.0 HE",
+     "order": 13
+    },
+    {
+     "value": "Deli w/o OGI requirements - .6 HE",
+     "order": 14
+    },
+    {
+     "value": "Supermarkets - 1.0 HE",
+     "order": 15
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewercreditsqfeetdescr2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerCreditSqFeetDescr2",
+   "values": [
+    {
+     "value": "Bakery-Wholesale  - .6 HE",
+     "order": 1
+    },
+    {
+     "value": "Barber Shop - .8 HE",
+     "order": 2
+    },
+    {
+     "value": "Churches - .2 HE",
+     "order": 3
+    },
+    {
+     "value": "Convention/Conference etc. Rooms - .2 HE",
+     "order": 4
+    },
+    {
+     "value": "City, County, Federal Buildings - .8 HE",
+     "order": 5
+    },
+    {
+     "value": "Department, Retail, Commercial Buildings - .2 HE",
+     "order": 6
+    },
+    {
+     "value": "Dental and Medical Offices - .8 HE",
+     "order": 7
+    },
+    {
+     "value": "Health Clubs - .8 HE",
+     "order": 8
+    },
+    {
+     "value": "Dry Cleaners - 2.0 HE",
+     "order": 9
+    },
+    {
+     "value": "Professional office - .8 HE",
+     "order": 10
+    },
+    {
+     "value": "Large 24-hour Chain Restaurants - 5.5 HE",
+     "order": 11
+    },
+    {
+     "value": "Large (>2500 sq.ft.) Restaurants - 3.5 HE",
+     "order": 12
+    },
+    {
+     "value": "Small (<2500 sq.ft.) Restaurants - 2.0 HE",
+     "order": 13
+    },
+    {
+     "value": "Deli w/o OGI requirements - .6 HE",
+     "order": 14
+    },
+    {
+     "value": "Supermarkets - 1.0 HE",
+     "order": 15
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewercreditsqfeetdescr3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerCreditSqFeetDescr3",
+   "values": [
+    {
+     "value": "Bakery-Wholesale  - .6 HE",
+     "order": 1
+    },
+    {
+     "value": "Barber Shop - .8 HE",
+     "order": 2
+    },
+    {
+     "value": "Churches - .2 HE",
+     "order": 3
+    },
+    {
+     "value": "Convention/Conference etc. Rooms - .2 HE",
+     "order": 4
+    },
+    {
+     "value": "City, County, Federal Buildings - .8 HE",
+     "order": 5
+    },
+    {
+     "value": "Department, Retail, Commercial Buildings - .2 HE",
+     "order": 6
+    },
+    {
+     "value": "Dental and Medical Offices - .8 HE",
+     "order": 7
+    },
+    {
+     "value": "Health Clubs - .8 HE",
+     "order": 8
+    },
+    {
+     "value": "Dry Cleaners - 2.0 HE",
+     "order": 9
+    },
+    {
+     "value": "Professional office - .8 HE",
+     "order": 10
+    },
+    {
+     "value": "Large 24-hour Chain Restaurants - 5.5 HE",
+     "order": 11
+    },
+    {
+     "value": "Large (>2500 sq.ft.) Restaurants - 3.5 HE",
+     "order": 12
+    },
+    {
+     "value": "Small (<2500 sq.ft.) Restaurants - 2.0 HE",
+     "order": 13
+    },
+    {
+     "value": "Deli w/o OGI requirements - .6 HE",
+     "order": 14
+    },
+    {
+     "value": "Supermarkets - 1.0 HE",
+     "order": 15
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewercreditunitdescr1",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerCreditUnitDescr1",
+   "values": [
+    {
+     "value": "Single Family Dwelling, Mobile Homes  - 1.0 HE",
+     "order": 1
+    },
+    {
+     "value": "Multi-Family Residential - .74 HE",
+     "order": 2
+    },
+    {
+     "value": "Mobile home and RV Parks - .74 HE",
+     "order": 3
+    },
+    {
+     "value": "Bars without dinning facilities - 2.0 HE",
+     "order": 4
+    },
+    {
+     "value": "Beauty Salon - .5 HE",
+     "order": 5
+    },
+    {
+     "value": "Self-service Car Wash  - 1.0 HE",
+     "order": 6
+    },
+    {
+     "value": "Automatic Car Wash - 16.8 HE",
+     "order": 7
+    },
+    {
+     "value": "Small Wash Pad - 1.0 HE",
+     "order": 8
+    },
+    {
+     "value": "Large Wash Pad - 2.0 He",
+     "order": 9
+    },
+    {
+     "value": "Convalescent Homes, Care Facilities - .4 HE",
+     "order": 10
+    },
+    {
+     "value": "Hospitals - 1.0 HE",
+     "order": 11
+    },
+    {
+     "value": "Industrial, Light (Dry) - .1 HE",
+     "order": 12
+    },
+    {
+     "value": "Self-serve Laundromat - .5 HE",
+     "order": 13
+    },
+    {
+     "value": "Laundry (Industrial) - 17.5 HE",
+     "order": 14
+    },
+    {
+     "value": "Motels without Dining Facilities - .74 HE",
+     "order": 15
+    },
+    {
+     "value": "Mortuaries - 1.0 HE",
+     "order": 16
+    },
+    {
+     "value": "Pizza Parlors - 6.5 HE",
+     "order": 17
+    },
+    {
+     "value": "Fast Food Establishment (Major) - 10.0 HE",
+     "order": 18
+    },
+    {
+     "value": "Fast Food Establishment (Local) - 2.0 HE",
+     "order": 19
+    },
+    {
+     "value": "Elementry/Pre-school/Day Care - .02 HE",
+     "order": 20
+    },
+    {
+     "value": "Secondary School - .04",
+     "order": 21
+    },
+    {
+     "value": "Service Station w/ mini-mart @ 500' - 5.7 HE",
+     "order": 22
+    },
+    {
+     "value": "Service Station w/ mini-mart @ other - 1.6 HE",
+     "order": 23
+    },
+    {
+     "value": "Service Station w/ fast food - 10.0 HE",
+     "order": 24
+    },
+    {
+     "value": "RV Dump Station - 1.0 HE",
+     "order": 25
+    },
+    {
+     "value": "Theaters/ Outside Bleachers / Seating  - .02 HE",
+     "order": 26
+    },
+    {
+     "value": "Small Convenience Markets - 1.0 HE",
+     "order": 27
+    },
+    {
+     "value": "Warehouse Building w/ minimal office - 1.0 HE",
+     "order": 28
+    },
+    {
+     "value": "Warehouse within other uses - 0.0 HE",
+     "order": 29
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewercreditunitdescr2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerCreditUnitDescr2",
+   "values": [
+    {
+     "value": "Single Family Dwelling, Mobile Homes  - 1.0 HE",
+     "order": 1
+    },
+    {
+     "value": "Multi-Family Residential - .74 HE",
+     "order": 2
+    },
+    {
+     "value": "Mobile home and RV Parks - .74 HE",
+     "order": 3
+    },
+    {
+     "value": "Bars without dinning facilities - 2.0 HE",
+     "order": 4
+    },
+    {
+     "value": "Beauty Salon - .5 HE",
+     "order": 5
+    },
+    {
+     "value": "Self-service Car Wash  - 1.0 HE",
+     "order": 6
+    },
+    {
+     "value": "Automatic Car Wash - 16.8 HE",
+     "order": 7
+    },
+    {
+     "value": "Small Wash Pad - 1.0 HE",
+     "order": 8
+    },
+    {
+     "value": "Large Wash Pad - 2.0 He",
+     "order": 9
+    },
+    {
+     "value": "Convalescent Homes, Care Facilities - .4 HE",
+     "order": 10
+    },
+    {
+     "value": "Hospitals - 1.0 HE",
+     "order": 11
+    },
+    {
+     "value": "Industrial, Light (Dry) - .1 HE",
+     "order": 12
+    },
+    {
+     "value": "Self-serve Laundromat - .5 HE",
+     "order": 13
+    },
+    {
+     "value": "Laundry (Industrial) - 17.5 HE",
+     "order": 14
+    },
+    {
+     "value": "Motels without Dining Facilities - .74 HE",
+     "order": 15
+    },
+    {
+     "value": "Mortuaries - 1.0 HE",
+     "order": 16
+    },
+    {
+     "value": "Pizza Parlors - 6.5 HE",
+     "order": 17
+    },
+    {
+     "value": "Fast Food Establishment (Major) - 10.0 HE",
+     "order": 18
+    },
+    {
+     "value": "Fast Food Establishment (Local) - 2.0 HE",
+     "order": 19
+    },
+    {
+     "value": "Elementry/Pre-school/Day Care - .02 HE",
+     "order": 20
+    },
+    {
+     "value": "Secondary School - .04",
+     "order": 21
+    },
+    {
+     "value": "Service Station w/ mini-mart @ 500' - 5.7 HE",
+     "order": 22
+    },
+    {
+     "value": "Service Station w/ mini-mart @ other - 1.6 HE",
+     "order": 23
+    },
+    {
+     "value": "Service Station w/ fast food - 10.0 HE",
+     "order": 24
+    },
+    {
+     "value": "RV Dump Station - 1.0 HE",
+     "order": 25
+    },
+    {
+     "value": "Theaters/ Outside Bleachers / Seating  - .02 HE",
+     "order": 26
+    },
+    {
+     "value": "Small Convenience Markets - 1.0 HE",
+     "order": 27
+    },
+    {
+     "value": "Warehouse Building w/ minimal office - 1.0 HE",
+     "order": 28
+    },
+    {
+     "value": "Warehouse within other uses - 0.0 HE",
+     "order": 29
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sewercreditunitdescr3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "SewerCreditUnitDescr3",
+   "values": [
+    {
+     "value": "Single Family Dwelling, Mobile Homes  - 1.0 HE",
+     "order": 1
+    },
+    {
+     "value": "Multi-Family Residential - .74 HE",
+     "order": 2
+    },
+    {
+     "value": "Mobile home and RV Parks - .74 HE",
+     "order": 3
+    },
+    {
+     "value": "Bars without dinning facilities - 2.0 HE",
+     "order": 4
+    },
+    {
+     "value": "Beauty Salon - .5 HE",
+     "order": 5
+    },
+    {
+     "value": "Self-service Car Wash  - 1.0 HE",
+     "order": 6
+    },
+    {
+     "value": "Automatic Car Wash - 16.8 HE",
+     "order": 7
+    },
+    {
+     "value": "Small Wash Pad - 1.0 HE",
+     "order": 8
+    },
+    {
+     "value": "Large Wash Pad - 2.0 He",
+     "order": 9
+    },
+    {
+     "value": "Convalescent Homes, Care Facilities - .4 HE",
+     "order": 10
+    },
+    {
+     "value": "Hospitals - 1.0 HE",
+     "order": 11
+    },
+    {
+     "value": "Industrial, Light (Dry) - .1 HE",
+     "order": 12
+    },
+    {
+     "value": "Self-serve Laundromat - .5 HE",
+     "order": 13
+    },
+    {
+     "value": "Laundry (Industrial) - 17.5 HE",
+     "order": 14
+    },
+    {
+     "value": "Motels without Dining Facilities - .74 HE",
+     "order": 15
+    },
+    {
+     "value": "Mortuaries - 1.0 HE",
+     "order": 16
+    },
+    {
+     "value": "Pizza Parlors - 6.5 HE",
+     "order": 17
+    },
+    {
+     "value": "Fast Food Establishment (Major) - 10.0 HE",
+     "order": 18
+    },
+    {
+     "value": "Fast Food Establishment (Local) - 2.0 HE",
+     "order": 19
+    },
+    {
+     "value": "Elementry/Pre-school/Day Care - .02 HE",
+     "order": 20
+    },
+    {
+     "value": "Secondary School - .04",
+     "order": 21
+    },
+    {
+     "value": "Service Station w/ mini-mart @ 500' - 5.7 HE",
+     "order": 22
+    },
+    {
+     "value": "Service Station w/ mini-mart @ other - 1.6 HE",
+     "order": 23
+    },
+    {
+     "value": "Service Station w/ fast food - 10.0 HE",
+     "order": 24
+    },
+    {
+     "value": "RV Dump Station - 1.0 HE",
+     "order": 25
+    },
+    {
+     "value": "Theaters/ Outside Bleachers / Seating  - .02 HE",
+     "order": 26
+    },
+    {
+     "value": "Small Convenience Markets - 1.0 HE",
+     "order": 27
+    },
+    {
+     "value": "Warehouse Building w/ minimal office - 1.0 HE",
+     "order": 28
+    },
+    {
+     "value": "Warehouse within other uses - 0.0 HE",
+     "order": 29
+    },
+    {
+     "value": "Warehouse Building w/ Residence - 1.0 HE + .8 HE",
+     "order": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-share-food-production-space-with-other-businesses",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Share food production space with other businesses",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sharing-space-with-an-existing-business",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sharing Space with an Existing Business",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-sidewalk-closure-required",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sidewalk Closure Required",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-start-time-am-pm",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Start Time AM/PM",
+   "values": [
+    {
+     "value": "AM",
+     "order": 1
+    },
+    {
+     "value": "PM",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-start-time-am-pm-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Start Time AM/PM",
+   "values": [
+    {
+     "value": "AM",
+     "order": 1
+    },
+    {
+     "value": "PM",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-state-license-required",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "State License Required",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-street-or-lane-closure-required",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Street or Lane Closure Required",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-surface-s-being-disturbed",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Surface(s) being disturbed",
+   "values": [
+    {
+     "value": "Asphalt",
+     "order": 1
+    },
+    {
+     "value": "Concrete",
+     "order": 2
+    },
+    {
+     "value": "Gravel",
+     "order": 3
+    },
+    {
+     "value": "Grass",
+     "order": 4
+    },
+    {
+     "value": "Other",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-surface-s-being-disturbed-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Surface(s) being disturbed",
+   "values": [
+    {
+     "value": "Asphalt",
+     "order": 1
+    },
+    {
+     "value": "Concrete",
+     "order": 2
+    },
+    {
+     "value": "Gravel",
+     "order": 3
+    },
+    {
+     "value": "Grass",
+     "order": 4
+    },
+    {
+     "value": "Other",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-system-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "System Type",
+   "values": [
+    {
+     "value": "NFPA 13",
+     "order": 1
+    },
+    {
+     "value": "NFPA 13D",
+     "order": 2
+    },
+    {
+     "value": "NFPA 13R",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-system-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "System Type",
+   "values": [
+    {
+     "value": "NFPA 13",
+     "order": 1
+    },
+    {
+     "value": "NFPA 13D",
+     "order": 2
+    },
+    {
+     "value": "NFPA 13R",
+     "order": 3
+    },
+    {
+     "value": "None",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-tearofforoverlay",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "TearOffOrOverlay",
+   "values": [
+    {
+     "value": "Tear-Off Existing",
+     "order": 1
+    },
+    {
+     "value": "Overlay",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-tire-disposal-letter",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tire Disposal Letter",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-tobacco-sales-certificate",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tobacco Sales Certificate",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-tourism-certificate-required",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Tourism Certificate Required",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-trash-cart-size",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Trash Cart Size",
+   "values": [
+    {
+     "value": "24G",
+     "order": 1
+    },
+    {
+     "value": "32G",
+     "order": 2
+    },
+    {
+     "value": "64G",
+     "order": 3
+    },
+    {
+     "value": "96G",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-trash-cart-size-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Trash Cart Size",
+   "values": [
+    {
+     "value": "24G",
+     "order": 1
+    },
+    {
+     "value": "32G",
+     "order": 2
+    },
+    {
+     "value": "64G",
+     "order": 3
+    },
+    {
+     "value": "96G",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-application",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Application",
+   "values": [
+    {
+     "value": "New Construction",
+     "order": 1
+    },
+    {
+     "value": "Replacement",
+     "order": 2
+    },
+    {
+     "value": "Repair",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-application-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Application",
+   "values": [
+    {
+     "value": "Construct New Well",
+     "order": 1
+    },
+    {
+     "value": "Replace Existing Well",
+     "order": 2
+    },
+    {
+     "value": "Change Source",
+     "order": 3
+    },
+    {
+     "value": "Use Existing Well",
+     "order": 4
+    },
+    {
+     "value": "Change or Increase Use",
+     "order": 5
+    },
+    {
+     "value": "Reapplication (Expired Permit)",
+     "order": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-display",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Display",
+   "values": [
+    {
+     "value": "Singular Display",
+     "order": 1
+    },
+    {
+     "value": "Multiple Display",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-fence-or-wall",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Fence or Wall",
+   "values": [
+    {
+     "value": "Wood",
+     "order": 1
+    },
+    {
+     "value": "Masonry Block",
+     "order": 2
+    },
+    {
+     "value": "Wrought Iron",
+     "order": 3
+    },
+    {
+     "value": "Vinyl",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-hood",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Hood",
+   "values": [
+    {
+     "value": "Compensating",
+     "order": 1
+    },
+    {
+     "value": "Canopy",
+     "order": 2
+    },
+    {
+     "value": "Eyebrow",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-tree",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Tree",
+   "values": [
+    {
+     "value": "Caddo Maple",
+     "order": 1
+    },
+    {
+     "value": "Dogwood",
+     "order": 2
+    },
+    {
+     "value": "Gingko",
+     "order": 3
+    },
+    {
+     "value": "Southern Magnolia",
+     "order": 4
+    },
+    {
+     "value": "Sycamore",
+     "order": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-type-of-water-supply",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Type of Water Supply",
+   "values": [
+    {
+     "value": "Well",
+     "order": 1
+    },
+    {
+     "value": "Municipal",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-use",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Use",
+   "values": [
+    {
+     "value": "Commercial",
+     "order": 1
+    },
+    {
+     "value": "Governmental",
+     "order": 2
+    },
+    {
+     "value": "Industrial",
+     "order": 3
+    },
+    {
+     "value": "Residential",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-use-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Use",
+   "values": [
+    {
+     "value": "Commercial",
+     "order": 1
+    },
+    {
+     "value": "Governmental",
+     "order": 2
+    },
+    {
+     "value": "Industrial",
+     "order": 3
+    },
+    {
+     "value": "Residential",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-use-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Use",
+   "values": [
+    {
+     "value": "Commercial",
+     "order": 1
+    },
+    {
+     "value": "Governmental",
+     "order": 2
+    },
+    {
+     "value": "Industrial",
+     "order": 3
+    },
+    {
+     "value": "Residential",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-use-group",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Use Group",
+   "values": [
+    {
+     "value": "A-1  Theaters, Concert Halls",
+     "order": 1
+    },
+    {
+     "value": "A-2  Restaurants, Night Clubs",
+     "order": 2
+    },
+    {
+     "value": "A-3  Churches, Gymnasiums",
+     "order": 3
+    },
+    {
+     "value": "A-4  Arenas, Skating Rinks",
+     "order": 4
+    },
+    {
+     "value": "A-5  Bleachers, Grandstands, Stadiums",
+     "order": 5
+    },
+    {
+     "value": "B  Office, Professional",
+     "order": 6
+    },
+    {
+     "value": "E  K-12, Day Care",
+     "order": 7
+    },
+    {
+     "value": "F-1  Industrial Moderate-Hazard",
+     "order": 8
+    },
+    {
+     "value": "F-2  Industrial Low-Hazard",
+     "order": 9
+    },
+    {
+     "value": "H-1  Detonation Hazard Materials",
+     "order": 10
+    },
+    {
+     "value": "H-2  Deflagration Hazard Material",
+     "order": 11
+    },
+    {
+     "value": "H-3  Readily Flammable Materials",
+     "order": 12
+    },
+    {
+     "value": "H-4  Health Hazard Materials",
+     "order": 13
+    },
+    {
+     "value": "H-5  Semiconductor Fabrication",
+     "order": 14
+    },
+    {
+     "value": "I-2  Hospitals, Nursing Homes",
+     "order": 15
+    },
+    {
+     "value": "I-2.1 Ambulatory Health Care",
+     "order": 16
+    },
+    {
+     "value": "I-3  Prisons, Jails",
+     "order": 17
+    },
+    {
+     "value": "I-4  Adult and Child Day Care",
+     "order": 18
+    },
+    {
+     "value": "L  Laboratory",
+     "order": 19
+    },
+    {
+     "value": "M  Stores, Markets, Gas Station",
+     "order": 20
+    },
+    {
+     "value": "R-1  Transient Residential",
+     "order": 21
+    },
+    {
+     "value": "R-2  Multi-Family",
+     "order": 22
+    },
+    {
+     "value": "R-2.1 Residential Care Facilities",
+     "order": 23
+    },
+    {
+     "value": "R-3  1 & 2 Family Dwellings",
+     "order": 24
+    },
+    {
+     "value": "R-3.1 Res. Care Facility < 6 Clients",
+     "order": 25
+    },
+    {
+     "value": "R-4  Res. Care Facility >6 Clients",
+     "order": 26
+    },
+    {
+     "value": "S-1  Storage, Mod Hazard",
+     "order": 27
+    },
+    {
+     "value": "S-2  Storage, Low Hazard",
+     "order": 28
+    },
+    {
+     "value": "U  Utility/Misc Structures",
+     "order": 29
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-use-of-well",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Use of Well",
+   "values": [
+    {
+     "value": "Industrial",
+     "order": 1
+    },
+    {
+     "value": "Municipal",
+     "order": 2
+    },
+    {
+     "value": "Irrigation",
+     "order": 3
+    },
+    {
+     "value": "Commercial",
+     "order": 4
+    },
+    {
+     "value": "Dewatering System",
+     "order": 5
+    },
+    {
+     "value": "Geothermal",
+     "order": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-utility-type",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Type",
+   "values": [
+    {
+     "value": "Cable",
+     "order": 1
+    },
+    {
+     "value": "Cooling",
+     "order": 2
+    },
+    {
+     "value": "Electrical",
+     "order": 3
+    },
+    {
+     "value": "Gas",
+     "order": 4
+    },
+    {
+     "value": "Heating",
+     "order": 5
+    },
+    {
+     "value": "Telecom",
+     "order": 6
+    },
+    {
+     "value": "Traffic",
+     "order": 7
+    },
+    {
+     "value": "Other",
+     "order": 8
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-utility-type-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Type",
+   "values": [
+    {
+     "value": "Cable",
+     "order": 1
+    },
+    {
+     "value": "Cooling",
+     "order": 2
+    },
+    {
+     "value": "Electrical",
+     "order": 3
+    },
+    {
+     "value": "Gas",
+     "order": 4
+    },
+    {
+     "value": "Heating",
+     "order": 5
+    },
+    {
+     "value": "Telecom",
+     "order": 6
+    },
+    {
+     "value": "Traffic",
+     "order": 7
+    },
+    {
+     "value": "Other",
+     "order": 8
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-water-based",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water-Based",
+   "values": [
+    {
+     "value": "Single-Owner Boat Dock",
+     "order": 1
+    },
+    {
+     "value": "Community Boat Dock",
+     "order": 2
+    },
+    {
+     "value": "Other/Exeception",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-water-service",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water Service",
+   "values": [
+    {
+     "value": "No Service",
+     "order": 1
+    },
+    {
+     "value": "City Service",
+     "order": 2
+    },
+    {
+     "value": "County Service",
+     "order": 3
+    },
+    {
+     "value": "Well",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-water-service-2",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water Service",
+   "values": [
+    {
+     "value": "No Service",
+     "order": 1
+    },
+    {
+     "value": "City Service",
+     "order": 2
+    },
+    {
+     "value": "County Service",
+     "order": 3
+    },
+    {
+     "value": "Well",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-water-service-3",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Water Service",
+   "values": [
+    {
+     "value": "No Service",
+     "order": 1
+    },
+    {
+     "value": "City Service",
+     "order": 2
+    },
+    {
+     "value": "County Service",
+     "order": 3
+    },
+    {
+     "value": "Well",
+     "order": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-what-is-the-reason-for-this-application",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "What is the reason for this application?",
+   "values": [
+    {
+     "value": "New Construction",
+     "order": 1
+    },
+    {
+     "value": "System Failure",
+     "order": 2
+    },
+    {
+     "value": "Remodeling",
+     "order": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-work-in-non-paved-area",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Work in Non-Paved Area",
+   "values": [
+    {
+     "value": "Yes",
+     "order": 1
+    },
+    {
+     "value": "No",
+     "order": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "pl-zoning",
+  "kind": "pick_list",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Zoning",
+   "values": [
+    {
+     "value": "Central Business District",
+     "order": 1
+    },
+    {
+     "value": "Office",
+     "order": 2
+    },
+    {
+     "value": "Office, Commercial and Institutional",
+     "order": 3
+    },
+    {
+     "value": "Research and Development District",
+     "order": 4
+    }
+   ]
+  }
+ }
+]

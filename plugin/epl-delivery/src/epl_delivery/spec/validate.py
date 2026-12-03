@@ -6,12 +6,15 @@ item dicts so a record that no longer matches its model is reported instead of c
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Iterable
 from typing import Any, Literal
 
 from pydantic import BaseModel
 
+from . import setup_checks
 from .models import SUB_RECORD_KINDS, SourceType, SpecValidationError, Status, parse_item
+from .setup_rules import RuleSet, current_rules
 
 CHECKS = (
     "schema",
@@ -29,7 +32,25 @@ CHECKS = (
     "blocked_by_open_decision",
     "process",
     "derived_from",
+    # Phase 9: the setup-guide rules (D18). A draft rule warns, a reviewed rule fails.
+    "setup_rule",
 )
+
+# Spec model refusals that are setup-guide rules (D18): (item kind, field, message or None, rule id). The model
+# already stops the item; the finding gains the guide citation. These stay errors whatever the rule's status.
+SCHEMA_RULES: tuple[tuple[str, re.Pattern[str], re.Pattern[str] | None, str], ...] = (
+    ("workflow", re.compile(r"^attributes\.name$"), None, "dep-workflow-template-name-required"),
+    ("work_class", re.compile(r"^attributes\.workflow$"), None, "permit-workclass-link-workflow"),
+    ("workflow", re.compile(r"^attributes$"), re.compile("at least one step"), "workflow-step-required"),
+    ("workflow", re.compile(r"^attributes\.actions$"), None, "workflow-action-parent-required"),
+    ("workflow", re.compile(r"^attributes\.steps\[\d+\]\.actions\[\d+\]\.(step|step_name|parent|parent_step)$"),
+     None, "workflow-action-parent-exists"),
+    ("workflow", re.compile(r"^attributes\.steps\[\d+\]\.actions$"), None, "workflow-step-needs-action"),
+)
+SUB_RECORD_RULES = {
+    "review_type": "workflow-submittal-reference-required",
+    "inspection_type": "workflow-inspection-reference-required",
+}
 
 
 class Finding(BaseModel):
@@ -122,7 +143,19 @@ def _fee_reaches_permit_type(items: list[Any], by_id: dict[str, Any]) -> list[Fi
     return findings
 
 
-def _workflow_sub_records(items: list[Any]) -> list[Finding]:
+def _cite_schema(findings: list[Finding], kinds: dict[str, str], rules: RuleSet) -> None:
+    for finding in findings:
+        if finding.check != "schema":
+            continue
+        kind = kinds.get(finding.item_id)
+        for rule_kind, field, message, rule_id in SCHEMA_RULES:
+            matches = message is None or message.search(finding.message)
+            if kind == rule_kind and field.search(finding.field) and matches:
+                finding.rule = rules.citation(rule_id)
+                break
+
+
+def _workflow_sub_records(items: list[Any], rules: RuleSet) -> list[Finding]:
     findings = []
     for wf in (i for i in items if i.kind == "workflow"):
         for step in wf.attributes.steps:
@@ -134,6 +167,7 @@ def _workflow_sub_records(items: list[Any]) -> list[Finding]:
                         check="workflow_sub_records",
                         message=f"{action.action_type} action {action.name!r} names no {kind}",
                         fix=f"Set sub_record to a {kind} item id, or sub_record_existing to an existing {kind}",
+                        rule=rules.citation(SUB_RECORD_RULES[kind]),
                     ))
     return findings
 
@@ -279,13 +313,33 @@ def _against_profile(items: list[Any], profile: dict[str, set[str]]) -> list[Fin
     return findings
 
 
-def validate_spec(raw_items: Iterable[dict[str, Any]], profile: dict[str, set[str]] | None = None) -> list[Finding]:
-    """`profile` holds the client profile's `process_ids` and `item_ids`, when there is one (Phase 9)."""
+def _setup_rules(items: list[Any], rules: RuleSet) -> list[Finding]:
+    """The checks for the setup-guide rules: a hit is a warning while its rule is draft, an error once reviewed."""
+    findings = []
+    for check in setup_checks.CHECKS.values():
+        for hit in check(items):
+            findings.append(Finding(
+                item_id=hit.item_id, field=hit.field, check="setup_rule", message=hit.message, fix=hit.fix,
+                severity=rules.severity(hit.rule), rule=rules.citation(hit.rule),
+            ))
+    return findings
+
+
+def validate_spec(
+    raw_items: Iterable[dict[str, Any]], profile: dict[str, set[str]] | None = None, rules: RuleSet | None = None
+) -> list[Finding]:
+    """`profile` holds the client profile's `process_ids` and `item_ids`, when there is one (Phase 9). `rules`
+    carries the setup-guide rules' review status; by default the plugin's own (data/rules)."""
+    rules = rules or current_rules()
+    raw_items = list(raw_items)
+    kinds = {r["id"]: r.get("kind") for r in raw_items if isinstance(r.get("id"), str)}
     items, findings = _schema_and_ids(raw_items)
+    _cite_schema(findings, kinds, rules)
     by_id = {i.id: i for i in items}
     findings += _references(items, by_id)
     findings += _fee_reaches_permit_type(items, by_id)
-    findings += _workflow_sub_records(items)
+    findings += _workflow_sub_records(items, rules)
+    findings += _setup_rules(items, rules)
     findings += _duplicates(items)
     findings += _web_confirmed_by_person(items)
     findings += _tbd_and_decisions(items)

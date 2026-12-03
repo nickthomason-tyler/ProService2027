@@ -1,0 +1,1640 @@
+[
+ {
+  "id": "rt-abandonment-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Abandonment Review",
+   "description": "Submittal where departments can comment on the submitted application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-administrative-draft-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Administrative Draft Review",
+   "description": "This submittal is used as the initial review for a CEQA - EIR case",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-animal-license-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Animal License Review",
+   "item_reviews": [
+    {
+     "name": "Animal Services",
+     "auto_add": true
+    },
+    {
+     "name": "Business Licensing",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-annexation-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Annexation Review",
+   "description": "Submittal where departments can comment on the submitted application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-building-review-non-residential",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Review (Non-Residential)",
+   "description": "Reviews conducted for non-residential construction",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Floodplain Review",
+     "auto_add": false
+    },
+    {
+     "name": "Historic Preservation Commission",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-building-review-residential",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Building Review (Residential)",
+   "description": "Building review for residential construction",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Floodplain Review",
+     "auto_add": false
+    },
+    {
+     "name": "Historic Preservation Commission",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-business-license-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Business License Review",
+   "description": "This submittal is used to track the review process for new (and potentially renewals should a customer choose).",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Business Licensing",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-conditional-use-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Conditional Use Review",
+   "description": "Reviews conducted for conditional use permit",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-demolition-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Demolition Review",
+   "description": "Review conducted before the demolition of a structure",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-design-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Design Review",
+   "description": "Design Review Submittal",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Review",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Historic Preservation Commission",
+     "auto_add": false
+    },
+    {
+     "name": "Parks and Rec",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": true
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": true
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": true
+    },
+    {
+     "name": "Water",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-development-review-committee",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Development Review Committee",
+   "description": "Development Review Committee",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Business Licensing",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Historic Preservation Commission",
+     "auto_add": true
+    },
+    {
+     "name": "Parks and Rec",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": true
+    },
+    {
+     "name": "Public Works - Traffic",
+     "auto_add": true
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": true
+    },
+    {
+     "name": "Water",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-environmental-health-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Environmental Health Review",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": false
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": true
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": false
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": false
+    },
+    {
+     "name": "Water",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-final-subdivision-plat-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Final Subdivision Plat Review",
+   "description": "Reviews conducted for a Final Subdivision Plat application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-fire-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Fire Review",
+   "description": "Submittal for fire reviews, for permits like Fire Operational, Alarm etc",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-food-facility",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Food Facility",
+   "description": "New Food Establishment",
+   "item_reviews": [
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-grading-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Grading Review",
+   "description": "Submittal used for tracking comments during the grading review process (i.e. check for erosion control plan etc).",
+   "item_reviews": [
+    {
+     "name": "Engineering",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-home-occupation-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Home Occupation Review",
+   "description": "Reviews conducted for a home occupation permit approval",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-lot-line-adjustment-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Lot Line Adjustment Review",
+   "description": "Reviews conducted for a lot line adjustment application",
+   "item_reviews": [
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-planned-unit-development-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Planned Unit Development Review",
+   "description": "Reviews conducted for a planned unit development project",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-pool-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Pool Review",
+   "description": "Submittal used to track the reviews for pool construction",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-preliminary-subdivision-plat-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Preliminary Subdivision Plat Review",
+   "description": "Reviews conducted for a Preliminary Subdivision Plat application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-professional-license-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Professional License Review",
+   "description": "This submittal is used to track the review process for new (and potentially renewals should a customer choose).",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Business Licensing",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": false
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-project-development-plan-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Project Development Plan Review",
+   "description": "Project Development Plan Review",
+   "item_reviews": [
+    {
+     "name": "Animal Services",
+     "auto_add": false
+    },
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Business Licensing",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Review",
+     "auto_add": false
+    },
+    {
+     "name": "External Reviewer",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Floodplain Review",
+     "auto_add": false
+    },
+    {
+     "name": "Historic Preservation Commission",
+     "auto_add": true
+    },
+    {
+     "name": "Parks and Rec",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    },
+    {
+     "name": "Public Works - Admin",
+     "auto_add": false
+    },
+    {
+     "name": "Public Works - Traffic",
+     "auto_add": false
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": true
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": false
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": true
+    },
+    {
+     "name": "Water",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-rental-license-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Rental License Review",
+   "item_reviews": [
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-request-for-extension",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Request for Extension",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-rezone-reviews",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Rezone Reviews",
+   "description": "Reviews conducted for a rezoning application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-right-of-way-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Right of Way Review",
+   "description": "Submittal used to track reviews conducted for all types of ROW permits",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": false
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-shoreline-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Shoreline Review",
+   "item_reviews": [
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Review",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Public Works - Traffic",
+     "auto_add": false
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": false
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": false
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": false
+    },
+    {
+     "name": "Water",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-sign-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Sign Review",
+   "description": "Submittal used to track the review for the installation/construction of a sign",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-special-event-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Special Event Review",
+   "item_reviews": [
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Parks and Rec",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": false
+    },
+    {
+     "name": "Police",
+     "auto_add": true
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": false
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": false
+    },
+    {
+     "name": "Water",
+     "auto_add": false
+    },
+    {
+     "name": "Public Works - Admin",
+     "auto_add": true
+    },
+    {
+     "name": "Public Works - Traffic",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-special-use-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Special Use Review",
+   "description": "Reviews conducted for a special use permit application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-standard-building-plan-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Standard Building Plan Review",
+   "description": "Reviews conducted for a standard building plan application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-subdivision-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Subdivision Review",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Review",
+     "auto_add": false
+    },
+    {
+     "name": "External Reviewer",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Floodplain Review",
+     "auto_add": false
+    },
+    {
+     "name": "Historic Preservation Commission",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Public Works - Admin",
+     "auto_add": false
+    },
+    {
+     "name": "Public Works - Traffic",
+     "auto_add": false
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": false
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": false
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": false
+    },
+    {
+     "name": "Water",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-temporary-use-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Temporary Use Review",
+   "description": "Reviews conducted for a temporary use permit application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": true
+    },
+    {
+     "name": "Engineering",
+     "auto_add": true
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-ust-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "UST Review",
+   "item_reviews": [
+    {
+     "name": "Environmental Health",
+     "auto_add": true
+    },
+    {
+     "name": "Fire",
+     "auto_add": true
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": false
+    },
+    {
+     "name": "Public Works - Admin",
+     "auto_add": false
+    },
+    {
+     "name": "Sewer ",
+     "auto_add": false
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": false
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": false
+    },
+    {
+     "name": "Water",
+     "auto_add": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-utility-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Utility Review ",
+   "description": "Utility Review",
+   "item_reviews": [
+    {
+     "name": "Sewer ",
+     "auto_add": true
+    },
+    {
+     "name": "Solid Waste ",
+     "auto_add": true
+    },
+    {
+     "name": "Stormwater ",
+     "auto_add": true
+    },
+    {
+     "name": "Water",
+     "auto_add": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "rt-variance-review",
+  "kind": "review_type",
+  "source": {
+   "type": "epl",
+   "captured": "2026-12-02",
+   "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "attributes": {
+   "name": "Variance Review",
+   "description": "Reviews conducted for a variance application",
+   "item_reviews": [
+    {
+     "name": "Building",
+     "auto_add": false
+    },
+    {
+     "name": "Engineering",
+     "auto_add": false
+    },
+    {
+     "name": "Environmental Health",
+     "auto_add": false
+    },
+    {
+     "name": "Fire",
+     "auto_add": false
+    },
+    {
+     "name": "Planning/Zoning",
+     "auto_add": true
+    },
+    {
+     "name": "Police",
+     "auto_add": false
+    }
+   ]
+  }
+ }
+]

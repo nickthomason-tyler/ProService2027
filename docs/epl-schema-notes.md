@@ -16,6 +16,7 @@ All facts below were proven on 2026-12-01 against the Echo sandbox, through the 
 | `07-procedures.sql` | PR-1 to PR-3 |
 | `08-follow-ups.sql` | FU-1 to FU-7 |
 | `09-release.sql` | REL-1, REL-2 |
+| `phase-9/proving-queries/10-setup-rules.sql` | SR-1 to SR-9 (Phase 9, baseline sandbox) |
 
 In each object kind file, query 1 lists columns, 2 primary keys, 3 declared foreign keys and 4 triggers.
 
@@ -107,6 +108,28 @@ Proposed EPL fingerprint, for R1: database name, the `ApplicationURL` value and 
 - `PMPERMITTYPE.LASTCHANGEDBY` has no declared foreign key. [PT-3]
 - Hyperlink controls hold data (`BHASDATA` 1). [FU-4]
 - The EnerGov release, which the pack does not record, is 2026.1.1.17. [REL-1]
+
+## Baseline export (Phase 9)
+
+Columns the baseline export reads, listed with `describe` against the clean baseline sandbox on 2026-12-02 (release 2026.1.1.17); no table below is new to the allowlist. Types are as `describe` reported them.
+
+- `PMPERMITTYPE`: `PERMITPREFIX` nvarchar(20) nullable, `DAYSUNTILEXPIRE` int NOT NULL, `UNLIMITED` bit NOT NULL, `DAYSUNTILEXPIREFROMLASTINSPECT` int NOT NULL, `ALLOWINTERNETSUBMISSION` bit NOT NULL. There is no description column.
+- `PMPERMITTYPEWORKCLASS`: `INTERNETFLAG` bit, `ISCAPADDRESSREQUIRED` bit NOT NULL, `ISACTIVE` bit NOT NULL, `PMPERMITCAPAPPLICATIONTYPEID` and `PLREVIEWITEMCAPVISIBILITYID` int NOT NULL (meaning not proven, so not mapped).
+- `PMPERMITWORKCLASS`: `NAME` nvarchar(50), `DESCRIPTION`.
+- `WFTEMPLATESTEP`: `PRIORITYORDER`, `SORTORDER`, `AUTOFILL`. `WFTEMPLATESTEPACTION`: `PRIORITYORDER`, `SORTORDER`, `AUTORECEIVE`, `AUTOFILL`. `WFACTION` carries `IMINSPECTIONTYPEID`, `PLSUBMITTALTYPEID`, `PMPERMITTYPEID` and `PMPERMITWORKCLASSID` as nullable references.
+- `CAFEETEMPLATEFEE`: `FEEORDER`, `FEENAME`, `ISHIDDEN`, `ISONLINE`. `CAFEE`: `NAME`, `CACOMPUTATIONTYPEID`. `CAFEESETUP`: `AMOUNT`, `MINIMUMAMOUNT`, `MAXIMUMAMOUNT` (money NOT NULL). In this build every fee has exactly one `CAFEESETUP` row.
+- `CUSTOMFIELDOBJECT`: `SLABEL` nvarchar(50), `IPOSITION`, `TABINDEX`, `BISREQUIRED`, `SDEFAULTVALUE`, `SFIELDTIP`, `BISINTABCONTROL`, `FKGPARENTCONTROL`. Control type names carry no spaces (`TextBox`, `ComboBox`, `CheckBox`, `TabItem`). Tab names are the `SLABEL` of the parent `TabItem` control. `CUSTOMFIELD.SFIELDNAME` is the database name; `CUSTOMFIELDPICKLISTITEM`: `SVALUE`, `IORDER`, `ISRETIRE`.
+- `PLSUBMITTALTYPEITEMREVIEWTYPEX`: `PRIORITY` int, `AUTOADD` bit.
+- Content of the clean sandbox: 33 permit types, 122 type and work class pairs (79 work classes), 101 workflow templates (42 of Permit Management), 125 fee templates, 414 library fees, 558 custom field layouts (43 used by permit work classes), 93 inspection types, 37 review types.
+
+## Setup-guide rules in a clean baseline
+
+Proven on 2026-12-02 against the clean baseline sandbox `epl-baseline`, through the read-only path (`scripts/evidence/setup_rule_proofs.py`, queries `docs/evidence/phase-9/proving-queries/10-setup-rules.sql`, output `docs/evidence/phase-9/setup-rules-proof.md`). Counts only. They show what Tyler's own configuration does, which matters before a rule is reviewed into an error.
+
+- `PMPERMITTYPE.ALLOWINTERNETSUBMISSION` (bit, NOT NULL) marks a type open to online submission. `DEFAULTPMPERMITSTATUSID` and `DEFAULTWEBPMPERMITSTATUSID` are nullable. Of 33 permit types, 1 has no default status. Of the 32 open to online submission, none lacks a default online status. [SR-1, SR-2]
+- All 122 type and work class links name a fee template, a custom field layout and a workflow. The spec model leaves the fee template and layout optional, which is the conflict in design section 6, not a conflict with the database. [SR-3]
+- Every permit type has at least one work class. [SR-4]
+- The baseline itself does not meet every guide rule: 5 of 101 workflow templates have no step, 1 of 429 template steps has no action, 11 of 125 fee templates have no fee, 5 of 214 permit management layouts have no control, and 20 of 102 tabbed permit layouts have exactly one tab. A rule reviewed into an error would reject configuration Tyler ships. [SR-5 to SR-9]
 
 ## Open
 

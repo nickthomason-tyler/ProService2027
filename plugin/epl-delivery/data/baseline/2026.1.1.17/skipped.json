@@ -1,0 +1,447 @@
+[
+ {
+  "kind": "custom_field",
+  "name": "Box",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Box 2",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Double Line",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Double Line",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Electrical",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Electrical",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Fire Ext Icon",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Fire Ext Icon",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Line",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Line - Additional Axles",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Mechanical",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Mechanical",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Plumbing",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "Plumbing",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "block",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "logo",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "logo",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "logo",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "custom_field",
+  "name": "well",
+  "reason": "the Image control is not in the model"
+ },
+ {
+  "kind": "work_class",
+  "name": "Certificate of Occupancy: Certificate of Occupancy",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Certificate of Occupancy: Temporary Certificate of Occupancy",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Fire: Burn",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Garage Sale: Garage Sale",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Transportation: Annual Trip",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Transportation: Single Trip",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Utility Connection: Domestic Water",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Utility Connection: Fire Protection ",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Utility Connection: Sanitary Sewer",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Utility Connection: Stormwater",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "work_class",
+  "name": "Utility Connection: Trash Collection",
+  "reason": "its workflow was not exported"
+ },
+ {
+  "kind": "workflow",
+  "name": "Abandonment",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Accessibility",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Animal License",
+  "reason": "workflow entity 7 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Animals",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Annexation",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Appeal - Board of Administrative Review",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Appeal - Board of Zoning Appeals",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Appeal - Council",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Appeal - Planning Commission",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Blank - Bus. License",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Blank - Code Mgmt.",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Blank - Permit Mgmt.",
+  "reason": "the template has no steps"
+ },
+ {
+  "kind": "workflow",
+  "name": "Blank - Plan Mgmt.",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Blank - Prof. License",
+  "reason": "workflow entity 7 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Building",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Business License",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Business License - Alcohol",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Business License - Tyler Demo",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Business License Review",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "CEQA",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Development Review",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "EH Opp Permit Generic",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Elevator",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Final Development Plan",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Fire",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Food Establishment",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "General Code Case",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Health and Sanitation",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Home Occupation",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Land Use - Conditional Use",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Land Use - Special Use",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Land Use - Temporary Use",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Lot Line Adjustment",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Operational Permit Day Care",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Operational Permit Message",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Operational Permit Pools",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Operational Permit Tattoo",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Planned Unit Development - Final",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Planned Unit Development - Preliminary",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Preliminary Design Review",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Preliminary Plat",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Professional License",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Professional License",
+  "reason": "workflow entity 7 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Project Development Plan",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Property Maintenance",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Rental License",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Request for Extension",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Rezone",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Site Plan",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Standard Building Plan",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Stormwater",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Subdivision - Tyler Demo",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Subdivision Plat - Final Plat",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Subdivision Plat - Preliminary Plat",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Underground Storage Tank ",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Variance",
+  "reason": "workflow entity 2 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Vegetation",
+  "reason": "workflow entity 4 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Water Sampling Permit",
+  "reason": "workflow entity 5 is not Permit Management"
+ },
+ {
+  "kind": "workflow",
+  "name": "Zoning",
+  "reason": "workflow entity 4 is not Permit Management"
+ }
+]
