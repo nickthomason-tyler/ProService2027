@@ -48,7 +48,9 @@ def _fields(model: type[BaseModel]) -> list[str]:
         default = "" if required or info.default is PydanticUndefined else f", default {shown!r}"
         if info.default_factory is not None:
             default = ", default empty"
-        rows.append(f"- `{name}`: {_type(hints[name])} ({'required' if required else 'optional'}{default})")
+        limit = next((m.max_length for m in info.metadata if getattr(m, "max_length", None)), None)
+        size = f", at most {limit} characters" if limit else ""
+        rows.append(f"- `{name}`: {_type(hints[name])} ({'required' if required else 'optional'}{default}{size})")
     return rows
 
 

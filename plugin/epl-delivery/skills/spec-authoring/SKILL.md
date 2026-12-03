@@ -33,7 +33,7 @@ Create each with `tyl_epl_spec_item_create`. One item per object. Ids are lowerc
 - `confidence`: required on every spec item, and it must follow the evidence state: `high` for `Confirmed`, `medium` for `Inferred`, `low` for the other three.
 - `derived_from`: the profile item ids it came from (findings, process, legacy profiles). Each must exist.
 - `depends_on`, `notes` (for the consultant, never shown as a fact), `fit_gap`, and `tbd`.
-- `attributes`: the kind's own fields. The model refuses a field it does not have, and `action` (`new`, `copy_existing`, `reuse_existing`) belongs inside `attributes`, not at the top level. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec-authoring/references/item-shapes.md` before you write a kind: it lists every field of every kind, generated from the models.
+- `attributes`: the kind's own fields. The model refuses a field it does not have, and `action` (`new`, `copy_existing`, `reuse_existing`) belongs inside `attributes`, not at the top level. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec-authoring/references/item-shapes.md` before you write a kind: it lists every field of every kind and its length limit (a fee template name is at most 30 characters), generated from the models. A new or copied workflow needs at least one step with an action.
 
 | Evidence state | Use when | Needs |
 | --- | --- | --- |
