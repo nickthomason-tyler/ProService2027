@@ -29,10 +29,11 @@ Create each with `tyl_epl_spec_item_create`. One item per object. Ids are lowerc
 - `source`: `{type, reference, captured}`. `type` is `document`, `web`, `person`, `legacy` or `epl` (a value read from an environment), never `profile`: use the ledger source behind the profile finding, with its `SRC-nnn` id in `reference`.
 - `owner`: `client` for facts about the client's process; `tyler` for coverage and configuration choices.
 - `process`: the `process_id` of the profile process the item belongs to (for `proc-building-residential`, `building-residential`).
-- `evidence`: `{state, refs, rationale}` with the five states below. Leave `confidence` out: it follows from the state.
+- `evidence`: `{state, refs, rationale}` with the five states below. `refs` are ledger ids of the form `SRC-nnn` (never profile item ids; those go in `derived_from`).
+- `confidence`: required on every spec item, and it must follow the evidence state: `high` for `Confirmed`, `medium` for `Inferred`, `low` for the other three.
 - `derived_from`: the profile item ids it came from (findings, process, legacy profiles). Each must exist.
 - `depends_on`, `notes` (for the consultant, never shown as a fact), `fit_gap`, and `tbd`.
-- `attributes`: the kind's own fields. The model refuses a field it does not have. Read `tyl_epl_spec_checks_get` messages for what is missing.
+- `attributes`: the kind's own fields. The model refuses a field it does not have, and `action` (`new`, `copy_existing`, `reuse_existing`) belongs inside `attributes`, not at the top level. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec-authoring/references/item-shapes.md` before you write a kind: it lists every field of every kind, generated from the models.
 
 | Evidence state | Use when | Needs |
 | --- | --- | --- |

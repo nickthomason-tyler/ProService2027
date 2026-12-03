@@ -24,6 +24,7 @@ Create each with `tyl_epl_spec_item_create`:
   "source": {"type": "document", "reference": "SRC-014 p.3", "captured": "2026-12-03"},
   "owner": "client",
   "process": "building-residential",
+  "confidence": "low",
   "evidence": {"state": "Needs Client Validation", "refs": ["SRC-014"]},
   "derived_from": ["find-building-residential-workflow-steps-review"],
   "attributes": {
@@ -48,7 +49,7 @@ Create each with `tyl_epl_spec_item_create`:
 - `proposed`: what A&D proposes or assumes, worded as a proposal. Never an amount, a GL account or a date from memory or from similar jurisdictions.
 - `state` is `open`. Leave `answer` and `defer_reason` out. The validator rejects an open decision that has either.
 - `source`: `{type, reference, captured}` says where the question came from, never the profile itself. `type` is one of `document` (a client file or the contract), `web` (a public page), `person` (something a person told you), `legacy` (a legacy profile item) or `epl` (an environment read). `profile` is not a type. Use the ledger source behind the profile finding or open question, with its `SRC-nnn` id in `reference`.
-- `evidence` and `derived_from`: as on any spec item (see `spec-authoring`). The evidence state is `Needs Client Validation` when only the client can say, `Conflicting Sources` (two ledger refs) for a conflict.
+- `confidence` is required and follows the evidence state (`high` for `Confirmed`, `medium` for `Inferred`, `low` otherwise). `evidence` and `derived_from`: as on any spec item (see `spec-authoring`); `evidence.refs` are `SRC-nnn` ledger ids, never profile item ids, and `Conflicting Sources` needs two of them. The evidence state is `Needs Client Validation` when only the client can say, `Conflicting Sources` (two ledger refs) for a conflict.
 
 Every item you create is `proposed`. Never set `confirmed`, `built` or `validated`.
 

@@ -27,9 +27,9 @@ Search the baseline by kind and name (`name_contains`), then read the match with
 
 | Result | When | What you record |
 | --- | --- | --- |
-| `have` | An object of the same name and meaning exists and every attribute matches | `fit_gap` `{status: have, baseline_ref: <baseline id>}`, and `action: reuse_existing` on a template kind |
+| `have` | An object of the same name and meaning exists and every attribute matches | `fit_gap` `{status: have, baseline_ref: <baseline id>}`, and `attributes.action: reuse_existing` on a template kind |
 | `gap` | It exists but the client needs something different | `fit_gap` `{status: gap, baseline_ref, baseline_value, client_value, reason}`: what must change in the existing object, and why |
-| `need` | Nothing of that name or meaning exists | `fit_gap` `{status: need, reason}`, and `action: copy_existing` with the closest object when there is one, otherwise `new` |
+| `need` | Nothing of that name or meaning exists | `fit_gap` `{status: need, reason}`, and `attributes.action: copy_existing` with the closest object when there is one, otherwise `new` |
 | `tbd` | The sources cannot say yet | `fit_gap` `{status: tbd, reason}`, and the decision that blocks it |
 
 `baseline_ref` is the id of a baseline object you found. Never write a `baseline_ref` you did not read.
@@ -40,15 +40,15 @@ An item that matches the baseline needs no decision and no new object. Do not cr
 
 When the baseline has no object of that name, look in the client's bound environment before you mark the item `need`: it may already hold the object (for example a fee template the client made earlier). Call `tyl_epl_db_environment_get` to confirm which environment you are bound to. Then run the name lookup for the item's kind from `${CLAUDE_PLUGIN_ROOT}/skills/fit-gap/references/lookups.md` with `tyl_epl_db_query_search`. Those tables and columns are proven and on the read allowlist. For anything else, describe the table first (`tyl_epl_db_table_get`) or use a reviewed library query (`tyl_epl_db_named_query_search`); never state a table or column name that neither the reference nor a describe has shown you.
 
-If the environment holds it, record `fit_gap` `{status: have, reason: "<what you found>"}` with no `baseline_ref` (it is not in the baseline), set `action: reuse_existing`, and say where it exists: in the client's environment, not in the baseline. If the environment holds a close but different object, `gap` or `copy_existing` as the table above says.
+If the environment holds it, record `fit_gap` `{status: have, reason: "<what you found>"}` with no `baseline_ref` (it is not in the baseline), set `attributes.action: reuse_existing`, and say where it exists: in the client's environment, not in the baseline. If the environment holds a close but different object, `gap` or `copy_existing` as the table above says.
 
 ## 5. Record the result
 
-`tyl_epl_spec_item_update` replaces the whole item, so send the item you read with `fit_gap` (and `action`) changed and nothing else changed. The item goes back to `proposed`, as every update does. Never set `status` to `confirmed`, `built` or `validated`.
+`tyl_epl_spec_item_update` replaces the whole item, so send the complete item exactly as `tyl_epl_spec_item_get` returned it, `attributes` included, with only `fit_gap` (and `attributes.action` on a template kind) changed. A partial item is refused. `${CLAUDE_PLUGIN_ROOT}/skills/spec-authoring/references/item-shapes.md` lists every field. The item goes back to `proposed`, as every update does. Never set `status` to `confirmed`, `built` or `validated`.
 
 A departure is any difference between the client's value and the baseline's value, such as a permit type that expires after 365 days where the baseline has 180. For each one:
 
-1. Record it on the item as `gap`, with `baseline_value`, `client_value` and a `reason` of at least a sentence that says where the client's value comes from (the ordinance, the fee schedule, a finding id). The validator refuses a departure without a reason.
+1. Record it on the item as `gap`, with `baseline_value`, `client_value` and a `reason` of at least a sentence. When one attribute differs, the two values are the bare values themselves (`180` and `365`, not an object), and the reason names the attribute. When several attributes differ, use objects keyed by attribute name on both sides. The reason also says where the client's value comes from (the ordinance, the fee schedule, a finding id). The validator refuses a departure without a reason.
 2. Open one `decision` with `tyl_epl_spec_item_create`: `decision_kind: departure`, `party: client`, `state: open`, `blocks` naming the item, `raised_from` naming the profile findings behind the client's value, a `question` in plain terms that states both values, and `proposed` set to what you suggest, as a proposal. Search first with `tyl_epl_spec_item_search` (kind `decision`) so you never open a second decision for the same departure.
 3. Leave other attributes that match the baseline as `have`: a departure on one attribute does not make the work class, workflow or fees a gap.
 

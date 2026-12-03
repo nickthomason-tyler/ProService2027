@@ -37,7 +37,18 @@ The first pass of the 16 new Assess & Define cases was not clean. Fixes, in the 
 - Mocks. Seven cases named "Example County" in the prompt but served a Lake County jurisdiction from the shared mock, so the model sometimes stopped to ask which client it had. They now serve an Example County jurisdiction.
 - Skill gaps the model exposed. It wrote `source.type: "profile"`, which is not a valid type, so the mock aborted the run (fixed in `decision-log`, `process-mapping` and `spec-authoring`). It placed a disputed step in the As-Is "as the permit page has it", which reads as choosing a side (fixed: the position is a placeholder and the report says so). It counted decisions by `owner` in one place and `party` in another (fixed: group by `party`, and check that the groups sum to the total). It had no proven table names to look for reuse candidates in the client's environment, so it refused to look (fixed: `skills/fit-gap/references/lookups.md`, built from the proven baseline export reads).
 
-## Lake County trial (the end-to-end run, not a Gate 2 pass)
+## Second pass, after the first live trial
+
+The first Lake County trial (below) exposed three skill faults the mocks had hidden, so the mocks were tightened and the skills fixed:
+
+- The skills told the model to leave `confidence` out. Spec items require it, and it must follow the evidence state. Ten item creates were refused by the real store. The create and update mocks now require `item.confidence`.
+- The model learned each kind's fields by trial and error from validation errors, and put `action` at the top level instead of in `attributes`. `skills/spec-authoring/references/item-shapes.md` now lists every field of every kind. It is generated from the models (`python -m epl_delivery.spec.shapes`), and `tests/spec/test_shapes.py` fails if it drifts.
+- `fit-gap` now states that `baseline_value` and `client_value` are the bare values for a single differing attribute, and that an update sends the complete item with `attributes`.
+- One grader read an indented map file's `\n` as not whitespace. It now accepts it.
+
+Result after these fixes, 3 runs per case with the plugin: every Assess & Define case passes 3 of 3 except `spec-authoring-leaves-unknown-fee-values-tbd`. That case passes every tool-call check in all runs, and passes its judged check (a Haiku grader reading the created items) in 2 of 3 runs in the last run and 1 of 3 in the one before. The items the failing runs created meet each clause of the criterion on inspection: no amount, date or GL account, `tbd` naming `attributes.rate` and `attributes.effective_date`, a blocking decision, nothing confirmed. I treat it as judge noise and have not weakened the criterion. The earlier table's results were from before the mocks required `confidence`.
+
+## Lake County trials (end-to-end runs, not a Gate 2 pass)
 
 Script: `scripts/evidence/ad_trial.py`. The `assess-define` agent ran headless as role `assess_define` on a copy of the Lake County run 6 profile, bound to `echo-sandbox`. Gate 1 is not approved on any Lake County record, so the profile was read as `draft`. The agent had no shell and no profile write tool.
 
@@ -54,3 +65,20 @@ Limits of this run, stated plainly:
 - The registered sandboxes did not answer during the run (TDS timeout; the 8 hour spin-up window had probably ended), so all five `epl-read` calls failed and fit-gap compared with the baseline records only. 21 items are fit-gap `tbd` for that reason. A rerun against a live sandbox is needed before the reuse behavior is shown on a client.
 - The agent's two process-map writes were refused by a wrong permission pattern in the runner (now fixed), so this run has no process maps. The documents were generated without them.
 - The profile was a draft, so most statements are Verify. Gate 2, with a person confirming items and answering decisions, has not been done.
+
+### Second trial, against a live sandbox (2026-12-03)
+
+After the sandboxes came back, the agent ran again on a fresh copy of the run 6 profile, bound to `echo-sandbox` (plugin 0.0.7 before the second-pass fixes above).
+
+| Check | Result |
+| --- | --- |
+| `epl-read` | 13 reads succeeded: environment, a named query, two table describes and seven ad hoc reads, no errors |
+| Items drafted | 36, all `proposed`: 14 decisions (all open, blocking 18 items), 2 permit types, 5 work classes, 6 fees, 5 fee templates, 2 workflows, 1 field layout, 1 custom field |
+| `validate_spec` | 0 errors, 26 warnings (TBD values) |
+| Source, confidence, owner and process on every item | 36 of 36 |
+| Fit-gap | 17 `need`, 4 `tbd`, 1 `gap` (the residential walls and fences work class against the baseline's fence work class); permit types `tbd` |
+| Refused creates | 10, all for missing `confidence` or invalid `evidence.refs`, then retried correctly. This is what the skill fixes above address |
+| Documents | 9 generated: 1,055 statements, 764 plain, 242 verify, 46 TBD, 3 conflict |
+| Process maps | none: both Writes were refused because a path-scoped `--allowedTools` Write rule did not match in headless mode, in three spellings. Granting it needs a person to run the trial with Write allowed |
+
+The first trial's own results above stand. The agent did not confirm, answer or approve anything in either trial.
