@@ -35,8 +35,18 @@ fit-gap on each item, open a decision for every value the sources do not give or
 checks. Write the process maps under clients/{client}/out/ad/process-maps/. Report counts from the tools, what is
 TBD and what a person must decide or confirm."""
 
+MAPS_PROMPT = """Run the process-mapping step of Assess & Define for the client in clients/{client}.
 
-def run(client: str, version: str, second: str, max_turns: int, timeout: int) -> int:
+The client's profile is not frozen yet: Gate 1 is not approved, so read the profile draft (version "draft") for this
+trial and say so in your report. Do not edit the profile.
+
+Map exactly these processes, one map file each: {processes}. Use the `process-mapping` skill. The spec already holds
+decisions from earlier work: search it first and reuse an open decision instead of opening a second one. Create no
+spec item other than a decision. Write each map under clients/{client}/out/ad/process-maps/<process_id>.json. Report
+what rests on an inferred or conflicting source, what is TBD and which decisions a person must answer."""
+
+
+def run(client: str, version: str, second: str, max_turns: int, timeout: int, maps: str | None = None) -> int:
     root = REPO / "clients" / client
     record, out = root / "record", root / "out"
     if not (record / "client.json").exists():
@@ -47,7 +57,9 @@ def run(client: str, version: str, second: str, max_turns: int, timeout: int) ->
     env = {**os.environ, "EPL_CLIENT_RECORD": str(record), "EPL_ROLE": "assess_define"}
     tools = ["mcp__plugin_epl-delivery_spec-store", "mcp__plugin_epl-delivery_epl-read", "Skill", "Read", "Glob",
              "Grep", f"Edit(/{out}/ad/process-maps/**)"]  # a path rule must be an Edit rule; it covers the Write tool
-    cmd = ["claude", "-p", PROMPT.format(client=client, second=second).replace('"draft"', f'"{version}"'),
+    prompt = (MAPS_PROMPT.format(client=client, processes=maps) if maps
+              else PROMPT.format(client=client, second=second)).replace('"draft"', f'"{version}"')
+    cmd = ["claude", "-p", prompt,
            "--plugin-dir", str(PLUGIN), "--agent", "epl-delivery:assess-define", "--output-format", "stream-json",
            "--verbose", "--allowedTools", *tools, "--max-turns", str(max_turns)]
     proc = subprocess.run(cmd, cwd=REPO, env=env, capture_output=True, text=True, timeout=timeout)
@@ -87,10 +99,11 @@ def main() -> int:
     parser.add_argument("--client", required=True)
     parser.add_argument("--profile-version", default="draft")
     parser.add_argument("--second", default="the right-of-way driveway access connection permit")
+    parser.add_argument("--maps", help="map only these process ids (comma separated) instead of drafting the spec")
     parser.add_argument("--max-turns", type=int, default=120)
     parser.add_argument("--timeout", type=int, default=3000)
     args = parser.parse_args()
-    return run(args.client, args.profile_version, args.second, args.max_turns, args.timeout)
+    return run(args.client, args.profile_version, args.second, args.max_turns, args.timeout, args.maps)
 
 
 if __name__ == "__main__":

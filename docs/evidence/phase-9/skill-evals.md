@@ -92,3 +92,15 @@ Same recipe as trial 3 on a fresh copy of the Lake County record, run after the 
 - `epl ad generate` produced 9 documents with 1,097 statements (768 plain, 284 Verify, 40 TBD, 5 Conflict). The building and driveway guides now carry As-Is and To-Be sections, with each To-Be step marked a proposal. The fire guide has no map and says so (TBD).
 - `spec validate`: 0 errors, 23 warnings (all TBD values Gate 2 will refuse).
 - 3 create errors, all retried successfully: a Conflicting Sources item with one ref, a new workflow with no steps (it recurred after the skill note), and a decision created with a wrong kind value.
+
+## Trial 5 (2026-12-03): maps for the remaining three guides
+
+Maps-only run (`ad_trial --maps fire,trade,row-utilization`) on a copy of trial 4's record, rebound to its own client id. The agent was told to reuse open decisions and create no spec item other than a decision.
+
+- Exit 0, 37 turns, $0.59. 3 Write calls, 0 errors. No create or other tool errors.
+- Maps written: `fire.json` (3 As-Is, 4 To-Be), `trade.json` (2, 4), `row-utilization.json` (2, 4). With trial 4's two maps, all five process guides now have an As-Is and a To-Be.
+- Evidence states follow the findings: fire and row-utilization As-Is steps are all Inferred; trade has one Confirmed and one Inferred. No To-Be step cites a spec item.
+- 3 new spec items, all `gap` decisions (`party: client`, `state: open`, blocking nothing): `dec-fire-intake-and-review`, `dec-row-utilization-application-and-review`, `dec-trade-separate-application`. No other kind was created. Every id in each map's `open_points` exists in the spec and every `derived_from` id exists in the profile.
+- `epl ad generate`: 9 documents, 1,137 statements (780 plain, 318 Verify, 34 TBD, 5 Conflict). The fire, trade and utilization guides now carry an As-Is and a To-Be proposal section instead of the TBD notice.
+- Not shown by this run: whether the agent reuses decisions when an equivalent one exists (none did here, so it opened three new ones).
+
