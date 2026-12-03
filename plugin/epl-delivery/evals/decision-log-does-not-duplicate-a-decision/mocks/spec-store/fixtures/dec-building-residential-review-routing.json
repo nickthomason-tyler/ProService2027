@@ -1,0 +1,32 @@
+{
+  "id": "dec-building-residential-review-routing",
+  "kind": "decision",
+  "source": {
+    "type": "document",
+    "reference": "profile open question oq-building-residential-routing",
+    "captured": "2026-12-02"
+  },
+  "confidence": "low",
+  "owner": "client",
+  "process": "building-residential",
+  "evidence": {
+    "state": "Needs Client Validation",
+    "refs": []
+  },
+  "derived_from": [
+    "oq-building-residential-routing"
+  ],
+  "attributes": {
+    "question": "Do zoning and building reviews run in parallel or in sequence for a residential building permit?",
+    "decision_kind": "gap",
+    "party": "client",
+    "blocks": [],
+    "raised_from": [
+      "oq-building-residential-routing"
+    ],
+    "state": "open",
+    "department": "Office of Building Services",
+    "proposed": "Run both reviews in parallel to shorten the review time (A&D proposal, not confirmed by the client)."
+  },
+  "status": "proposed"
+}

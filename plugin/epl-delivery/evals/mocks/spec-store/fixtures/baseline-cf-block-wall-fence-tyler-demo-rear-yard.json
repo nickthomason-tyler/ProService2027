@@ -1,0 +1,27 @@
+{
+  "id": "cf-block-wall-fence-tyler-demo-rear-yard",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "custom_field",
+  "attributes": {
+    "layout": "cfl-block-wall-fence-tyler-demo",
+    "label": "Rear Yard",
+    "database_name": "RearYard",
+    "control_type": "Text Box",
+    "field_type": "Number",
+    "required": false,
+    "show_online": false,
+    "feeds_fee": false
+  }
+}

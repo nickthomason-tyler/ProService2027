@@ -1,0 +1,29 @@
+{
+  "id": "find-building-residential-reviews-building",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 2",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-009"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "reviews",
+    "name": "Building review",
+    "details": {
+      "name": "Building review",
+      "department": "Office of Building Services",
+      "trigger": "Every residential building permit",
+      "outcome": "Approved or corrections"
+    }
+  },
+  "status": "confirmed"
+}

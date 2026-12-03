@@ -1,0 +1,33 @@
+{
+  "id": "find-fence-residential-requirements-expiration-ordinance",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-401 section 12",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Conflicting Sources",
+    "refs": [
+      "SRC-401",
+      "SRC-402"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-fence-residential",
+    "topic": "requirements",
+    "name": "Permit expiration (ordinance)",
+    "details": {
+      "category": "Validity",
+      "requirement": "A fence permit expires 180 days after issuance",
+      "timing": "From issuance"
+    }
+  },
+  "status": "proposed",
+  "confidence": "low",
+  "depends_on": [],
+  "version": 1
+}

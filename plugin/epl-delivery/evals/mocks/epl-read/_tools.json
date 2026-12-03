@@ -1,0 +1,152 @@
+{
+  "tools": [
+    {
+      "name": "tyl_epl_db_environment_get",
+      "description": "Show the EPL environment this client is bound to: its id, kind and system, whether its fingerprint matched, the row budget left and the query library version. Never shows server names or credentials. Side effects: opens a read connection and checks the environment's fingerprint; changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "title": "environment_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "environment_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_db_query_search",
+      "description": "Run one ad hoc SELECT (or WITH ... SELECT) against the bound EPL environment's configuration tables. Refused before it reaches the database: anything but a single read, three- and four-part names, tables off the configuration allowlist (settings, users and record tables are never readable), and a masked column used inside an expression. Masked columns come back as <masked>. Side effects: none; the read runs inside a transaction that is always rolled back, and its rows count against the session's row budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "description": "One SELECT statement, such as SELECT TOP 20 NAME FROM PMPERMITTYPE",
+            "title": "Sql",
+            "type": "string"
+          },
+          "max_rows": {
+            "default": 200,
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "title": "query_searchArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "query_searchDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_db_named_query_search",
+      "description": "List the reviewed named queries in the plugin's library, with what each returns and its parameters. Side effects: none; reads the library manifest, not the database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "title": "named_query_searchArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "named_query_searchDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_db_named_query_get",
+      "description": "Run a reviewed named query from the plugin's library against the bound EPL environment, with its declared parameters bound as values. Refused if the query's file no longer matches its pinned hash. Side effects: none; the read runs inside a transaction that is always rolled back, and its rows count against the session's row budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query_id": {
+            "description": "A query id from tyl_epl_db_named_query_search",
+            "title": "Query Id",
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "default": {},
+            "description": "Parameter name to value",
+            "title": "Parameters",
+            "type": "object"
+          },
+          "max_rows": {
+            "default": 200,
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query_id"
+        ],
+        "title": "named_query_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "named_query_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_db_table_get",
+      "description": "Describe one table in the bound EPL environment: its columns, types, lengths and nullability from INFORMATION_SCHEMA, and whether ad hoc reads may use it. Returns no rows of the table. Side effects: none; reads the catalog only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "description": "A bare table name, such as PMPERMITTYPE",
+            "title": "Table",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "title": "table_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "table_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "jur-example-county",
+  "kind": "jurisdiction",
+  "source": {
+    "type": "document",
+    "reference": "SRC-300",
+    "captured": "2026-12-01"
+  },
+  "owner": "tyler",
+  "process": "Onboarding",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-300"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "name": "Example County",
+    "state": "FL",
+    "jurisdiction_type": "County",
+    "base_url": "https://www.example.gov",
+    "official_domains": [
+      "example.gov"
+    ],
+    "known_departments": [
+      "Building Services"
+    ]
+  },
+  "status": "confirmed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

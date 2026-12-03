@@ -1,0 +1,31 @@
+{
+  "id": "find-fence-residential-requirements-site-plan",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-301 section 2",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-fence-residential",
+    "topic": "requirements",
+    "name": "Site plan",
+    "details": {
+      "category": "Submittal",
+      "requirement": "A site plan showing the fence line is required with the application"
+    }
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

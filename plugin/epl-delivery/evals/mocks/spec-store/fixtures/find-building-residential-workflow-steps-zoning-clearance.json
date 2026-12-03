@@ -1,0 +1,32 @@
+{
+  "id": "find-building-residential-workflow-steps-zoning-clearance",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 2; SRC-011 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Conflicting Sources",
+    "refs": [
+      "SRC-009",
+      "SRC-011"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "workflow_steps",
+    "name": "Zoning clearance",
+    "details": {
+      "order": "2",
+      "name": "Zoning clearance",
+      "owner": "Planning technician",
+      "entry_criteria": "Application logged",
+      "exit_criteria": "Zoning clearance stamped",
+      "notes": "The permit page lists zoning clearance as step 2, before plan review (SRC-009). The application packet PDF lists it as step 3, after plan review (SRC-011)."
+    }
+  },
+  "status": "confirmed"
+}

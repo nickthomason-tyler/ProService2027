@@ -1,0 +1,201 @@
+{
+  "id": "wf-building-residential-simple",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "workflow",
+  "attributes": {
+    "action": "new",
+    "name": "Building (Residential, Simple)",
+    "steps": [
+      {
+        "order": 1,
+        "name": "Review",
+        "actions": [
+          {
+            "order": 1,
+            "name": "Confirm Application Completeness",
+            "action_type": "Generic Action",
+            "auto_fill": true,
+            "auto_receive": false
+          },
+          {
+            "order": 2,
+            "name": "Building Review (Residential)",
+            "action_type": "Receive Submittal",
+            "sub_record": "rt-building-review-residential",
+            "auto_fill": true,
+            "auto_receive": false
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "name": "Issue Permit",
+        "actions": [
+          {
+            "order": 1,
+            "name": "Issue Permit",
+            "action_type": "Create Report",
+            "auto_fill": true,
+            "auto_receive": false
+          }
+        ]
+      },
+      {
+        "order": 3,
+        "name": "Trade Permits",
+        "actions": [
+          {
+            "order": 1,
+            "name": "Electrical (Residential, New)",
+            "action_type": "Create Sub Permit",
+            "sub_record": "pt-electrical-residential",
+            "auto_fill": true,
+            "auto_receive": false
+          },
+          {
+            "order": 2,
+            "name": "Mechanical (Residential, New)",
+            "action_type": "Create Sub Permit",
+            "sub_record": "pt-mechanical-residential",
+            "auto_fill": true,
+            "auto_receive": false
+          },
+          {
+            "order": 3,
+            "name": "Plumbing (Residential, New)",
+            "action_type": "Create Sub Permit",
+            "sub_record": "pt-plumbing-residential",
+            "auto_fill": true,
+            "auto_receive": false
+          },
+          {
+            "order": 4,
+            "name": "Fire Suppression",
+            "action_type": "Create Sub Permit",
+            "sub_record": "pt-fire",
+            "auto_fill": false,
+            "auto_receive": false
+          }
+        ]
+      },
+      {
+        "order": 4,
+        "name": "Inspections",
+        "actions": [
+          {
+            "order": 1,
+            "name": "Footing",
+            "action_type": "Inspection",
+            "sub_record": "it-footing",
+            "auto_fill": true,
+            "auto_receive": true
+          },
+          {
+            "order": 2,
+            "name": "Foundation Wall",
+            "action_type": "Inspection",
+            "sub_record": "it-foundation-wall",
+            "auto_fill": true,
+            "auto_receive": true
+          },
+          {
+            "order": 3,
+            "name": "Concrete Slab",
+            "action_type": "Inspection",
+            "sub_record": "it-concrete-slab",
+            "auto_fill": true,
+            "auto_receive": true
+          },
+          {
+            "order": 4,
+            "name": "Floor Framing",
+            "action_type": "Inspection",
+            "sub_record": "it-floor-framing",
+            "auto_fill": true,
+            "auto_receive": true
+          },
+          {
+            "order": 5,
+            "name": "Wall Framing",
+            "action_type": "Inspection",
+            "sub_record": "it-wall-framing",
+            "auto_fill": true,
+            "auto_receive": true
+          }
+        ]
+      },
+      {
+        "order": 5,
+        "name": "Final Inspections",
+        "actions": [
+          {
+            "order": 1,
+            "name": "Final Building",
+            "action_type": "Inspection",
+            "sub_record": "it-final-building",
+            "auto_fill": true,
+            "auto_receive": true
+          },
+          {
+            "order": 2,
+            "name": "Final Engineering",
+            "action_type": "Inspection",
+            "sub_record": "it-final-engineering",
+            "auto_fill": false,
+            "auto_receive": true
+          },
+          {
+            "order": 3,
+            "name": "Final Fire",
+            "action_type": "Inspection",
+            "sub_record": "it-final-fire",
+            "auto_fill": false,
+            "auto_receive": true
+          },
+          {
+            "order": 4,
+            "name": "Final Planning/Zoning",
+            "action_type": "Inspection",
+            "sub_record": "it-final-planning-zoning",
+            "auto_fill": false,
+            "auto_receive": true
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "name": "Certificate of Occupancy",
+        "actions": [
+          {
+            "order": 1,
+            "name": "Temporary Certificate of Occupancy",
+            "action_type": "Create Sub Permit",
+            "sub_record": "pt-certificate-of-occupancy",
+            "auto_fill": false,
+            "auto_receive": false
+          },
+          {
+            "order": 2,
+            "name": "Certificate of Occupancy",
+            "action_type": "Create Sub Permit",
+            "sub_record": "pt-certificate-of-occupancy",
+            "auto_fill": true,
+            "auto_receive": false
+          }
+        ]
+      }
+    ]
+  }
+}

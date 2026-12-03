@@ -1,0 +1,33 @@
+{
+  "id": "find-fence-residential-fields-fence-material",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-301 section 3",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-fence-residential",
+    "topic": "fields",
+    "name": "Fence material",
+    "details": {
+      "group": "Fence details",
+      "data_type": "Text",
+      "requirement": "Required on the application",
+      "values": "Wood; Vinyl; Chain link; Other"
+    }
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

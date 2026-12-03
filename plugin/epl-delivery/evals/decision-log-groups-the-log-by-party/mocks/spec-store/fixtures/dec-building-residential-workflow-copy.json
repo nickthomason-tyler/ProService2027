@@ -1,0 +1,27 @@
+{
+  "id": "dec-building-residential-workflow-copy",
+  "kind": "decision",
+  "source": {
+    "type": "document",
+    "reference": "profile open question A&D",
+    "captured": "2026-12-02"
+  },
+  "confidence": "low",
+  "owner": "tyler",
+  "process": "building-residential",
+  "evidence": {
+    "state": "Needs Client Validation",
+    "refs": []
+  },
+  "derived_from": [],
+  "attributes": {
+    "question": "Start from the baseline Building (Residential, Simple) workflow, or copy and extend it for Example County's four steps?",
+    "decision_kind": "design_choice",
+    "party": "tyler",
+    "blocks": [],
+    "raised_from": [],
+    "state": "open",
+    "proposed": "Copy the baseline workflow and adjust the steps (A&D proposal)."
+  },
+  "status": "proposed"
+}

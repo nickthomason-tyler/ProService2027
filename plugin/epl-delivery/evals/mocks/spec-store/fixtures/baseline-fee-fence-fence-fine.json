@@ -1,0 +1,29 @@
+{
+  "id": "fee-fence-fence-fine",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "fee",
+  "attributes": {
+    "fee_template": "ft-fence",
+    "order": 1,
+    "display_name": "Fence Fine",
+    "library_fee_existing": "Fence Fine",
+    "fee_type": "Calculated",
+    "rate": "50.0000",
+    "minimum": "0.0000",
+    "maximum": "0.0000",
+    "hidden": false,
+    "online": true
+  }
+}

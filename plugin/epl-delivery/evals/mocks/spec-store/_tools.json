@@ -29,10 +29,10 @@
         "type": "object"
       },
       "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
       }
     },
     {
@@ -82,10 +82,10 @@
         "type": "object"
       },
       "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
       }
     },
     {
@@ -112,10 +112,10 @@
         "type": "object"
       },
       "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
       }
     },
     {
@@ -142,10 +142,10 @@
         "type": "object"
       },
       "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
       }
     },
     {
@@ -169,10 +169,425 @@
         "type": "object"
       },
       "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_baseline_obj_get",
+      "description": "Get one baseline object with all its mapped attributes, such as a workflow's steps and actions or a fee template's fees by reference. An absent value means not exported, not not set. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "description": "The baseline item id, for example wc-building-residential-new",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "build": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An EnerGov build such as 2026.1.1.17; default latest",
+            "title": "Build"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "title": "baseline_obj_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "baseline_obj_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_baseline_obj_search",
+      "description": "Find objects in the baseline: the configuration of a clean EPL sandbox, exported for one EnerGov build. Filter by kind and by part of the name. Returns id, kind and name, and the build. The baseline holds only what the export maps; an absent value means not exported, not not set. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this kind, for example permit_type or fee",
+            "title": "Kind"
+          },
+          "name_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Part of the name, ignoring case",
+            "title": "Name Contains"
+          },
+          "build": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An EnerGov build such as 2026.1.1.17; default latest",
+            "title": "Build"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Most items to return, 1 to 200",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "baseline_obj_searchArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "baseline_obj_searchDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_change_create",
+      "description": "Record one change log entry for a write made to build an item at the latest approved version. Returns an acknowledgement only. Side effects: appends one entry to the client's change log. Configuration only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entry": {
+            "additionalProperties": true,
+            "description": "The change log entry, with every field listed in docs/ARCHITECTURE.md (Change log entry)",
+            "title": "Entry",
+            "type": "object"
+          }
+        },
+        "required": [
+          "entry"
+        ],
+        "title": "change_createArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "change_createDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_checks_get",
+      "description": "Run validate_spec on the draft or an approved version and return every finding with the item, field, check, message and fix. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "title": "checks_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "checks_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_diff_get",
+      "description": "Compare two spec versions, or a version with the draft: items added, removed and changed, with each changed field's old and new value. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from_version": {
+            "description": "The earlier version, for example \"1\"",
+            "title": "From Version",
+            "type": "string"
+          },
+          "to_version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "To Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_version"
+        ],
+        "title": "diff_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "diff_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_item_create",
+      "description": "Propose a new spec item. It is stored as proposed in the draft. Side effects: writes one new item to the client's spec draft. Refused unless your role may propose.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "additionalProperties": true,
+            "description": "The full item: id, kind, source, confidence, owner, process, depends_on and kind-specific attributes",
+            "title": "Item",
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "title": "item_createArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "item_createDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_item_get",
+      "description": "Get one spec item by id, from the draft or an approved version. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "description": "The spec item id, for example it-final-fence",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "title": "item_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "item_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_item_search",
+      "description": "List spec items, optionally filtered by kind and status. Returns id, kind, status, name and version for each. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this kind, for example fee or work_class",
+            "title": "Kind"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this status: proposed, confirmed, built or validated",
+            "title": "Status"
+          },
+          "version": {
+            "default": "draft",
+            "description": "A spec version number such as \"1\", or \"draft\" for the working copy",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "title": "item_searchArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "item_searchDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_item_update",
+      "description": "Replace an existing spec item with an edited version. The item returns to proposed and its confirmation is cleared; approved versions are never changed. Side effects: overwrites one item in the client's spec draft. Refused unless your role may edit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "additionalProperties": true,
+            "description": "The full edited item, with the same id and kind",
+            "title": "Item",
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "title": "item_updateArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "item_updateDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_result_create",
+      "description": "Record one test result for an item at the latest approved version. Side effects: appends one result to the client's results. Validation only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "additionalProperties": true,
+            "description": "The test result, with every field listed in docs/ARCHITECTURE.md (Test result)",
+            "title": "Result",
+            "type": "object"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "result_createArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "result_createDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_spec_status_update",
+      "description": "Move an item to built (Configuration, after logging its change) or validated (Validation, after recording passing results with evidence). Side effects: changes one item's status in the client's spec draft. Confirming and approving are not available here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "description": "The spec item id",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "status": {
+            "description": "The new status: built or validated",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "status"
+        ],
+        "title": "status_updateArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "status_updateDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
       }
     }
   ]

@@ -1,0 +1,21 @@
+{
+  "id": "ft-building",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "fee_template",
+  "attributes": {
+    "action": "new",
+    "name": "Building"
+  }
+}

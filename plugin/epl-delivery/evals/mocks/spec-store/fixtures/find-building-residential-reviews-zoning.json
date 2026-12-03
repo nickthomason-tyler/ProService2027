@@ -1,0 +1,29 @@
+{
+  "id": "find-building-residential-reviews-zoning",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 2",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-009"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "reviews",
+    "name": "Zoning review",
+    "details": {
+      "name": "Zoning review",
+      "department": "Planning and Zoning",
+      "trigger": "Every residential building permit",
+      "outcome": "Approved or corrections"
+    }
+  },
+  "status": "confirmed"
+}

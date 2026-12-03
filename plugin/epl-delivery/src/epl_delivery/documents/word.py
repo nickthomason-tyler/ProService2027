@@ -126,6 +126,13 @@ class TylerDocument:
     def paragraph(self, text: str, flag: Flag | None = None) -> None:
         self._write(self._doc.add_paragraph(style=BODY_STYLE), Statement(text, flag))
 
+    def note(self, text: str) -> None:
+        """Italic body text that explains the document (a legend, a how-to-read line). It states no fact about
+        the client, so it is not counted as a statement."""
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("a note needs text")
+        self._doc.add_paragraph(style=BODY_STYLE).add_run(text).italic = True
+
     def bullets(self, items: Iterable[str | Statement]) -> None:
         statements = [_statement(item) for item in items]
         last: Paragraph | None = None

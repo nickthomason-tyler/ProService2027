@@ -1,0 +1,31 @@
+{
+  "id": "proc-fence-residential",
+  "kind": "process",
+  "source": {
+    "type": "web",
+    "reference": "SRC-301",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process_id": "fence-residential",
+    "module": "permit",
+    "family": "Building Permits",
+    "name": "Residential Fence Permit",
+    "department": "Building Services",
+    "purpose": "Permits for residential fences",
+    "scope_status": "in_scope"
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

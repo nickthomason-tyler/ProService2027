@@ -1,0 +1,30 @@
+{
+  "id": "jur-example-township-on",
+  "kind": "jurisdiction",
+  "source": {
+    "type": "document",
+    "reference": "SRC-100 section 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "tyler",
+  "process": "Onboarding",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-100"
+    ]
+  },
+  "attributes": {
+    "name": "Example Township",
+    "state": "ON",
+    "jurisdiction_type": "Township",
+    "base_url": "https://www.exampletownship.ca/",
+    "official_domains": [
+      "exampletownship.ca"
+    ],
+    "known_departments": [
+      "Building Department"
+    ]
+  },
+  "status": "confirmed"
+}

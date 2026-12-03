@@ -1,0 +1,33 @@
+{
+  "id": "find-fence-residential-requirements-expiration-web",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-402 page 3",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Conflicting Sources",
+    "refs": [
+      "SRC-401",
+      "SRC-402"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-fence-residential",
+    "topic": "requirements",
+    "name": "Permit expiration (permit page)",
+    "details": {
+      "category": "Validity",
+      "requirement": "A fence permit is valid for 365 days from the issue date",
+      "timing": "From issuance"
+    }
+  },
+  "status": "proposed",
+  "confidence": "low",
+  "depends_on": [],
+  "version": 1
+}

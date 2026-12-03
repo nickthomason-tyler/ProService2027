@@ -1,0 +1,38 @@
+{
+  "id": "pl-type-of-fence-or-wall",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "pick_list",
+  "attributes": {
+    "name": "Type of Fence or Wall",
+    "values": [
+      {
+        "value": "Wood",
+        "order": 1
+      },
+      {
+        "value": "Masonry Block",
+        "order": 2
+      },
+      {
+        "value": "Wrought Iron",
+        "order": 3
+      },
+      {
+        "value": "Vinyl",
+        "order": 4
+      }
+    ]
+  }
+}

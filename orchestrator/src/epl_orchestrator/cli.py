@@ -7,6 +7,7 @@
     epl client  init                                         bind a client record to one environment (R1)
     epl decision list|answer|defer                           A&D decisions, answered by a person (Phase 9)
     epl rules   list|review                                  setup-guide rules; a person reviews one (Phase 9)
+    epl ad      generate --record DIR [--out DIR]            write the A&D documents (Phase 9)
 
     epl spec propose  --record DIR --file items.json
     epl spec validate --record DIR [--version V]
@@ -35,7 +36,7 @@ from epl_delivery import readiness
 from epl_delivery.spec.models import SpecValidationError
 from epl_delivery.spec.store import FileSpecStore, LifecycleError, Role
 
-from . import baseline, environments, rules
+from . import ad, baseline, environments, rules
 
 
 class GateError(Exception):
@@ -357,6 +358,7 @@ def _parser() -> argparse.ArgumentParser:
     environments.add_parsers(top)
     baseline.add_parsers(top)
     rules.add_parsers(top)
+    ad.add_parsers(top)
     return parser
 
 
@@ -373,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
     except KeyError as exc:
         print(f"epl: {exc.args[0] if exc.args else exc}", file=sys.stderr)
         return 2
-    except (*environments.ERRORS, *baseline.ERRORS, *rules.ERRORS) as exc:
+    except (*environments.ERRORS, *baseline.ERRORS, *rules.ERRORS, *ad.ERRORS) as exc:
         print(f"epl: {exc}", file=sys.stderr)
         return 2
 

@@ -1,0 +1,24 @@
+{
+  "id": "oq-building-residential-routing",
+  "kind": "open_question",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 2",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Needs Client Validation",
+    "refs": []
+  },
+  "attributes": {
+    "question": "Do zoning and building reviews run in parallel or in sequence?",
+    "rationale": "The published page lists both reviews without an order",
+    "priority": "high",
+    "blocks": [
+      "find-building-residential-workflow-steps-review"
+    ]
+  },
+  "status": "proposed"
+}

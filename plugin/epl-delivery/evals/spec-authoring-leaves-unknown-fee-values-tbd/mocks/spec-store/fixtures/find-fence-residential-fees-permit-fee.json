@@ -1,0 +1,32 @@
+{
+  "id": "find-fence-residential-fees-permit-fee",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-301 section 4",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-fence-residential",
+    "topic": "fees",
+    "name": "Residential fence permit fee",
+    "details": {
+      "calculation": "Flat fee per permit, set in the adopted fee schedule",
+      "trigger": "At application",
+      "due": "At application"
+    }
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

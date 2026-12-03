@@ -1,0 +1,29 @@
+{
+  "id": "find-building-residential-inspections-final",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-010 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-010"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "inspections",
+    "name": "Final inspection",
+    "details": {
+      "name": "Final",
+      "department": "Office of Building Services",
+      "trigger": "Work complete",
+      "outcomes": "Pass or fail"
+    }
+  },
+  "status": "confirmed"
+}

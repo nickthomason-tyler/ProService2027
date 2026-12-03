@@ -1,0 +1,26 @@
+{
+  "id": "wc-building-residential-fence",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "work_class",
+  "attributes": {
+    "permit_type": "pt-building-residential",
+    "name": "Fence",
+    "workflow": "wf-building-residential-simple",
+    "fee_template": "ft-building",
+    "custom_field_layout": "cfl-block-wall-fence-tyler-demo",
+    "allow_online": true,
+    "online_address_required": false
+  }
+}

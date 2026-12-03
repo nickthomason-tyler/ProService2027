@@ -1,0 +1,26 @@
+{
+  "id": "wc-building-non-residential-fence",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "work_class",
+  "attributes": {
+    "permit_type": "pt-building-non-residential",
+    "name": "Fence",
+    "workflow": "wf-building-non-residential-simple",
+    "fee_template": "ft-building",
+    "custom_field_layout": "cfl-building-c",
+    "allow_online": true,
+    "online_address_required": false
+  }
+}

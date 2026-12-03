@@ -1,0 +1,32 @@
+{
+  "id": "find-building-residential-workflow-steps-review",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 2",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Inferred",
+    "refs": [
+      "SRC-009"
+    ],
+    "rationale": "The permit page lists the reviews but gives no order or timing"
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "workflow_steps",
+    "name": "Plan review",
+    "details": {
+      "order": "2",
+      "name": "Plan review",
+      "owner": "Plans examiner",
+      "entry_criteria": "Application logged",
+      "exit_criteria": "Plans approved or returned with corrections",
+      "notes": "The page lists zoning and building review without saying whether they run together"
+    }
+  },
+  "status": "confirmed"
+}

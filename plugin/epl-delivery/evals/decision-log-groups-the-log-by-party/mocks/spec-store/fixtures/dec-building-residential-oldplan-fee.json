@@ -1,0 +1,32 @@
+{
+  "id": "dec-building-residential-oldplan-fee",
+  "kind": "decision",
+  "source": {
+    "type": "document",
+    "reference": "profile open question legacy-example-cityview-bldr",
+    "captured": "2026-12-02"
+  },
+  "confidence": "low",
+  "owner": "client",
+  "process": "building-residential",
+  "evidence": {
+    "state": "Needs Client Validation",
+    "refs": []
+  },
+  "derived_from": [
+    "legacy-example-cityview-bldr"
+  ],
+  "attributes": {
+    "question": "Fee code OLDPLAN appears on 214 residential building permits in CityView but is not in the fee catalog. What fee was it, and does it carry forward?",
+    "decision_kind": "missing_value",
+    "party": "client",
+    "blocks": [],
+    "raised_from": [
+      "legacy-example-cityview-bldr"
+    ],
+    "state": "open",
+    "department": "Office of Building Services",
+    "proposed": "Do not carry it forward until the client names the fee (A&D proposal)."
+  },
+  "status": "proposed"
+}

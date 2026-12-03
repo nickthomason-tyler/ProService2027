@@ -50,7 +50,7 @@ from ..spec.models import SpecValidationError
 from ..spec.store import FileSpecStore, LifecycleError, Role
 
 SERVICE = "legacy-read"
-VERSION = "0.0.6"
+VERSION = "0.0.7"
 TOOL_NAMES = ("tyl_epl_legacy_config_sync",)
 ADAPTERS = {"cityview": "epl_delivery.legacy.cityview"}
 SYSTEM_FOR = {"cityview": "legacy_cityview"}

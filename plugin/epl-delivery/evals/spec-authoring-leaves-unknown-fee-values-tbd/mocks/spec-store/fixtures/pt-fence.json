@@ -1,0 +1,28 @@
+{
+  "id": "pt-fence",
+  "status": "proposed",
+  "source": {
+    "type": "document",
+    "reference": "SRC-301 section 2",
+    "captured": "2026-12-01"
+  },
+  "confidence": "high",
+  "owner": "client",
+  "process": "fence-residential",
+  "depends_on": [],
+  "version": 1,
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ]
+  },
+  "derived_from": [],
+  "tbd": [],
+  "kind": "permit_type",
+  "attributes": {
+    "name": "Fence",
+    "prefix": "FNC",
+    "available_online": true
+  }
+}

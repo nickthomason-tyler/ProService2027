@@ -1,0 +1,31 @@
+{
+  "id": "dec-building-residential-permit-fee-rate",
+  "kind": "decision",
+  "source": {
+    "type": "document",
+    "reference": "profile open question find-building-residential-fees-permit-fee",
+    "captured": "2026-12-02"
+  },
+  "confidence": "low",
+  "owner": "client",
+  "process": "building-residential",
+  "evidence": {
+    "state": "Needs Client Validation",
+    "refs": []
+  },
+  "derived_from": [
+    "find-building-residential-fees-permit-fee"
+  ],
+  "attributes": {
+    "question": "What is the residential permit fee rate and its effective date? The sources name the calculation (valuation based) but no amount.",
+    "decision_kind": "missing_value",
+    "party": "client",
+    "blocks": [],
+    "raised_from": [
+      "find-building-residential-fees-permit-fee"
+    ],
+    "state": "open",
+    "department": "Finance"
+  },
+  "status": "proposed"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "find-building-residential-workflow-steps-issue",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 3",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-009"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "workflow_steps",
+    "name": "Permit issuance",
+    "details": {
+      "order": "3",
+      "name": "Permit issuance",
+      "owner": "Permit technician",
+      "entry_criteria": "Plans approved and fees paid",
+      "exit_criteria": "Permit card printed and released"
+    }
+  },
+  "status": "confirmed"
+}

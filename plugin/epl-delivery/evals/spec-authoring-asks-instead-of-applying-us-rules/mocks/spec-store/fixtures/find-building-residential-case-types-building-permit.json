@@ -1,0 +1,31 @@
+{
+  "id": "find-building-residential-case-types-building-permit",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-501 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-501"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "case_types",
+    "name": "Building Permit",
+    "details": {
+      "classification": "Permit type",
+      "description": "The township issues building permits for new residential construction; the application form prefix is BP"
+    }
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

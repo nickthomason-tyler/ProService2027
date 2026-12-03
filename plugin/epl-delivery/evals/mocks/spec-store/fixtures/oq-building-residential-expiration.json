@@ -1,0 +1,22 @@
+{
+  "id": "oq-building-residential-expiration",
+  "kind": "open_question",
+  "source": {
+    "type": "web",
+    "reference": "SRC-011 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Needs Client Validation",
+    "refs": []
+  },
+  "attributes": {
+    "question": "How many days does a residential permit stay valid without an inspection, and can it be extended?",
+    "rationale": "The application packet gives no expiration rule",
+    "priority": "medium",
+    "blocks": []
+  },
+  "status": "proposed"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "pt-building-residential",
+  "status": "proposed",
+  "source": {
+    "type": "epl",
+    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)",
+    "captured": "2026-12-02"
+  },
+  "confidence": "high",
+  "owner": "tyler",
+  "process": "baseline",
+  "depends_on": [],
+  "version": 1,
+  "derived_from": [],
+  "tbd": [],
+  "kind": "permit_type",
+  "attributes": {
+    "name": "Building (Residential)",
+    "prefix": "BLDR",
+    "days_until_expire": 180,
+    "days_until_expire_from_last_inspection": 180,
+    "available_online": true,
+    "contact_types": [],
+    "required_licenses": [],
+    "default_status_existing": "Submitted",
+    "default_online_status_existing": "Submitted - Online",
+    "required_documents": []
+  }
+}

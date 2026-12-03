@@ -145,6 +145,16 @@ An internal Codex plugin for evidence-grounded A&D discovery across all EPL modu
 | Test fixture | `tests/fixtures/lake_county/` | Discovery report and implementation model for Lake County, FL | Phase 8 fixture jurisdiction | Port. Built from public sources only (Nick, 2026-11-30) | None noted |
 | Codex packaging | `.codex-plugin/`, `scripts/register_local_plugin.py`, `tests/test_registration.py`, `skills/epl-assess-define/agents/openai.yaml` | Codex plugin registration | None | Retire | Codex-specific |
 
+## Atlas_v2 (reference only, rule logic)
+
+A Next.js and Prisma web app for guided permit configuration capture: sections for permit type and work class, workflow, fees, and custom fields, with readiness scoring, a canonical JSON export and role-aware editing (consultant, client, reviewer). `/Users/nick.thomason/Tyler_Codex_Projects/Atlas_v2`, a git repository with no commits yet and 266 uncommitted paths on 2026-12-03, so record file sha256 values at any port time. Nothing is ported as code (D34 decision 8: the spec store replaces the intake workbook and the app's role).
+
+| Asset | Path | Purpose | Target | Disposition | Known defects |
+| --- | --- | --- | --- | --- | --- |
+| Setup rules | `lib/knowledge/setup-rules.json` | The setup-guide rules the intake app checks, keyed to its section ids. Rule ids from the 22 rules in `plugin/epl-delivery/data/rules/setup-rules.yaml` (for example `dep-workflow-template-name-required`) appear in this file; the two files were not compared rule by rule. The plugin's rules are keyed to spec object kinds (D18, D35) | Phase 9 `validate_spec` rules | Reference. The rules are rewritten, not copied | Keyed to the app's section ids, not spec kinds. Guide citations name a file and year, not a page |
+| Section model and readiness scoring | `app/`, `lib/` | How the app groups fields and scores readiness | Phase 9 `spec-authoring`, Phase 10 review export | Reference | Replaced by spec kinds and `validate_spec` |
+| Canonical export and migration test | `tests/migration-export.test.ts`, `mappings/` | Canonical JSON export of a configuration | Phase 10 review export | Reference | Not read for this inventory beyond the file list |
+
 ## Supplied by Nick (inbox, 2026-12-01)
 
 Files Nick placed in `inbox/`. Record each file's sha256 in `docs/provenance.md` when it is ported (source repo: "inbox, supplied by Nick").

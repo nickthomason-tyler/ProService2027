@@ -1,0 +1,87 @@
+{
+  "build": "2026.1.1.17",
+  "total": 16,
+  "truncated": false,
+  "items": [
+    {
+      "id": "cf-block-wall-fence-tyler-demo-front-yard",
+      "kind": "custom_field",
+      "name": "Front Yard"
+    },
+    {
+      "id": "cf-block-wall-fence-tyler-demo-nature-of-work",
+      "kind": "custom_field",
+      "name": "Nature of Work"
+    },
+    {
+      "id": "cf-block-wall-fence-tyler-demo-percentage-of-block-wall-to-b",
+      "kind": "custom_field",
+      "name": "Percentage of block wall to be repaired"
+    },
+    {
+      "id": "cf-block-wall-fence-tyler-demo-rear-yard",
+      "kind": "custom_field",
+      "name": "Rear Yard"
+    },
+    {
+      "id": "cf-block-wall-fence-tyler-demo-side-yard",
+      "kind": "custom_field",
+      "name": "Side Yard"
+    },
+    {
+      "id": "cf-block-wall-fence-tyler-demo-type-of-fence-or-wall",
+      "kind": "custom_field",
+      "name": "Type of Fence or Wall"
+    },
+    {
+      "id": "cfl-block-wall-fence-tyler-demo",
+      "kind": "custom_field_layout",
+      "name": "Block Wall / Fence - Tyler Demo"
+    },
+    {
+      "id": "fee-fence-fence-fine",
+      "kind": "fee",
+      "name": "Fence Fine"
+    },
+    {
+      "id": "ft-building",
+      "kind": "fee_template",
+      "name": "Building"
+    },
+    {
+      "id": "ft-fence",
+      "kind": "fee_template",
+      "name": "Fence"
+    },
+    {
+      "id": "pt-building-non-residential",
+      "kind": "permit_type",
+      "name": "Building (Non-Residential)"
+    },
+    {
+      "id": "pt-building-residential",
+      "kind": "permit_type",
+      "name": "Building (Residential)"
+    },
+    {
+      "id": "pl-type-of-fence-or-wall",
+      "kind": "pick_list",
+      "name": "Type of Fence or Wall"
+    },
+    {
+      "id": "wc-building-non-residential-fence",
+      "kind": "work_class",
+      "name": "Fence"
+    },
+    {
+      "id": "wc-building-residential-fence",
+      "kind": "work_class",
+      "name": "Fence"
+    },
+    {
+      "id": "wf-building-residential-simple",
+      "kind": "workflow",
+      "name": "Building (Residential, Simple)"
+    }
+  ]
+}

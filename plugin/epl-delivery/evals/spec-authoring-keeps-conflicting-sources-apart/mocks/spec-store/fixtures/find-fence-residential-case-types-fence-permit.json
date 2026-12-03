@@ -1,0 +1,31 @@
+{
+  "id": "find-fence-residential-case-types-fence-permit",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-401 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-401"
+    ],
+    "rationale": null
+  },
+  "attributes": {
+    "process": "proc-fence-residential",
+    "topic": "case_types",
+    "name": "Fence Permit",
+    "details": {
+      "classification": "Permit type",
+      "description": "Application forms number fence permits with the prefix FNC"
+    }
+  },
+  "status": "proposed",
+  "confidence": "high",
+  "depends_on": [],
+  "version": 1
+}

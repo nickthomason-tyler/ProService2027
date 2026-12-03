@@ -1,0 +1,30 @@
+{
+  "id": "find-building-residential-workflow-steps-intake",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-009 page 2",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-009"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "workflow_steps",
+    "name": "Application intake",
+    "details": {
+      "order": "1",
+      "name": "Application intake",
+      "owner": "Permit technician",
+      "entry_criteria": "Applicant submits the form and plans at the counter or by email",
+      "exit_criteria": "Application logged and fees invoiced"
+    }
+  },
+  "status": "confirmed"
+}

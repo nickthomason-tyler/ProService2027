@@ -1,0 +1,27 @@
+{
+  "id": "wf-building-residential-simple",
+  "status": "proposed",
+  "source": {
+    "type": "document",
+    "reference": "SRC-301 section 2",
+    "captured": "2026-12-01"
+  },
+  "confidence": "high",
+  "owner": "client",
+  "process": "fence-residential",
+  "depends_on": [],
+  "version": 1,
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ]
+  },
+  "derived_from": [],
+  "tbd": [],
+  "kind": "workflow",
+  "attributes": {
+    "action": "reuse_existing",
+    "name": "Building (Residential, Simple)"
+  }
+}

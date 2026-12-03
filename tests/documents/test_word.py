@@ -346,3 +346,16 @@ def test_quick_look_renders_a_generated_document(tmp_path: Path) -> None:
         timeout=120,
     )
     assert list(render_dir.glob("*.png"))
+
+
+def test_a_note_is_body_text_that_is_not_a_statement(tmp_path: Path) -> None:
+    doc = TylerDocument(TITLE, SUBTITLE)
+    doc.note("Markers: Verify, TBD and Conflict flag statements the sources do not settle.")
+    doc.paragraph("The client licenses Permitting.")
+    assert doc.statement_counts() == StatementCounts(plain=1)  # the note is not counted
+    out = doc.save(tmp_path / "note.docx")
+    paragraphs = docx.Document(str(out)).paragraphs
+    assert [p.style.name for p in paragraphs] == ["Body Copy", "Body Copy"]
+    assert paragraphs[0].runs[0].italic is True
+    with pytest.raises(ValueError):
+        doc.note("  ")

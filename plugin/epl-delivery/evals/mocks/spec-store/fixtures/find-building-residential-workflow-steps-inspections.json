@@ -1,0 +1,30 @@
+{
+  "id": "find-building-residential-workflow-steps-inspections",
+  "kind": "finding",
+  "source": {
+    "type": "web",
+    "reference": "SRC-010 page 1",
+    "captured": "2026-12-01"
+  },
+  "owner": "client",
+  "process": "Residential building permitting",
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-010"
+    ]
+  },
+  "attributes": {
+    "process": "proc-building-residential",
+    "topic": "workflow_steps",
+    "name": "Inspections",
+    "details": {
+      "order": "4",
+      "name": "Inspections",
+      "owner": "Building inspector",
+      "entry_criteria": "Permit issued and inspection requested",
+      "exit_criteria": "Final inspection passed"
+    }
+  },
+  "status": "confirmed"
+}

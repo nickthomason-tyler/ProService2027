@@ -1,0 +1,34 @@
+{
+  "id": "pt-building-residential",
+  "status": "proposed",
+  "source": {
+    "type": "document",
+    "reference": "SRC-301 section 2",
+    "captured": "2026-12-01"
+  },
+  "confidence": "high",
+  "owner": "client",
+  "process": "fence-residential",
+  "depends_on": [],
+  "version": 1,
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ]
+  },
+  "derived_from": [
+    "find-fence-residential-case-types-fence"
+  ],
+  "tbd": [],
+  "kind": "permit_type",
+  "attributes": {
+    "name": "Building (Residential)",
+    "prefix": "BLDR",
+    "days_until_expire": 180,
+    "days_until_expire_from_last_inspection": 180,
+    "available_online": true,
+    "default_status_existing": "Submitted",
+    "default_online_status_existing": "Submitted - Online"
+  }
+}
