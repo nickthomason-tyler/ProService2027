@@ -1,7 +1,9 @@
-# Intake evals (Phase 8 and 8b)
+# Evals (Phases 8, 8b and 9)
 
-Seventeen cases, three or more per Intake skill: `epl-discovery`, `document-ingest`, `readiness-check`,
-`epl-project-onboarding` and `legacy-profile`. Run from the repository root, always with `--no-publish` (D26):
+Twenty-five cases: three or more per Intake skill (`epl-discovery`, `document-ingest`, `readiness-check`,
+`epl-project-onboarding` and `legacy-profile`) and two per domain skill (`land-development-domain`,
+`business-licensing-domain`, `code-enforcement-domain`, `professional-licensing-domain`), with a third each to
+come in Phase 9. Tag a run with `assess-define` or a skill name. Run from the repository root, always with `--no-publish` (D26):
 
     claude plugin eval plugin/epl-delivery --no-publish --trust-plugin \
       --allow-tools Write "Read(/$PWD/plugin/epl-delivery/**)"

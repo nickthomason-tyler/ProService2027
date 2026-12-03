@@ -50,7 +50,7 @@ from ..db import connection, library, registry
 from ..db.reads import DEFAULT_MAX_ROWS, MAX_ROWS_PER_CALL, ReadRefused, ReadSession
 
 SERVICE = "epl-read"
-VERSION = "0.0.5"
+VERSION = "0.0.6"
 TOOL_NAMES = (
     "tyl_epl_db_environment_get", "tyl_epl_db_query_search", "tyl_epl_db_named_query_search",
     "tyl_epl_db_named_query_get", "tyl_epl_db_table_get",

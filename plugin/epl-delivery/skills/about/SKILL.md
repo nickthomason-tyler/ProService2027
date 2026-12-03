@@ -24,9 +24,11 @@ Version 0.0.4 adds the read-only guardrails (R1):
 
 Version 0.0.5 adds the legacy profile (Phase 8b): the `legacy-read` server profiles a client's CityView database into the client profile, one proposed `legacy_profile` item per legacy record type with its volumes, fees, inspections, fields in use and data quality issues, plus a workbook for the consultant. The `legacy-profile` skill runs it and raises the client's decisions as open questions.
 
+Version 0.0.6 starts Assess & Define (Phase 9): spec items record the profile findings they came from, their fit-gap status and the decisions that block them; a person answers each decision with `epl decision`; and four domain skills (`land-development-domain`, `business-licensing-domain`, `code-enforcement-domain`, `professional-licensing-domain`) give regulatory context for US jurisdictions.
+
 Components still to come, in the build order recorded in the repository's `PLAN.md`:
 
-1. Assess & Define through the A&D documentation (Phase 9).
+1. The rest of Assess & Define (Phase 9): process mapping, fit-gap, spec authoring, the decision log and the A&D documentation in Word.
 2. Consultant tools for Permitting (R2) and Environmental Health (R3), then the write path.
 
 When asked what the plugin can do today, answer from this page: the spec store, the client profile, Intake, the CityView legacy profile and read-only EPL access are available, and no tool writes EPL yet.
