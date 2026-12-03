@@ -46,7 +46,7 @@ def run(client: str, version: str, second: str, max_turns: int, timeout: int) ->
     trial.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "EPL_CLIENT_RECORD": str(record), "EPL_ROLE": "assess_define"}
     tools = ["mcp__plugin_epl-delivery_spec-store", "mcp__plugin_epl-delivery_epl-read", "Skill", "Read", "Glob",
-             "Grep", f"Write(/{out}/**)"]
+             "Grep", f"Edit(/{out}/ad/process-maps/**)"]  # a path rule must be an Edit rule; it covers the Write tool
     cmd = ["claude", "-p", PROMPT.format(client=client, second=second).replace('"draft"', f'"{version}"'),
            "--plugin-dir", str(PLUGIN), "--agent", "epl-delivery:assess-define", "--output-format", "stream-json",
            "--verbose", "--allowedTools", *tools, "--max-turns", str(max_turns)]

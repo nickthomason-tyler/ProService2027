@@ -79,6 +79,16 @@ After the sandboxes came back, the agent ran again on a fresh copy of the run 6 
 | Fit-gap | 17 `need`, 4 `tbd`, 1 `gap` (the residential walls and fences work class against the baseline's fence work class); permit types `tbd` |
 | Refused creates | 10, all for missing `confidence` or invalid `evidence.refs`, then retried correctly. This is what the skill fixes above address |
 | Documents | 9 generated: 1,055 statements, 764 plain, 242 verify, 46 TBD, 3 conflict |
-| Process maps | none: both Writes were refused because a path-scoped `--allowedTools` Write rule did not match in headless mode, in three spellings. Granting it needs a person to run the trial with Write allowed |
+| Process maps | none in trials 2 and 3: the Writes were refused. Cause found on 2026-12-03: `--allowedTools` path rules must be `Edit(path)` rules (they cover Write), and the `Write(path)` spelling is silently unmatched. Fixed in `ad_trial.py` with `Edit(/<out>/ad/process-maps/**)`, tested on a probe: the folder is writable and a path outside it is still refused. Nick approved write access to this one folder |
 
 The first trial's own results above stand. The agent did not confirm, answer or approve anything in either trial.
+
+## Trial 4 (2026-12-03): process maps written
+
+Same recipe as trial 3 on a fresh copy of the Lake County record, run after the runner's permission rule was changed to `Edit(/<out>/ad/process-maps/**)`.
+
+- Exit 0, 141 turns, $1.82. 2 Write calls, 0 errors. Two maps written: `building.json` (6 As-Is steps, 6 To-Be steps, 13 open points) and `row-driveway-access-connection.json` (2 As-Is, 4 To-Be, 9 open points).
+- Every `open_points` id exists in the spec, and every `derived_from` id exists in the profile.
+- `epl ad generate` produced 9 documents with 1,097 statements (768 plain, 284 Verify, 40 TBD, 5 Conflict). The building and driveway guides now carry As-Is and To-Be sections, with each To-Be step marked a proposal. The fire guide has no map and says so (TBD).
+- `spec validate`: 0 errors, 23 warnings (all TBD values Gate 2 will refuse).
+- 3 create errors, all retried successfully: a Conflicting Sources item with one ref, a new workflow with no steps (it recurred after the skill note), and a decision created with a wrong kind value.
