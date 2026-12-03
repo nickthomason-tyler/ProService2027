@@ -16,15 +16,18 @@ from typing import Annotated, Any, Literal
 from pydantic import Field, TypeAdapter, ValidationError, model_validator
 
 from .models import (
+    CONFIDENCE_FOR,
     Confidence,
     FieldError,
     ItemBase,
     ItemId,
     Reference,
+    SourceEvidence,
     SpecValidationError,
     Strict,
     _errors_from,
 )
+from .models import EvidenceState as EvidenceState  # re-exported for the profile's callers
 
 _CATALOG_PATH = Path(__file__).resolve().parents[3] / "data" / "module_catalog.json"
 _CATALOG = json.loads(_CATALOG_PATH.read_text(encoding="utf-8"))
@@ -33,18 +36,6 @@ SHARED_DOMAINS: tuple[str, ...] = tuple(m["id"] for m in _CATALOG["shared_domain
 CATALOG_DOMAINS: tuple[tuple[str, str], ...] = tuple(
     [(m, "core_module") for m in CORE_MODULES] + [(d, "shared_domain") for d in SHARED_DOMAINS]
 )
-
-EvidenceState = Literal[
-    "Confirmed", "Inferred", "Not Explicitly Stated", "Conflicting Sources", "Needs Client Validation"
-]
-CONFIDENCE_FOR: dict[str, Confidence] = {
-    "Confirmed": Confidence.high,
-    "Inferred": Confidence.medium,
-    "Not Explicitly Stated": Confidence.low,
-    "Conflicting Sources": Confidence.low,
-    "Needs Client Validation": Confidence.low,
-}
-SourceId = Annotated[str, Field(pattern=r"^SRC-\d{3,}$")]
 
 # Process Discovery's municipal families, kept for client-facing roll-ups (D25).
 Family = Literal[
@@ -94,20 +85,7 @@ Module = Literal[CORE_MODULES]  # type: ignore[valid-type]
 Domain = Literal[CORE_MODULES + SHARED_DOMAINS]  # type: ignore[valid-type]
 
 
-class Evidence(Strict):
-    state: EvidenceState
-    refs: list[SourceId] = Field(default_factory=list)
-    rationale: str | None = Field(default=None, max_length=2000)
-
-    @model_validator(mode="after")
-    def _rules(self) -> Evidence:
-        if self.state == "Confirmed" and not self.refs:
-            raise ValueError("a Confirmed item needs at least one source reference")
-        if self.state == "Inferred" and not (self.rationale and self.refs):
-            raise ValueError("an Inferred item needs a source reference and a rationale")
-        if self.state == "Conflicting Sources" and len(set(self.refs)) < 2:
-            raise ValueError("Conflicting Sources needs at least two source references, one for each side")
-        return self
+Evidence = SourceEvidence  # shared with spec items (models.py, D34)
 
 
 class ProfileItemBase(ItemBase):

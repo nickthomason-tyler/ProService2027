@@ -1,6 +1,6 @@
 # Design: `spec-authoring`, `fit-gap` and `decision-log` (Phase 9)
 
-Status: draft for Nick's review (D17). Nothing in this design is built yet. Section 10 lists the decisions, each with a recommendation.
+Status: approved by Nick on 2026-12-02 with all eight recommendations in section 10 (D34).
 
 ## 1. Purpose
 

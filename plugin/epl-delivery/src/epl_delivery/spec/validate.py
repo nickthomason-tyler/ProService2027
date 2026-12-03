@@ -7,7 +7,7 @@ item dicts so a record that no longer matches its model is reported instead of c
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel
 
@@ -21,6 +21,14 @@ CHECKS = (
     "workflow_sub_records",
     "duplicates",
     "web_confirmed_by_person",
+    # Phase 9 (D34)
+    "required_values",
+    "tbd",
+    "tbd_needs_decision",
+    "decision_answered_by_person",
+    "blocked_by_open_decision",
+    "process",
+    "derived_from",
 )
 
 
@@ -30,6 +38,9 @@ class Finding(BaseModel):
     check: str
     message: str
     fix: str
+    # error blocks approval; warning is shown but does not (D34). rule cites a setup-guide rule (D18).
+    severity: Literal["error", "warning"] = "error"
+    rule: str | None = None
 
 
 def _norm(value: str) -> str:
@@ -146,6 +157,8 @@ _DUPLICATE_KEYS: dict[str, tuple[str, Callable[[Any], tuple[str, ...]]]] = {
     "process": ("attributes.name", lambda a: (a.module, a.name)),
     "finding": ("attributes.name", lambda a: (a.process, a.topic, a.name)),
     "open_question": ("attributes.question", lambda a: (a.question,)),
+    # Phase 9: one decision per question.
+    "decision": ("attributes.question", lambda a: (a.question,)),
     # Phase 8b: one item per legacy record type in each legacy environment.
     "legacy_profile": ("attributes.record_type_code", lambda a: (a.environment_id, a.record_type_code)),
 }
@@ -180,7 +193,94 @@ def _web_confirmed_by_person(items: list[Any]) -> list[Finding]:
     return findings
 
 
-def validate_spec(raw_items: Iterable[dict[str, Any]]) -> list[Finding]:
+# Fields the model lets be empty only while they are TBD (design section 3).
+REQUIRED_VALUES: dict[str, tuple[str, ...]] = {"fee": ("rate", "effective_date")}
+
+
+def _value_at(item: Any, path: str) -> Any:
+    value: Any = item
+    for part in path.split("."):
+        value = getattr(value, part, None)
+    return value
+
+
+def _open_blockers(items: list[Any]) -> dict[str, list[str]]:
+    blockers: dict[str, list[str]] = {}
+    for item in items:
+        if item.kind == "decision" and item.attributes.state == "open":
+            for target in item.attributes.blocks:
+                blockers.setdefault(target, []).append(item.id)
+    return blockers
+
+
+def _tbd_and_decisions(items: list[Any]) -> list[Finding]:
+    findings: list[Finding] = []
+    blockers = _open_blockers(items)
+    for item in items:
+        for name in REQUIRED_VALUES.get(item.kind, ()):
+            path = f"attributes.{name}"
+            if _value_at(item, path) is None and path not in item.tbd:
+                findings.append(Finding(
+                    item_id=item.id, field=path, check="required_values", message=f"{path} has no value",
+                    fix=f"Give {path} its value from a source, or mark it TBD and raise a decision that "
+                        "blocks the item",
+                ))
+        for path in item.tbd:
+            if _value_at(item, path) is not None:
+                findings.append(Finding(
+                    item_id=item.id, field=path, check="tbd", message=f"{path} is marked TBD but has a value",
+                    fix=f"Remove {path} from tbd, or clear the value",
+                ))
+            else:
+                findings.append(Finding(
+                    item_id=item.id, field=path, check="tbd", severity="warning",
+                    message=f"{path} is TBD; Gate 2 refuses the spec until it has a value",
+                    fix="Answer the decision that blocks the item, then set the value",
+                ))
+        if item.tbd and not blockers.get(item.id):
+            findings.append(Finding(
+                item_id=item.id, field="tbd", check="tbd_needs_decision",
+                message="the item has TBD values but no open decision blocks it",
+                fix="Raise a decision that names this item in blocks",
+            ))
+        if item.kind == "decision" and item.attributes.state != "open" and item.confirmation is None:
+            findings.append(Finding(
+                item_id=item.id, field="attributes.state", check="decision_answered_by_person",
+                message=f"the decision is {item.attributes.state} without a person's confirmation",
+                fix="Return it to open; a person answers or defers it with `epl decision answer` or "
+                    "`epl decision defer`",
+            ))
+        if item.kind != "decision" and item.status.value != "proposed" and blockers.get(item.id):
+            findings.append(Finding(
+                item_id=item.id, field="status", check="blocked_by_open_decision",
+                message=f"{item.status.value} while open decision(s) {', '.join(blockers[item.id])} block it",
+                fix="Answer or defer the decision first, then confirm the item",
+            ))
+    return findings
+
+
+def _against_profile(items: list[Any], profile: dict[str, set[str]]) -> list[Finding]:
+    findings: list[Finding] = []
+    processes, known = profile.get("process_ids") or set(), profile.get("item_ids") or set()
+    for item in items:
+        if processes and item.process not in processes:
+            findings.append(Finding(
+                item_id=item.id, field="process", check="process",
+                message=f"process {item.process!r} is not a process_id in the client profile",
+                fix="Set process to the process_id of the profile process the item belongs to",
+            ))
+        for ref in item.derived_from:
+            if known and ref not in known:
+                findings.append(Finding(
+                    item_id=item.id, field="derived_from", check="derived_from",
+                    message=f"derived_from names {ref}, which is not in the client profile",
+                    fix="Point derived_from at the profile findings, processes or legacy profiles the item came from",
+                ))
+    return findings
+
+
+def validate_spec(raw_items: Iterable[dict[str, Any]], profile: dict[str, set[str]] | None = None) -> list[Finding]:
+    """`profile` holds the client profile's `process_ids` and `item_ids`, when there is one (Phase 9)."""
     items, findings = _schema_and_ids(raw_items)
     by_id = {i.id: i for i in items}
     findings += _references(items, by_id)
@@ -188,6 +288,9 @@ def validate_spec(raw_items: Iterable[dict[str, Any]]) -> list[Finding]:
     findings += _workflow_sub_records(items)
     findings += _duplicates(items)
     findings += _web_confirmed_by_person(items)
+    findings += _tbd_and_decisions(items)
+    if profile:
+        findings += _against_profile(items, profile)
     return findings
 
 

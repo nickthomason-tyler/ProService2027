@@ -202,10 +202,27 @@ class FileSpecStore:
         path = self.record / "sources" / "ledger.json"
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
+    def _profile_index(self) -> dict[str, set[str]] | None:
+        """Process ids and item ids of the client profile, from its latest frozen version (Gate 1) or its
+        draft when none is frozen. None when the record has no profile, as in the fence spec fixture."""
+        profile = FileSpecStore(self.record, Role.observer, collection="profile")
+        version = profile.latest_version() or "draft"
+        try:
+            raw = profile.raw_items(version)
+        except KeyError:
+            return None
+        if not raw:
+            return None
+        return {
+            "process_ids": {r["attributes"]["process_id"] for r in raw
+                            if r.get("kind") == "process" and isinstance(r.get("attributes"), dict)},
+            "item_ids": {r["id"] for r in raw if isinstance(r.get("id"), str)},
+        }
+
     def _validate_raw(self, raw: list[dict[str, Any]]) -> list[Finding]:
         if self.collection == "profile":
             return validate_profile(raw, self.ledger_rows())
-        return validate_spec(raw)
+        return validate_spec(raw, profile=self._profile_index())
 
     def validate(self, version: int | str = "draft") -> list[Finding]:
         return self._validate_raw(self.raw_items(version))
@@ -296,6 +313,18 @@ class FileSpecStore:
                 ))
             if item.status != Status.proposed:
                 raise LifecycleError("confirm", f"{item.id} is {item.status.value}; only a proposed item is confirmed")
+            if item.kind == "decision":
+                raise LifecycleError("confirm", (
+                    f"{item.id} is a decision; a person answers or defers it with `epl decision answer` or "
+                    "`epl decision defer`"
+                ))
+        blockers = self._open_blockers()
+        for item in items:
+            if blockers.get(item.id):
+                raise LifecycleError("confirm", (
+                    f"{item.id} is blocked by open decision(s) {', '.join(blockers[item.id])}; "
+                    "answer or defer them first"
+                ))
         confirmed = []
         for item in items:
             updated = item.model_copy(update={
@@ -306,6 +335,45 @@ class FileSpecStore:
             self._event("confirm", item.id, by=by, as_owner=owner.value, via=via)
             confirmed.append(updated)
         return confirmed
+
+    # --- decisions (Phase 9, D34) -------------------------------------------------------------
+
+    def _open_blockers(self) -> dict[str, list[str]]:
+        if self.collection != "spec":
+            return {}
+        blockers: dict[str, list[str]] = {}
+        for raw in self.raw_items("draft"):
+            attributes = raw.get("attributes") or {}
+            if raw.get("kind") == "decision" and attributes.get("state", "open") == "open":
+                for target in attributes.get("blocks", []):
+                    blockers.setdefault(target, []).append(raw["id"])
+        return blockers
+
+    def _settle_decision(self, decision_id: str, by: str, **attributes: Any) -> Any:
+        if self.role != Role.person:
+            raise LifecycleError("decide", (
+                "only a person answers or defers a decision, through `epl decision answer` or `epl decision defer`; "
+                f"{self.role.value} may not"
+            ))
+        item = self.get_item(decision_id)
+        if item.kind != "decision":
+            raise LifecycleError("decide", f"{decision_id} is a {item.kind}, not a decision")
+        if item.attributes.state != "open":
+            raise LifecycleError("decide", f"{decision_id} is already {item.attributes.state}")
+        data = item.model_dump(mode="json")
+        data["attributes"].update(attributes)
+        data.update(status="confirmed", confirmation={
+            "by": by, "as_owner": item.owner.value, "at": self._now().isoformat(), "via": "cli"})
+        settled = self._parse(data)
+        self._write_draft(settled)
+        self._event("decide", decision_id, by=by, state=attributes["state"])
+        return settled
+
+    def answer_decision(self, decision_id: str, answer: str, by: str) -> Any:
+        return self._settle_decision(decision_id, by, state="answered", answer=answer)
+
+    def defer_decision(self, decision_id: str, reason: str, by: str) -> Any:
+        return self._settle_decision(decision_id, by, state="deferred", defer_reason=reason)
 
     # --- approval ----------------------------------------------------------------------------
 
@@ -328,10 +396,13 @@ class FileSpecStore:
             raise LifecycleError("approve", (
                 f"every item must be confirmed before approval; still proposed: {', '.join(proposed)}"
             ))
-        findings = self._validate_raw(raw)
+        tbd = sorted(r["id"] for r in raw if r.get("tbd"))
+        if tbd:
+            raise LifecycleError("approve", f"TBD values remain on {', '.join(tbd)}; Gate 2 needs every value")
+        findings = [f for f in self._validate_raw(raw) if f.severity == "error"]
         if findings:
             raise LifecycleError("approve", (
-                f"validate_spec reports {len(findings)} finding(s); fix them first "
+                f"validate_spec reports {len(findings)} error(s); fix them first "
                 f"(first: {findings[0].item_id} {findings[0].field}: {findings[0].message})"
             ))
         number = self.draft_version()

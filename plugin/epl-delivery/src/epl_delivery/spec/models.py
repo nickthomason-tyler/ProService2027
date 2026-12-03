@@ -46,6 +46,7 @@ class SourceType(StrEnum):
     web = "web"
     person = "person"
     legacy = "legacy"
+    epl = "epl"  # read from an environment through epl-read (Phase 9)
 
 
 class Confidence(StrEnum):
@@ -63,6 +64,59 @@ class Source(Strict):
     type: SourceType
     reference: str = Field(min_length=1, max_length=500)
     captured: date
+
+
+# Evidence states from AssessDefine2026 and Process Discovery, shared by profile and spec items (D25, D34).
+EvidenceState = Literal[
+    "Confirmed", "Inferred", "Not Explicitly Stated", "Conflicting Sources", "Needs Client Validation"
+]
+CONFIDENCE_FOR: dict[str, Confidence] = {
+    "Confirmed": Confidence.high,
+    "Inferred": Confidence.medium,
+    "Not Explicitly Stated": Confidence.low,
+    "Conflicting Sources": Confidence.low,
+    "Needs Client Validation": Confidence.low,
+}
+SourceId = Annotated[str, Field(pattern=r"^SRC-\d{3,}$")]
+
+
+class SourceEvidence(Strict):
+    """What the sources show about an item: the evidence state, the ledger sources and the reasoning."""
+
+    state: EvidenceState
+    refs: list[SourceId] = Field(default_factory=list)
+    rationale: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode="after")
+    def _rules(self) -> SourceEvidence:
+        if self.state == "Confirmed" and not self.refs:
+            raise ValueError("a Confirmed item needs at least one source reference")
+        if self.state == "Inferred" and not (self.rationale and self.refs):
+            raise ValueError("an Inferred item needs a source reference and a rationale")
+        if self.state == "Conflicting Sources" and len(set(self.refs)) < 2:
+            raise ValueError("Conflicting Sources needs at least two source references, one for each side")
+        return self
+
+
+class FitGap(Strict):
+    """How the item compares with what exists (design section 5): have, gap, need or tbd, and every departure
+    from the baseline with the baseline value, the client value and the reason."""
+
+    status: Literal["have", "gap", "need", "tbd"]
+    baseline_ref: str | None = Field(default=None, max_length=200)
+    baseline_value: Any = None
+    client_value: Any = None
+    reason: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode="after")
+    def _reasons(self) -> FitGap:
+        if self.status == "gap" and not self.reason:
+            raise ValueError("a gap needs its reason: what must change in the existing object")
+        departs = self.baseline_value is not None and self.client_value is not None \
+            and self.baseline_value != self.client_value
+        if departs and not self.reason:
+            raise ValueError("a departure from the baseline needs its reason")
+        return self
 
 
 class Confirmation(Strict):
@@ -104,8 +158,8 @@ SUB_RECORD_KINDS: dict[str, str] = {
 # CACOMPUTATIONTYPE names, proven by FU-4.
 FeeType = Literal["Calculated", "Percentage", "Fixed", "Adjustable", "Late Fee"]
 
-# CUSTOMFIELDLAYOUTCONTROLTYPE controls that hold data, proven by FU-4.
-ControlType = Literal["Text Box", "Combo Box", "Check Box", "Hyperlink", "Worksheet", "Table"]
+# CUSTOMFIELDLAYOUTCONTROLTYPE controls that hold data, proven by FU-4, and the Label control (6, no data).
+ControlType = Literal["Text Box", "Combo Box", "Check Box", "Hyperlink", "Worksheet", "Table", "Label"]
 
 # CUSTOMFIELDTYPE names, proven by FU-4.
 FieldType = Literal["Number", "Currency", "Date", "Whole Number", "Text", "Memo"]
@@ -134,6 +188,10 @@ class PermitTypeAttributes(Strict):
     required_licenses: list[str] = Field(default_factory=list)
     clone_from_existing: str | None = Field(default=None, max_length=50)
     role_security_like_existing: str | None = Field(default=None, max_length=50)
+    # PMPERMITTYPE.DEFAULTPMPERMITSTATUSID and DEFAULTWEBPMPERMITSTATUSID reference PMPERMITSTATUS, PT-3.
+    default_status_existing: str | None = Field(default=None, max_length=100)
+    default_online_status_existing: str | None = Field(default=None, max_length=100)
+    required_documents: list[str] = Field(default_factory=list)
 
 
 class WorkClassAttributes(Strict):
@@ -156,11 +214,14 @@ class WorkflowAction(Strict):
     action_type: ActionType
     sub_record: ItemId | None = None
     sub_record_existing: str | None = Field(default=None, max_length=100)
+    sub_permit_work_class: ItemId | None = None  # the work class a Create Sub Permit action creates
     auto_fill: bool = False
     auto_receive: bool = False
 
     @model_validator(mode="after")
     def _sub_record_fits_the_action(self) -> WorkflowAction:
+        if self.sub_permit_work_class and self.action_type != "Create Sub Permit":
+            raise ValueError("sub_permit_work_class is only for a Create Sub Permit action")
         if self.sub_record and self.action_type not in SUB_RECORD_KINDS:
             allowed = ", ".join(SUB_RECORD_KINDS)
             raise ValueError(
@@ -217,7 +278,7 @@ class FeeAttributes(Strict):
     display_name: str = Field(min_length=1, max_length=50)  # CAFEETEMPLATEFEE.FEENAME nvarchar(50), FE-1
     library_fee_existing: str | None = Field(default=None, max_length=50)  # CAFEE.NAME nvarchar(50)
     fee_type: FeeType
-    rate: Decimal = Field(ge=0)  # CAFEESETUP.AMOUNT money, FE-1
+    rate: Decimal | None = Field(default=None, ge=0)  # CAFEESETUP.AMOUNT money, FE-1; None only while TBD
     per_n_units: Decimal | None = Field(default=None, gt=0)
     minimum: Decimal | None = Field(default=None, ge=0)
     maximum: Decimal | None = Field(default=None, ge=0)
@@ -225,7 +286,7 @@ class FeeAttributes(Strict):
     charge_when: str | None = Field(default=None, max_length=500)
     gl_debit: str | None = Field(default=None, max_length=50)
     gl_credit: str | None = Field(default=None, max_length=50)
-    effective_date: date
+    effective_date: date | None = None  # None only while TBD (validate_spec: required_values)
     hidden: bool = False
     online: bool = True
 
@@ -262,6 +323,8 @@ class CustomFieldAttributes(Strict):
             raise ValueError("only a Combo Box field takes a pick list")
         if self.field_type and self.control_type != "Text Box":
             raise ValueError("field_type applies to Text Box fields only")
+        if self.control_type == "Label" and (self.required or self.feeds_fee or self.default_value):
+            raise ValueError("a Label control holds no data: it cannot be required, feed a fee or have a default")
         return self
 
 
@@ -302,6 +365,32 @@ class ReviewTypeAttributes(Strict):
     item_reviews: list[ItemReview] = Field(default_factory=list)
 
 
+class DecisionAttributes(Strict):
+    """One open question or decision for the A&D workshops (design section 4). Only a person answers or
+    defers it, through the epl command line; until then it blocks the items it names."""
+
+    question: str = Field(min_length=1, max_length=1000)
+    decision_kind: Literal["gap", "conflict", "missing_value", "departure", "design_choice"]
+    party: Literal["client", "tyler", "joint"]
+    department: str | None = Field(default=None, max_length=200)
+    blocks: list[ItemId] = Field(default_factory=list)
+    raised_from: list[str] = Field(default_factory=list)  # profile item ids, from the frozen profile
+    proposed: str | None = Field(default=None, max_length=2000)
+    state: Literal["open", "answered", "deferred"] = "open"
+    answer: str | None = Field(default=None, max_length=2000)
+    defer_reason: str | None = Field(default=None, max_length=1000)
+
+    @model_validator(mode="after")
+    def _state(self) -> DecisionAttributes:
+        if self.state == "answered" and not self.answer:
+            raise ValueError("an answered decision needs its answer")
+        if self.state == "deferred" and not self.defer_reason:
+            raise ValueError("a deferred decision needs its defer_reason")
+        if self.state == "open" and (self.answer or self.defer_reason):
+            raise ValueError("an open decision has no answer or defer_reason yet")
+        return self
+
+
 # --- items -----------------------------------------------------------------------------------
 
 class ItemBase(Strict):
@@ -314,6 +403,21 @@ class ItemBase(Strict):
     depends_on: list[ItemId] = Field(default_factory=list)
     version: int = Field(default=1, ge=1)
     confirmation: Confirmation | None = None
+    # Phase 9 traceability (D34): what the sources show, the profile items the item came from, how it compares
+    # with what exists, the consultant's notes, and the fields whose values the sources do not give yet.
+    evidence: SourceEvidence | None = None
+    derived_from: list[ItemId] = Field(default_factory=list)
+    fit_gap: FitGap | None = None
+    notes: str | None = Field(default=None, max_length=2000)
+    tbd: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _confidence_follows_evidence(self) -> ItemBase:
+        if self.evidence is not None and self.confidence != CONFIDENCE_FOR[self.evidence.state]:
+            expected = CONFIDENCE_FOR[self.evidence.state].value
+            raise ValueError(f"confidence: must be {expected} for {self.evidence.state} evidence, not "
+                             f"{self.confidence.value}")
+        return self
 
     def references(self) -> list[Reference]:
         return []
@@ -359,6 +463,8 @@ class WorkflowItem(ItemBase):
                 if kind:
                     field = f"attributes.steps[{step.order}].actions[{action.order}].sub_record"
                     refs += _ref(field, action.sub_record, kind)
+                field = f"attributes.steps[{step.order}].actions[{action.order}].sub_permit_work_class"
+                refs += _ref(field, action.sub_permit_work_class, "work_class")
         return refs
 
 
@@ -413,15 +519,33 @@ class ReviewTypeItem(ItemBase):
     attributes: ReviewTypeAttributes
 
 
+CONFIGURATION_KINDS = frozenset({
+    "permit_type", "work_class", "workflow", "fee_template", "fee", "custom_field_layout", "custom_field",
+    "pick_list", "inspection_type", "review_type",
+})
+
+
+class DecisionItem(ItemBase):
+    kind: Literal["decision"]
+    attributes: DecisionAttributes
+
+    def references(self) -> list[Reference]:
+        return [Reference(field="attributes.blocks", target=target, kinds=CONFIGURATION_KINDS)
+                for target in self.attributes.blocks]
+
+    def display_name(self) -> str:
+        return self.attributes.question[:80]
+
+
 ITEM_CLASSES = (
     PermitTypeItem, WorkClassItem, WorkflowItem, FeeTemplateItem, FeeItem, CustomFieldLayoutItem,
-    CustomFieldItem, PickListItem, InspectionTypeItem, ReviewTypeItem,
+    CustomFieldItem, PickListItem, InspectionTypeItem, ReviewTypeItem, DecisionItem,
 )
 KINDS: tuple[str, ...] = tuple(c.model_fields["kind"].annotation.__args__[0] for c in ITEM_CLASSES)
 
 SpecItem = Annotated[
     PermitTypeItem | WorkClassItem | WorkflowItem | FeeTemplateItem | FeeItem | CustomFieldLayoutItem
-    | CustomFieldItem | PickListItem | InspectionTypeItem | ReviewTypeItem,
+    | CustomFieldItem | PickListItem | InspectionTypeItem | ReviewTypeItem | DecisionItem,
     Field(discriminator="kind"),
 ]
 _SPEC_ITEM: TypeAdapter[Any] = TypeAdapter(SpecItem)

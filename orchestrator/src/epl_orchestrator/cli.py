@@ -5,6 +5,7 @@
     epl gate    status|defer|approve                         gates (Phase 8: Gate 1)
     epl env     register|list|check                          the environment registry (R1)
     epl client  init                                         bind a client record to one environment (R1)
+    epl decision list|answer|defer                           A&D decisions, answered by a person (Phase 9)
 
     epl spec propose  --record DIR --file items.json
     epl spec validate --record DIR [--version V]
@@ -96,7 +97,9 @@ def _diff(args: argparse.Namespace) -> int:
 def _confirm(args: argparse.Namespace) -> int:
     store = _store(args)
     if args.all:
-        ids = [i.id for i in store.list_items(status="proposed") if i.owner.value == args.owner]
+        # Decisions are answered or deferred with `epl decision`, never confirmed (D34).
+        ids = [i.id for i in store.list_items(status="proposed")
+               if i.owner.value == args.owner and i.kind != "decision"]
     else:
         ids = args.items
     if not ids:
@@ -241,6 +244,38 @@ def _gate_approve(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- decisions (Phase 9, D34) ------------------------------------------------------------------
+
+
+def _decision_list(args: argparse.Namespace) -> int:
+    store = FileSpecStore(Path(args.record), Role.person)
+    decisions = store.list_items(kind="decision")
+    if not decisions:
+        print("no decisions in the spec draft")
+        return 0
+    for d in sorted(decisions, key=lambda i: (i.attributes.state != "open", i.attributes.party, i.id)):
+        a = d.attributes
+        blocks = ", ".join(a.blocks) or "-"
+        print(f"{d.id}\t{a.state}\t{a.party}\t{a.decision_kind}\tblocks {blocks}\n    {a.question}")
+        if a.proposed:
+            print(f"    proposed: {a.proposed}")
+        if a.answer or a.defer_reason:
+            print(f"    {a.state} by {d.confirmation.by if d.confirmation else '?'}: {a.answer or a.defer_reason}")
+    return 0
+
+
+def _decision_answer(args: argparse.Namespace) -> int:
+    FileSpecStore(Path(args.record), Role.person).answer_decision(args.id, answer=args.answer, by=args.by)
+    print(f"{args.id} answered by {args.by}; the items it blocked can now be confirmed")
+    return 0
+
+
+def _decision_defer(args: argparse.Namespace) -> int:
+    FileSpecStore(Path(args.record), Role.person).defer_decision(args.id, reason=args.reason, by=args.by)
+    print(f"{args.id} deferred by {args.by}")
+    return 0
+
+
 # --- parser ----------------------------------------------------------------------------------
 
 
@@ -302,6 +337,20 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--gate", type=int, required=True)
     p.add_argument("--by", required=True, help="the name of the person approving")
     p.set_defaults(run=_gate_approve)
+    decision = top.add_parser("decision", help="A&D decisions in the spec").add_subparsers(
+        dest="command", required=True)
+    p = with_record(decision.add_parser("list", help="list decisions and what they block"))
+    p.set_defaults(run=_decision_list)
+    p = with_record(decision.add_parser("answer", help="answer a decision, as a person"))
+    p.add_argument("--id", required=True)
+    p.add_argument("--answer", required=True)
+    p.add_argument("--by", required=True, help="the name of the person answering")
+    p.set_defaults(run=_decision_answer)
+    p = with_record(decision.add_parser("defer", help="defer a decision, as a person"))
+    p.add_argument("--id", required=True)
+    p.add_argument("--reason", required=True)
+    p.add_argument("--by", required=True, help="the name of the person deferring")
+    p.set_defaults(run=_decision_defer)
     environments.add_parsers(top)
     return parser
 

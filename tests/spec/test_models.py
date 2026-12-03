@@ -20,7 +20,8 @@ def _by_id(items: list[dict], item_id: str) -> dict:
 
 def test_every_fence_item_parses(fence_items: list[dict]) -> None:
     parsed = [models.parse_item(item) for item in fence_items]
-    assert {p.kind for p in parsed} == set(models.KINDS)
+    # The fence fixture covers every configuration kind; decisions are A&D items (Phase 9), not configuration.
+    assert {p.kind for p in parsed} == set(models.CONFIGURATION_KINDS) == set(models.KINDS) - {"decision"}
 
 
 def test_fee_template_name_over_30_characters_is_rejected_with_the_field(fence_items: list[dict]) -> None:
