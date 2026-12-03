@@ -17,6 +17,7 @@ from pathlib import Path
 
 import docx
 import pytest
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from epl_delivery.documents.word import TEMPLATE_PATH, Statement, StatementCounts, TylerDocument
 from lxml import etree
@@ -65,9 +66,8 @@ def test_body_is_cleared_and_written_in_the_template_styles(tmp_path: Path) -> N
 
     reopened = docx.Document(str(out))
     used = [(p.style.name, p.text) for p in reopened.paragraphs]
+    # The document opens with Heading 1: no Title or Subtitle paragraph (Nick, 2026-12-02).
     assert used == [
-        ("Title", TITLE),
-        ("Subtitle", SUBTITLE),
         ("Heading 1", "Scope"),
         ("Heading 2", "Permit types"),
         ("Body Copy", "The client licenses Permitting."),
@@ -128,6 +128,26 @@ def test_header_placeholders_hold_the_title_and_subtitle(tmp_path: Path) -> None
     assert list(placeholder_header._element.iter("{urn:schemas-microsoft-com:vml}imagedata"))
 
 
+def test_footer_holds_the_title_and_a_page_number_field(tmp_path: Path) -> None:
+    out = _sample(tmp_path)
+    footer = docx.Document(str(out)).sections[0].footer
+    assert footer.is_linked_to_previous is False
+    text_paragraphs = [p for p in footer.paragraphs if p.text.strip()]
+    assert len(text_paragraphs) == 1
+    paragraph = text_paragraphs[0]
+    assert paragraph.style.style_id == "Footer"
+    assert paragraph.text == f"{TITLE}  |  Page 1"
+    assert paragraph.alignment == WD_ALIGN_PARAGRAPH.CENTER  # the template art fills both footer corners
+    instructions = [t.text.strip() for t in paragraph._p.iter(qn("w:instrText"))]
+    assert instructions == ["PAGE"]
+    kinds = [f.get(qn("w:fldCharType")) for f in paragraph._p.iter(qn("w:fldChar"))]
+    assert kinds == ["begin", "separate", "end"]
+    # The template's own empty footer paragraphs are kept.
+    assert len(footer.paragraphs) == 2
+    # The subtitle stays in the header placeholder; it is not in the footer.
+    assert SUBTITLE not in "".join(p.text for p in footer.paragraphs)
+
+
 def test_core_properties_name_the_given_author_and_clear_the_template_author(tmp_path: Path) -> None:
     template_author = _template_author()
 
@@ -162,7 +182,7 @@ def test_flags_render_a_bold_marker_and_plain_statements_none(tmp_path: Path) ->
     doc.paragraph("180 days (ordinance) versus 365 days (website).", flag="conflict")
     out = doc.save(tmp_path / "flags.docx")
 
-    body = docx.Document(str(out)).paragraphs[2:]
+    body = docx.Document(str(out)).paragraphs
     assert [p.text for p in body] == [
         "Permits expire after 180 days.",
         "Verify: Permits expire after 180 days.",
@@ -218,7 +238,7 @@ def test_bullets_use_the_template_bullet_numbering(tmp_path: Path) -> None:
     doc.bullets(["Building permits", Statement("Sign permits", "verify")])
     out = doc.save(tmp_path / "bullets.docx")
 
-    items = docx.Document(str(out)).paragraphs[2:]
+    items = docx.Document(str(out)).paragraphs
     assert [p.text for p in items] == ["Building permits", "Verify: Sign permits"]
     numbering = _xml(out, "word/numbering.xml")
     for item in items:

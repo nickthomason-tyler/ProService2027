@@ -2,7 +2,9 @@
 
 `TylerDocument` opens `templates/word/tyler-template.dotx` as a document, clears the template's sample
 body (keeping the final section properties, which carry the headers, footer and page setup), fills the
-header placeholders with the document's title and subtitle, and sets its own core properties.
+header placeholders with the document's title and subtitle, puts the title and a page number in the
+footer, and sets its own core properties. The body starts empty: the document opens with the caller's
+first heading (Heading 1), with no Title or Subtitle paragraph.
 
 Every paragraph, bullet and `Statement` table cell is a statement and is counted by flag:
 - no flag: a confirmed fact, written plainly;
@@ -27,6 +29,7 @@ from typing import Literal
 
 import docx
 from docx.document import Document as WordDocument
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -54,6 +57,8 @@ _DROPPED_CUSTOM_PROPERTIES = frozenset({"GrammarlyDocumentId"})
 _BORDER_COLOR = "BFBFBF"
 _HEADER_FILL = "D9E2F3"
 _CELL_SPACING = Pt(3)
+_FOOTER_SIZE = Pt(10)
+_FOOTER_LIFT = Pt(16)
 _TWIP = Emu(635)
 
 # Schema order of the children that follow each element this module adds (ECMA-376 part 1, 17.4).
@@ -109,8 +114,7 @@ class TylerDocument:
         _clear_body(self._doc)
         _fill_header_placeholders(self._doc, {"Body Title": title, "Body Subtitle": subtitle})
         _set_core_properties(self._doc, title=title, subject=subtitle if subject is None else subject, author=author)
-        self._doc.add_paragraph(title, style="Title")
-        self._doc.add_paragraph(subtitle, style="Subtitle")
+        _fill_footer(self._doc, title)
 
     def heading(self, text: str, level: int = 1) -> None:
         if not isinstance(level, int) or not 1 <= level <= 7:
@@ -287,6 +291,36 @@ def _fill_header_placeholders(document: WordDocument, values: dict[str, str]) ->
                 found[key] += 1
     if any(found[key] != 1 for key in values):
         raise RuntimeError(f"the template's header placeholders changed: found {dict(found)}, expected each once")
+
+
+def _fill_footer(document: WordDocument, title: str) -> None:
+    """Centre "<title>  |  Page <n>" in the footer's text paragraph.
+
+    The template's artwork carries "tylertech.com" at the bottom left and the logo mark at the bottom right,
+    so the line is centred between them. The page number is a PAGE field Word fills in on every page.
+    """
+    footer = document.sections[0].footer
+    texts = [p for p in footer.paragraphs if p.style is not None and p.style.style_id == "Footer"]
+    if len(texts) != 1:
+        raise RuntimeError(f"the template's footer changed: expected one footer paragraph, found {len(texts)}")
+    paragraph = texts[0]
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    paragraph.paragraph_format.space_after = _FOOTER_LIFT  # lifts the line clear of the artwork's bottom bar
+    paragraph.add_run(f"{title}  |  Page ").font.size = _FOOTER_SIZE
+    for kind in ("begin", None, "separate", "1", "end"):
+        run = paragraph.add_run()
+        run.font.size = _FOOTER_SIZE
+        if kind == "1":
+            run.text = "1"  # the cached value; Word recalculates it per page
+        elif kind is None:
+            instruction = OxmlElement("w:instrText")
+            instruction.set(qn("xml:space"), "preserve")
+            instruction.text = " PAGE "
+            run._r.append(instruction)
+        else:
+            mark = OxmlElement("w:fldChar")
+            mark.set(qn("w:fldCharType"), kind)
+            run._r.append(mark)
 
 
 def _set_core_properties(document: WordDocument, *, title: str, subject: str, author: str) -> None:
