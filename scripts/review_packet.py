@@ -1,0 +1,234 @@
+"""Generate the catalog review packet for Development (PLAN.md Phase 4, step 7).
+
+    python -m scripts.review_packet          # writes docs/review/catalog-v0.md
+
+The packet is built from the shipped catalog, so every script, hash, parameter, write, DDL step and procedure call in
+it is what the loader will run. A test fails when the committed packet differs from this output. The review notes
+below are written by hand, one entry per operation, and an operation without one cannot be rendered.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Any
+
+import yaml
+from epl_delivery.catalog import loader
+
+PACKET_PATH = Path(__file__).resolve().parents[1] / "docs" / "review" / "catalog-v0.md"
+
+
+class PacketError(Exception):
+    pass
+
+
+# What a reviewer should look at, and what we do not know, per operation. Facts only: each line is either true of the
+# script as shipped or proven in the sandbox (docs/epl-schema-notes.md, docs/evidence/phase-4/).
+NOTES: dict[str, dict[str, list[str]]] = {
+    "fee-template-create": {
+        "answers": [
+            "`FEEDESCRIPTION` null is acceptable and is the standard. Best practice is to use the field to name the "
+            "processes the fee applies to (for example Building Permits, Trade Permits). The script writes null; the "
+            "spec has no field for the processes yet.",
+        ],
+        "flags": [
+            "Library fees are found by name (`CAFEE.NAME`); the script refuses a name that matches none or more than "
+            "one. It creates no library fee (that is a setup API operation, not built).",
+            "Fees always fire and have no inputs or conditions: each template fee gets one empty condition group. "
+            "`FEEDESCRIPTION` and the template description are left empty.",
+            "The DELETE triggers on the three tables write `HISTORYSYSTEMSETUP` from `CONTEXT_INFO`, which the tool "
+            "sets to the author inside the transaction.",
+        ],
+        "questions": [],
+    },
+    "workflow-create": {
+        "answers": [
+            "`PRIORITYORDER` and `SORTORDER` are set as the application sets them: priority is enforced by the "
+            "application, and sort is the visual order, with no business rule blocking progression to the next step "
+            "or action.",
+        ],
+        "flags": [
+            "Library steps are found by name and library actions by name and type. The sandbox has 2 duplicate step "
+            "names and 10 duplicate (name, type) action pairs; the script refuses any name that is ambiguous.",
+            "It creates no library step or action, and refuses a Create Sub Permit action (it points at a work class "
+            "that does not exist yet).",
+            "The rollback tests `WFTEMPLATEID` directly. The proof of concept's guard used `NOT IN (NULL)`, which is "
+            "never true.",
+            "The running application reads `WFTEMPLATE` continuously and can block a write; the tool's 8 second lock "
+            "timeout rolls back and asks the caller to try again.",
+        ],
+        "questions": [],
+    },
+    "permit-type-create": {
+        "answers": [],
+        "flags": [
+            "Copies about forty `PMPERMITTYPE` settings from an existing permit type named by `CloneFrom` and "
+            "overrides the few the spec holds. Review which copied columns should not be copied.",
+            "Reuses a work class that exists (by name) and creates one that does not; the rollback removes only the "
+            "work classes it created.",
+            "Contact types are added with `ISREQUIRED` 0 and `ISDEFAULTONLINECONTACTTYPE` 0, because the spec has no "
+            "flag for either.",
+            "Role security comes from the application's own procedure (see the flagged section), which added 14 rows "
+            "in the sandbox, one per role. The rollback script deletes those rows itself.",
+            "The link rows set `PMPERMITCAPAPPLICATIONTYPEID` 0 and `PLREVIEWITEMCAPVISIBILITYID` 1, copied from the "
+            "proof of concept.",
+        ],
+        "questions": [
+            "Are the link defaults right for a new permit type, and which `PMPERMITTYPE` columns must not be copied "
+            "from another type? The full list is in `docs/review/permit-type-columns.md`.",
+        ],
+    },
+    "custom-field-layout-create": {
+        "answers": [
+            "The application chooses the `CUSTOMSAVERPERMITMANAGEMENT*` table by two metrics: the table's total "
+            "number of columns and its data size. The thresholds, and which table wins when several qualify, are not "
+            "yet known to us. Until they are, adding to the first table is not shown to be safe: it already holds "
+            "419 columns, and table 7 holds 42.",
+            "A layout created by direct inserts can be modified in the UI, so no other table or flag is needed for "
+            "the designer to edit it.",
+        ],
+        "flags": [
+            "Adds one storage column per field to `CUSTOMSAVERPERMITMANAGEMENT` (the first table) as typed DDL. How "
+            "the application chooses among the seven tables is unproven: `PMPERMITTYPE.TABLENAME` is empty on every "
+            "type, each column lives in exactly one table, and table 7 has 42 columns.",
+            "Builds an internal layout only (`ISVERSION2` 0). Online layouts are not built.",
+            "Two field kinds: a Whole Number text box (`int` column) and a combo box whose values are copied from an "
+            "existing combo box template (`nvarchar(36)` column).",
+            "The rollback drops the columns only while no row holds a value. That refusal is proven offline; no "
+            "sandbox permit holds a value in a throwaway column.",
+            "The layout was applied and voided in the sandbox but not opened in the Admin UI designer, and no permit "
+            "was created from it.",
+        ],
+        "questions": [
+            "What are the column count and data size limits, and the order the application prefers among the seven "
+            "tables, so the tool can choose the same table? (A tool that adds to any table other than the first needs "
+            "that table on the in-bounds list, which Nick approves.)",
+        ],
+    },
+}
+
+NOT_IN_PACKET = [
+    "The five setup API calls from the fence prerequisites changeset (below). They need direct HTTP with two layers "
+    "of credentials, which are not yet provided, and no delete endpoint has been decoded for any of them.",
+    "`RESTORE DATABASE` (CSProServices `changes/2026-11-03-restore-epl-research`, never applied). Never a catalog "
+    "operation.",
+    "Online layouts, new pick lists, library fees, steps, actions and inspection types: none of these has an "
+    "operation yet.",
+]
+
+
+def _count(w: loader.Write) -> str:
+    if w.minimum is not None:
+        return f"at least {w.minimum}" + (f", added by `{w.procedure}`" if w.procedure else "")
+    return f"{w.fixed} + one per `{w.per}` item" if w.per else f"{w.fixed}"
+
+
+def _param(p: loader.Parameter) -> str:
+    kind = p.type + (f"({p.max_length})" if p.max_length else "")
+    if p.fields:
+        kind += " of {" + ", ".join(f"{n}: {t}" for n, t in p.fields) + "}"
+    return f"| `{p.name}` | {kind} | {p.description} |"
+
+
+def _operation(op: loader.Operation) -> list[str]:
+    notes = NOTES.get(op.id)
+    if notes is None:
+        raise PacketError(f"operation {op.id} has no review notes in scripts/review_packet.py")
+    out = [f"## {op.id}", "", f"Version {op.version}, kind `{op.kind}`, status **{op.status}**.", "",
+           op.description, "", "### Parameters", "", "| Name | Type | Meaning |", "| --- | --- | --- |",
+           *[_param(p) for p in op.parameters], "", "### Tables it writes", "",
+           "| Table | Operations | Key | Rows (apply) |", "| --- | --- | --- | --- |"]
+    for w in op.writes:
+        out.append(f"| `{w.table}` | {', '.join(w.operations)} | `{w.key_column}` from `{w.key_param}` | "
+                   f"{_count(w)} |")
+    out += ["", "Each count is compared to the database's own row count before and after, and the rows holding this "
+            "call's key values must be exactly the ones the operation creates or removes. Any difference rolls the "
+            "transaction back and writes no change log entry.", ""]
+    if op.ddl:
+        out += ["### DDL steps", ""]
+        for step in op.ddl:
+            if "per" in step:
+                fields = [step["column_field"], *([step["type_field"]] if "type_field" in step else [])]
+                what = f"over `{step['per']}` ({', '.join(f'`{f}`' for f in fields)})"
+            else:
+                what = f"`{step.get('column_param')}`"
+            out.append(f"- `{step['kind']}` on `{step['table']}` {what}")
+        out.append("")
+    if op.procedures:
+        out += ["### Procedure calls", ""]
+        for call in op.procedures:
+            args = ", ".join(f"`{k}` = {v if isinstance(v, int) else f'`{v}`'}"
+                             for k, v in call.get("args", {}).items())
+            out.append(f"- `{call['name']}` after the apply script ({args}). Not run on rollback.")
+        out.append("")
+    out += ["### Cache", "", f"{len(op.cache_classes)} cache class names are queued through "
+            "`USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.", "",
+            "### Refuses to roll back when", ""]
+    out += [f"- {r}" for r in op.rollback.refuses_when] or ["- (nothing listed)"]
+    if notes.get("answers"):
+        out += ["", "### Answers from Development", ""] + [f"- {a}" for a in notes["answers"]]
+    out += ["", "### Review notes", ""] + [f"- {f}" for f in notes["flags"]]
+    out += ["", "### Open questions", ""] + [f"- {q}" for q in notes["questions"] or ["(none)"]]
+    for which, script in (("Apply", op.apply), ("Rollback", op.rollback)):
+        out += ["", f"### {which} script", "", f"`{script.path.name}`, sha256 `{script.sha256}`", "", "```sql",
+                script.path.read_text().strip(), "```"]
+    return out + [""]
+
+
+def _flagged(catalog: loader.Catalog) -> list[str]:
+    out = ["## Flagged for specific review", "",
+           "DDL and stored procedure calls are not covered by the row comparison alone, so each has its own check in "
+           "the tool (`config/engine.py`) and is listed here for review.", ""]
+    for op in catalog.operations.values():
+        for step in op.ddl:
+            out.append(f"- **DDL** `{step['kind']}` on `{step['table']}` in `{op.id}`. The tool builds the statement "
+                       "from a checked name (letters and digits, 64 at most) and a type (`int` or `nvarchar(n)`), "
+                       "checks every step before running any, reads the column back for its type, checks the table "
+                       "gained or lost exactly those columns, and never drops a column while a row holds a value.")
+        for call in op.procedures:
+            out.append(f"- **Procedure** `{call['name']}` in `{op.id}`. The tool runs it with whole-number constants "
+                       "or declared parameters, and proves every row it added is one of the call's key rows.")
+    out += ["- **Every write** runs with `SET XACT_ABORT ON`, `SET LOCK_TIMEOUT 8000` and the author's `CONTEXT_INFO`, "
+            "because the application's history triggers read the acting user from it.", ""]
+    return out
+
+
+def render(catalog: loader.Catalog, in_bounds: Path | None = None) -> str:
+    data: dict[str, Any] = yaml.safe_load(Path(in_bounds or loader.DEFAULT_IN_BOUNDS).read_text())
+    ops = list(catalog.operations.values())
+    out = ["# Catalog v0: review packet for Development", "",
+           f"Catalog version {catalog.version}, in-bounds list version {catalog.in_bounds_version}. Generated by "
+           "`python -m scripts.review_packet` from the shipped catalog; do not edit it by hand.", "",
+           "Every operation below is a **draft**. A draft runs only in an environment the registry marks "
+           "`allow_draft_scripts` (the sandbox). An operation becomes `reviewed` only when Nick confirms, after "
+           "Development has reviewed it here. Each script is printed in full with the sha256 the loader checks; a "
+           "changed file is refused until it has a new review and a new pin.", "",
+           "| Operation | Kind | Tables written | DDL | Procedure |", "| --- | --- | --- | --- | --- |"]
+    for op in ops:
+        out.append(f"| `{op.id}` | `{op.kind}` | {', '.join(f'`{w.table}`' for w in op.writes)} | "
+                   f"{'yes' if op.ddl else 'no'} | {'yes' if op.procedures else 'no'} |")
+    out += ["", "## Open questions for Development", ""]
+    for op in ops:
+        out += [f"- `{op.id}`: {q}" for q in (NOTES.get(op.id) or {}).get("questions", [])]
+    out.append("")
+    for op in ops:
+        out += _operation(op)
+    out += _flagged(catalog)
+    out += ["## Not in this packet", ""] + [f"- {n}" for n in NOT_IN_PACKET]
+    out += ["", "Setup API calls on the in-bounds list (no operation built, no delete endpoint decoded):", ""]
+    out += [f"- `{e['call']}`: {e['why']}" for e in data.get("endpoints") or []]
+    for item in data.get("not_proposed") or []:
+        out.append(f"- `{item['object']}`: not proposed. {item['reason']}")
+    return "\n".join(out).rstrip() + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    PACKET_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PACKET_PATH.write_text(render(loader.load()))
+    print(f"wrote {PACKET_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

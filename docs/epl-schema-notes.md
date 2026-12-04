@@ -176,6 +176,6 @@ Found on 2026-12-04. While workflow templates were being created and removed in 
 
 ## Open
 
-- How the application chooses which `CUSTOMSAVERPERMITMANAGEMENT*` table receives a new field's column. It does not follow `PMPERMITTYPE.TABLENAME` (empty on every type) or fill order (table 7 has 42 columns). Create one field in the Admin UI on a clean layout and compare snapshots; until then `custom-field-layout-create` adds to the first table, which the fence proof of concept showed works.
+- How the application chooses which `CUSTOMSAVERPERMITMANAGEMENT*` table receives a new field's column. Development (2026-12-04): it uses two metrics, the table's total number of columns and its data size; the thresholds and tie-break are not yet given. It does not follow `PMPERMITTYPE.TABLENAME` (empty on every type) or fill order (table 7 has 42 columns). Create one field in the Admin UI on a clean layout and compare snapshots; until then `custom-field-layout-create` adds to the first table, which the fence proof of concept showed works.
 - The meaning of `CACONDITION.OPERATORID` values. No lookup table exists.
 - Where, if anywhere, conditions from `CONDITIONLIBRARY` bind to a case type (open in the knowledge pack too).
