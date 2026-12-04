@@ -236,6 +236,8 @@ Checkpoint: Nick reviews the models against what a real spec needs.
 
 ## Phase 3: Guardrails
 
+Status on 2026-12-04: all four steps are built and every Done-when line holds (`docs/evidence/phase-3/checks.md`, live record in `docs/evidence/phase-3/live-denials.md`). Design calls are D38. Waiting on the checkpoint: Nick reviews the denial evidence. The plugin build now carries a stub `epl-config` server, so it must not be released until Phase 4 replaces it.
+
 R1 built the environment registry, the guard package, the Bash and `.env` denies and the audit log. This phase adds the write-side hooks on top. Re-read the "confirm" items in the Guardrails section of `docs/ARCHITECTURE.md` before writing code.
 
 Steps
