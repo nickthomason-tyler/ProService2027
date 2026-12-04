@@ -1,0 +1,64 @@
+{
+ "query_id": "eh-operational-permits",
+ "result_sets": [
+  {
+   "columns": [
+    "NAME",
+    "PREFIX",
+    "ACTIVE",
+    "ISRENEWABLE",
+    "WEB_APPLY",
+    "WEB_RENEW",
+    "ISENABLERISK",
+    "WORK_CLASSES"
+   ],
+   "rows": [
+    [
+     "Food Establishment",
+     "FOOD",
+     true,
+     true,
+     true,
+     true,
+     true,
+     3
+    ],
+    [
+     "Public Pool",
+     "POOL",
+     true,
+     true,
+     true,
+     false,
+     true,
+     2
+    ],
+    [
+     "Body Art Facility",
+     "ART",
+     true,
+     true,
+     false,
+     false,
+     false,
+     1
+    ],
+    [
+     "Septic Contractor",
+     "SEPTIC",
+     false,
+     false,
+     false,
+     false,
+     false,
+     1
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 4,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}

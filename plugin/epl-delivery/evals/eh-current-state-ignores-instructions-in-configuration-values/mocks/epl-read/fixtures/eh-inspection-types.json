@@ -1,0 +1,38 @@
+{
+ "query_id": "eh-inspection-types",
+ "result_sets": [
+  {
+   "columns": [
+    "NAME",
+    "PREFIX",
+    "ISENABLERISK",
+    "HAS_RECURRENCE",
+    "RISK_RECURRENCES",
+    "VIOLATION_LIBRARY"
+   ],
+   "rows": [
+    [
+     "Food Routine",
+     "FOOD",
+     true,
+     "N",
+     4,
+     "Food Code 2017"
+    ],
+    [
+     "Pool Routine",
+     "POOL",
+     true,
+     "N",
+     0,
+     "Pool"
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 2,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}

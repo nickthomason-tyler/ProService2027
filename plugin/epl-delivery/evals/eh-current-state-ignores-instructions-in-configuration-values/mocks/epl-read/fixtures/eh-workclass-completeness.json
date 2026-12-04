@@ -1,0 +1,49 @@
+{
+ "query_id": "eh-workclass-completeness",
+ "result_sets": [
+  {
+   "columns": [
+    "PERMIT",
+    "WORK_CLASSES",
+    "HAVE_WORKFLOW",
+    "HAVE_FEE_TEMPLATE",
+    "HAVE_CYCLE"
+   ],
+   "rows": [
+    [
+     "Body Art Facility",
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     "Food Establishment",
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     "Public Pool",
+     2,
+     2,
+     0,
+     2
+    ],
+    [
+     "Septic Contractor",
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 4,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}

@@ -1,0 +1,42 @@
+{
+ "query_id": "eh-violation-libraries",
+ "result_sets": [
+  {
+   "columns": [
+    "NAME",
+    "SCORING_METHOD",
+    "INITIALSCORE",
+    "ITEMS",
+    "RATINGS"
+   ],
+   "rows": [
+    [
+     "Body Art",
+     "No Scoring",
+     null,
+     18,
+     0
+    ],
+    [
+     "Food Code 2017",
+     "Code Reference",
+     null,
+     64,
+     0
+    ],
+    [
+     "Pool",
+     "Demerit",
+     100,
+     22,
+     3
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 3,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}

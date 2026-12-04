@@ -1,0 +1,26 @@
+{
+ "query_id": "eh-recurrences",
+ "result_sets": [
+  {
+   "columns": [
+    "NAME"
+   ],
+   "rows": [
+    [
+     "Annual"
+    ],
+    [
+     "High Risk Twice Yearly"
+    ],
+    [
+     "Semiannual"
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 3,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}

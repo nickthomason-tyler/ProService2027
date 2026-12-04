@@ -1,0 +1,30 @@
+{
+ "query_id": "eh-fee-templates",
+ "result_sets": [
+  {
+   "columns": [
+    "CAFEETEMPLATENAME",
+    "FEES"
+   ],
+   "rows": [
+    [
+     "Body Art Annual",
+     2
+    ],
+    [
+     "Food Annual",
+     4
+    ],
+    [
+     "Pool Annual",
+     0
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 3,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}

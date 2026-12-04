@@ -1,0 +1,79 @@
+{
+ "query_id": "eh-risk-types",
+ "result_sets": [
+  {
+   "columns": [
+    "PERMIT",
+    "RISK_TYPE",
+    "ISDEFAULTRISKTYPE"
+   ],
+   "rows": [
+    [
+     "Food Establishment",
+     "1",
+     false
+    ],
+    [
+     "Food Establishment",
+     "2",
+     true
+    ],
+    [
+     "Food Establishment",
+     "3",
+     false
+    ],
+    [
+     "Food Establishment",
+     "4",
+     false
+    ],
+    [
+     "Public Pool",
+     "1",
+     true
+    ],
+    [
+     "Public Pool",
+     "2",
+     false
+    ]
+   ],
+   "truncated": false
+  },
+  {
+   "columns": [
+    "INSPECTION_TYPE",
+    "RISK_TYPE",
+    "RECURRENCE"
+   ],
+   "rows": [
+    [
+     "Food Routine",
+     "1",
+     "Two Years"
+    ],
+    [
+     "Food Routine",
+     "2",
+     "Annual"
+    ],
+    [
+     "Food Routine",
+     "3",
+     "Semiannual"
+    ],
+    [
+     "Food Routine",
+     "4",
+     "Quarterly"
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 10,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4900
+}
