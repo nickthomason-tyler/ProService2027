@@ -147,6 +147,43 @@
         "idempotent_hint": true,
         "open_world_hint": false
       }
+    },
+    {
+      "name": "tyl_epl_db_object_get",
+      "description": "Get the configured state of one object in the bound EPL environment, in the shape of its spec item, so it can be compared with the spec. Kinds: fee_template (found by id or exact name, with its fees in order) and workflow (found by id or exact name, with its steps and actions in order). Runs one reviewed, hash-pinned query. Side effects: none; the read runs inside a transaction that is always rolled back, and its rows count against the session's row budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "The object kind, such as fee_template",
+            "title": "Kind",
+            "type": "string"
+          },
+          "key": {
+            "description": "The object's id or exact name",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "key"
+        ],
+        "title": "object_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "object_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
     }
   ]
 }

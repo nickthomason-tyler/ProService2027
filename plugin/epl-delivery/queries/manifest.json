@@ -235,6 +235,79 @@
       "description": "The risk values on each operational permit, and the recurrence set for each risk value on each risk-enabled inspection type, as two result sets.",
       "proven": [],
       "parameters": []
+    },
+    {
+      "id": "state-fee-template",
+      "file": "state-fee-template.sql",
+      "sha256": "0ba6232b24738355da9b74f3ec1dc6b5ad84f4be7931dd02471ca8ce27ec520a",
+      "description": "The configured state of one fee template found by id or exact name: its template fees in order with the library fee each uses. Used by get_object_state.",
+      "proven": [
+        "FE-1",
+        "FT-1"
+      ],
+      "parameters": [
+        {
+          "name": "Key",
+          "type": "string",
+          "description": "The fee template id or its exact name"
+        }
+      ]
+    },
+    {
+      "id": "state-workflow",
+      "file": "state-workflow.sql",
+      "sha256": "b05c35f5b44889d0a4dc1120484dca4125981ee76b8f722eb0daec2e59d20d7e",
+      "description": "The configured state of one workflow template found by id or exact name: its steps in order, each with its actions in order and their types. Used by get_object_state.",
+      "proven": [
+        "WF-1",
+        "WF-5",
+        "WF-6"
+      ],
+      "parameters": [
+        {
+          "name": "Key",
+          "type": "string",
+          "description": "The workflow template id or its exact name"
+        }
+      ]
+    },
+    {
+      "id": "state-permit-type",
+      "file": "state-permit-type.sql",
+      "sha256": "eb4b2c2177c523345fe0acd5fc4de14b1f8c443de67134640c6b60d25674c7d7",
+      "description": "The configured state of one permit type found by id or exact name: its settings, work class links with the workflow, fee template and layout they use, and contact types. Used by get_object_state.",
+      "proven": [
+        "PT-4",
+        "PT-5",
+        "PT-6",
+        "PT-7",
+        "CF-1"
+      ],
+      "parameters": [
+        {
+          "name": "Key",
+          "type": "string",
+          "description": "The permit type id or its exact name"
+        }
+      ]
+    },
+    {
+      "id": "state-custom-field-layout",
+      "file": "state-custom-field-layout.sql",
+      "sha256": "ff176011c6e43c720c43c0936119c32def6765b0b5f732ef20af459ab0dfe9d5",
+      "description": "The configured state of one custom field layout found by id or exact name: its controls in order with each field's name, control type, field type and combo box template. Used by get_object_state.",
+      "proven": [
+        "CF-1",
+        "CF-3",
+        "FU-4"
+      ],
+      "parameters": [
+        {
+          "name": "Key",
+          "type": "string",
+          "description": "The layout id or its exact name"
+        }
+      ]
     }
   ]
 }

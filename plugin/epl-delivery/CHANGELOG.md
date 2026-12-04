@@ -1,12 +1,14 @@
 # Changelog
 
-## Unreleased (Phase 3, guardrails for writes)
+## Unreleased (Phase 3 guardrails for writes, Phase 4 slices 4a and 4b)
 
-- Do not release a build with this entry: it carries the Phase 3 stub `epl-config` server, which Phase 4 replaces.
+- Do not release a build with this entry: every catalog operation is a `draft` (it runs only where the registry allows draft scripts, the sandbox) until Development reviews the packet and Nick confirms.
+- Phase 4 slice 4a: the script catalog (`catalog/`, `epl_delivery.catalog`), the write-side SQL checker (`guard/sqlwrite.py`), the `epl-config` run sequence (`config/engine.py`), the spec-item builder (`config/builders.py`) and the real `epl-config` server with `tyl_epl_config_change_set_create` and `tyl_epl_config_change_set_void`, replacing the Phase 3 stub. One operation, `fee-template-create`, applied and voided end to end in the sandbox. `epl-read` gains `tyl_epl_db_object_get` (fee templates) and the `state-fee-template` query. The registry gains an optional `changed_by_login` and `epl env register --changed-by-login`.
+- Phase 4 slice 4b: three more catalog operations, `workflow-create`, `permit-type-create` and `custom-field-layout-create`, each applied and voided in the sandbox; typed DDL steps (`add_column`, `drop_column`) and procedure steps in the engine, with a variable row count (`expect.min`); an 8 second lock timeout on every write, because the running application locks workflow template rows; `tyl_epl_db_object_get` now reads workflows, permit types and custom field layouts.
 - Added the write-side hooks (`guard/write.py`, `guard/stop.py`): every `epl-config` call is checked for role (configuration only), target environment (the bound environment, kind `sandbox`, `test` or `implementation`, no recorded fingerprint refusal) and spec item (in an approved version that still matches its hash, and is the pinned or latest version). `Stop` and `SubagentStop` keep a configuration agent from finishing with an open failure inside the fix-loop cap or a committed write missing from the change log.
 - The audit log now records the change set, whether it committed, and rows expected against rows changed for every `epl-config` result, and flags a mismatch to the agent.
 - `epl-read` log lines for a refused call now carry a `tag`, so a fingerprint refusal can be told from other refusals.
-- Added the stub `epl-config` server with `tyl_epl_config_change_set_create` and `tyl_epl_config_change_set_void`. They open no database and change nothing.
+- Added a stub `epl-config` server with the two tool names, so the hooks had real names to match. Phase 4 slice 4a replaced it.
 
 ## 0.2.0 (R3, Environmental Health)
 

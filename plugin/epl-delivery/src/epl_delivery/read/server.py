@@ -46,14 +46,14 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from ..db import allowlist as allowlist_mod
-from ..db import connection, library, registry
+from ..db import connection, library, object_state, registry
 from ..db.reads import DEFAULT_MAX_ROWS, MAX_ROWS_PER_CALL, ReadRefused, ReadSession
 
 SERVICE = "epl-read"
 VERSION = "0.2.0"
 TOOL_NAMES = (
     "tyl_epl_db_environment_get", "tyl_epl_db_query_search", "tyl_epl_db_named_query_search",
-    "tyl_epl_db_named_query_get", "tyl_epl_db_table_get",
+    "tyl_epl_db_named_query_get", "tyl_epl_db_table_get", "tyl_epl_db_object_get",
 )
 READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 QUERY_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
@@ -326,6 +326,33 @@ def build_server(record: Path | None, role: str = "observer", registry_path: Pat
         ctx: Context | None = None,
     ) -> dict[str, Any]:
         return {**state.open().describe(table), "row_count": 0}
+
+    @server.tool(
+        name="tyl_epl_db_object_get",
+        description=(
+            "Get the configured state of one object in the bound EPL environment, in the shape of its spec item, "
+            "so it can be compared with the spec. Kinds: fee_template (found by id or exact name, with its fees in "
+            "order) and workflow (found by id or exact name, with its steps and actions in order). "
+            "Runs one reviewed, hash-pinned query. Side effects: none; the read runs inside a transaction "
+            "that is always rolled back, and its rows count against the session's row budget."
+        ),
+        annotations=READS,
+    )
+    @guarded("tyl_epl_db_object_get")
+    def object_get(
+        kind: Annotated[str, Field(description="The object kind, such as fee_template")],
+        key: Annotated[str, Field(min_length=1, max_length=100, description="The object's id or exact name")],
+        ctx: Context | None = None,
+    ) -> dict[str, Any]:
+        try:
+            query_id = object_state.query_for(kind)
+        except object_state.UnknownKind as exc:
+            raise library.LibraryError(str(exc)) from exc
+        sql, values = lib.get(query_id).bind({"Key": key})
+        ran = state.open().run_named(sql, values)
+        shaped = object_state.shape(kind, ran["result_sets"])
+        return {**shaped, "row_count": ran["row_count"], "truncated": ran["truncated"],
+                "budget_remaining": ran["budget_remaining"]}
 
     @server.custom_route("/health", methods=["GET"])
     async def health(request: Any) -> Any:

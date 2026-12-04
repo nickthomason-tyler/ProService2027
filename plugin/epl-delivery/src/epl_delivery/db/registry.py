@@ -62,6 +62,18 @@ class Environment(BaseModel):
     # build: an environment work happens in. baseline: a clean EPL sandbox whose configuration is the
     # reference A&D compares clients against (D33); it never takes draft scripts or catalog writes.
     purpose: Literal["build", "baseline"] = "build"
+    # The application user (a login name in USERS) recorded as the author of every change `epl-config` makes in this
+    # environment. The tool resolves its SUSERGUID at run time with a fixed query; a person sets it (Phase 4).
+    changed_by_login: str | None = None
+
+    @field_validator("changed_by_login")
+    @classmethod
+    def _login(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        if not value.strip() or len(value) > 128 or any(ord(c) < 32 for c in value):
+            raise ValueError("changed_by_login must be a login name of 1 to 128 characters with no control characters")
+        return value
 
     @field_validator("registered_on", mode="before")
     @classmethod

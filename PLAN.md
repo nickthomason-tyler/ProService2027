@@ -258,6 +258,8 @@ Checkpoint: Nick reviews the denial evidence.
 
 ## Phase 4: EPL tools and catalog
 
+Status on 2026-12-04: slices 4a and 4b are built and proven in the sandbox (catalog loader, write checker, run sequence with procedure and DDL steps, the real `epl-config` server, `get_object_state` for four kinds, and `fee-template-create`, `workflow-create`, `permit-type-create` and `custom-field-layout-create` applied and voided end to end; `docs/evidence/phase-4/slice-4a.md` and `slice-4b.md`, design calls D39 and D40). Slice 4c (setup API operations and the review packet) is not started. Waiting on the 4b checkpoint: Nick reviews the spec gaps and the findings in `slice-4b.md`.
+
 The first phase that writes to EPL. Every write goes through the tool you are building, in the sandbox, as a `draft` script.
 
 Reuse: the fence changesets `CSProServices/changes/2026-11-03-fence-1..5`, `CSProServices/tools/setup_api.py`, `build_workflow.py`, `build_custom_fields.py`, `build_cf_table.py`, `clone_casetype.py`, `db_diff.py`, `CSProServices/knowledge/permitting/write-patterns/`, `CSProServices/tools/eval_rows.py` (`from-db`, for `get_object_state`), `ECHO-CX/ssrs/queries/`, `ECHO-CX/tmp/well_permit_full.json` (object-state shape), `ECHO-CX/connections/energov_api.py` (O11).

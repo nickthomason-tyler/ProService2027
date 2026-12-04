@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "operations": [
+    {
+      "id": "fee-template-create",
+      "version": 1,
+      "kind": "fee_template",
+      "status": "draft",
+      "description": "Creates a fee template on the Permit entity with its template fees. Each fee uses an existing library fee found by name, always fires (an empty condition group) and has no inputs.",
+      "parameters": [
+        {
+          "name": "TemplateId",
+          "type": "guid",
+          "description": "Id of the new fee template"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 30,
+          "description": "Fee template name"
+        },
+        {
+          "name": "Fees",
+          "type": "json",
+          "description": "One object per template fee, in fee order",
+          "fields": {
+            "id": "guid",
+            "group_id": "guid",
+            "library_fee": "text",
+            "name": "text",
+            "fee_order": "int",
+            "hidden": "int",
+            "online": "int"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "CAFEETEMPLATE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CAFEETEMPLATEID",
+          "key_param": "TemplateId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "CACONDITIONGROUP",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CACONDITIONGROUPID",
+          "key_param": "Fees.group_id",
+          "expect": {
+            "per": "Fees"
+          }
+        },
+        {
+          "table": "CAFEETEMPLATEFEE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CAFEETEMPLATEFEEID",
+          "key_param": "Fees.id",
+          "expect": {
+            "per": "Fees"
+          }
+        }
+      ],
+      "ddl": [],
+      "procedures": [],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.Cashier.WorkflowCAFeeTemplate [{TemplateId}]",
+        "EnerGovBusiness.AssetManagement.WorkOrderSecondary",
+        "EnerGovBusiness.BusinessLicense.ReadOnlyBusinessLicenseTypeSecondaryData",
+        "EnerGovBusiness.CodeEnforcement.ReadOnlyCodeCaseTypeSecondaryData",
+        "EnerGovBusiness.Geo.GeoRuleSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactCaseSearchSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactCaseSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactConditionTypeSecondaryData",
+        "EnerGovBusiness.IndividualLicense.ReadOnlyLicenseTypeSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyPrereqRuleSecondaryData",
+        "EnerGovBusiness.PermitManagement.PermitTypeSecondaryData",
+        "EnerGovBusiness.PlanManagement.PlanTypeSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyApplicationSearchSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyApplicationSecondaryData",
+        "EnerGovBusiness.ProjectManagement.ReadOnlyProjectSecondaryData",
+        "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData",
+        "EnerGovBusiness.TaxRemittance.ReadOnlyTaxRemittanceTypeSecondaryData",
+        "EnerGovBusiness.WorkflowCore.ReadOnlyTemplateStepListRebuildCache"
+      ],
+      "apply": {
+        "file": "sql/fee-template-create.apply.sql",
+        "sha256": "59fcea33839eb150facfff2966f05b6ee53b1aad82f2643549812e4c15b9adcf"
+      },
+      "rollback": {
+        "file": "sql/fee-template-create.rollback.sql",
+        "sha256": "64a26611dd0386cc8d0a140958d517c5c057ecc823cb5688bfc68fcd917fc456",
+        "refuses_when": [
+          "a work class uses the template",
+          "fees were computed from the template"
+        ]
+      }
+    },
+    {
+      "id": "workflow-create",
+      "version": 1,
+      "kind": "workflow",
+      "status": "draft",
+      "description": "Creates a workflow template on the Permit entity from existing library steps and actions found by name (and, for an action, its type). It creates and edits no library step or action.",
+      "parameters": [
+        {
+          "name": "WorkflowId",
+          "type": "guid",
+          "description": "Id of the new workflow template"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Workflow template name"
+        },
+        {
+          "name": "Steps",
+          "type": "json",
+          "description": "One object per template step, in step order",
+          "fields": {
+            "id": "guid",
+            "step": "text",
+            "sort": "int"
+          }
+        },
+        {
+          "name": "Actions",
+          "type": "json",
+          "description": "One object per template action, each naming its template step",
+          "fields": {
+            "id": "guid",
+            "step_id": "guid",
+            "action": "text",
+            "action_type": "text",
+            "sort": "int",
+            "auto_receive": "int",
+            "auto_fill": "int"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "WFTEMPLATE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "WFTEMPLATEID",
+          "key_param": "WorkflowId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "WFTEMPLATESTEP",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "WFTEMPLATESTEPID",
+          "key_param": "Steps.id",
+          "expect": {
+            "per": "Steps"
+          }
+        },
+        {
+          "table": "WFTEMPLATESTEPACTION",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "WFTEMPLATESTEPACTIONID",
+          "key_param": "Actions.id",
+          "expect": {
+            "per": "Actions"
+          }
+        }
+      ],
+      "ddl": [],
+      "procedures": [],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.WorkflowCore.ReadOnlyTemplateStepList [{WorkflowId}]",
+        "EnerGovBusiness.BusinessLicense.ReadOnlyBusinessLicenseTypeSecondaryData",
+        "EnerGovBusiness.CodeEnforcement.ReadOnlyCodeCaseTypeSecondaryData",
+        "EnerGovBusiness.IndividualLicense.ReadOnlyLicenseTypeSecondaryData",
+        "EnerGovBusiness.PermitManagement.PermitTypeSecondaryData",
+        "EnerGovBusiness.PlanManagement.PlanTypeSecondaryData"
+      ],
+      "apply": {
+        "file": "sql/workflow-create.apply.sql",
+        "sha256": "d90ea2683ec2d54c7edef43df96d48499bc7e9dbd17e54322768b33b57a8458b"
+      },
+      "rollback": {
+        "file": "sql/workflow-create.rollback.sql",
+        "sha256": "39272cc79bade6e16ce4146514fb5dd936aff3cdce1d412c4b950d6d2d6cca5f",
+        "refuses_when": [
+          "a permit's workflow was built from the template",
+          "a work class or another setup object uses the template",
+          "the template was changed after it was created"
+        ]
+      }
+    },
+    {
+      "id": "permit-type-create",
+      "version": 1,
+      "kind": "permit_type",
+      "status": "draft",
+      "description": "Creates a permit type by copying the settings the spec does not hold from an existing permit type, with its work classes (existing ones reused by name, new ones created), the workflow, fee template and layouts a catalog operation created, optional contact types, and the application's default role security.",
+      "parameters": [
+        {
+          "name": "PermitTypeId",
+          "type": "guid",
+          "description": "Id of the new permit type"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Permit type name"
+        },
+        {
+          "name": "Prefix",
+          "type": "text",
+          "max_length": 20,
+          "description": "Permit number prefix"
+        },
+        {
+          "name": "CloneFrom",
+          "type": "text",
+          "max_length": 50,
+          "description": "Name of the existing permit type whose other settings are copied"
+        },
+        {
+          "name": "Days",
+          "type": "int",
+          "description": "Days until a permit expires, or -1 for no expiry"
+        },
+        {
+          "name": "DaysFromInspection",
+          "type": "int",
+          "description": "Days until expiry counted from the last inspection, 0 for none"
+        },
+        {
+          "name": "Online",
+          "type": "int",
+          "description": "1 when the type is open to online submission"
+        },
+        {
+          "name": "FriendlyName",
+          "type": "text",
+          "max_length": 150,
+          "description": "Friendly name, or empty to keep the copied one"
+        },
+        {
+          "name": "DefaultStatus",
+          "type": "text",
+          "max_length": 50,
+          "description": "Default permit status name, or empty to keep the copied one"
+        },
+        {
+          "name": "DefaultOnlineStatus",
+          "type": "text",
+          "max_length": 50,
+          "description": "Default online permit status name, or empty to keep the copied one"
+        },
+        {
+          "name": "WorkClasses",
+          "type": "json",
+          "description": "One object per work class of the type, with the ids of what it links",
+          "fields": {
+            "id": "guid",
+            "link_id": "guid",
+            "name": "text",
+            "workflow_id": "guid",
+            "fee_template_id": "text",
+            "layout_id": "text",
+            "online_layout_id": "text",
+            "internet": "int",
+            "address_required": "int"
+          }
+        },
+        {
+          "name": "Contacts",
+          "type": "json",
+          "description": "One object per contact type on each work class link",
+          "fields": {
+            "id": "guid",
+            "link_id": "guid",
+            "contact_type": "text"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "PMPERMITTYPE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "PMPERMITTYPEID",
+          "key_param": "PermitTypeId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "PMPERMITWORKCLASS",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "PMPERMITWORKCLASSID",
+          "key_param": "WorkClasses.id",
+          "expect": {
+            "min": 0
+          }
+        },
+        {
+          "table": "PMPERMITTYPEWORKCLASS",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "PMPERMITTYPEWORKCLASSID",
+          "key_param": "WorkClasses.link_id",
+          "expect": {
+            "per": "WorkClasses"
+          }
+        },
+        {
+          "table": "PMCONTACTTYPEREF",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CONTACTTYPEEXTID",
+          "key_param": "Contacts.id",
+          "expect": {
+            "per": "Contacts"
+          }
+        },
+        {
+          "table": "ROLERECORDTYPEXREF",
+          "operations": [
+            "delete"
+          ],
+          "key_column": "RECORDTYPEID",
+          "key_param": "PermitTypeId",
+          "expect": {
+            "min": 1
+          },
+          "procedure": "SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE"
+        }
+      ],
+      "ddl": [],
+      "procedures": [
+        {
+          "name": "SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE",
+          "args": {
+            "@MODULERECORDTYPEID": 1,
+            "@RECORDTYPEID": "PermitTypeId"
+          }
+        }
+      ],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.PermitManagement.PermitTypeSecondaryData",
+        "EnerGovBusiness.CAP.CAPPermitSecondaryData",
+        "EnerGovBusiness.PermitManagement.ReadOnlyPermitSearchSecondaryData",
+        "EnerGovBusiness.PermitManagement.ReadOnlyPermitSearchSecondaryDataForDE",
+        "EnerGovBusiness.PermitManagement.ReadOnlyPermitSecondaryData",
+        "EnerGovBusiness.PermitManagement.ReadOnlyQuickSearchPermitSecondaryData"
+      ],
+      "apply": {
+        "file": "sql/permit-type-create.apply.sql",
+        "sha256": "e137af4f62e6b8d40524f1c71d87e9046a00861385ba8226d46ae932331bce74"
+      },
+      "rollback": {
+        "file": "sql/permit-type-create.rollback.sql",
+        "sha256": "6635a5ec6dee5a411c5c85017d1780dfed829d9d10220c0edba15d344e15ef2b",
+        "refuses_when": [
+          "permits of the type exist",
+          "a workflow action targets the type",
+          "another permit type uses a work class this operation created",
+          "the type was changed after it was created"
+        ]
+      }
+    },
+    {
+      "id": "custom-field-layout-create",
+      "version": 1,
+      "kind": "custom_field_layout",
+      "status": "draft",
+      "description": "Creates an internal permit custom field layout with its fields: whole number text boxes and combo boxes whose values are copied from an existing combo box template. Each field gets a storage column in CUSTOMSAVERPERMITMANAGEMENT, added as typed DDL.",
+      "parameters": [
+        {
+          "name": "LayoutId",
+          "type": "guid",
+          "description": "Id of the new layout"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Layout name"
+        },
+        {
+          "name": "Height",
+          "type": "int",
+          "description": "Layout height in pixels, enough for every field"
+        },
+        {
+          "name": "Fields",
+          "type": "json",
+          "description": "One object per field, in layout order",
+          "fields": {
+            "id": "guid",
+            "picklist_id": "guid",
+            "name": "text",
+            "label": "text",
+            "control_type": "int",
+            "field_type": "int",
+            "template": "text",
+            "top": "int",
+            "height": "int",
+            "order": "int"
+          }
+        },
+        {
+          "name": "Columns",
+          "type": "json",
+          "description": "One storage column per field: its name and SQL type",
+          "fields": {
+            "name": "text",
+            "type": "text"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "CUSTOMFIELDLAYOUT",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "GCUSTOMFIELDLAYOUTS",
+          "key_param": "LayoutId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "CUSTOMFIELD",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "GCUSTOMFIELD",
+          "key_param": "Fields.id",
+          "expect": {
+            "per": "Fields"
+          }
+        },
+        {
+          "table": "CUSTOMFIELDOBJECT",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "GCUSTOMFIELD",
+          "key_param": "Fields.id",
+          "expect": {
+            "per": "Fields"
+          }
+        },
+        {
+          "table": "CUSTOMFIELDPICKLIST",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "GCUSTOMFIELDPICKLIST",
+          "key_param": "Fields.picklist_id",
+          "expect": {
+            "min": 0
+          }
+        },
+        {
+          "table": "CUSTOMFIELDPICKLISTITEM",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "FKGCUSTOMFIELDPICKLIST",
+          "key_param": "Fields.picklist_id",
+          "expect": {
+            "min": 0
+          }
+        }
+      ],
+      "ddl": [
+        {
+          "kind": "add_column",
+          "table": "CUSTOMSAVERPERMITMANAGEMENT",
+          "per": "Columns",
+          "column_field": "name",
+          "type_field": "type"
+        },
+        {
+          "kind": "drop_column",
+          "table": "CUSTOMSAVERPERMITMANAGEMENT",
+          "per": "Columns",
+          "column_field": "name"
+        }
+      ],
+      "procedures": [],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.CustomFields.CustomFieldLayout [{LayoutId}]",
+        "EnerGovBusiness.AssetManagement.ReadOnlyWorkOrderTypeSecondaryData",
+        "EnerGovBusiness.AssetManagement.WorkOrderSecondary",
+        "EnerGovBusiness.BusinessLicense.ReadOnlyBusinessLicenseSecondaryData",
+        "EnerGovBusiness.BusinessLicense.ReadOnlyBusinessLicenseTypeSecondaryData",
+        "EnerGovBusiness.BusinessLicense.ReadOnlyBusinessSecondaryData",
+        "EnerGovBusiness.BusinessLicense.ReadOnlyExtCompanyTypeSecondaryData",
+        "EnerGovBusiness.CitizenRequest.RequestmgmtSecondary",
+        "EnerGovBusiness.CodeEnforcement.ReadOnlyCodeCaseTypeSecondaryData",
+        "EnerGovBusiness.CodeEnforcement.ReadOnlyCodeSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactCaseSearchSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactCaseSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnyImpactCaseTypeSecondaryData",
+        "EnerGovBusiness.IndividualLicense.ReadOnlyLicenseSecondaryData",
+        "EnerGovBusiness.IndividualLicense.ReadOnlyLicenseTypeSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyInspectionCaseSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyInspectionCaseTypeSecondaryData",
+        "EnerGovBusiness.ObjectManagement.ReadOnlyObjectTypeSecondaryData",
+        "EnerGovBusiness.PermitManagement.PermitTypeSecondaryData",
+        "EnerGovBusiness.PermitManagement.ReadOnlyPermitSecondaryData",
+        "EnerGovBusiness.PlanManagement.PlanTypeSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyApplicationSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyPlanSecondaryData",
+        "EnerGovBusiness.ProjectManagement.ReadOnlyProjectSecondaryData",
+        "EnerGovBusiness.SystemSetup.ExamRequestSecondaryData",
+        "EnerGovBusiness.SystemSetup.ExamSittingSecondaryData",
+        "EnerGovBusiness.SystemSetup.ExamTypeSecondaryData",
+        "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData",
+        "EnerGovBusiness.SystemSetup.ReadOnlyHearingSecondaryData",
+        "EnerGovBusiness.TaxRemittance.ReadOnlyTaxRemAccountSecondaryData",
+        "EnerGovBusiness.TaxRemittance.ReadOnlyTaxRemittanceTypeSecondaryData"
+      ],
+      "apply": {
+        "file": "sql/custom-field-layout-create.apply.sql",
+        "sha256": "3a9971ced429086f66b4b375fa60898d635d568d848b1a8bce6eff8dc3c02da0"
+      },
+      "rollback": {
+        "file": "sql/custom-field-layout-create.rollback.sql",
+        "sha256": "19f089bc2737008642f5342aab70e4f509c097c089063628c7a99305a7384081",
+        "refuses_when": [
+          "a work class uses the layout",
+          "a permit holds a value in one of the field columns"
+        ]
+      }
+    }
+  ]
+}

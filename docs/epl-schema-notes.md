@@ -54,7 +54,7 @@ Proposed EPL fingerprint, for R1: database name, the `ApplicationURL` value and 
 - Control types, with whether they hold data: 0 GroupBox (no), 1 TextBox (yes), 2 ComboBox (yes), 3 CheckBox (yes), 4 TabControl (no), 5 TabItem (no), 6 Label (no), 7 Image (no), 8 Hyperlink (yes), 9 Worksheet (yes), 10 Table (yes). [FU-4]
 - Triggers on `CUSTOMFIELDLAYOUT`, `CUSTOMFIELDOBJECT`, `CUSTOMFIELD` and `CUSTOMFIELDPICKLISTITEM`. `CUSTOMFIELDPICKLIST` has none. [CF-4]
 - **Values are spread across nine tables:** `CUSTOMSAVERPERMITMANAGEMENT` (419 columns) and `CUSTOMSAVERPERMITMANAGEMENT2` to `7` (270, 395, 378, 278, 348, 42 columns), plus `...MS` (3) and `...WS` (4). [CF-5]
-- Of 5,334 data controls on permit layouts, 5,166 have a value column named after `CUSTOMFIELD.SFIELDNAME`. [FU-6] The matched columns sit in all seven numbered tables (411, 256, 372, 367, 264, 334, 34). [FU-7] How the application chooses a table for a new field is not proven. The fence POC added its columns to the first table.
+- Of 5,334 data controls on permit layouts, 5,166 have a value column named after `CUSTOMFIELD.SFIELDNAME`. [FU-6] The matched columns sit in all seven numbered tables (411, 256, 372, 367, 264, 334, 34). [FU-7] How the application chooses a table for a new field is not proven (see Permit types and custom field layouts, Phase 4b). The fence POC added its columns to the first table.
 
 ## Workflow
 
@@ -131,8 +131,51 @@ Proven on 2026-12-02 against the clean baseline sandbox `epl-baseline`, through 
 - Every permit type has at least one work class. [SR-4]
 - The baseline itself does not meet every guide rule: 5 of 101 workflow templates have no step, 1 of 429 template steps has no action, 11 of 125 fee templates have no fee, 5 of 214 permit management layouts have no control, and 20 of 102 tabbed permit layouts have exactly one tab. A rule reviewed into an error would reject configuration Tyler ships. [SR-5 to SR-9]
 
+## Application users (Phase 4)
+
+Proven on 2026-12-03 against the sandbox through the read-only path (`docs/evidence/phase-4/proving-queries/us-1-users-columns.sql`, `us-2-users-id-unique.sql`). Counts only.
+
+- `USERS.SUSERGUID` is `char(36)` NOT NULL, the key every `LASTCHANGEDBY` column references. `USERS.ID` is `nvarchar(254)` NOT NULL and holds the login name. In the sandbox it is unique, also ignoring case (85 users, 85 distinct, 85 distinct lower-case; 73 active via `BACTIVE`). The registry's `changed_by_login` is resolved with `SELECT SUSERGUID FROM USERS WHERE ID = @Login AND BACTIVE = 1`, and the write refuses unless exactly one row comes back. [US-1, US-2]
+
+## Fee template tables and the history triggers (Phase 4)
+
+Proven on 2026-12-03 against the sandbox through the read path (`docs/evidence/phase-4/proving-queries/ft-1-fee-template-columns.sql`, `ft-2-triggers.sql`) and by the live integration tests in `tests/live/test_epl_config_live.py`.
+
+- `CAFEETEMPLATE`: `CAFEETEMPLATEID` char(36), `CAENTITYID` int, `CAFEETEMPLATENAME` nvarchar(30), `ROWVERSION` int, `LASTCHANGEDON` datetime and `LASTCHANGEDBY` char(36) are NOT NULL with no default. `CAFEETEMPLATEDESCRIPTION` and `DAYSBEFOREEXPIRATIONDATE` are nullable. Five bit flags have defaults. `CAFEETEMPLATEFEE`: `CAFEETEMPLATEFEEID`, `CAFEETEMPLATEID`, `CAFEEID`, `ISMANUAL`, `FEEORDER`, `FEENAME` nvarchar(50) are NOT NULL with no default; `FEEDESCRIPTION`, `CACONDITIONGROUPID` and `CAEXPRESSIONID` are nullable. `CACONDITIONGROUP.ISORGROUP` is NOT NULL with a default. [FT-1]
+- Each of the three tables has an INSERT, an UPDATE and a DELETE trigger (`TG_<TABLE>_INSERT`, `_UPDATE`, `_DELETE`), all enabled. They write `HISTORYSYSTEMSETUP`, the application's own setup history. [FT-2]
+- The DELETE trigger takes `CHANGEDBY` from `dbo.UFN_GET_USERID_FROM_CONTEXT_INFO()`, which reads the session's `CONTEXT_INFO`: the first 36 single-byte characters, or the text before an underscore. Only the application sets it. A DELETE through SQL with `CONTEXT_INFO` empty fails with error 515 (`HISTORYSYSTEMSETUP.CHANGEDBY` NOT NULL). With the user id set as `nvarchar` bytes (two bytes per character) it fails with error 547 (`HistorySystemSetup_Users` foreign key), so the value must come from a `char(36)` variable. The `epl-config` engine therefore sets `CONTEXT_INFO` to the author's `SUSERGUID` inside the transaction and clears it before the commit and on every other way out. The same applies to any catalog operation that deletes or updates a table with such a trigger. [live tests, CSProServices changes/2026-11-16-augusta-4b-text-field-length manifest]
+- Every apply and void through the tool therefore adds rows to `HISTORYSYSTEMSETUP` in the target environment, attributed to the registry's `changed_by_login`. They are the application's own history, not removed by a void.
+- `OBJECTCACHESTAGING` is drained by the application. A fee template apply queues 18 cache class names, and the void queues the same names again (the proof of concept's fee template rollback queued none).
+
+## Workflow templates (Phase 4b)
+
+Proven on 2026-12-04 against the sandbox through the read path (`docs/evidence/phase-4/proving-queries/wf-4.sql`, `wf-5-template-columns.sql`, `wf-6-action-type.sql`) and by the live tests in `tests/live/test_epl_config_live.py`. Counts and column facts only.
+
+- `WFTEMPLATE`: `WFTEMPLATEID` char(36), `NAME` nvarchar(50), `WFENTITYID` int, `LASTCHANGEDON` datetime and `ROWVERSION` int are NOT NULL; `DESCRIPTION` (nvarchar max) and `LASTCHANGEDBY` are nullable. `WFTEMPLATESTEP` and `WFTEMPLATESTEPACTION`: every column is NOT NULL, including `PRIORITYORDER`, `SORTORDER`, the bit flags and `INSPECTIONSET` (int). [WF-5]
+- Library names are not unique. Of 64 `WFSTEP` rows, 2 names are used more than once. Of 371 `WFACTION` rows, 10 (name, type) pairs are used more than once, and 11 names. A workflow script therefore finds a library step by name and a library action by name and type, and refuses a name that matches none or more than one. A spec workflow that names one of the duplicated rows cannot be built until someone says which library row is meant (a spec model change for Nick). [WF-4]
+- `WFACTIONTYPE.NAME` holds the action type names the spec uses (1 Receive Submittal through 24 Create Business License, no 16); 4, 17, 18, 19, 22 and 24 have no library action in the sandbox. [WF-6]
+- The proof of concept's workflow rollback guarded work class use with `PMPERMITTYPEWORKCLASSID NOT IN (NULL)`, which is never true, so that guard never fired. The catalog rollback tests `WFTEMPLATEID` directly.
+- The workflow tables carry the same history triggers as the fee template tables, so the engine's `CONTEXT_INFO` handling applies to a workflow void as well. A workflow apply of 1 template, 2 steps and 3 actions committed with 6 rows changed where 6 were expected, and the void restored every count.
+
+## Permit types and custom field layouts (Phase 4b)
+
+Proven on 2026-12-04 against the sandbox through the read path (`docs/evidence/phase-4/proving-queries/pt-4-columns.sql`, `pt-5-columns-permittype.sql`, `pt-6-uniqueness.sql`, `pt-7-expiry.sql`, `cf-6-saver-table.sql`, `cf-7-saver-distribution.sql`) and by the live tests in `tests/live/test_epl_config_live.py`. Counts and column facts only.
+
+- `PMPERMITTYPE` has no description column. `FRIENDLYNAME` is `nvarchar(150)`, so the spec's `description` maps there (a call for Nick). An unlimited type is stored as `UNLIMITED` 1 with `DAYSUNTILEXPIRE` 0. [PT-5, PT-7]
+- Names are unique for permit types, work classes, contact types, permit statuses and fee templates, so a script finds them by name and refuses a missing or ambiguous one. One `WFTEMPLATE` name is used twice, and 39 `CUSTOMFIELDLAYOUT.SNAME` values are used more than once, so a layout name is not a key. [PT-6]
+- The application's role security for a new permit type is `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE @MODULERECORDTYPEID = 1, @RECORDTYPEID = <type>`. It added 14 `ROLERECORDTYPEXREF` rows, one per `ROLES` row (14 roles). The count is the environment's, so the catalog bounds it with a minimum and the engine proves every row it added is the call's key. A rollback deletes those rows itself.
+- `PMPERMITWORKCLASS` is shared by name across permit types. `permit-type-create` reuses a work class that exists and creates one that does not, and a rollback removes only the work classes it created.
+- **`PMPERMITTYPE.TABLENAME` does not choose the custom value table.** It is empty on all 44 permit types, so the hypothesis that it did is wrong. [CF-6, CF-7]
+- Each custom field column (2,126 of 2,128 names) is in exactly one of the seven numbered `CUSTOMSAVERPERMITMANAGEMENT` tables, and the tables hold 419, 270, 395, 378, 278, 348 and 42 columns. Table 7 holds 42, so the application does not simply fill the first table. How it picks one stays unproven. The fence proof of concept added its two columns to the first table and the application stored and read values there on a real permit, so `custom-field-layout-create` adds to the first table only and says so. [CF-6, CF-7]
+- `CUSTOMFIELDLAYOUT` name column is `SNAME`, not `NAME`. `CAFEETEMPLATE` name column is `CAFEETEMPLATENAME`. [state queries, live]
+- A layout apply added 2 columns to the first table, and the void dropped them, with the table back at its column count. A drop is refused while any row holds a value in the column (proven offline; no permit in the sandbox holds a value in a throwaway column, so the refusal is not shown live). That a DDL step rolls back with its transaction when a later step fails is likewise proven offline only. [live tests]
+
+## The application takes locks on setup tables (Phase 4b)
+
+Found on 2026-12-04. While workflow templates were being created and removed in the sandbox, the application's own session (`EnerGovUser`, a .NET query reading `WFTEMPLATE` with its entity id) and the tool's session waited on each other (`LCK_M_S` against `LCK_M_X`) until the driver gave up after about 30 seconds ("TDS server connection timed out"), which left throwaway workflows behind. No open transaction was left by the tool. The engine now sets `SET LOCK_TIMEOUT 8000` before it begins, so a write that cannot get its locks rolls back in 8 seconds with "the application held a lock on these rows for more than 8 seconds; nothing was changed, try again", and the live tests try again. The same can happen to a real run, so the agent is told to try again and a person is told if it keeps happening.
+
 ## Open
 
-- How the application chooses which `CUSTOMSAVERPERMITMANAGEMENT*` table receives a new field's column. Phase 4 decodes it before the column DDL becomes a catalog operation (create one field in the Admin UI and compare snapshots).
+- How the application chooses which `CUSTOMSAVERPERMITMANAGEMENT*` table receives a new field's column. It does not follow `PMPERMITTYPE.TABLENAME` (empty on every type) or fill order (table 7 has 42 columns). Create one field in the Admin UI on a clean layout and compare snapshots; until then `custom-field-layout-create` adds to the first table, which the fence proof of concept showed works.
 - The meaning of `CACONDITION.OPERATORID` values. No lookup table exists.
 - Where, if anywhere, conditions from `CONDITIONLIBRARY` bind to a case type (open in the knowledge pack too).

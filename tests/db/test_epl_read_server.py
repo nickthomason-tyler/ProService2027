@@ -123,7 +123,8 @@ def test_the_server_lists_exactly_the_epl_read_tools(world: dict[str, Any]) -> N
 def test_without_a_record_every_tool_refuses(world: dict[str, Any]) -> None:
     server = build_server(None)
     for tool in TOOL_NAMES:
-        is_error, text = _call(server, tool, {"sql": "SELECT 1", "query_id": "epl-release", "table": "CAFEE"})
+        is_error, text = _call(server, tool, {"sql": "SELECT 1", "query_id": "epl-release", "table": "CAFEE",
+                                   "kind": "fee_template", "key": "x"})
         assert is_error and "[record]" in text, tool
 
 
@@ -380,3 +381,27 @@ def test_concurrent_calls_never_share_the_connection_at_the_same_time(world: dic
     results = anyio.run(go)
     assert results == [False, False, False]
     assert len(conns) == 1 and conns[0].overlaps == 0
+
+
+# --- Phase 4: get_object_state ----------------------------------------------------------------------
+
+def test_object_get_returns_the_fee_template_in_spec_shape_through_the_pinned_query(world: dict[str, Any]) -> None:
+    columns = ["TemplateId", "TemplateName", "FeeOrder", "FeeName", "LibraryFee", "Hidden", "Online"]
+
+    def rows(conn: FakeConnection) -> None:
+        conn.answer = lambda sql: (columns, [("T-1", "Fence Permit", 1, "Fence Permit Fee", "Fence Permit Fee", 0, 1)])
+
+    world["connect"].prepare = rows
+    is_error, out = _call(_server(world), "tyl_epl_db_object_get", {"kind": "fee_template", "key": "Fence Permit"})
+    assert not is_error and out["found"] is True and out["kind"] == "fee_template"
+    assert out["objects"][0]["attributes"] == {"name": "Fence Permit"}
+    assert out["objects"][0]["fees"][0]["library_fee_existing"] == "Fence Permit Fee"
+    sent = [(s, p) for s, p in world["connect"].connections[0].executed if "CAFEETEMPLATE" in s]
+    assert sent[-1][0].startswith("DECLARE @Key nvarchar(4000) = %s;") and sent[-1][1] == ("Fence Permit",)
+    assert world["connect"].connections[0].trancount == 0
+
+
+def test_object_get_refuses_an_unknown_kind_before_any_read(world: dict[str, Any]) -> None:
+    is_error, text = _call(_server(world), "tyl_epl_db_object_get", {"kind": "inspection_type", "key": "x"})
+    assert is_error and "fee_template" in text
+    assert all(c.user_sql() == [] for c in world["connect"].connections)

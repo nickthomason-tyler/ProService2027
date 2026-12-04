@@ -165,3 +165,20 @@ def test_a_baseline_must_be_an_epl_sandbox(tmp_path: Path) -> None:
     with pytest.raises(RegistryError, match="baseline"):
         registry.load(_write(tmp_path, _entry(id="client-test", kind="test", purpose="baseline",
                                               allow_draft_scripts=False)))
+
+
+# --- Phase 4: the application user recorded as the author of a tool-made change ---------------
+
+def test_changed_by_login_is_optional_and_defaults_to_none(tmp_path: Path) -> None:
+    assert registry.load(_write(tmp_path, _entry())).get("echo-sandbox").changed_by_login is None
+
+
+def test_changed_by_login_loads_when_set(tmp_path: Path) -> None:
+    env = registry.load(_write(tmp_path, _entry(changed_by_login="epl.delivery"))).get("echo-sandbox")
+    assert env.changed_by_login == "epl.delivery"
+
+
+@pytest.mark.parametrize("bad", ["", "   ", "a" * 129, "two\nlines", "nul\x00byte"])
+def test_a_bad_changed_by_login_is_refused(tmp_path: Path, bad: str) -> None:
+    with pytest.raises(RegistryError, match="changed_by_login"):
+        registry.load(_write(tmp_path, _entry(changed_by_login=bad)))

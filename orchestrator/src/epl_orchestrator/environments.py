@@ -2,7 +2,8 @@
 
     epl env register --id ID --kind sandbox|test|implementation --env-file PATH --by NAME
                      [--system epl|legacy_cityview] [--server HOST,PORT] [--database DB]
-                     [--marker TABLE] [--purpose build|baseline]               interactive terminal only
+                     [--marker TABLE] [--purpose build|baseline] [--changed-by-login LOGIN]
+                                                                              interactive terminal only
     epl env list                                                              ids, kinds and databases
     epl env check ID                                                          does the fingerprint match?
     epl client init CLIENT_ID --environment ENV_ID [--legacy ENV_ID ...] [--root DIR]
@@ -65,6 +66,7 @@ def _register(args: argparse.Namespace) -> int:
         id=args.id, system=args.system, kind=args.kind, server=server, database=database, env_file=str(env_file),
         fingerprint=placeholder, scope_confirmed=True, registered_by=args.by, registered_on=date.today().isoformat(),
         allow_draft_scripts=args.kind == "sandbox" and args.purpose != "baseline", purpose=args.purpose,
+        changed_by_login=args.changed_by_login,
     )
     creds = connection.credentials(draft, env_file)
     conn = connection.open_connection(draft, creds, CONNECT)
@@ -187,6 +189,8 @@ def add_parsers(top: argparse._SubParsersAction) -> None:
     p.add_argument("--server", help="host,port (default: SQLCMD_SERVER and SQLCMD_PORT in the .env)")
     p.add_argument("--database", help="database (default: SQLCMD_DATABASE in the .env)")
     p.add_argument("--by", required=True, help="the name of the person registering")
+    p.add_argument("--changed-by-login", help="the application user (a login in USERS) recorded as the author of "
+                   "every change epl-config makes here; needed before a catalog write runs")
     p.set_defaults(run=_register, needs_record=False)
     p = env.add_parser("list", help="list registered environments")
     p.set_defaults(run=_list, needs_record=False)

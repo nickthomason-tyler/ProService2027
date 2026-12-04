@@ -39,6 +39,16 @@ def _register(world: dict[str, Any], monkeypatch: pytest.MonkeyPatch, answers: l
                      "--env-file", str(world["tmp"] / "sandbox.env"), "--by", "Lead", *extra])
 
 
+def test_register_records_the_changed_by_login(world, monkeypatch) -> None:
+    assert _register(world, monkeypatch, ["yes", "register echo-sandbox"], "--changed-by-login", "epl.delivery") == 0
+    assert registry.load(world["registry"]).get("echo-sandbox").changed_by_login == "epl.delivery"
+
+
+def test_register_leaves_the_changed_by_login_empty_by_default(world, monkeypatch) -> None:
+    assert _register(world, monkeypatch, ["yes", "register echo-sandbox"]) == 0
+    assert registry.load(world["registry"]).get("echo-sandbox").changed_by_login is None
+
+
 def test_register_refuses_outside_an_interactive_terminal(world: dict[str, Any], capsys) -> None:
     code = cli.main(["env", "register", "--id", "echo-sandbox", "--kind", "sandbox",
                      "--env-file", str(world["tmp"] / "sandbox.env"), "--by", "Lead"])

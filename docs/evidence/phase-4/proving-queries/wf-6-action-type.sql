@@ -1,0 +1,4 @@
+-- WF-6 (phase 4b): the WFACTIONTYPE name column and the library steps and actions the fence workflow needs.
+SELECT t.WFACTIONTYPEID, t.NAME AS TypeName, COUNT(a.WFACTIONID) AS LibraryActions
+FROM WFACTIONTYPE t LEFT JOIN WFACTION a ON a.WFACTIONTYPEID = t.WFACTIONTYPEID
+GROUP BY t.WFACTIONTYPEID, t.NAME ORDER BY t.WFACTIONTYPEID;
