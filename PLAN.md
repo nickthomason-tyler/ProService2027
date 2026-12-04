@@ -159,6 +159,8 @@ Checkpoint: Nick reviews the denial evidence.
 
 ## R2: Permitting consultant tools (release 0.1.0)
 
+Status on 2026-12-03: steps 1 to 5 are built (plugin 0.1.0; `docs/evidence/r2/consultant-tools.md`). `permit-consult`, `permit-document` and `permit-audit`, four specialists, the read half of the knowledge pack and nine pinned queries are in. Nine evals pass 3 of 3, and `permit-audit` and `permit-document` ran end to end against the sandbox. Not yet true: a fresh install on a second machine, and release mechanics beyond the version bump (the marketplace organization, D15, is open, and the proprietary LICENSE awaits Tyler legal review). Client environments stay closed until the gate lines below are met. Waiting on Nick: approve 0.1.0 and name the Stage 0 pilot consultants.
+
 Read the plugin marketplace pages named in `docs/ARCHITECTURE.md` first.
 
 Reuse: `CSProServices/.claude/skills/permit-orchestrator/` (renamed `permit-consult`), `permit-document/`, `permit-audit/`, `CSProServices/.claude/agents/permit-*.md`, `CSProServices/knowledge/permitting/` without `queries/metrics/`, `ECHO-CX/eh-consultant-agent/README.md` (install steps).

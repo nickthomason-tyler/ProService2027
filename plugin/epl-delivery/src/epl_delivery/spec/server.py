@@ -35,7 +35,7 @@ from .models import SpecValidationError
 from .store import FileSpecStore, LifecycleError, Role
 
 SERVICE = "spec-store"
-VERSION = "0.0.7"
+VERSION = "0.1.0"
 TOOL_NAMES = (
     "tyl_epl_spec_item_get", "tyl_epl_spec_item_search", "tyl_epl_spec_item_create", "tyl_epl_spec_item_update",
     "tyl_epl_spec_checks_get", "tyl_epl_spec_diff_get", "tyl_epl_spec_status_update",

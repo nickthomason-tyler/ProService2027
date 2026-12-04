@@ -24,6 +24,8 @@ Version 0.0.4 adds the read-only guardrails (R1):
 
 Version 0.0.5 adds the legacy profile (Phase 8b): the `legacy-read` server profiles a client's CityView database into the client profile, one proposed `legacy_profile` item per legacy record type with its volumes, fees, inspections, fields in use and data quality issues, plus a workbook for the consultant. The `legacy-profile` skill runs it and raises the client's decisions as open questions.
 
+Version 0.1.0 is the first consultant release (R2): `permit-consult`, `permit-document` and `permit-audit`, read-only tools over a registered environment's Permitting configuration, with four specialists (`permit-casetype`, `permit-workflow`, `permit-fees`, `permit-customfields`), the Permitting knowledge pack and nine reviewed queries. They write reports only under `clients/<id>/out/` and change nothing in an environment. 
+
 Version 0.0.7 completes the Assess & Define skills and agent (Phase 9): `process-mapping`, `spec-authoring`, `fit-gap` and `decision-log`, the `assess-define` agent, the baseline records of a clean sandbox (`tyl_epl_baseline_obj_search` and `tyl_epl_baseline_obj_get`), the 22 setup-guide rules as draft checks in `validate_spec`, and `epl ad generate` for the A&D Word documents. The agent drafts and records; people confirm items and answer decisions.
 
 Version 0.0.6 starts Assess & Define (Phase 9): spec items record the profile findings they came from, their fit-gap status and the decisions that block them; a person answers each decision with `epl decision`; and four domain skills (`land-development-domain`, `business-licensing-domain`, `code-enforcement-domain`, `professional-licensing-domain`) give regulatory context for US jurisdictions.

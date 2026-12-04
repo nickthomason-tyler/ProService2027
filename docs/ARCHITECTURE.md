@@ -131,9 +131,9 @@ Status is corrected against `docs/source-inventory.md`. Source paths are relativ
 
 | Skill | Agent | What it does | Status | Source |
 | --- | --- | --- | --- | --- |
-| `permit-consult` | Consultant tools | Routes a consultant's Permitting question to document, audit or Q&A | Built, port read routes, renamed from `permit-orchestrator` (R2) | `CSProServices/.claude/skills/permit-orchestrator/` |
-| `permit-document` | Consultant tools | Documents one permit type's configuration through the four specialists | Built, port (R2) | `CSProServices/.claude/skills/permit-document/` |
-| `permit-audit` | Consultant tools | Severity-ranked findings on Permitting configuration | Built, never run end to end, port (R2) | `CSProServices/.claude/skills/permit-audit/` |
+| `permit-consult` | Consultant tools | Routes a consultant's Permitting question to document, audit or Q&A | Built in R2 (0.1.0), read routes only, renamed from `permit-orchestrator`. Says plainly that a change request is out of scope. Three evals pass 3 of 3 | `CSProServices/.claude/skills/permit-orchestrator/` |
+| `permit-document` | Consultant tools | Documents one permit type's configuration through the four specialists | Built in R2 (0.1.0). Output under `clients/<id>/out/documents/`. Three evals pass 3 of 3; run live on a sandbox permit type |
+| `permit-audit` | Consultant tools | Severity-ranked findings on Permitting configuration | Built in R2 (0.1.0). Output under `clients/<id>/out/audit/<date>/`, severity labels kept as the checks gave them. Three evals pass 3 of 3; run live on the sandbox (370 findings, 0 ERROR) |
 | `eh-domain-qa` | Consultant tools | Answers Environmental Health configuration questions from the knowledge pack | Built, port (R3) | `ECHO-CX/.claude/skills/eh-domain-qa/` |
 | `eh-current-state` | Consultant tools | Reads an EPL environment into a reusable vs net-new EH inventory | Built, port on `epl-read` (R3) | `ECHO-CX/.claude/skills/eh-current-state/` |
 | `epl-discovery` | Intake | Researches the client's public sources (site, code of ordinances, fee schedules, forms, GIS services) into a source log, coverage matrix and process inventory, written as `proposed` profile items | Built in Phase 8 (0.0.3) on the ported AssessDefine2026 crawler and ledger (D17), with the Process Discovery run sequence and evidence states. Uses the `intake` and `spec-store` servers | `AssessDefine2026/plugins/epl-assess-define/skills/epl-assess-define/scripts/epl_assess_define/`, `Process Discovery /plugins/municipal-discovery/skills/municipal-process-discovery/` |
