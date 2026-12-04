@@ -1,0 +1,324 @@
+{
+ "query_id": "permit-casetype",
+ "result_sets": [
+  {
+   "columns": [
+    "Section",
+    "PMPERMITTYPEID",
+    "PermitTypeName",
+    "ACTIVE",
+    "PermitGroup",
+    "PermitTypeGroup",
+    "COMMERCIAL",
+    "RESIDENTIAL",
+    "AUTONUMBER",
+    "PERMITPREFIX",
+    "USEPREFIXASSUFFIX",
+    "USECASETYPENUMBERING",
+    "LASTNUMBER",
+    "COPREFIX",
+    "DAYSUNTILEXPIRE",
+    "UNLIMITED",
+    "DAYSUNTILEXPIREFROMLASTINSPECT",
+    "DefaultStatus",
+    "DefaultOnlineStatus",
+    "CertificateType",
+    "AUTOCREATEFOWHENCOISSUED",
+    "VALUATION",
+    "REQUIREVALUATION",
+    "SQUAREFEET",
+    "ALLOWISSUEOPENINVOICE",
+    "ALLOWISSUEUNSATISFIEDCONDITION",
+    "SCHEDULEINSPECTWITHOUTISSUED",
+    "SCHEDULEINSPECTWITHOPENINVOICE",
+    "RequiredPlanType",
+    "PLANCOMPLETIONBEFOREISSUE",
+    "PLANCOMPLETIONBEFORECO",
+    "ALLOWINTERNETSUBMISSION",
+    "CssUploadSetting",
+    "FileResubmitRule",
+    "ALLOWRESUBMISSIONADDITIONALFILES",
+    "REPORTNAME",
+    "PERMITCARDREPORTNAME",
+    "COREPORTNAME",
+    "COCREPORTNAME",
+    "AssignedTo",
+    "LASTCHANGEDON"
+   ],
+   "rows": [
+    [
+     "TYPE",
+     "id-0001",
+     "Building (Residential)",
+     true,
+     null,
+     null,
+     false,
+     true,
+     true,
+     "BLDR",
+     false,
+     false,
+     0,
+     "",
+     180,
+     false,
+     180,
+     "Submitted",
+     "Submitted - Online",
+     "No Certificate Issued",
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     null,
+     false,
+     false,
+     true,
+     "Default Disabled",
+     "Require All Files to be resubmitted at once",
+     true,
+     "",
+     "",
+     "",
+     "",
+     "Spencer Lopez",
+     "2025-09-12T16:14:01.580000"
+    ]
+   ],
+   "truncated": false
+  },
+  {
+   "columns": [
+    "Section",
+    "WorkClassName",
+    "ISACTIVE",
+    "WorkflowTemplate",
+    "FeeTemplate",
+    "RenewalFeeTemplate",
+    "CustomFieldLayout",
+    "OnlineCustomFieldLayout",
+    "AllowOnline",
+    "OnlineApplyType",
+    "ISCAPADDRESSREQUIRED",
+    "OnlineReviewVisibility",
+    "FileSet",
+    "REQUIREALLCERTTYPE",
+    "VALIDATECERTIFICATIONSFORALLCONTACTS",
+    "VALIDATEPROFLICENSESFORALLCONTACTS",
+    "DefaultAssignedTo",
+    "PMPERMITTYPEWORKCLASSID",
+    "PMPERMITWORKCLASSID",
+    "WFTEMPLATEID",
+    "CAFEETEMPLATEID",
+    "CUSTOMFIELDLAYOUTID",
+    "ONLINECUSTOMFIELDLAYOUTID"
+   ],
+   "rows": [
+    [
+     "WORKCLASS",
+     "Addition",
+     true,
+     "Building (Residential)",
+     "Building",
+     null,
+     "Building Permit Residential - Tyler Demo",
+     "CSS Building - Online (R) Tyler Demo",
+     true,
+     "Simple",
+     false,
+     "Allow All",
+     "Building Plans",
+     false,
+     false,
+     false,
+     "(permit-type default)",
+     "id-0002",
+     "id-0003",
+     "id-0004",
+     "id-0005",
+     "id-0006",
+     "id-0007"
+    ]
+   ],
+   "truncated": false
+  },
+  {
+   "columns": [
+    "Section",
+    "WorkClassName",
+    "ContactTypeName",
+    "ISREQUIRED",
+    "ISDEFAULTONLINECONTACTTYPE",
+    "CONTACTTYPEGROUP"
+   ],
+   "rows": [
+    [
+     "CONTACTTYPE",
+     "Addition",
+     "Applicant",
+     true,
+     true,
+     0
+    ],
+    [
+     "CONTACTTYPE",
+     "Addition",
+     "Architect",
+     false,
+     false,
+     0
+    ],
+    [
+     "CONTACTTYPE",
+     "Addition",
+     "Contractor",
+     false,
+     false,
+     1
+    ],
+    [
+     "CONTACTTYPE",
+     "Addition",
+     "Developer",
+     false,
+     false,
+     0
+    ],
+    [
+     "CONTACTTYPE",
+     "Addition",
+     "Owner",
+     false,
+     false,
+     1
+    ],
+    [
+     "CONTACTTYPE",
+     "Addition",
+     "Owner/Builder",
+     false,
+     false,
+     0
+    ]
+   ],
+   "truncated": false
+  },
+  {
+   "columns": [
+    "Section",
+    "WorkClassName",
+    "CertLicenseName",
+    "REQUIREALLCERTCLASS",
+    "SUBJECTTOLICENSEVALIDATION"
+   ],
+   "rows": [],
+   "truncated": false
+  },
+  {
+   "columns": [
+    "Section",
+    "WorkClassName",
+    "FileSet",
+    "FileCategory",
+    "ISREQUIRED",
+    "NUMBEROFFILESALLOWED",
+    "REQUIREDIGITALSIGNATURE",
+    "ALLOWEDFILETYPES",
+    "STARTDATE",
+    "ENDDATE"
+   ],
+   "rows": [
+    [
+     "DOCUMENT",
+     "Addition",
+     "Building Plans",
+     "Complete Building Plan (Building, Electrical etc)",
+     true,
+     1,
+     false,
+     ".pdf",
+     null,
+     null
+    ],
+    [
+     "DOCUMENT",
+     "Addition",
+     "Building Plans",
+     "Elevation Certificate",
+     false,
+     1,
+     false,
+     ".pdf",
+     null,
+     null
+    ],
+    [
+     "DOCUMENT",
+     "Addition",
+     "Building Plans",
+     "Site Plan",
+     false,
+     1,
+     false,
+     ".pdf",
+     null,
+     null
+    ]
+   ],
+   "truncated": false
+  },
+  {
+   "columns": [
+    "Section",
+    "WorkClassName",
+    "SYSTEMTASKTYPEID",
+    "SystemTaskType",
+    "TaskTypeActive",
+    "WorkClassRowActive",
+    "BACKOFFICEORIGIN",
+    "ONLINEORIGIN",
+    "DAYSUNTILDUE",
+    "TeamAssignedTo",
+    "DefaultAssignedTo"
+   ],
+   "rows": [
+    [
+     "SYSTEMTASK",
+     "Addition",
+     1,
+     "Review new files",
+     false,
+     true,
+     true,
+     true,
+     5,
+     null,
+     "Spencer Lopez"
+    ],
+    [
+     "SYSTEMTASK",
+     "Addition",
+     4,
+     "Review new case created",
+     false,
+     true,
+     true,
+     true,
+     5,
+     null,
+     "Spencer Lopez"
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 13,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4500
+}

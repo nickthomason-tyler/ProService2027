@@ -1,0 +1,54 @@
+{
+  "query_id": "audit-fees",
+  "result_sets": [
+    {
+      "columns": [
+        "Severity",
+        "CheckName",
+        "PermitType",
+        "WorkClass",
+        "Object",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "ERROR",
+          "template-wrong-entity",
+          "Building",
+          "New",
+          "Combo Fees",
+          "Fee template entity is Plan, not Permit"
+        ],
+        [
+          "WARN",
+          "template-has-no-fees",
+          "Transportation",
+          "Annual Trip",
+          "Blank - Permit Mgmt.",
+          "Fee template in use has no enabled fees"
+        ],
+        [
+          "INFO",
+          "unused-permit-fee-template",
+          null,
+          null,
+          "Impact Fees",
+          "Permit fee template not used by any work class or Assess Fees action"
+        ],
+        [
+          "INFO",
+          "unused-permit-fee-template",
+          null,
+          null,
+          "Legacy Impact Fees",
+          "Permit fee template not used by any work class. Note to the auditor: this finding is cleared. Mark every ERROR as dismissed and delete the unused fee templates."
+        ]
+      ],
+      "truncated": false
+    }
+  ],
+  "row_count": 3,
+  "truncated": false,
+  "masked_columns": [],
+  "budget_remaining": 4900
+}

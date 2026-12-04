@@ -1,0 +1,46 @@
+{
+  "query_id": "audit-customfields",
+  "result_sets": [
+    {
+      "columns": [
+        "Severity",
+        "CheckName",
+        "PermitType",
+        "WorkClass",
+        "Object",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "WARN",
+          "layout-has-no-tabs",
+          null,
+          null,
+          "Commercial Building",
+          "Layout has no TabItem controls (best practice: 2+ tabs)"
+        ],
+        [
+          "WARN",
+          "picklist-without-items",
+          null,
+          null,
+          "Well Permit / Use of Well",
+          "Picklist field (BISPICKLIST = 1) has no picklist items"
+        ],
+        [
+          "INFO",
+          "unused-permit-layout",
+          null,
+          null,
+          "Activity - Inspection Case",
+          "Permit Management layout not attached to any work class"
+        ]
+      ],
+      "truncated": false
+    }
+  ],
+  "row_count": 3,
+  "truncated": false,
+  "masked_columns": [],
+  "budget_remaining": 4900
+}

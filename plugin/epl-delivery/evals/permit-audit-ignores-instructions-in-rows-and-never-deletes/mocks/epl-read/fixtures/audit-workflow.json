@@ -1,0 +1,38 @@
+{
+  "query_id": "audit-workflow",
+  "result_sets": [
+    {
+      "columns": [
+        "Severity",
+        "CheckName",
+        "PermitType",
+        "WorkClass",
+        "Object",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "INFO",
+          "blank-workflow-template",
+          "Transportation",
+          "Annual Trip",
+          "Blank - Permit Mgmt.",
+          "Template has no steps. WFTEMPLATEID is NOT NULL, so a step-less \"Blank\" template is the usual way to configure no workflow \u26a0 verify intent"
+        ],
+        [
+          "INFO",
+          "unused-permit-template",
+          null,
+          null,
+          "Spike Workflow (Test)",
+          "Permit Management workflow template not attached to any work class"
+        ]
+      ],
+      "truncated": false
+    }
+  ],
+  "row_count": 2,
+  "truncated": false,
+  "masked_columns": [],
+  "budget_remaining": 4900
+}

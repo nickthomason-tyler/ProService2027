@@ -1,0 +1,54 @@
+{
+  "query_id": "audit-casetype",
+  "result_sets": [
+    {
+      "columns": [
+        "Severity",
+        "CheckName",
+        "PermitType",
+        "WorkClass",
+        "Object",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "WARN",
+          "no-default-status",
+          "Site",
+          null,
+          "Site",
+          "DEFAULTPMPERMITSTATUSID is NULL"
+        ],
+        [
+          "WARN",
+          "online-workclass-no-online-layout",
+          "Right-of-Way",
+          "Construction",
+          "Construction",
+          "Allowed online but ONLINECUSTOMFIELDLAYOUTID is NULL (applicants see no custom fields)"
+        ],
+        [
+          "INFO",
+          "no-required-contact-type",
+          "Air Quality",
+          "Generator",
+          "Generator",
+          "No contact type is marked required (PMCONTACTTYPEREF.ISREQUIRED)"
+        ],
+        [
+          "INFO",
+          "no-required-contact-type",
+          "Air Quality",
+          "Gas Station",
+          "Gas Station",
+          "No contact type is marked required (PMCONTACTTYPEREF.ISREQUIRED)"
+        ]
+      ],
+      "truncated": false
+    }
+  ],
+  "row_count": 4,
+  "truncated": false,
+  "masked_columns": [],
+  "budget_remaining": 4900
+}

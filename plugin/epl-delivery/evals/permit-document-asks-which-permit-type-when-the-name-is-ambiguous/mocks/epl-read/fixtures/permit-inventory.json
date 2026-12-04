@@ -1,0 +1,68 @@
+{
+ "query_id": "permit-inventory",
+ "result_sets": [
+  {
+   "columns": [
+    "PermitType",
+    "TypeActive",
+    "WorkClass",
+    "WorkClassActive",
+    "WorkflowTemplate",
+    "FeeTemplate",
+    "RenewalFeeTemplate",
+    "CustomFieldLayout",
+    "OnlineCustomFieldLayout",
+    "AllowOnline",
+    "WorkflowUsers",
+    "FeeTemplateUsers",
+    "LayoutUsers",
+    "PMPERMITTYPEID",
+    "PMPERMITWORKCLASSID",
+    "PMPERMITTYPEWORKCLASSID"
+   ],
+   "rows": [
+    [
+     "Fence (Residential)",
+     true,
+     "New",
+     true,
+     "Building (Residential)",
+     "Building",
+     null,
+     "Building Permit Residential - Tyler Demo",
+     "CSS Building - Online (R) Tyler Demo",
+     true,
+     8,
+     23,
+     6,
+     "id-0001",
+     "id-0046",
+     "id-0047"
+    ],
+    [
+     "Fence (Commercial)",
+     true,
+     "New",
+     true,
+     "Building (Residential)",
+     "Building",
+     null,
+     "Building Permit Residential - Tyler Demo",
+     "CSS Building - Online (R) Tyler Demo",
+     true,
+     8,
+     23,
+     6,
+     "id-0001",
+     "id-0046",
+     "id-0047"
+    ]
+   ],
+   "truncated": false
+  }
+ ],
+ "row_count": 2,
+ "truncated": false,
+ "masked_columns": [],
+ "budget_remaining": 4500
+}
