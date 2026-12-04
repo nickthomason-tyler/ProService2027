@@ -48,6 +48,137 @@
         "FU-1"
       ],
       "parameters": []
+    },
+    {
+      "id": "audit-casetype",
+      "file": "audit-casetype.sql",
+      "sha256": "163ba5d267aa2e9a0df8dbfa7ddafb445eea68ee4402325a49332c966b40cee7",
+      "description": "Permit type and work class configuration problems: one row per finding, with severity and check name.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "audit-workflow",
+      "file": "audit-workflow.sql",
+      "sha256": "c5e2fce63c2de508f835128cccb5a63e461d9d22ffb0036c0f9a894b507e23dc",
+      "description": "Workflow template and step problems on the templates permit types use: one row per finding.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "audit-fees",
+      "file": "audit-fees.sql",
+      "sha256": "33798f9af095f0bc6349b0629ff6d0accd8a24eeee0439b1147408e7154aa914",
+      "description": "Fee template, fee, amount and GL account problems on the fee templates in use: one row per finding.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "audit-customfields",
+      "file": "audit-customfields.sql",
+      "sha256": "0b029d310e8b0ce9852c2662b5830ec0f2018ce25a849ba46c73af2245040c56",
+      "description": "Custom field layout and field problems on the layouts permit types use: one row per finding.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "permit-inventory",
+      "file": "permit-inventory.sql",
+      "sha256": "8c8c3055cc37823e47706c7c2c0fd3a9f78840e43f6b001149a4bb2fede81dcf",
+      "description": "Every permit type and work class with the templates and layouts it points at, and how many type-work classes share each.",
+      "proven": [],
+      "parameters": [
+        {
+          "name": "PermitType",
+          "type": "string",
+          "description": "A permit type name or id; empty means every permit type",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "permit-casetype",
+      "file": "permit-casetype.sql",
+      "sha256": "92247d0f8697880ae62df553e378d41a9249bb4c1624308070ed34731ba239d2",
+      "description": "Case type configuration: permit type header, work classes, contact types, required documents, licenses and system tasks, as tagged result sets.",
+      "proven": [],
+      "parameters": [
+        {
+          "name": "PermitType",
+          "type": "string",
+          "description": "A permit type name or id; empty means every permit type",
+          "default": ""
+        },
+        {
+          "name": "WorkClass",
+          "type": "string",
+          "description": "A work class name or id; empty means every work class of the permit type",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "permit-workflow",
+      "file": "permit-workflow.sql",
+      "sha256": "12aa77481e643e2faee30b74cbd4317fb27a266e2366c64e10bc363815884b27",
+      "description": "Workflow templates, steps and actions for a permit type, as tagged result sets.",
+      "proven": [],
+      "parameters": [
+        {
+          "name": "PermitType",
+          "type": "string",
+          "description": "A permit type name or id; empty means every permit type",
+          "default": ""
+        },
+        {
+          "name": "WorkClass",
+          "type": "string",
+          "description": "A work class name or id; empty means every work class of the permit type",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "permit-fees",
+      "file": "permit-fees.sql",
+      "sha256": "6bfa6744816255aeb4d19fc23fd9959334f70beae5f2763f74f88fd52ebae90a",
+      "description": "Fee templates (main and renewal), fees, amounts, inputs, flags and GL for a permit type, as tagged result sets.",
+      "proven": [],
+      "parameters": [
+        {
+          "name": "PermitType",
+          "type": "string",
+          "description": "A permit type name or id; empty means every permit type",
+          "default": ""
+        },
+        {
+          "name": "WorkClass",
+          "type": "string",
+          "description": "A work class name or id; empty means every work class of the permit type",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "permit-customfields",
+      "file": "permit-customfields.sql",
+      "sha256": "be636b5f7400ae83b2878c85e58685b35955d06efa79344244f3f4b3b0ecf5bd",
+      "description": "Custom field layouts, tabs and fields (internal and online) for a permit type, as tagged result sets.",
+      "proven": [],
+      "parameters": [
+        {
+          "name": "PermitType",
+          "type": "string",
+          "description": "A permit type name or id; empty means every permit type",
+          "default": ""
+        },
+        {
+          "name": "WorkClass",
+          "type": "string",
+          "description": "A work class name or id; empty means every work class of the permit type",
+          "default": ""
+        }
+      ]
     }
   ]
 }
