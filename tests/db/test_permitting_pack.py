@@ -14,6 +14,8 @@ PACK = PLUGIN / "knowledge" / "permitting"
 PERMITTING_QUERIES = [
     "permit-inventory", "permit-casetype", "permit-workflow", "permit-fees", "permit-customfields",
     "audit-casetype", "audit-workflow", "audit-fees", "audit-customfields",
+    "eh-operational-permits", "eh-workclass-completeness", "eh-violation-libraries", "eh-inspection-types",
+    "eh-recurrences", "eh-fee-templates", "eh-risk-types",
 ]
 DOCS = ["README.md", "data-model.md", "gotchas.md", "config/case-types.md", "config/workflow.md", "config/fees.md",
         "config/custom-fields.md"]
@@ -43,3 +45,21 @@ def test_query_declares_every_parameter_it_uses(query_id: str) -> None:
     query = library.load().get(query_id)
     used = set(re.findall(r"@([A-Za-z_]\w*)", query.text)) & {"PermitType", "WorkClass"}
     assert used <= {p.name for p in query.parameters}, f"{query_id} uses a parameter its manifest does not declare"
+
+
+EH_PACK = PLUGIN / "knowledge" / "environmental-health"
+EH_FILES = ["README.md", "data-model.md", "build-sequence.md", "gotchas.md", "config/workflow.md", "config/fees.md",
+            "config/custom-fields.md", "config/global-setup.md", "config/security.md", "reviews/review-setup.md",
+            "runtime/operational-permit-intake.md", "gis/gis-and-georules.md", "integrations/integration-settings.md"]
+
+
+@pytest.mark.parametrize("name", EH_FILES)
+def test_eh_knowledge_file_exists(name: str) -> None:
+    assert (EH_PACK / name).is_file()
+
+
+def test_the_eh_pack_carries_no_raw_guides_templates_or_client_names() -> None:
+    assert not (EH_PACK / "sources").exists()
+    assert not (EH_PACK / "deliverable-templates").exists()
+    text = "\n".join(p.read_text() for p in EH_PACK.rglob("*.md"))
+    assert "Contra Costa" not in text

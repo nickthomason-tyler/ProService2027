@@ -13,9 +13,11 @@ from epl_delivery.db.reads import ReadSession
 
 pytestmark = pytest.mark.skipif(os.environ.get("EPL_LIVE") != "1", reason="live checks run only with EPL_LIVE=1")
 ENV_ID = os.environ.get("EPL_LIVE_ENV", "echo-sandbox")
-PACK = Path(__file__).resolve().parents[2] / "plugin" / "epl-delivery" / "knowledge" / "permitting"
+KNOWLEDGE = Path(__file__).resolve().parents[2] / "plugin" / "epl-delivery" / "knowledge"
 QUERIES = ["permit-inventory", "permit-casetype", "permit-workflow", "permit-fees", "permit-customfields",
-           "audit-casetype", "audit-workflow", "audit-fees", "audit-customfields"]
+           "audit-casetype", "audit-workflow", "audit-fees", "audit-customfields",
+           "eh-operational-permits", "eh-workclass-completeness", "eh-violation-libraries", "eh-inspection-types",
+           "eh-recurrences", "eh-fee-templates", "eh-risk-types"]
 CITED = re.compile(r"`([A-Z][A-Z0-9_]{2,})\.([A-Z][A-Z0-9_]{1,})`")
 NOT_TABLES = {"INFORMATION_SCHEMA", "TABLE"}  # a catalog schema and the "TABLE.COLUMN" placeholder in the README
 
@@ -43,7 +45,7 @@ def test_query_runs(session: ReadSession, query_id: str) -> None:
 
 def test_every_cited_column_exists(session: ReadSession) -> None:
     cited: dict[str, set[str]] = {}
-    for path in PACK.rglob("*.md"):
+    for path in KNOWLEDGE.rglob("*.md"):
         for table, column in CITED.findall(path.read_text()):
             if table in NOT_TABLES:
                 continue

@@ -179,6 +179,62 @@
           "default": ""
         }
       ]
+    },
+    {
+      "id": "eh-operational-permits",
+      "file": "eh-operational-permits.sql",
+      "sha256": "fdd460f5b927a6459ba42940128caed149bf60840c769bdfef59312a63727517",
+      "description": "Operational permits (business license types): prefix, active, renewable, online apply and renew, risk enabled, and work class count.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "eh-workclass-completeness",
+      "file": "eh-workclass-completeness.sql",
+      "sha256": "159391f797f6c49be3d389c6db6cf7fb09454b141c4affe7e9e43ed065e2aaa1",
+      "description": "Per operational permit, how many work classes have a workflow, a fee template and a license cycle.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "eh-violation-libraries",
+      "file": "eh-violation-libraries.sql",
+      "sha256": "2bc165642c3a34f8553e11c2a712dea2571de257b0a0573d5a8c39db9992fbe4",
+      "description": "Violation libraries with scoring method, initial score, item count and rating band count.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "eh-inspection-types",
+      "file": "eh-inspection-types.sql",
+      "sha256": "93aac71db38ebaa4ad215e5b57cd3b459caf92c32594038ccba596c8095770b8",
+      "description": "Inspection types that are risk-enabled or linked to a violation library, with the plain recurrence and the number of risk values that have a recurrence.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "eh-recurrences",
+      "file": "eh-recurrences.sql",
+      "sha256": "3035a4b1c7b06d847304184e4de31448d7b3d915f57f330cacc0a7ec68c87a33",
+      "description": "The recurrences (cycles) available.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "eh-fee-templates",
+      "file": "eh-fee-templates.sql",
+      "sha256": "7378d6479940def356bcdfa04960377453f976eaaeaa5901c2d25fb9c42569bf",
+      "description": "Fee templates with their fee counts.",
+      "proven": [],
+      "parameters": []
+    },
+    {
+      "id": "eh-risk-types",
+      "file": "eh-risk-types.sql",
+      "sha256": "43b9590fae53e90c1bd23c7dec0ff3bc7b6e82a53a198f260c1081d5fdb1edba",
+      "description": "The risk values on each operational permit, and the recurrence set for each risk value on each risk-enabled inspection type, as two result sets.",
+      "proven": [],
+      "parameters": []
     }
   ]
 }
