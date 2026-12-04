@@ -4,7 +4,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -25,7 +25,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -46,7 +46,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -67,7 +67,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -76,6 +76,7 @@
   "attributes": {
    "name": "Certificate of Occupancy",
    "prefix": "CO",
+   "no_expiry": true,
    "available_online": true,
    "default_status_existing": "Issued",
    "default_online_status_existing": "Submitted - Online"
@@ -86,7 +87,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -107,7 +108,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -128,7 +129,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -149,7 +150,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -169,7 +170,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -190,7 +191,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -210,7 +211,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -229,7 +230,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -250,7 +251,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -271,7 +272,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -292,7 +293,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -313,7 +314,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -334,7 +335,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -355,7 +356,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -376,7 +377,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -397,7 +398,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -418,7 +419,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -438,7 +439,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -459,7 +460,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -480,7 +481,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -501,7 +502,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -522,7 +523,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -542,7 +543,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -563,7 +564,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -584,7 +585,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -605,7 +606,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -625,7 +626,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -646,7 +647,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -667,7 +668,7 @@
   "kind": "permit_type",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",

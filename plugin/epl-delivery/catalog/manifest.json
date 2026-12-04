@@ -305,7 +305,9 @@
             "layout_id": "text",
             "online_layout_id": "text",
             "internet": "int",
-            "address_required": "int"
+            "address_required": "int",
+            "cap_application_type": "int",
+            "description": "text"
           }
         },
         {
@@ -402,7 +404,7 @@
       ],
       "apply": {
         "file": "sql/permit-type-create.apply.sql",
-        "sha256": "e137af4f62e6b8d40524f1c71d87e9046a00861385ba8226d46ae932331bce74"
+        "sha256": "4fb1de14e5cff79270ae8336f8371ba4b149fd8dacde6c584ca56d397cf92ac4"
       },
       "rollback": {
         "file": "sql/permit-type-create.rollback.sql",

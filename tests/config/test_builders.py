@@ -221,10 +221,13 @@ def test_a_permit_type_item_becomes_its_values_with_its_work_classes_and_contact
     assert (v["Name"], v["Prefix"], v["CloneFrom"], v["ChangedBy"]) == ("Fence (Sample)", "FENS", "Sign", AUTHOR)
     assert (v["Days"], v["DaysFromInspection"], v["Online"], v["FriendlyName"]) == (
         180, 0, 1, "Residential and commercial fences")
-    assert (v["DefaultStatus"], v["DefaultOnlineStatus"]) == ("", "")
+    # Nick's defaults, used when the spec names no status (PMPERMITSTATUS names, proven by pt-1-default-statuses.sql)
+    assert (v["DefaultStatus"], v["DefaultOnlineStatus"]) == ("Submitted", "Submitted - Online")
     assert [w["name"] for w in v["WorkClasses"]] == ["Commercial", "Residential"]
     commercial, residential = v["WorkClasses"]
     assert (residential["internet"], residential["address_required"], commercial["internet"]) == (1, 0, 0)
+    # PMPERMITCAPAPPLICATIONTYPEID: 2 on an online link; 0 on an offline one, the only pairing the data shows (pt-2)
+    assert (residential["cap_application_type"], commercial["cap_application_type"]) == (2, 0)
     env = "echo-sandbox"
     assert residential["workflow_id"] == builders.derive_id(env, "wf-fence-sample", "workflow")
     assert residential["fee_template_id"] == builders.derive_id(env, "ft-fence-sample-fees", "template")
@@ -252,13 +255,6 @@ def test_permit_type_ids_are_stable_distinct_guids_and_differ_by_environment(tmp
     assert len(set(ids)) == len(ids) == 1 + 4 + 4 and all(str(uuid.UUID(i)) == i for i in ids)
     other = build(store, PERMIT_TYPE, env="client-test").values
     assert {other["PermitTypeId"]}.isdisjoint(ids)
-
-
-def test_a_type_with_no_expiry_is_unlimited(tmp_path: Path) -> None:
-    def mutate(items: list[dict[str, Any]]) -> None:
-        _attrs(items, PERMIT_TYPE).pop("days_until_expire")
-
-    assert build(permit_record(tmp_path, mutate), PERMIT_TYPE).values["Days"] == -1
 
 
 def test_the_named_default_statuses_and_inspection_expiry_are_passed_on(tmp_path: Path) -> None:
@@ -474,3 +470,54 @@ def test_a_name_that_cannot_be_a_column_is_refused(tmp_path: Path) -> None:
 
     with pytest.raises(builders.BuildRefused, match="database_name"):
         build(layout_record(tmp_path, mutate), LAYOUT)
+
+
+# --- what the spec does not state (Nick, 2026-12-04) --------------------------------------------------------
+
+WORK_CLASSES = ("wc-fence-sample-residential", "wc-fence-sample-commercial")
+
+
+def _unstate(items: list[dict[str, Any]]) -> None:
+    _attrs(items, PERMIT_TYPE).update(days_until_expire=None, available_online=None)
+    for wc in WORK_CLASSES:
+        _attrs(items, wc).update(allow_online=None)
+
+
+def test_what_the_spec_does_not_state_takes_the_defaults(tmp_path: Path) -> None:
+    v = build(permit_record(tmp_path, _unstate), PERMIT_TYPE).values
+    assert (v["Days"], v["Online"]) == (builders.DEFAULT_DAYS_UNTIL_EXPIRE, 1) and v["Days"] == 180
+    assert all(w["internet"] == 1 and w["cap_application_type"] == 2 for w in v["WorkClasses"])
+
+
+def test_what_the_spec_states_is_not_overridden_by_the_defaults(tmp_path: Path) -> None:
+    def mutate(items: list[dict[str, Any]]) -> None:
+        _attrs(items, PERMIT_TYPE).update(days_until_expire=45, available_online=False)
+        for wc in WORK_CLASSES:
+            _attrs(items, wc).update(allow_online=False)
+
+    v = build(permit_record(tmp_path, mutate), PERMIT_TYPE).values
+    assert (v["Days"], v["Online"]) == (45, 0)
+    assert all(w["internet"] == 0 and w["cap_application_type"] == 0 for w in v["WorkClasses"])
+
+
+def test_zero_days_is_a_stated_value_not_a_missing_one(tmp_path: Path) -> None:
+    def mutate(items: list[dict[str, Any]]) -> None:
+        _attrs(items, PERMIT_TYPE).update(days_until_expire=0)
+
+    assert build(permit_record(tmp_path, mutate), PERMIT_TYPE).values["Days"] == 0
+
+
+def test_no_expiry_builds_an_unlimited_permit_type(tmp_path: Path) -> None:
+    def mutate(items: list[dict[str, Any]]) -> None:
+        _attrs(items, PERMIT_TYPE).update(days_until_expire=None, no_expiry=True)
+
+    assert build(permit_record(tmp_path, mutate), PERMIT_TYPE).values["Days"] == -1
+
+
+def test_a_work_class_description_is_passed_on_and_empty_when_absent(tmp_path: Path) -> None:
+    def mutate(items: list[dict[str, Any]]) -> None:
+        _attrs(items, WORK_CLASSES[0]).update(description="Residential fence permits.")
+
+    classes = {w["name"]: w for w in build(permit_record(tmp_path, mutate), PERMIT_TYPE).values["WorkClasses"]}
+    assert classes["Residential"]["description"] == "Residential fence permits."
+    assert classes["Commercial"]["description"] == ""

@@ -114,6 +114,23 @@ def _linked_id(store: Any, item_id: str | None, kind: str, version: int, env: st
     return derive_id(env, item_id, ROLE_OF_KIND[kind])
 
 
+# Defaults when the spec names none (Nick, 2026-12-04). The names are PMPERMITSTATUS.NAME, each proven to exist once in
+# the sandbox (docs/evidence/phase-4/proving-queries/pt-1-default-statuses.sql). The online status is
+# "Submitted - Online" (39 permit types use it), not "Submitted Online".
+DEFAULT_STATUS = "Submitted"
+DEFAULT_ONLINE_STATUS = "Submitted - Online"
+# PMPERMITCAPAPPLICATIONTYPEID: 2 when not defined, on a work class that is online. Every link that holds 2 is online
+# and every offline link holds 0 (pt-2-capapplicationtype.sql), so an offline work class keeps 0.
+CAP_APPLICATION_TYPE_ONLINE, CAP_APPLICATION_TYPE_OFFLINE = 2, 0
+# What the spec does not state: DAYSUNTILEXPIRE 180, and online (ALLOWINTERNETSUBMISSION, INTERNETFLAG) 1.
+# A stated value, including 0 days, false and no_expiry, is never replaced.
+DEFAULT_DAYS_UNTIL_EXPIRE = 180
+
+
+def _online(stated: bool | None) -> bool:
+    return True if stated is None else stated
+
+
 _PERMIT_TYPE_UNSUPPORTED = {
     "role_security_like_existing": "the role security procedure gives each role its default; it cannot copy another "
                                    "type's role settings",
@@ -161,17 +178,21 @@ def _permit_type(store: Any, item: Any, version: int, env: str, author: str) -> 
                                     f"{wc.id} custom_field_layout"),
             "online_layout_id": _linked_id(store, wa.online_custom_field_layout, "custom_field_layout", version, env,
                                            f"{wc.id} online_custom_field_layout"),
-            "internet": int(wa.allow_online), "address_required": int(wa.online_address_required)})
+            "internet": int(_online(wa.allow_online)), "address_required": int(wa.online_address_required),
+            "cap_application_type": (CAP_APPLICATION_TYPE_ONLINE if _online(wa.allow_online)
+                                     else CAP_APPLICATION_TYPE_OFFLINE),
+            "description": wa.description or ""})
         for contact_type in a.contact_types:
             contacts.append({"id": derive_id(env, wc.id, f"contact-{contact_type}"), "link_id": link_id,
                              "contact_type": contact_type})
     values = {
         "PermitTypeId": derive_id(env, item.id, "permit-type"), "ChangedBy": author, "Name": a.name,
         "Prefix": a.prefix, "CloneFrom": a.clone_from_existing,
-        "Days": -1 if a.days_until_expire is None else a.days_until_expire,
-        "DaysFromInspection": a.days_until_expire_from_last_inspection or 0, "Online": int(a.available_online),
-        "FriendlyName": a.description or "", "DefaultStatus": a.default_status_existing or "",
-        "DefaultOnlineStatus": a.default_online_status_existing or "", "WorkClasses": work_classes,
+        "Days": -1 if a.no_expiry else (DEFAULT_DAYS_UNTIL_EXPIRE if a.days_until_expire is None
+                                        else a.days_until_expire),
+        "DaysFromInspection": a.days_until_expire_from_last_inspection or 0, "Online": int(_online(a.available_online)),
+        "FriendlyName": a.description or "", "DefaultStatus": a.default_status_existing or DEFAULT_STATUS,
+        "DefaultOnlineStatus": a.default_online_status_existing or DEFAULT_ONLINE_STATUS, "WorkClasses": work_classes,
         "Contacts": contacts}
     return Built("permit-type-create", values)
 

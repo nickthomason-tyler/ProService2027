@@ -4,7 +4,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -98,7 +98,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -171,7 +171,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -367,7 +367,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -547,7 +547,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -727,7 +727,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -937,7 +937,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -1133,7 +1133,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -1441,7 +1441,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -1749,7 +1749,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2043,7 +2043,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2351,7 +2351,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2645,7 +2645,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2711,7 +2711,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2794,7 +2794,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2861,7 +2861,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -2920,7 +2920,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3054,7 +3054,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3133,7 +3133,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3267,7 +3267,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3380,7 +3380,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3468,7 +3468,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3555,7 +3555,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3622,7 +3622,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3697,7 +3697,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3772,7 +3772,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3839,7 +3839,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -3914,7 +3914,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4032,7 +4032,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4150,7 +4150,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4268,7 +4268,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4393,7 +4393,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4444,7 +4444,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4539,7 +4539,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4598,7 +4598,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4686,7 +4686,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4796,7 +4796,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4862,7 +4862,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -4994,7 +4994,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -5119,7 +5119,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -5207,7 +5207,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",
@@ -5245,7 +5245,7 @@
   "kind": "workflow",
   "source": {
    "type": "epl",
-   "captured": "2026-12-02",
+   "captured": "2026-12-04",
    "reference": "epl-baseline build 2026.1.1.17; fixed baseline reads (docs/evidence/phase-9)"
   },
   "confidence": "high",

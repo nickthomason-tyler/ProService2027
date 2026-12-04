@@ -61,7 +61,21 @@ NOTES: dict[str, dict[str, list[str]]] = {
         "questions": [],
     },
     "permit-type-create": {
-        "answers": [],
+        "answers": [
+            "Default permit status: `Submitted`, and for online submission `Submitted - Online` (the existing name; "
+            "39 permit types use it). Both apply when the spec names none.",
+            "`PMPERMITCAPAPPLICATIONTYPEID` defaults to 2 when the spec does not define it. The tool uses 2 on an "
+            "online work class link and 0 on an offline one, because every link holding 2 is online and every offline "
+            "link holds 0.",
+            "When the spec does not state them, `DAYSUNTILEXPIRE` is 180, and `ALLOWINTERNETSUBMISSION` and "
+            "`INTERNETFLAG` are 1. A stated value is never replaced, including 0 days, false, and `no_expiry` (an "
+            "unlimited permit type). The spec now keeps \"not stated\" apart from those values.",
+            "`PMPERMITWORKCLASS.DESCRIPTION` holds a concise narrative of the work class in industry language, drafted "
+            "by an agent and approved with the spec. It is written only when the operation creates the work class; "
+            "an existing work class keeps its own description.",
+            "Columns copied unchanged from the source permit type may carry the copied values. Settings that matter "
+            "come from the documentation and the spec.",
+        ],
         "flags": [
             "Copies about forty `PMPERMITTYPE` settings from an existing permit type named by `CloneFrom` and "
             "overrides the few the spec holds. Review which copied columns should not be copied.",
@@ -71,12 +85,10 @@ NOTES: dict[str, dict[str, list[str]]] = {
             "flag for either.",
             "Role security comes from the application's own procedure (see the flagged section), which added 14 rows "
             "in the sandbox, one per role. The rollback script deletes those rows itself.",
-            "The link rows set `PMPERMITCAPAPPLICATIONTYPEID` 0 and `PLREVIEWITEMCAPVISIBILITYID` 1, copied from the "
-            "proof of concept.",
+            "The link rows set `PLREVIEWITEMCAPVISIBILITYID` 1, copied from the proof of concept.",
         ],
         "questions": [
-            "Are the link defaults right for a new permit type, and which `PMPERMITTYPE` columns must not be copied "
-            "from another type? The full list is in `docs/review/permit-type-columns.md`.",
+            "None open for the permit type columns: see the answers above.",
         ],
     },
     "custom-field-layout-create": {

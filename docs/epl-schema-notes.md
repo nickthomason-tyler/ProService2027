@@ -179,3 +179,10 @@ Found on 2026-12-04. While workflow templates were being created and removed in 
 - How the application chooses which `CUSTOMSAVERPERMITMANAGEMENT*` table receives a new field's column. Development (2026-12-04): it uses two metrics, the table's total number of columns and its data size; the thresholds and tie-break are not yet given. It does not follow `PMPERMITTYPE.TABLENAME` (empty on every type) or fill order (table 7 has 42 columns). Create one field in the Admin UI on a clean layout and compare snapshots; until then `custom-field-layout-create` adds to the first table, which the fence proof of concept showed works.
 - The meaning of `CACONDITION.OPERATORID` values. No lookup table exists.
 - Where, if anywhere, conditions from `CONDITIONLIBRARY` bind to a case type (open in the knowledge pack too).
+
+## Permit type defaults (Phase 4c, 2026-12-04)
+
+Proven in the sandbox by `docs/evidence/phase-4/proving-queries/pt-1-default-statuses.sql` and `pt-2-capapplicationtype.sql`:
+
+- `PMPERMITSTATUS.NAME` `Submitted` exists once. The online status is named `Submitted - Online`; no status is named `Submitted Online`. 31 permit types default `DEFAULTPMPERMITSTATUSID` to Submitted, 10 to In Review, 2 to Issued. 39 default `DEFAULTWEBPMPERMITSTATUSID` to `Submitted - Online` and 4 to Submitted.
+- `PMPERMITTYPEWORKCLASS.PMPERMITCAPAPPLICATIONTYPEID` holds 0, 1, 2 or 3. Every link holding 1, 2 or 3 has `INTERNETFLAG` 1 (55, 41 and 76 links), and all 11 links with `INTERNETFLAG` 0 hold 0. A value other than 0 on an offline link has not been seen.

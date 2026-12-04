@@ -180,9 +180,12 @@ class PermitTypeAttributes(Strict):
     name: str = Field(min_length=1, max_length=50)  # PMPERMITTYPE.NAME nvarchar(50), PT-1
     prefix: str = Field(min_length=1, max_length=20)  # PMPERMITTYPE.PERMITPREFIX nvarchar(20), PT-1
     description: str | None = None
-    days_until_expire: int | None = Field(default=None, ge=0)  # None means unlimited
+    # Three-valued on purpose: None is "not stated", which the build fills (180 days, online), so it can be told from
+    # "no expiry" (no_expiry) and from a stated 0 or false.
+    days_until_expire: int | None = Field(default=None, ge=0)
+    no_expiry: bool = False
     days_until_expire_from_last_inspection: int | None = Field(default=None, ge=0)
-    available_online: bool = False
+    available_online: bool | None = None
     online_apply_type: str | None = Field(default=None, max_length=50)
     contact_types: list[str] = Field(default_factory=list)
     required_licenses: list[str] = Field(default_factory=list)
@@ -193,6 +196,12 @@ class PermitTypeAttributes(Strict):
     default_online_status_existing: str | None = Field(default=None, max_length=100)
     required_documents: list[str] = Field(default_factory=list)
 
+    @model_validator(mode="after")
+    def _no_expiry_has_no_days(self) -> PermitTypeAttributes:
+        if self.no_expiry and self.days_until_expire is not None:
+            raise ValueError("no_expiry and days_until_expire cannot both be stated")
+        return self
+
 
 class WorkClassAttributes(Strict):
     permit_type: ItemId
@@ -202,7 +211,10 @@ class WorkClassAttributes(Strict):
     renewal_fee_template: ItemId | None = None
     custom_field_layout: ItemId | None = None
     online_custom_field_layout: ItemId | None = None
-    allow_online: bool = False
+    allow_online: bool | None = None  # None is "not stated"; the build treats it as online
+    # PMPERMITWORKCLASS.DESCRIPTION (nvarchar(max)): a concise narrative of the work class in industry language, drafted
+    # by the agent and approved with the spec. Used only when the work class does not exist yet.
+    description: str | None = Field(default=None, max_length=500)
     allow_review_online: str | None = Field(default=None, max_length=50)
     online_address_required: bool = False
     default_assigned_to: str | None = Field(default=None, max_length=100)

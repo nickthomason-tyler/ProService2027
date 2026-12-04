@@ -112,7 +112,7 @@ def test_a_permit_type_comes_back_with_its_work_classes_and_contact_types() -> N
         pt_row("Commercial", "Applicant", Internet=0, AddressRequired=1)]))
     assert out == {"kind": "permit_type", "found": True, "objects": [{
         "id": "P-1",
-        "attributes": {"name": "Fence", "prefix": "FNC", "days_until_expire": 180,
+        "attributes": {"name": "Fence", "prefix": "FNC", "days_until_expire": 180, "no_expiry": False,
                        "days_until_expire_from_last_inspection": 0, "available_online": True,
                        "description": "Fence permit", "default_status_existing": "Applied",
                        "default_online_status_existing": "Submitted",
@@ -128,7 +128,8 @@ def test_a_permit_type_comes_back_with_its_work_classes_and_contact_types() -> N
 
 def test_an_unlimited_permit_type_has_no_expiry_days() -> None:
     out = object_state.shape("permit_type", pt_sets([pt_row(Unlimited=1, Days=0)]))
-    assert out["objects"][0]["attributes"]["days_until_expire"] is None
+    attributes = out["objects"][0]["attributes"]
+    assert attributes["days_until_expire"] is None and attributes["no_expiry"] is True
 
 
 def test_a_permit_type_with_no_work_class_has_an_empty_list() -> None:

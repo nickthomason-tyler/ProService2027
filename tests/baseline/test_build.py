@@ -143,7 +143,8 @@ def test_permit_types_carry_what_the_columns_prove() -> None:
     assert (a["name"], a["prefix"], a["days_until_expire"], a["available_online"]) == ("Fence", "FNC", 180, True)
     assert a["default_status_existing"] == "Submitted" and a["default_online_status_existing"] == "Submitted - Online"
     co = item(result, "pt-certificate-of-occupancy")["attributes"]
-    assert co.get("days_until_expire") is None  # unlimited
+    assert co.get("days_until_expire") is None and co["no_expiry"] is True  # unlimited is stated, not left unset
+    assert "no_expiry" not in a or a["no_expiry"] is False  # a limited type is not marked unlimited
 
 
 def test_work_classes_are_one_item_per_type_and_class_pair() -> None:

@@ -247,3 +247,22 @@ def test_an_expiration_marked_tbd_never_reads_unlimited(inputs: ad.Inputs, tmp_p
     _, rows = read(built.save(tmp_path / "req.docx"))
     expiry = next(r for r in rows if r[0] == "Days until expiration")
     assert "Unlimited" not in expiry[1] and "TBD" in expiry[1]
+
+
+def _expiry_row(inputs: ad.Inputs, tmp_path: Path, **change: object) -> list[str]:
+    pt = {i.id: i for i in inputs.spec}["pt-fence-sample"]
+    attributes = pt.attributes.model_copy(update=change)
+    spec = [pt.model_copy(update={"attributes": attributes, "tbd": []}) if i.id == pt.id else i for i in inputs.spec]
+    built = ad.requirements_spec(inputs.__class__(**{**inputs.__dict__, "spec": spec}), pt.id)
+    _, rows = read(built.save(tmp_path / "req.docx"))
+    return next(r for r in rows if r[0] == "Days until expiration")
+
+
+def test_an_expiry_the_spec_states_as_none_reads_unlimited(inputs: ad.Inputs, tmp_path: Path) -> None:
+    row = _expiry_row(inputs, tmp_path, days_until_expire=None, no_expiry=True)
+    assert "Unlimited" in row[1]
+
+
+def test_an_expiry_the_spec_does_not_state_reads_not_stated_never_unlimited(inputs: ad.Inputs, tmp_path: Path) -> None:
+    row = _expiry_row(inputs, tmp_path, days_until_expire=None, no_expiry=False)
+    assert "Not stated" in row[1] and "Unlimited" not in row[1]

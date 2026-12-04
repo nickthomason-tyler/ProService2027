@@ -76,8 +76,9 @@ FROM PMPERMITTYPE src WHERE src.NAME = @CloneFrom;
 
 -- 2. Work classes: only the ones that do not exist yet (a work class is shared by name across permit types)
 INSERT INTO PMPERMITWORKCLASS (PMPERMITWORKCLASSID, NAME, DESCRIPTION, LASTCHANGEDBY, LASTCHANGEDON, ROWVERSION)
-SELECT j.Id, j.Name, NULL, @ChangedBy, GETDATE(), 1
-FROM OPENJSON(@WorkClasses) WITH (Id char(36) '$.id', Name nvarchar(50) '$.name') j
+SELECT j.Id, j.Name, NULLIF(j.Description, ''), @ChangedBy, GETDATE(), 1
+FROM OPENJSON(@WorkClasses) WITH (Id char(36) '$.id', Name nvarchar(50) '$.name',
+                                  Description nvarchar(500) '$.description') j
 WHERE NOT EXISTS (SELECT 1 FROM PMPERMITWORKCLASS w WHERE w.NAME = j.Name);
 
 -- 3. The permit type and work class links, each on the workflow, fee template and layouts created for it
@@ -86,11 +87,12 @@ INSERT INTO PMPERMITTYPEWORKCLASS (PMPERMITTYPEWORKCLASSID, PMPERMITTYPEID, PMPE
     ISCAPADDRESSREQUIRED, RENEWALFEETEMPLATEID, PLREVIEWITEMCAPVISIBILITYID, FILESETID, REQUIREALLCERTTYPE,
     DEFAULTCASEASSIGNEDTO, VALIDATECERTIFICATIONSFORALLCONTACTS, VALIDATEPROFLICENSESFORALLCONTACTS, ISACTIVE)
 SELECT j.LinkId, @PermitTypeId, w.PMPERMITWORKCLASSID, j.WorkflowId, NULLIF(j.LayoutId, ''), NULLIF(j.FeeTemplateId, ''),
-    NULLIF(j.OnlineLayoutId, ''), j.Internet, 0, j.AddressRequired, NULL, 1, NULL, 0, NULL, 0, 0, 1
+    NULLIF(j.OnlineLayoutId, ''), j.Internet, j.CapApplicationType, j.AddressRequired, NULL, 1, NULL, 0, NULL, 0, 0, 1
 FROM OPENJSON(@WorkClasses) WITH (LinkId char(36) '$.link_id', Name nvarchar(50) '$.name',
                                   WorkflowId char(36) '$.workflow_id', LayoutId char(36) '$.layout_id',
                                   FeeTemplateId char(36) '$.fee_template_id', OnlineLayoutId char(36) '$.online_layout_id',
-                                  Internet int '$.internet', AddressRequired int '$.address_required') j
+                                  Internet int '$.internet', AddressRequired int '$.address_required',
+                                  CapApplicationType int '$.cap_application_type') j
 JOIN PMPERMITWORKCLASS w ON w.NAME = j.Name;
 
 -- 4. Contact types on each link (OBJTYPEID = the link, OBJCLASSID = the work class), optional and not default online

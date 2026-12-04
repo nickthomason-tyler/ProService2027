@@ -13,7 +13,7 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 
 ## Open questions for Development
 
-- `permit-type-create`: Are the link defaults right for a new permit type, and which `PMPERMITTYPE` columns must not be copied from another type? The full list is in `docs/review/permit-type-columns.md`.
+- `permit-type-create`: None open for the permit type columns: see the answers above.
 - `custom-field-layout-create`: What are the column count and data size limits, and the order the application prefers among the seven tables, so the tool can choose the same table? (A tool that adds to any table other than the first needs that table on the in-bounds list, which Nick approves.)
 
 ## fee-template-create
@@ -302,7 +302,7 @@ Creates a permit type by copying the settings the spec does not hold from an exi
 | `FriendlyName` | text(150) | Friendly name, or empty to keep the copied one |
 | `DefaultStatus` | text(50) | Default permit status name, or empty to keep the copied one |
 | `DefaultOnlineStatus` | text(50) | Default online permit status name, or empty to keep the copied one |
-| `WorkClasses` | json of {id: guid, link_id: guid, name: text, workflow_id: guid, fee_template_id: text, layout_id: text, online_layout_id: text, internet: int, address_required: int} | One object per work class of the type, with the ids of what it links |
+| `WorkClasses` | json of {id: guid, link_id: guid, name: text, workflow_id: guid, fee_template_id: text, layout_id: text, online_layout_id: text, internet: int, address_required: int, cap_application_type: int, description: text} | One object per work class of the type, with the ids of what it links |
 | `Contacts` | json of {id: guid, link_id: guid, contact_type: text} | One object per contact type on each work class link |
 
 ### Tables it writes
@@ -332,21 +332,29 @@ Each count is compared to the database's own row count before and after, and the
 - another permit type uses a work class this operation created
 - the type was changed after it was created
 
+### Answers from Development
+
+- Default permit status: `Submitted`, and for online submission `Submitted - Online` (the existing name; 39 permit types use it). Both apply when the spec names none.
+- `PMPERMITCAPAPPLICATIONTYPEID` defaults to 2 when the spec does not define it. The tool uses 2 on an online work class link and 0 on an offline one, because every link holding 2 is online and every offline link holds 0.
+- When the spec does not state them, `DAYSUNTILEXPIRE` is 180, and `ALLOWINTERNETSUBMISSION` and `INTERNETFLAG` are 1. A stated value is never replaced, including 0 days, false, and `no_expiry` (an unlimited permit type). The spec now keeps "not stated" apart from those values.
+- `PMPERMITWORKCLASS.DESCRIPTION` holds a concise narrative of the work class in industry language, drafted by an agent and approved with the spec. It is written only when the operation creates the work class; an existing work class keeps its own description.
+- Columns copied unchanged from the source permit type may carry the copied values. Settings that matter come from the documentation and the spec.
+
 ### Review notes
 
 - Copies about forty `PMPERMITTYPE` settings from an existing permit type named by `CloneFrom` and overrides the few the spec holds. Review which copied columns should not be copied.
 - Reuses a work class that exists (by name) and creates one that does not; the rollback removes only the work classes it created.
 - Contact types are added with `ISREQUIRED` 0 and `ISDEFAULTONLINECONTACTTYPE` 0, because the spec has no flag for either.
 - Role security comes from the application's own procedure (see the flagged section), which added 14 rows in the sandbox, one per role. The rollback script deletes those rows itself.
-- The link rows set `PMPERMITCAPAPPLICATIONTYPEID` 0 and `PLREVIEWITEMCAPVISIBILITYID` 1, copied from the proof of concept.
+- The link rows set `PLREVIEWITEMCAPVISIBILITYID` 1, copied from the proof of concept.
 
 ### Open questions
 
-- Are the link defaults right for a new permit type, and which `PMPERMITTYPE` columns must not be copied from another type? The full list is in `docs/review/permit-type-columns.md`.
+- None open for the permit type columns: see the answers above.
 
 ### Apply script
 
-`permit-type-create.apply.sql`, sha256 `e137af4f62e6b8d40524f1c71d87e9046a00861385ba8226d46ae932331bce74`
+`permit-type-create.apply.sql`, sha256 `4fb1de14e5cff79270ae8336f8371ba4b149fd8dacde6c584ca56d397cf92ac4`
 
 ```sql
 -- permit-type-create: a permit type with its work classes, contact types and role security.
@@ -427,8 +435,9 @@ FROM PMPERMITTYPE src WHERE src.NAME = @CloneFrom;
 
 -- 2. Work classes: only the ones that do not exist yet (a work class is shared by name across permit types)
 INSERT INTO PMPERMITWORKCLASS (PMPERMITWORKCLASSID, NAME, DESCRIPTION, LASTCHANGEDBY, LASTCHANGEDON, ROWVERSION)
-SELECT j.Id, j.Name, NULL, @ChangedBy, GETDATE(), 1
-FROM OPENJSON(@WorkClasses) WITH (Id char(36) '$.id', Name nvarchar(50) '$.name') j
+SELECT j.Id, j.Name, NULLIF(j.Description, ''), @ChangedBy, GETDATE(), 1
+FROM OPENJSON(@WorkClasses) WITH (Id char(36) '$.id', Name nvarchar(50) '$.name',
+                                  Description nvarchar(500) '$.description') j
 WHERE NOT EXISTS (SELECT 1 FROM PMPERMITWORKCLASS w WHERE w.NAME = j.Name);
 
 -- 3. The permit type and work class links, each on the workflow, fee template and layouts created for it
@@ -437,11 +446,12 @@ INSERT INTO PMPERMITTYPEWORKCLASS (PMPERMITTYPEWORKCLASSID, PMPERMITTYPEID, PMPE
     ISCAPADDRESSREQUIRED, RENEWALFEETEMPLATEID, PLREVIEWITEMCAPVISIBILITYID, FILESETID, REQUIREALLCERTTYPE,
     DEFAULTCASEASSIGNEDTO, VALIDATECERTIFICATIONSFORALLCONTACTS, VALIDATEPROFLICENSESFORALLCONTACTS, ISACTIVE)
 SELECT j.LinkId, @PermitTypeId, w.PMPERMITWORKCLASSID, j.WorkflowId, NULLIF(j.LayoutId, ''), NULLIF(j.FeeTemplateId, ''),
-    NULLIF(j.OnlineLayoutId, ''), j.Internet, 0, j.AddressRequired, NULL, 1, NULL, 0, NULL, 0, 0, 1
+    NULLIF(j.OnlineLayoutId, ''), j.Internet, j.CapApplicationType, j.AddressRequired, NULL, 1, NULL, 0, NULL, 0, 0, 1
 FROM OPENJSON(@WorkClasses) WITH (LinkId char(36) '$.link_id', Name nvarchar(50) '$.name',
                                   WorkflowId char(36) '$.workflow_id', LayoutId char(36) '$.layout_id',
                                   FeeTemplateId char(36) '$.fee_template_id', OnlineLayoutId char(36) '$.online_layout_id',
-                                  Internet int '$.internet', AddressRequired int '$.address_required') j
+                                  Internet int '$.internet', AddressRequired int '$.address_required',
+                                  CapApplicationType int '$.cap_application_type') j
 JOIN PMPERMITWORKCLASS w ON w.NAME = j.Name;
 
 -- 4. Contact types on each link (OBJTYPEID = the link, OBJCLASSID = the work class), optional and not default online

@@ -522,9 +522,9 @@ def _reachable(inp: Inputs, permit_type: Any) -> dict[str, list[Any]]:
 
 def _permit_type_table(ctx: _Context, pt: Any) -> None:
     a, v = pt.attributes, ctx.spec_value
-    # An unset expiration means unlimited, unless the sources do not give it: then it is TBD, never "Unlimited".
-    days = a.days_until_expire if a.days_until_expire is not None else (
-        None if in_tbd(pt, "days_until_expire") else "Unlimited")
+    # Unlimited only when the spec says so (no_expiry). An expiration that is not stated is never shown as unlimited.
+    not_stated = None if in_tbd(pt, "days_until_expire") else "Not stated"
+    days = "Unlimited" if a.no_expiry else (a.days_until_expire if a.days_until_expire is not None else not_stated)
     ctx.doc.table(["Setting", "Value", "Ref"], [
         ["Name", v(a.name, pt, "name"), pt.id], ["Prefix", v(a.prefix, pt, "prefix"), pt.id],
         ["Description", v(a.description, pt, "description"), pt.id],

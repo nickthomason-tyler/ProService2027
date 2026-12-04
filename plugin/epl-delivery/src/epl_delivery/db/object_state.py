@@ -65,6 +65,7 @@ def _permit_type(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             obj = objects[pid] = {"id": pid, "attributes": {
                 "name": row["PermitTypeName"], "prefix": row["Prefix"],
                 "days_until_expire": None if row["Unlimited"] else int(row["Days"]),
+                "no_expiry": bool(row["Unlimited"]),
                 "days_until_expire_from_last_inspection": int(row["DaysFromInspection"] or 0),
                 "available_online": bool(row["Online"]), "description": row["FriendlyName"],
                 "default_status_existing": row["DefaultStatus"],

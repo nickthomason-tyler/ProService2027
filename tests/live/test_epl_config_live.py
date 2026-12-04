@@ -421,6 +421,9 @@ class _Prereqs:
             assert out.committed, (out.refused, out.problems)
 
 
+NARRATIVE = "ZZ P4 narrative that must reach only a work class this operation creates."
+
+
 def _pt_values(conn, author: str, pre: _Prereqs) -> dict:
     existing, fresh = _existing_work_class(conn), f"ZZ P4 {uuid.uuid4().hex[:8]}"
     contacts = _contact_types(conn)
@@ -428,11 +431,12 @@ def _pt_values(conn, author: str, pre: _Prereqs) -> dict:
     for name in (existing, fresh):
         classes.append({"id": str(uuid.uuid4()), "link_id": str(uuid.uuid4()), "name": name,
                         "workflow_id": pre.workflow["WorkflowId"], "fee_template_id": pre.fees["TemplateId"],
-                        "layout_id": "", "online_layout_id": "", "internet": 1, "address_required": 0})
+                        "layout_id": "", "online_layout_id": "", "internet": 1, "address_required": 0,
+                        "cap_application_type": 2, "description": NARRATIVE})
     return {"PermitTypeId": str(uuid.uuid4()), "ChangedBy": author, "Name": f"ZZ P4 {uuid.uuid4().hex[:8]}",
             "Prefix": "ZZ" + uuid.uuid4().hex[:6].upper(), "CloneFrom": _clone_source(conn), "Days": 90,
-            "DaysFromInspection": 30, "Online": 1, "FriendlyName": "ZZ P4 friendly", "DefaultStatus": "",
-            "DefaultOnlineStatus": "", "WorkClasses": classes,
+            "DaysFromInspection": 30, "Online": 1, "FriendlyName": "ZZ P4 friendly",
+            "DefaultStatus": "Submitted", "DefaultOnlineStatus": "Submitted - Online", "WorkClasses": classes,
             "Contacts": [{"id": str(uuid.uuid4()), "link_id": w["link_id"], "contact_type": t}
                          for w in classes for t in contacts]}
 
@@ -443,9 +447,23 @@ def test_permit_type_apply_then_void_leaves_the_tables_as_they_were(conn, author
     roles = _one(conn, "SELECT COUNT(*) FROM ROLES")[0][0]
     with _Prereqs(conn, author) as pre:
         values = _pt_values(conn, author, pre)
+        reused = values["WorkClasses"][0]["name"]
+        reused_description = _one(conn, "SELECT DESCRIPTION FROM PMPERMITWORKCLASS WHERE NAME = %s", (reused,))[0][0]
         try:
             applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
             assert applied.committed, (applied.refused, applied.problems)
+            descriptions = dict(_one(conn, "SELECT NAME, DESCRIPTION FROM PMPERMITWORKCLASS WHERE NAME IN (%s, %s)",
+                                     (reused, values["WorkClasses"][1]["name"])))
+            assert descriptions[values["WorkClasses"][1]["name"]] == NARRATIVE  # created: the narrative is written
+            assert descriptions[reused] == reused_description  # reused: its own description is left alone
+            statuses = _one(conn, "SELECT s.NAME, w.NAME FROM PMPERMITTYPE t "
+                                  "JOIN PMPERMITSTATUS s ON s.PMPERMITSTATUSID = t.DEFAULTPMPERMITSTATUSID "
+                                  "JOIN PMPERMITSTATUS w ON w.PMPERMITSTATUSID = t.DEFAULTWEBPMPERMITSTATUSID "
+                                  "WHERE t.PMPERMITTYPEID = %s", (values["PermitTypeId"],))[0]
+            assert tuple(statuses) == ("Submitted", "Submitted - Online")
+            cap = _one(conn, "SELECT DISTINCT PMPERMITCAPAPPLICATIONTYPEID FROM PMPERMITTYPEWORKCLASS "
+                             "WHERE PMPERMITTYPEID = %s", (values["PermitTypeId"],))
+            assert [r[0] for r in cap] == [2]
             now = _pt_counts(conn)
             assert now == {"PMPERMITTYPE": before["PMPERMITTYPE"] + 1,
                            "PMPERMITWORKCLASS": before["PMPERMITWORKCLASS"] + 1,  # one reused, one created
@@ -508,7 +526,7 @@ def test_get_object_state_reports_the_applied_permit_type_and_then_nothing_after
             assert found["found"] and found["objects"][0]["id"] == values["PermitTypeId"]
             obj = found["objects"][0]
             assert obj["attributes"] | {"contact_types": None} == {
-                "name": values["Name"], "prefix": values["Prefix"], "days_until_expire": 90,
+                "name": values["Name"], "prefix": values["Prefix"], "days_until_expire": 90, "no_expiry": False,
                 "days_until_expire_from_last_inspection": 30, "available_online": True,
                 "description": "ZZ P4 friendly", "default_status_existing": obj["attributes"][
                     "default_status_existing"], "default_online_status_existing": obj["attributes"][

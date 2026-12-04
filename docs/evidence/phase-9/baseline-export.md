@@ -42,3 +42,8 @@ Build 2026.1.1.17, captured 2026-12-02.
 ## Re-running
 
 A new EnerGov release gets a new export: `epl baseline export --environment epl-baseline` writes `data/baseline/<new build>/` and leaves the old build in place. `epl baseline list` shows the builds. Rewriting a build replaces its folder, so a diff shows what changed.
+
+## Re-export, 2026-12-04
+
+Run again with `epl baseline export --environment epl-baseline` after the spec gained `no_expiry` (unlimited used to be an unset `days_until_expire`, which now means "not stated"). Compared with the 2026-12-02 files, ignoring the capture date, one record changed: the one permit type with unlimited expiry gained `"no_expiry": true`. Counts and every other record are identical, and the capture date on each record is now 2026-12-04.
+

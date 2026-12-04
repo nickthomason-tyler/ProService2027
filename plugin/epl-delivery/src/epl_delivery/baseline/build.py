@@ -128,6 +128,7 @@ class _Builder:
             attrs = {
                 "name": row["name"], "prefix": _text(row.get("prefix")),
                 "days_until_expire": None if row.get("unlimited") else row.get("days"),
+                "no_expiry": True if row.get("unlimited") else None,
                 "days_until_expire_from_last_inspection": row.get("days_last_inspection") or None,
                 "available_online": bool(row.get("online")),
                 "default_status_existing": statuses.get(row.get("status")),
