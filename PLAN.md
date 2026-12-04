@@ -188,6 +188,8 @@ Checkpoint: Nick approves 0.1.0 and names the Stage 0 pilot consultants.
 
 ## R3: Environmental Health and legacy profile (release 0.2.0)
 
+Status on 2026-12-03: steps 1, 2 and 5 are built here; steps 3 and 4 and their first two Done-when lines were done in Phase 8b. The nine EH evals pass 3 of 3 with the plugin loaded, and `eh-current-state` ran live on the sandbox (`docs/evidence/r3/environmental-health.md`). Design calls are D37. Waiting on the checkpoint: Nick approves 0.2.0.
+
 Reuse: the supplied `inbox/existing-skills/Environmental health domain-v1/skills/environmental-health-domain/` (its references are identical to the ECHO-CX copy, and its SKILL.md is the newer, shorter version), `ECHO-CX/.claude/skills/eh-domain-qa/`, `eh-current-state/`, `ECHO-CX/knowledge/environmental-health/` (scrub the client name in `reviews/review-setup.md`), `ECHO-CX/ssrs/queries/`, `MiltonGA_DataExtract/SQL-CityView/extract_permit_config.py`, `build_augusta/prepare_workbook.py` and `check_export.py`.
 
 Steps

@@ -41,7 +41,7 @@ from ..spec.store import FileSpecStore, LifecycleError, Role
 from . import crawler, ingest, ledger
 
 SERVICE = "intake"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 TOOL_NAMES = (
     "tyl_epl_intake_site_sync", "tyl_epl_intake_file_sync", "tyl_epl_intake_source_search",
     "tyl_epl_intake_source_get", "tyl_epl_intake_coverage_refresh", "tyl_epl_intake_ready_calculate",
