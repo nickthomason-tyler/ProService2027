@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased (Phase 3, guardrails for writes)
+
+- Do not release a build with this entry: it carries the Phase 3 stub `epl-config` server, which Phase 4 replaces.
+- Added the write-side hooks (`guard/write.py`, `guard/stop.py`): every `epl-config` call is checked for role (configuration only), target environment (the bound environment, kind `sandbox`, `test` or `implementation`, no recorded fingerprint refusal) and spec item (in an approved version that still matches its hash, and is the pinned or latest version). `Stop` and `SubagentStop` keep a configuration agent from finishing with an open failure inside the fix-loop cap or a committed write missing from the change log.
+- The audit log now records the change set, whether it committed, and rows expected against rows changed for every `epl-config` result, and flags a mismatch to the agent.
+- `epl-read` log lines for a refused call now carry a `tag`, so a fingerprint refusal can be told from other refusals.
+- Added the stub `epl-config` server with `tyl_epl_config_change_set_create` and `tyl_epl_config_change_set_void`. They open no database and change nothing.
+
 ## 0.2.0 (R3, Environmental Health)
 
 - Added `environmental-health-domain` (the supplied regulatory reference, with a US-only caveat for Canada and the US Virgin Islands), `eh-domain-qa` and `eh-current-state`. Both EH skills read through `epl-read` with no shell and write only under `clients/<id>/out/`.

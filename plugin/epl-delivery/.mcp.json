@@ -27,6 +27,13 @@
         "-m",
         "epl_delivery.legacy.server"
       ]
+    },
+    "epl-config": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh",
+      "args": [
+        "-m",
+        "epl_delivery.config.server"
+      ]
     }
   }
 }
