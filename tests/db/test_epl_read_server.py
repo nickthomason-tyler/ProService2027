@@ -150,6 +150,9 @@ def test_a_fingerprint_mismatch_refuses_before_anything_runs(world: dict[str, An
     assert "prod.example.com" not in text
     conn = world["connect"].connections[0]
     assert conn.closed and conn.user_sql() == [] and len(conn.executed) == 1
+    # The Phase 3 write hook reads this line (guard/write.py) to refuse a write to an environment that failed its check.
+    (line,) = [json.loads(x) for x in (world["record"] / "audit" / "epl-read.jsonl").read_text().splitlines()]
+    assert (line["environment_id"], line["outcome"], line["tag"]) == ("echo-sandbox", "refused", "fingerprint")
 
 
 def test_an_env_file_pointing_elsewhere_is_refused(world: dict[str, Any]) -> None:

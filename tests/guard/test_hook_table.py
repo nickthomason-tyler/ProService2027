@@ -192,7 +192,8 @@ HOOK_COMMAND = "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh"
 
 def test_hooks_json_registers_every_guard_to_fail_closed() -> None:
     hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
-    expected = {"PreToolUse": "pre", "PostToolUse": "post", "PostToolUseFailure": "post_failure"}
+    expected = {"PreToolUse": "pre", "PostToolUse": "post", "PostToolUseFailure": "post_failure", "Stop": "stop",
+                "SubagentStop": "subagent_stop"}
     assert set(hooks) == set(expected)
     for event, arg in expected.items():
         (group,) = hooks[event]
@@ -221,6 +222,8 @@ def test_hooks_json_registers_every_guard_to_fail_closed() -> None:
         ("mcp__plugin_epl-delivery_epl-read__tyl_epl_db_query_search", True),
         ("mcp__plugin_epl-delivery_epl-read__tyl_epl_db_named_query_get", True),
         ("mcp__plugin_epl-delivery_legacy-read__tyl_epl_legacy_config_sync", True),
+        ("mcp__plugin_epl-delivery_epl-config__tyl_epl_config_change_set_create", True),
+        ("mcp__plugin_epl-delivery_epl-config__tyl_epl_config_change_set_void", True),
         ("mcp__plugin_epl-delivery_spec-store__tyl_epl_profile_item_get", False),
         ("TodoWrite", False),
         ("Glob", False),

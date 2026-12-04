@@ -218,7 +218,7 @@ def build_server(record: Path | None, role: str = "observer", registry_path: Pat
                 try:
                     out = fn(*args, **kwargs)
                 except Refused as exc:
-                    finish("refused", reason=str(exc))
+                    finish("refused", reason=str(exc), tag=exc.tag)
                     raise ToolError(f"[{exc.tag}] {exc}") from exc
                 except (ReadRefused, library.LibraryError) as exc:
                     state.spent()

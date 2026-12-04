@@ -1,9 +1,9 @@
 {
-  "description": "epl-delivery guards (R1): deny database clients, drivers, connection strings and .env access outside epl-read, pre-check epl-read and legacy-read input, and audit every tool call. Every handler fails closed.",
+  "description": "epl-delivery guards (R1, Phase 3): deny database clients, drivers, connection strings and .env access outside epl-read, pre-check epl-read and legacy-read input, check every epl-config write (role, target environment, approved and pinned spec item), audit every tool call with rows changed against rows expected, and keep a configuration agent from finishing with an open failure or a write missing from the change log. Every handler fails closed.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(Bash|Read|Grep|Edit|Write|MultiEdit|NotebookEdit|mcp__plugin_epl-delivery_epl-read__.*|mcp__plugin_epl-delivery_legacy-read__.*)$",
+        "matcher": "^(Bash|Read|Grep|Edit|Write|MultiEdit|NotebookEdit|mcp__plugin_epl-delivery_epl-read__.*|mcp__plugin_epl-delivery_legacy-read__.*|mcp__plugin_epl-delivery_epl-config__.*)$",
         "hooks": [
           {
             "type": "command",
@@ -42,6 +42,36 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh",
             "args": [
               "post_failure"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh",
+            "args": [
+              "stop"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-guard.sh",
+            "args": [
+              "subagent_stop"
             ],
             "timeout": 30,
             "onFailure": "block"

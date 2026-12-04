@@ -28,6 +28,7 @@ from typing import Any
 EPL_READ_PREFIX = "mcp__plugin_epl-delivery_epl-read__"
 SERVER_LOGS = {EPL_READ_PREFIX: "epl-read.jsonl", "mcp__plugin_epl-delivery_legacy-read__": "legacy-read.jsonl"}
 EPL_READ_FIELDS = ("environment_id", "row_count", "correlation_id")
+CONFIG_PREFIX = "mcp__plugin_epl-delivery_epl-config__"
 SERVER_LOG = "epl-read.jsonl"
 MAX_INPUT_STRING = 500
 SERVER_LOG_TAIL = 200
@@ -62,6 +63,19 @@ def record(
     return path
 
 
+def record_line(
+    event: str,
+    payload: Mapping[str, Any],
+    environ: Mapping[str, str] | None = None,
+    reason: str | None = None,
+) -> dict[str, Any]:
+    """Like `record`, but returns the line it appended, so a hook can act on what the line says."""
+    env = os.environ if environ is None else environ
+    line = build_line(event, payload, env, reason)
+    append_line(line, audit_path(env))
+    return line
+
+
 def build_line(
     event: str,
     payload: Mapping[str, Any],
@@ -93,6 +107,8 @@ def build_line(
         fields = epl_read_fields(source)
         line.update(fields)
         line["login"] = lookup_login(env.get("EPL_CLIENT_RECORD"), fields.get("correlation_id"), SERVER_LOGS[prefix])
+    if event == "post" and isinstance(tool, str) and tool.startswith(CONFIG_PREFIX):
+        line.update(config_fields(payload.get("tool_response")))
     return line
 
 
@@ -160,6 +176,54 @@ def epl_read_fields(response: Any) -> dict[str, Any]:
         value = found.get(key) if found else None
         fields[key] = value if _is_audit_scalar(value) else None
     return fields
+
+
+def config_fields(response: Any) -> dict[str, Any]:
+    """The change set, whether it committed, and rows expected against rows changed, from an `epl-config` response.
+
+    Only these short scalars are copied, never a snapshot or a row value. `row_mismatch` is true when the counts
+    differ and also when either is missing, because a write that does not say what it changed cannot be trusted.
+    """
+    found = _find_with_key(response, "change_set_id", 0) or {}
+    change_set = found.get("change_set_id")
+    committed = found.get("committed")
+    expected, changed = found.get("rows_expected"), found.get("rows_changed")
+    counts = [n for n in (expected, changed) if isinstance(n, int) and not isinstance(n, bool)]
+    return {
+        "change_set_id": change_set if isinstance(change_set, str) and len(change_set) <= _MAX_AUDIT_STRING else None,
+        "committed": committed if isinstance(committed, bool) else None,
+        "rows_expected": expected if len(counts) == 2 else None,
+        "rows_changed": changed if len(counts) == 2 else None,
+        "row_mismatch": len(counts) != 2 or expected != changed,
+    }
+
+
+def _find_with_key(value: Any, key: str, depth: int) -> dict[str, Any] | None:
+    """The mapping that holds `key`, found through the same response shapes `_find_audit` accepts."""
+    if depth > _MAX_DEPTH:
+        return None
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except (ValueError, RecursionError):
+            return None
+        return _find_with_key(parsed, key, depth + 1) if not isinstance(parsed, str) else None
+    if isinstance(value, Mapping):
+        if key in value:
+            return dict(value)
+        for name in ("structuredContent", "structured_content", "content"):
+            if name in value:
+                found = _find_with_key(value[name], key, depth + 1)
+                if found is not None:
+                    return found
+        return None
+    if isinstance(value, list):
+        for block in value:
+            if isinstance(block, Mapping) and isinstance(block.get("text"), str):
+                found = _find_with_key(block["text"], key, depth + 1)
+                if found is not None:
+                    return found
+    return None
 
 
 def lookup_login(record_dir: str | None, correlation_id: Any, log_name: str = SERVER_LOG) -> str | None:
