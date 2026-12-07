@@ -285,6 +285,8 @@ Done when
 
 Checkpoint: Development reviews the packet. Reviewed scripts change to `reviewed` only when Nick confirms.
 
+Deferred from Phase 4 (pick up before the first client build, with Phase 11 fee work): `library-fee-create` builds Fixed fees only. Add the other fee types a client's fee schedule will use: Calculated (formula and per-unit rates, `per_n_units`), Percentage, and tiered or table fees. Each needs a proving query for the CAFEESETUP columns it sets, a script or branch, live apply and void, and a packet entry. The builder refuses them today with a message naming the fee type.
+
 ## Phase 5: Configuration agent
 
 Reuse: the knowledge in `CSProServices/.claude/agents/permit-{casetype,workflow,fees,customfields}.md` and `CSProServices/knowledge/permitting/config/*.md`, and `knowledge/permitting/build-sequence.md` for `change-planning`.

@@ -52,6 +52,7 @@ def make_world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, library: dict[st
     record = tmp_path / "record"
     items = json.loads(FIXTURE.read_text())
     for item in items:
+        item["attributes"].pop("library_fee_name", None)  # these tests name existing library fees, or none
         if item["id"] in library:
             item["attributes"]["library_fee_existing"] = library[item["id"]]
     person = FileSpecStore(record, Role.person)

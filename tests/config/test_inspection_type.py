@@ -64,7 +64,7 @@ def test_ids_are_stable_and_distinct(tmp_path: Path) -> None:
 
 def test_an_inspection_type_with_no_department_is_refused(tmp_path: Path) -> None:
     with pytest.raises(builders.BuildRefused, match="department"):
-        build(record(tmp_path), INSPECTION)  # the shared fixture states none
+        build(record(tmp_path, with_inspection(department=None)), INSPECTION)
 
 
 def test_the_group_text_is_limited_to_one_hundred_characters() -> None:

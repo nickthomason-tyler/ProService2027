@@ -126,7 +126,8 @@ def test_the_clear_rows_are_the_applications_own_utc_stamped_statement(entry) ->
     db = world()
     engine.run(db, entry, values(), "apply", allow_draft_scripts=True, author=USER)
     text = next(s for s in db.sql if s.startswith("INSERT INTO CACHECLEARQUEUE"))
-    assert "GETUTCDATE()" in text and "'Role'" in text and ", 3," in text and ROLE_IDS[0] not in text
+    assert "GETDATE()" in text and "GETUTCDATE" not in text  # the application stamps local time
+    assert "'Role'" in text and ", 3," in text and ROLE_IDS[0] not in text
 
 
 def test_a_void_reads_the_roles_before_the_script_deletes_them_and_queues_the_same_rows(entry) -> None:

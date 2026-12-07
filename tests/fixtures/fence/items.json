@@ -103,8 +103,8 @@
     "owner": "client",
     "process": "Fence permitting",
     "attributes": {
-      "fee_template": "ft-fence-sample-fees", "order": 1, "display_name": "Permit Fee", "fee_type": "Fixed",
-      "rate": "75", "gl_debit": "100-4100", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "library_fee_name": "Fence Permit Fee (Sample)", "fee_template": "ft-fence-sample-fees", "order": 1, "display_name": "Permit Fee", "fee_type": "Fixed",
+      "rate": "75", "effective_date": "2026-01-01",
       "hidden": false, "online": true
     }
   },
@@ -116,8 +116,8 @@
     "owner": "client",
     "process": "Fence permitting",
     "attributes": {
-      "fee_template": "ft-fence-sample-fees", "order": 2, "display_name": "Plan Review Fee", "fee_type": "Fixed",
-      "rate": "$25.00", "gl_debit": "100-4200", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "library_fee_name": "Fence Plan Review Fee (Sample)", "fee_template": "ft-fence-sample-fees", "order": 2, "display_name": "Plan Review Fee", "fee_type": "Fixed",
+      "rate": "$25.00", "effective_date": "2026-01-01",
       "hidden": false, "online": true
     }
   },
@@ -129,8 +129,8 @@
     "owner": "client",
     "process": "Fence permitting",
     "attributes": {
-      "fee_template": "ft-fence-sample-fees", "order": 3, "display_name": "Technology Fee", "fee_type": "Fixed",
-      "rate": "5", "gl_debit": "100-4300", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "library_fee_name": "Fence Technology Fee (Sample)", "fee_template": "ft-fence-sample-fees", "order": 3, "display_name": "Technology Fee", "fee_type": "Fixed",
+      "rate": "5", "effective_date": "2026-01-01",
       "hidden": false, "online": true
     }
   },
@@ -142,8 +142,8 @@
     "owner": "client",
     "process": "Fence permitting",
     "attributes": {
-      "fee_template": "ft-fence-sample-commercial-fees", "order": 1, "display_name": "Permit Fee", "fee_type": "Fixed",
-      "rate": "150", "gl_debit": "100-4100", "gl_credit": "100-2100", "effective_date": "2026-01-01",
+      "library_fee_name": "Fence Commercial Permit Fee (Sample)", "fee_template": "ft-fence-sample-commercial-fees", "order": 1, "display_name": "Permit Fee", "fee_type": "Fixed",
+      "rate": "150", "effective_date": "2026-01-01",
       "hidden": false, "online": true
     }
   },
@@ -184,7 +184,7 @@
     "confidence": "high",
     "owner": "client",
     "process": "Fence permitting",
-    "attributes": {"name": "Final Fence"}
+    "attributes": {"name": "Final Fence", "department": "Building", "inspection_group": "Building"}
   },
   {
     "id": "rt-fence-plan-review",
@@ -193,6 +193,6 @@
     "confidence": "high",
     "owner": "client",
     "process": "Fence permitting",
-    "attributes": {"name": "Fence Plan Review", "item_reviews": [{"name": "Zoning", "auto_add": true}]}
+    "attributes": {"name": "Fence Plan Review", "item_reviews": [{"name": "Zoning Review", "auto_add": true}]}
   }
 ]

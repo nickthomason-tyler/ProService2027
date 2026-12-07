@@ -38,7 +38,7 @@ def test_a_review_type_item_becomes_the_operations_values(tmp_path: Path) -> Non
     assert (values["Name"], values["ChangedBy"], values["Description"], values["DaysUntilDue"]) == (
         "Fence Plan Review", AUTHOR, "", "")
     assert [(t["task_type"]) for t in values["SystemTasks"]] == [2, 3]
-    assert [(r["name"], r["auto_add"], r["priority"]) for r in values["ItemReviews"]] == [("Zoning", 1, 1)]
+    assert [(r["name"], r["auto_add"], r["priority"]) for r in values["ItemReviews"]] == [("Zoning Review", 1, 1)]
     assert values["NewItemReviews"] == []  # an existing item review type is linked, not created
     loader.load().get(result.operation).bind(values, "apply")  # the values satisfy the operation's own types
 

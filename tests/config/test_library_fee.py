@@ -41,7 +41,7 @@ def built(tmp_path: Path, **changes: Any) -> dict[str, Any]:
 
 
 def test_a_fee_item_naming_a_new_library_fee_becomes_the_operations_values(tmp_path: Path) -> None:
-    result = build(record(tmp_path, with_new_library_fee()), FEE)
+    result = build(record(tmp_path, with_new_library_fee(gl_debit="100-4100", gl_credit="100-2100")), FEE)
     assert result.operation == "library-fee-create"
     values = result.values
     assert values["Name"] == "Fence Permit Fee (Sample)"
@@ -64,7 +64,7 @@ def test_ids_are_stable_and_distinct(tmp_path: Path) -> None:
 
 
 def test_a_missing_gl_account_is_passed_as_empty_so_the_script_uses_the_placeholder(tmp_path: Path) -> None:
-    values = built(tmp_path, gl_debit=None, gl_credit=None)
+    values = built(tmp_path)  # the fence fixture states no GL account (the sandbox has none to name)
     assert (values["GlDebit"], values["GlCredit"]) == ("", "")
 
 

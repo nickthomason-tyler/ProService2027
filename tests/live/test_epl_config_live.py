@@ -189,6 +189,7 @@ def test_the_server_creates_and_voids_a_fee_template_from_an_approved_spec_item(
     items = json.loads(fixture.read_text())
     for item in items:
         if item["id"] in library:
+            item["attributes"].pop("library_fee_name", None)
             item["attributes"]["library_fee_existing"] = library[item["id"]]
         if item["id"] == "ft-fence-sample-fees":
             item["attributes"]["name"] = template_name
@@ -444,6 +445,7 @@ def _pt_values(conn, author: str, pre: _Prereqs) -> dict:
 def test_permit_type_apply_then_void_leaves_the_tables_as_they_were(conn, author) -> None:
     entry = loader.load().get("permit-type-create")
     before = _pt_counts(conn)
+    queue_mark = _one(conn, "SELECT ISNULL(MAX(CACHECLEARQUEUEID), 0) FROM CACHECLEARQUEUE")[0][0]
     roles = _one(conn, "SELECT COUNT(*) FROM ROLES")[0][0]
     with _Prereqs(conn, author) as pre:
         values = _pt_values(conn, author, pre)
@@ -490,11 +492,18 @@ def test_permit_type_apply_then_void_leaves_the_tables_as_they_were(conn, author
                 for w in values["WorkClasses"])
             assert _one(conn, "SELECT COUNT(*) FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = %s AND "
                               "MODULERECORDTYPEID = 1", (values["PermitTypeId"],))[0][0] == roles
+            # One role cache clear row per role, as the Admin UI queues them when a permit type is saved.
+            queued = _one(conn, "SELECT COUNT(*), COUNT(DISTINCT ADDITIONALID) FROM CACHECLEARQUEUE WHERE "
+                                "CACHECLEARQUEUEID > %s AND CREATEDBYBUSINESSOBJECT = 'Role' AND "
+                                "CACHECLEARAREAID = 3", (queue_mark,))[0]
+            assert tuple(queued) == (roles, roles)
             assert _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
         finally:
             voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
         assert voided.committed, (voided.refused, voided.problems)
         assert voided.rows_changed == voided.rows_expected == 1 + 1 + 2 + 4 + roles
+        total = _one(conn, "SELECT COUNT(*) FROM CACHECLEARQUEUE WHERE CACHECLEARQUEUEID > %s", (queue_mark,))[0][0]
+        assert total == 2 * roles  # the void queues the roles again
         assert _pt_counts(conn) == before
 
 
@@ -1250,6 +1259,7 @@ def test_a_review_type_creates_its_new_item_review_types_and_a_void_removes_them
         dept = _one(conn, "SELECT NAME FROM DEPARTMENT WHERE DEPARTMENTID = %s", (made["DEPARTMENTID"],))[0][0]
         assert (made["NAME"], dept, status, made["DAYSUNTILDUE"], made["ASSIGNTOOBJECT"], made["LASTCHANGEDBY"]) == (
             new_name, "Building", "In Review", 7, 1, author)
+        assert made["RESUMITALDAYSUNTILDUE"] == 5  # Nick, 2026-12-07
         row = _row(conn, "PLSUBMITTALTYPE", "PLSUBMITTALTYPEID", values["ReviewTypeId"])
         assert row["COPYFAILEDITEMREVIEW"] in (True, 1)
         links = _one(conn, "SELECT r.NAME FROM PLSUBMITTALTYPEITEMREVIEWTYPEX x JOIN PLITEMREVIEWTYPE r ON "
@@ -1261,7 +1271,8 @@ def test_a_review_type_creates_its_new_item_review_types_and_a_void_removes_them
         if reference:
             ref = _row(conn, "PLITEMREVIEWTYPE", "PLITEMREVIEWTYPEID", reference[0][0])
             skip = {"PLITEMREVIEWTYPEID", "NAME", "DESCRIPTION", "DEPARTMENTID", "DAYSUNTILDUE", "LASTCHANGEDBY",
-                    "LASTCHANGEDON", "ROWVERSION", "CODENAME", "CODEURL"}
+                    "LASTCHANGEDON", "ROWVERSION", "CODENAME", "CODEURL",
+                    "RESUMITALDAYSUNTILDUE"}  # the last is 5 by decision
             assert {k: v for k, v in made.items() if k not in skip} == {k: v for k, v in ref.items() if k not in skip}
     finally:
         voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)

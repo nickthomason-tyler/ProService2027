@@ -24,6 +24,7 @@ def record(tmp_path: Path, mutate=None) -> FileSpecStore:
     items = json.loads(FIXTURE.read_text())
     for item in items:
         if item["id"] in LIBRARY:
+            item["attributes"].pop("library_fee_name", None)  # these tests use a library fee that exists
             item["attributes"]["library_fee_existing"] = LIBRARY[item["id"]]
     if mutate:
         mutate(items)

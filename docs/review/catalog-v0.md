@@ -18,12 +18,13 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 ## Open questions for Development
 
 - `permit-type-create`: None open for the permit type columns: see the answers above.
+- `permit-type-create`: Are the six cache classes the operation queues the whole of what a permit type save needs? They come from the earlier fence run. They were not watched on the 2026-12-07 Admin UI save, where only the role rows were read.
 - `custom-field-layout-create`: What are the column count and data size limits, and the order the application prefers among the seven tables, so the tool can choose the same table? (A tool that adds to any table other than the first needs that table on the in-bounds list, which Nick approves.)
-- `library-fee-create`: Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, read once a second, so a class that drained quickly would be missing.
-- `combo-box-template-create`: Which cache classes does the application queue when a template is saved? None were watched, so the operation queues none. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away; if the application caches it, a class is missing.
-- `review-type-create`: Is the item review type's default status In Review right for every client, and should resubmittal days default to 0? The Admin UI's own item review type in the sandbox had 5 stated.
-- `inspection-type-create`: The tool queues one `CACHECLEARQUEUE` row per role after the role procedure, as the Admin UI did (14 rows in the sandbox, sent about 27 seconds later). Are area 3 and business object `Role` the whole of what a new inspection type needs, and is a void to queue the same rows?
-- `inspection-type-create`: Which cache classes does a save queue? The eight inspection classes and the global workflow action class are the ones seen once a second while the UI saved one.
+- `library-fee-create`: Is the six class cache list complete for a fee? It did not change with the modules chosen, but a class that drained between two 0.2 second polls would be missing.
+- `combo-box-template-create`: Is the 43 class list complete? It is what one Admin UI save queued, and a class that queued and drained between two 0.2 second polls would be missing. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away.
+- `review-type-create`: Is the new item review type's default status In Review right for every client? Every item review type in the sandbox but one has it.
+- `inspection-type-create`: When an inspection type is saved, the Admin UI adds one row per role (14 here) to a queue that tells the application to refresh each role's cached permissions. The tool adds the same rows after it creates an inspection type, and again after it deletes one (a void). Is that all a new inspection type needs, and is it right to queue them again on a void?
+- `inspection-type-create`: Is the cache class list complete? The eight inspection classes and the global workflow action class are what was seen once a second while the UI saved one; it was not repeated at 0.2 seconds.
 
 ## fee-template-create
 
@@ -334,6 +335,8 @@ Each count is compared to the database's own row count before and after, and the
 
 6 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
 
+The tool also queues one role cache clear row per role of the record type (module record type 1) in `CACHECLEARQUEUE`, as the Admin UI does: after the role procedure on apply, and from the roles read before the delete on a void.
+
 ### Refuses to roll back when
 
 - permits of the type exist
@@ -348,6 +351,7 @@ Each count is compared to the database's own row count before and after, and the
 - When the spec does not state them, `DAYSUNTILEXPIRE` is 180, and `ALLOWINTERNETSUBMISSION` and `INTERNETFLAG` are 1. A stated value is never replaced, including 0 days, false, and `no_expiry` (an unlimited permit type). The spec now keeps "not stated" apart from those values.
 - `PMPERMITWORKCLASS.DESCRIPTION` holds a concise narrative of the work class in industry language, drafted by an agent and approved with the spec. It is written only when the operation creates the work class; an existing work class keeps its own description.
 - Columns copied unchanged from the source permit type may carry the copied values. Settings that matter come from the documentation and the spec.
+- The role cache clear rows are also needed for a permit type. Saving one in the Admin UI queued 14 `CACHECLEARQUEUE` rows (one per role, area 3, business object `Role`), and the tool now writes the same rows (2026-12-07).
 
 ### Review notes
 
@@ -360,6 +364,7 @@ Each count is compared to the database's own row count before and after, and the
 ### Open questions
 
 - None open for the permit type columns: see the answers above.
+- Are the six cache classes the operation queues the whole of what a permit type save needs? They come from the earlier fence run. They were not watched on the 2026-12-07 Admin UI save, where only the role rows were read.
 
 ### Apply script
 
@@ -721,6 +726,10 @@ Each count is compared to the database's own row count before and after, and the
 - a fee template uses the library fee
 - its setup rows changed after it was created
 
+### Answers from Development
+
+- The six cache classes were seen on two fee saves in the Admin UI on 2026-12-07, read every 0.2 seconds (a Permit only fee and an Inspection plus Permit fee). The list was the same for both.
+
 ### Review notes
 
 - Direct SQL into tables the application normally owns (`CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, `CAFEEGLACCOUNTXREF`). The rows were derived from a fee the setup API made and a fee made in the Admin UI on 2026-12-07; every column the script does not set equals the setup API's (checked live). The application saves blank text as an empty string, so the blanks here are empty strings.
@@ -731,7 +740,7 @@ Each count is compared to the database's own row count before and after, and the
 
 ### Open questions
 
-- Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, read once a second, so a class that drained quickly would be missing.
+- Is the six class cache list complete for a fee? It did not change with the modules chosen, but a class that drained between two 0.2 second polls would be missing.
 
 ### Apply script
 
@@ -855,11 +864,15 @@ Each count is compared to the database's own row count before and after, and the
 
 ### Cache
 
-0 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
+43 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
 
 ### Refuses to roll back when
 
 - a custom field uses the template
+
+### Answers from Development
+
+- Cache classes were captured from a template saved in the Admin UI on 2026-12-07 (watched every 0.2 seconds): 43 classes, queued by the operation after each apply and void.
 
 ### Review notes
 
@@ -870,7 +883,7 @@ Each count is compared to the database's own row count before and after, and the
 
 ### Open questions
 
-- Which cache classes does the application queue when a template is saved? None were watched, so the operation queues none. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away; if the application caches it, a class is missing.
+- Is the 43 class list complete? It is what one Admin UI save queued, and a class that queued and drained between two 0.2 second polls would be missing. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away.
 
 ### Apply script
 
@@ -968,28 +981,29 @@ Each count is compared to the database's own row count before and after, and the
 
 - `COPYFAILEDITEMREVIEW` defaults to true (Nick, 2026-12-07).
 - Item review types are created with the review type when the spec says so (Nick, 2026-12-07).
+- A new item review type gets 5 resubmittal days (Nick, 2026-12-07).
 
 ### Review notes
 
 - Direct SQL into `PLSUBMITTALTYPE`, `WFACTION` (the type 1 Receive Submittal action), `SYSTEMTASKTYPESUBMITTALTYPE`, `PLSUBMITTALTYPEITEMREVIEWTYPEX` and, for a new item review type, `PLITEMREVIEWTYPE`. The action's columns not set here equal the setup API's (checked live), and the system task rows are the same fixed pair (system task types 2 and 3, inactive) on the setup API's and the Admin UI's review type.
-- A linked item review type must exist exactly once, or be listed as new. A new one needs its department (found by name, exactly one); its default status is In Review (the status every item review type in the sandbox but one has), days until due default to 0, and every other setting is the Admin UI's default (no resubmittal days, no team, assigned to the object, nothing hidden).
+- A linked item review type must exist exactly once, or be listed as new. A new one needs its department (found by name, exactly one); its default status is In Review (the status every item review type in the sandbox but one has), days until due default to 0, resubmittal days are 5 (Nick, 2026-12-07), and every other setting is the Admin UI's default (no team, assigned to the object, nothing hidden).
 - The item review types a void created are deleted with the review type; it refuses while a review or another review type uses one. No `PLITEMREVIEWTYPEUSERALLOW` rows are written (the UI wrote none).
 - No review set is created. The UI made one for its review type; the setup API did not. The link rows keep no review set.
 - Days until due goes to the review type and to its action, and is NULL when the spec does not state it.
 
 ### Open questions
 
-- Is the item review type's default status In Review right for every client, and should resubmittal days default to 0? The Admin UI's own item review type in the sandbox had 5 stated.
+- Is the new item review type's default status In Review right for every client? Every item review type in the sandbox but one has it.
 
 ### Apply script
 
-`review-type-create.apply.sql`, sha256 `1bdbacb513e7be981a1135ca00327960a1f2e77b9b0ac67be0eee211a6052759`
+`review-type-create.apply.sql`, sha256 `b5f250f928bfe492991f9581e90860103c97684976c3df36fa7a5fd6cc0e411c`
 
 ```sql
 -- review-type-create: a review (submittal) type with the rows the application writes when it saves one: its Receive
 -- Submittal workflow action (WFACTION type 1), two system task rows, the item review types it links and the links.
 -- A linked item review type must exist exactly once, unless it is listed in @NewItemReviews: those are created here
--- (department by name, default status In Review, as the item review types in the sandbox have) and must not exist.
+-- (department by name, default status In Review, 5 resubmittal days on Nick's instruction of 2026-12-07) and must not exist.
 -- Shape: a review type made in the Admin UI on 2026-12-07 and one the setup API made (docs/evidence/phase-4/
 -- library-objects-scan.md); 42 of the action's 48 columns are the same in both. Blank text is an empty string, as the
 -- application saves it. No review set is created (it is optional).
@@ -1025,7 +1039,7 @@ INSERT INTO PLITEMREVIEWTYPE (PLITEMREVIEWTYPEID, NAME, DESCRIPTION, DEPARTMENTI
     HIDERECOMMENDATIONS, HIDECORRECTIONS, HIDECONDITIONS, ASSIGNTOOBJECT, LASTCHANGEDBY)
 SELECT n.Id, n.Name, '', (SELECT d.DEPARTMENTID FROM DEPARTMENT d WHERE d.NAME = n.Department),
        (SELECT s.PLITEMREVIEWSTATUSID FROM PLITEMREVIEWSTATUS s WHERE s.NAME = 'In Review'),
-       n.Days, 0, 0, '', '', 0, 0, 0, 0, 1, @ChangedBy
+       n.Days, 5, 0, '', '', 0, 0, 0, 0, 1, @ChangedBy
 FROM OPENJSON(@NewItemReviews) WITH (Id char(36) '$.id', Name nvarchar(100) '$.name',
                                       Department nvarchar(100) '$.department', Days int '$.days') n;
 
@@ -1136,8 +1150,8 @@ The tool also queues one role cache clear row per role of the record type (modul
 
 ### Open questions
 
-- The tool queues one `CACHECLEARQUEUE` row per role after the role procedure, as the Admin UI did (14 rows in the sandbox, sent about 27 seconds later). Are area 3 and business object `Role` the whole of what a new inspection type needs, and is a void to queue the same rows?
-- Which cache classes does a save queue? The eight inspection classes and the global workflow action class are the ones seen once a second while the UI saved one.
+- When an inspection type is saved, the Admin UI adds one row per role (14 here) to a queue that tells the application to refresh each role's cached permissions. The tool adds the same rows after it creates an inspection type, and again after it deletes one (a void). Is that all a new inspection type needs, and is it right to queue them again on a void?
+- Is the cache class list complete? The eight inspection classes and the global workflow action class are what was seen once a second while the UI saved one; it was not repeated at 0.2 seconds.
 
 ### Apply script
 
@@ -1223,7 +1237,8 @@ DDL and stored procedure calls are not covered by the row comparison alone, so e
 - **DDL** `add_column` on `CUSTOMSAVERPERMITMANAGEMENT` in `custom-field-layout-create`. The tool builds the statement from a checked name (letters and digits, 64 at most) and a type (`int` or `nvarchar(n)`), checks every step before running any, reads the column back for its type, checks the table gained or lost exactly those columns, and never drops a column while a row holds a value.
 - **DDL** `drop_column` on `CUSTOMSAVERPERMITMANAGEMENT` in `custom-field-layout-create`. The tool builds the statement from a checked name (letters and digits, 64 at most) and a type (`int` or `nvarchar(n)`), checks every step before running any, reads the column back for its type, checks the table gained or lost exactly those columns, and never drops a column while a row holds a value.
 - **Procedure** `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` in `inspection-type-create`. The tool runs it with whole-number constants or declared parameters, and proves every row it added is one of the call's key rows.
-- **Tool-written rows** in `CACHECLEARQUEUE` for `inspection-type-create`: one per role of the record type, area 3, business object `Role`, stamped in UTC, written by the tool and not by a script. The tool reads the roles after the role procedure (apply) or before the delete (void) and rolls back unless exactly one row per role was added.
+- **Tool-written rows** in `CACHECLEARQUEUE` for `permit-type-create`: one per role of the record type, area 3, business object `Role`, stamped with the server's local time as the application does, written by the tool and not by a script. The tool reads the roles after the role procedure (apply) or before the delete (void) and rolls back unless exactly one row per role was added.
+- **Tool-written rows** in `CACHECLEARQUEUE` for `inspection-type-create`: one per role of the record type, area 3, business object `Role`, stamped with the server's local time as the application does, written by the tool and not by a script. The tool reads the roles after the role procedure (apply) or before the delete (void) and rolls back unless exactly one row per role was added.
 - **Every write** runs with `SET XACT_ABORT ON`, `SET LOCK_TIMEOUT 8000` and the author's `CONTEXT_INFO`, because the application's history triggers read the acting user from it.
 
 ## Not in this packet

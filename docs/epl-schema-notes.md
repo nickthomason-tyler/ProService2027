@@ -202,6 +202,7 @@ Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-3-fee-module
 
 - `CAMODULE` ids and names: 1 Plan, 2 Permit, 3 Code Enforcement, 4 Cashier, 5 Business License, 6 Professional License, 7 Rental Property Management, 8 Tax Remittance, 9 Application, 10 Inspection, 11 Impact Condition, 12 Bond. A library fee gets one `CAMODULEFEEXREF` row per module it applies to (Nick, 2026-12-07: the module of the process being configured; an inspection fee, the parent record's module and Inspection).
 - `PLITEMREVIEWSTATUS` holds 5 uniquely named statuses. Every item review type but the Admin UI's test one has the default status `In Review`, `ASSIGNTOOBJECT` 1, 0 days until due, 0 resubmittal days, no reassignment and no team. The Admin UI's test type had 15 days, 5 resubmittal days, reassignment on, `ASSIGNTOOBJECT` 2 and a team, all stated by the person.
+- Nick's decision (2026-12-07): a new item review type gets 5 resubmittal days, not the 0 most existing ones have.
 - `PLSUBMITTALTYPE.COPYFAILEDITEMREVIEW` is true on 30 review types, false on 3 and NULL on 16. Nick's default for a new one is true.
 
 ## Role cache clear queue (Phase 4d, 2026-12-07)
@@ -209,6 +210,16 @@ Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-3-fee-module
 Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-2-inspection-type-lookups.sql` and by reading `CACHECLEARQUEUE` and `CACHECLEARAREA` (areas 1 User, 2 GIS, 3 Role, 4 Settings, 5 EReviews, 6 Miscellaneous, 7 SearchSettings) [LB-2]:
 
 - `CACHECLEARQUEUE` has `CACHECLEARQUEUEID` (identity), `CREATEDDATE`, `CREATEDBYBUSINESSOBJECT`, `CACHECLEARAREAID`, `ADDITIONALID` and `SENTTOBUSDATE`, and no trigger. The Admin UI's save of an inspection type wrote 14 rows (area 3, business object `Role`, one per role, the role id in `ADDITIONALID`); the application's service set `SENTTOBUSDATE` about 27 seconds later and leaves the row.
-- `CREATEDDATE` is UTC (the rows are stamped within a minute of the type's UTC `LASTCHANGEDON`, and the server's local clock is 5 hours behind).
+- `CREATEDDATE` is the server's local time, not UTC. A permit type saved in the Admin UI at 21:26:20 UTC (its `HISTORYSYSTEMSETUP` rows) queued 14 role rows stamped 16:26:20 to 16:26:21; the local clock is 5 hours behind UTC [LB-3]. This corrects an earlier note that said UTC. The engine stamps with `GETDATE()`.
+- A permit type save also queues the role rows, one per role (14), the same as an inspection type [LB-3]. The role procedure does not write them, so the application does.
 - `ROLERECORDTYPEXREF` has `ROLEID` (not `FKROLEID`), `MODULERECORDTYPEID` and `RECORDTYPEID`. The role procedure takes its roles from `ROLEFORMSXREF` and does not write `CACHECLEARQUEUE`.
 - Nick's decision (2026-12-07): the queue rows are what let a new configuration show in the UI, so they are included. The engine writes them (`role_cache_clear` in the manifest), one per role, after the role procedure on apply and from the roles read before the delete on a void. In-bounds version 3.
+
+## Cache classes seen when the Admin UI saves a fee, a combo box template and a permit type (2026-12-07) [LB-3]
+
+Read from `OBJECTCACHESTAGING` by a watcher polling every 0.2 s while Nick saved `ZZ CACHE` objects in the sandbox.
+
+- Library fee: the same six classes for a Permit-only fee and for an Inspection plus Permit fee (the list does not change with the modules): `AssetManagement.WorkOrderSecondary`, `ImpactManagement.ReadOnlyImpactCaseSearchSecondaryData`, `ImpactManagement.ReadOnlyImpactCaseSecondaryData`, `PlanManagement.ReadOnlyApplicationSearchSecondaryData`, `PlanManagement.ReadOnlyApplicationSecondaryData`, `ProjectManagement.ReadOnlyProjectSecondaryData`.
+- Combo box template: 43 classes, spread across business license, code enforcement, individual license, inspections, objects, permits, plans, projects, system setup and tax remittance search and secondary data. They are listed in the `combo-box-template-create` manifest entry. A template is used by custom fields on any record type, so its clear list is wide.
+- Permit type: 14 `CACHECLEARQUEUE` role rows (see the role cache clear section). The permit type's own cache classes were not watched in this round; the six already in `permit-type-create` come from the earlier fence run.
+- `CACHECLEARQUEUE.CREATEDDATE` is written in the server's local time by the application.

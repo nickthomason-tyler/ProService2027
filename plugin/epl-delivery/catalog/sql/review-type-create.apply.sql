@@ -1,7 +1,7 @@
 -- review-type-create: a review (submittal) type with the rows the application writes when it saves one: its Receive
 -- Submittal workflow action (WFACTION type 1), two system task rows, the item review types it links and the links.
 -- A linked item review type must exist exactly once, unless it is listed in @NewItemReviews: those are created here
--- (department by name, default status In Review, as the item review types in the sandbox have) and must not exist.
+-- (department by name, default status In Review, 5 resubmittal days on Nick's instruction of 2026-12-07) and must not exist.
 -- Shape: a review type made in the Admin UI on 2026-12-07 and one the setup API made (docs/evidence/phase-4/
 -- library-objects-scan.md); 42 of the action's 48 columns are the same in both. Blank text is an empty string, as the
 -- application saves it. No review set is created (it is optional).
@@ -37,7 +37,7 @@ INSERT INTO PLITEMREVIEWTYPE (PLITEMREVIEWTYPEID, NAME, DESCRIPTION, DEPARTMENTI
     HIDERECOMMENDATIONS, HIDECORRECTIONS, HIDECONDITIONS, ASSIGNTOOBJECT, LASTCHANGEDBY)
 SELECT n.Id, n.Name, '', (SELECT d.DEPARTMENTID FROM DEPARTMENT d WHERE d.NAME = n.Department),
        (SELECT s.PLITEMREVIEWSTATUSID FROM PLITEMREVIEWSTATUS s WHERE s.NAME = 'In Review'),
-       n.Days, 0, 0, '', '', 0, 0, 0, 0, 1, @ChangedBy
+       n.Days, 5, 0, '', '', 0, 0, 0, 0, 1, @ChangedBy
 FROM OPENJSON(@NewItemReviews) WITH (Id char(36) '$.id', Name nvarchar(100) '$.name',
                                       Department nvarchar(100) '$.department', Days int '$.days') n;
 
