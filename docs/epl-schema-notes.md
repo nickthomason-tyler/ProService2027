@@ -203,3 +203,12 @@ Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-3-fee-module
 - `CAMODULE` ids and names: 1 Plan, 2 Permit, 3 Code Enforcement, 4 Cashier, 5 Business License, 6 Professional License, 7 Rental Property Management, 8 Tax Remittance, 9 Application, 10 Inspection, 11 Impact Condition, 12 Bond. A library fee gets one `CAMODULEFEEXREF` row per module it applies to (Nick, 2026-12-07: the module of the process being configured; an inspection fee, the parent record's module and Inspection).
 - `PLITEMREVIEWSTATUS` holds 5 uniquely named statuses. Every item review type but the Admin UI's test one has the default status `In Review`, `ASSIGNTOOBJECT` 1, 0 days until due, 0 resubmittal days, no reassignment and no team. The Admin UI's test type had 15 days, 5 resubmittal days, reassignment on, `ASSIGNTOOBJECT` 2 and a team, all stated by the person.
 - `PLSUBMITTALTYPE.COPYFAILEDITEMREVIEW` is true on 30 review types, false on 3 and NULL on 16. Nick's default for a new one is true.
+
+## Role cache clear queue (Phase 4d, 2026-12-07)
+
+Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-2-inspection-type-lookups.sql` and by reading `CACHECLEARQUEUE` and `CACHECLEARAREA` (areas 1 User, 2 GIS, 3 Role, 4 Settings, 5 EReviews, 6 Miscellaneous, 7 SearchSettings) [LB-2]:
+
+- `CACHECLEARQUEUE` has `CACHECLEARQUEUEID` (identity), `CREATEDDATE`, `CREATEDBYBUSINESSOBJECT`, `CACHECLEARAREAID`, `ADDITIONALID` and `SENTTOBUSDATE`, and no trigger. The Admin UI's save of an inspection type wrote 14 rows (area 3, business object `Role`, one per role, the role id in `ADDITIONALID`); the application's service set `SENTTOBUSDATE` about 27 seconds later and leaves the row.
+- `CREATEDDATE` is UTC (the rows are stamped within a minute of the type's UTC `LASTCHANGEDON`, and the server's local clock is 5 hours behind).
+- `ROLERECORDTYPEXREF` has `ROLEID` (not `FKROLEID`), `MODULERECORDTYPEID` and `RECORDTYPEID`. The role procedure takes its roles from `ROLEFORMSXREF` and does not write `CACHECLEARQUEUE`.
+- Nick's decision (2026-12-07): the queue rows are what let a new configuration show in the UI, so they are included. The engine writes them (`role_cache_clear` in the manifest), one per role, after the role procedure on apply and from the roles read before the delete on a void. In-bounds version 3.

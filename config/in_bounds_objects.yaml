@@ -1,5 +1,9 @@
 # In-bounds objects for EPL writes (decision O3, approved as D21).
 #
+# Version 3, approved by Nick on 2026-12-07 ("the cache clear queue is what allows the new config to propagate into the
+# UI, so they need to be included"), adds CACHECLEARQUEUE for insert. The tool writes it, never a script: one row per
+# role of a record type whose role security it added or removed (area 3, business object Role).
+#
 # Version 2, approved by Nick on 2026-12-07, adds the library object tables (Phase 4d, option 3: build fees,
 # combo box templates, inspection types and review types by direct SQL). Version 1 below is unchanged.
 #
@@ -14,7 +18,7 @@
 # columns the fence scripts use (run against the Echo sandbox on 2026-12-01, EnerGov 2026.1.1.17).
 # Setup API endpoints cannot be proven by a database query; Phase 4 proves them by calling them.
 
-version: 2
+version: 3
 approved_by: Nick
 approved_on: 2026-12-07
 scope: Permit module, fence permit proof of concept, and the library objects the fence permit uses
@@ -173,6 +177,11 @@ tables:
     why: System tasks linked to a review type. 2 rows seen. What they hold is not yet proven.
     proven: LB-1
 
+  - name: CACHECLEARQUEUE
+    operations: [insert]
+    source: written only by the tool, from the operation's role_cache_clear setting, never by a script. The Admin UI wrote 14 rows (one per role) when it saved an inspection type
+    why: Tells the application servers to reload a role's cached security, which is what makes a new record type show in the UI. The role procedure does not write it.
+    proven: LB-2
   - name: OBJECTCACHESTAGING
     operations: [insert]
     source: written only by USP_OBJECTCACHESTAGING_INSERT_BULK, never by a direct statement

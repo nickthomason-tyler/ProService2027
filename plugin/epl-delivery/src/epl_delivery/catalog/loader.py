@@ -55,7 +55,10 @@ CACHE_PROCEDURE = "USP_OBJECTCACHESTAGING_INSERT_BULK"
 DIRECTIONS = ("apply", "rollback")
 
 ENTRY_KEYS = {"id", "version", "kind", "status", "description", "parameters", "writes", "ddl", "procedures",
-              "endpoints", "cache_classes", "apply", "rollback", "reviewer", "reviewed_at"}
+              "endpoints", "cache_classes", "role_cache_clear", "apply", "rollback", "reviewer", "reviewed_at"}
+ROLE_CACHE_CLEAR_KEYS = {"record_type", "module_record_type"}
+ROLE_PROCEDURE = "SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE"
+CLEAR_QUEUE_TABLE = "CACHECLEARQUEUE"
 PARAM_KEYS = {"name", "type", "description", "max_length", "fields", "optional"}
 WRITE_KEYS = {"table", "operations", "key_column", "key_param", "expect", "procedure"}
 SCRIPT_KEYS = {"file", "sha256", "refuses_when"}
@@ -231,6 +234,9 @@ class Operation:
     cache_classes: tuple[str, ...]
     apply: Script
     rollback: Script
+    # Role security that needs the application's role cache cleared: {"record_type": the guid parameter holding the
+    # record type's id, "module_record_type": the whole number the role procedure is called with}.
+    role_cache_clear: Mapping[str, Any] | None = None
     reviewer: str | None = None
     reviewed_at: str | None = None
     # What each script does to each table, from the script checker, for the sign of the expected change.
@@ -457,6 +463,7 @@ def _entry(root: Path, raw: dict[str, Any], bounds: InBounds, problems: list[str
     elif cache and CACHE_PROCEDURE not in bounds.procedures:
         problems.append(f"cache_classes need {CACHE_PROCEDURE}, which is not on the in-bounds list")
 
+    role_clear = _role_cache_clear(raw.get("role_cache_clear"), by_name, procedures, bounds, problems)
     apply = _script(root, raw.get("apply"), "apply", problems)
     rollback = _script(root, raw.get("rollback"), "rollback", problems)
     script_ops: dict[str, dict[str, frozenset[str]]] = {}
@@ -505,8 +512,35 @@ def _entry(root: Path, raw: dict[str, Any], bounds: InBounds, problems: list[str
     return Operation(
         id=entry_id, version=version, kind=kind, status=status, description=description, parameters=tuple(params),
         writes=tuple(writes), ddl=tuple(ddl), procedures=tuple(procedures), endpoints=tuple(endpoints),
-        cache_classes=tuple(cache), apply=apply, rollback=rollback, reviewer=reviewer, reviewed_at=reviewed_at,
-        script_ops=script_ops)
+        cache_classes=tuple(cache), apply=apply, rollback=rollback, role_cache_clear=role_clear, reviewer=reviewer,
+        reviewed_at=reviewed_at, script_ops=script_ops)
+
+
+def _role_cache_clear(raw: Any, params: Mapping[str, Parameter], procedures: list[dict[str, Any]], bounds: InBounds,
+                      problems: list[str]) -> Mapping[str, Any] | None:
+    """The tool queues one role cache clear row per role the role procedure secured (or a void removes)."""
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != ROLE_CACHE_CLEAR_KEYS:
+        problems.append("role_cache_clear must be an object with record_type and module_record_type, and no other key")
+        return None
+    record_type, module = raw["record_type"], raw["module_record_type"]
+    param = params.get(record_type) if isinstance(record_type, str) else None
+    if param is None or param.type != "guid":
+        problems.append("role_cache_clear: record_type must name a declared guid parameter")
+        return None
+    if isinstance(module, bool) or not isinstance(module, int):
+        problems.append("role_cache_clear: module_record_type must be a whole number")
+        return None
+    if "insert" not in bounds.tables.get(CLEAR_QUEUE_TABLE, frozenset()):
+        problems.append(f"role_cache_clear writes {CLEAR_QUEUE_TABLE}, which is not on the in-bounds list for insert")
+    matching = [c for c in procedures if str(c.get("name", "")).upper() == ROLE_PROCEDURE
+                and c.get("args", {}).get("@MODULERECORDTYPEID") == module
+                and c.get("args", {}).get("@RECORDTYPEID") == record_type]
+    if not matching:
+        problems.append(f"role_cache_clear needs a call of the role procedure {ROLE_PROCEDURE} with the same module "
+                        "record type and record type parameter")
+    return dict(raw)
 
 
 def _placeholder_ok(name: str, params: Mapping[str, Parameter]) -> bool:

@@ -77,3 +77,9 @@ def test_nothing_in_the_packet_names_a_host_a_login_or_a_secret(packet: str) -> 
     lowered = packet.lower()
     for needle in ("password", ".tylerdeploy", "tylerdemo", "\\\\"):
         assert needle not in lowered
+
+
+def test_a_role_cache_clear_is_described_and_flagged_for_review(packet: str) -> None:
+    assert "role cache clear rows" in packet and "`CACHECLEARQUEUE`" in packet
+    flagged = packet.split("## Flagged for specific review", 1)[1]
+    assert "`CACHECLEARQUEUE`" in flagged and "inspection-type-create" in flagged

@@ -1157,6 +1157,7 @@ def test_an_inspection_type_is_applied_and_voided_with_every_row_the_application
     entry = loader.load().get("inspection-type-create")
     values = _inspection_values(author)
     before = _inspection_counts(conn)
+    queue_mark = _one(conn, "SELECT ISNULL(MAX(CACHECLEARQUEUEID), 0) FROM CACHECLEARQUEUE")[0][0]
     try:
         applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
         assert applied.committed, (applied.refused, applied.problems)
@@ -1174,6 +1175,16 @@ def test_an_inspection_type_is_applied_and_voided_with_every_row_the_application
         rows = _one(conn, "SELECT MODULERECORDTYPEID, COUNT(*) FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = %s "
                           "GROUP BY MODULERECORDTYPEID", (values["InspectionTypeId"],))
         assert [tuple(r) for r in rows] == [(4, roles)]
+        # One role cache clear row per role, as the Admin UI queues them (area 3, business object Role).
+        queued = _one(conn, "SELECT COUNT(*), COUNT(DISTINCT ADDITIONALID) FROM CACHECLEARQUEUE WHERE "
+                            "CACHECLEARQUEUEID > %s AND CREATEDBYBUSINESSOBJECT = 'Role' AND CACHECLEARAREAID = 3",
+                      (queue_mark,))[0]
+        assert tuple(queued) == (roles, roles)
+        stray = _one(conn, "SELECT COUNT(*) FROM CACHECLEARQUEUE q WHERE q.CACHECLEARQUEUEID > %s AND NOT EXISTS "
+                           "(SELECT 1 FROM ROLERECORDTYPEXREF x WHERE x.RECORDTYPEID = %s AND "
+                           "x.ROLEID = q.ADDITIONALID)",
+                     (queue_mark, values["InspectionTypeId"]))[0][0]
+        assert stray == 0
         # Every column the operation does not state equals the one the setup API wrote for an inspection type, and
         # the same number of roles is secured.
         reference = _one(conn, "SELECT IMINSPECTIONTYPEID FROM IMINSPECTIONTYPE WHERE NAME = 'Fence Final'")
@@ -1191,6 +1202,9 @@ def test_an_inspection_type_is_applied_and_voided_with_every_row_the_application
         voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
     assert voided.committed, (voided.refused, voided.problems)
     assert _inspection_counts(conn) == before
+    # The void queues the same number of role rows again, from the roles it read before it deleted them.
+    total = _one(conn, "SELECT COUNT(*) FROM CACHECLEARQUEUE WHERE CACHECLEARQUEUEID > %s", (queue_mark,))[0][0]
+    assert total == 2 * roles
 
 
 @pytest.mark.parametrize("change, text", [

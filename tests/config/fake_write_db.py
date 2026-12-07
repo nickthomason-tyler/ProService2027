@@ -138,6 +138,16 @@ class FakeWriteCursor:
             names = sorted({k for r in db.tables[table] for k in r}) or [column]
             self.description = [(n,) for n in names]
             self._rows = [tuple(r.get(n) for n in names) for r in rows]
+        elif text.startswith("SELECT DISTINCT ROLEID FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = %s"):
+            db.log.append("roles_read")
+            self.description = [("ROLEID",)]
+            found = sorted({r["ROLEID"] for r in db.tables["ROLERECORDTYPEXREF"]
+                            if r["RECORDTYPEID"] == params[0] and r.get("MODULERECORDTYPEID") == params[1]})
+            self._rows = [(role,) for role in found]
+        elif text.startswith("INSERT INTO CACHECLEARQUEUE"):
+            db.log.append("cache_clear")
+            db.tables["CACHECLEARQUEUE"].extend(
+                {"CREATEDBYBUSINESSOBJECT": "Role", "CACHECLEARAREAID": 3, "ADDITIONALID": p} for p in params)
         elif "USP_OBJECTCACHESTAGING_INSERT_BULK" in text:
             db.cache_calls.append(params)
             db.tables["OBJECTCACHESTAGING"].extend({"CLASSNAME": p} for p in params)

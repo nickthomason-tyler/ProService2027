@@ -37,6 +37,13 @@ CACHE_SQL = (
     "DECLARE @names dbo.LONG_NAMES;\nINSERT INTO @names (NAME) VALUES {values};\n"
     "EXEC dbo.USP_OBJECTCACHESTAGING_INSERT_BULK @NAMES = @names;"
 )
+# The role cache clear rows the Admin UI writes when it saves a record type with role security: one per role, area 3
+# (Role), the role id as the additional id, in UTC. The application's service sends them on and marks them sent.
+ROLES_SQL = "SELECT DISTINCT ROLEID FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = %s AND MODULERECORDTYPEID = %s"
+CLEAR_QUEUE_SQL = ("INSERT INTO CACHECLEARQUEUE (CREATEDDATE, CREATEDBYBUSINESSOBJECT, CACHECLEARAREAID, ADDITIONALID) "
+                   "VALUES {values}")
+CLEAR_QUEUE_ROW = "(GETUTCDATE(), 'Role', 3, %s)"
+CLEAR_QUEUE_COUNT_SQL = "SELECT COUNT(*) FROM CACHECLEARQUEUE"
 # char(36), not the driver's nvarchar: the function reads the first 36 single-byte characters of CONTEXT_INFO.
 SET_CONTEXT = ("DECLARE @user char(36) = %s; DECLARE @ctx varbinary(128) = CAST(@user AS varbinary(128)); "
                "SET CONTEXT_INFO @ctx;")
@@ -103,6 +110,8 @@ def run(conn: Any, entry: loader.Operation, values: Mapping[str, Any], direction
     out = Outcome(direction=direction, expected=expected,
                   rows_expected=entry.rows_expected(values))
     cache = entry.cache_names(values)
+    clear = entry.role_cache_clear
+    clear_type = values[clear["record_type"]] if clear else None
     cursor = conn.cursor()
     try:
         cursor.execute("SET XACT_ABORT ON")
@@ -112,10 +121,20 @@ def run(conn: Any, entry: loader.Operation, values: Mapping[str, Any], direction
             cursor.execute(SET_CONTEXT, (author,))
             out.before = _snapshot(cursor, keys)
             columns_before = {t: _column_count(cursor, t) for t in {s.table for s in steps}}
+            roles: list[str] = []
+            if clear and direction == "rollback":  # the script deletes the role rows, so read the roles first
+                roles = _roles(cursor, clear_type, clear["module_record_type"])
             cursor.execute(sql, bound)
             _run_ddl(cursor, steps, out)
             for call_sql, call_bound in entry.procedure_calls(values, direction):
                 cursor.execute(call_sql, call_bound)
+            queued_before = _queue_count(cursor) if clear else 0
+            if clear:
+                if direction == "apply":
+                    roles = _roles(cursor, clear_type, clear["module_record_type"])
+                if roles:
+                    cursor.execute(CLEAR_QUEUE_SQL.format(values=", ".join([CLEAR_QUEUE_ROW] * len(roles))),
+                                   tuple(roles))
             if cache:
                 cursor.execute(CACHE_SQL.format(values=", ".join(["(%s)"] * len(cache))), tuple(cache))
             out.after = _snapshot(cursor, keys)
@@ -123,6 +142,11 @@ def run(conn: Any, entry: loader.Operation, values: Mapping[str, Any], direction
             out.rows_changed = sum(abs(n) for n in out.observed.values())
             out.problems = _compare(entry, keys, expected, out)
             out.problems += _verify_ddl(cursor, steps, columns_before)
+            if clear:
+                queued = _queue_count(cursor) - queued_before
+                if not roles or queued != len(roles):
+                    out.problems.append(f"CACHECLEARQUEUE: {queued} role cache clear rows were added, expected "
+                                        f"{len(roles)} (one per role) and at least 1")
             if out.problems:
                 _rollback(cursor)
                 return out
@@ -145,6 +169,16 @@ def run(conn: Any, entry: loader.Operation, values: Mapping[str, Any], direction
             return out
     finally:
         cursor.close()
+
+
+def _roles(cursor: Any, record_type: str, module_record_type: int) -> list[str]:
+    cursor.execute(ROLES_SQL, (record_type, module_record_type))
+    return sorted(str(r[0]) for r in cursor.fetchall())
+
+
+def _queue_count(cursor: Any) -> int:
+    cursor.execute(CLEAR_QUEUE_COUNT_SQL)
+    return int(cursor.fetchall()[0][0])
 
 
 def _column_count(cursor: Any, table: str) -> int:

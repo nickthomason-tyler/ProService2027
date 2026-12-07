@@ -1093,6 +1093,10 @@
         "EnerGovBusiness.Inspections.ReadOnlySearchInspectionSecondaryData",
         "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData"
       ],
+      "role_cache_clear": {
+        "record_type": "InspectionTypeId",
+        "module_record_type": 4
+      },
       "apply": {
         "file": "sql/inspection-type-create.apply.sql",
         "sha256": "2ccea8a75a9196f9eff2ec718d2e8592e241a0ce38f7479930a6143760a52864"

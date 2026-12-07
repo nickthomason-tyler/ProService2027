@@ -43,9 +43,9 @@ What this does not show:
 ## Open items carried out of Phase 4
 
 - **Development review** of `docs/review/catalog-v0.md` is not done, so every operation stays `draft`. Open: the custom value saver table thresholds and order, and which `PMPERMITTYPE` columns must not be copied (`docs/review/permit-type-columns.md`).
-- **Library operations (2026-12-07), questions for Development:** which cache classes a fee and a combo box template queue (fee classes were read once a second, template classes not watched); whether a new inspection type needs the 14 `CACHECLEARQUEUE` role rows the Admin UI wrote (the role procedure does not write them, and the table is not on the in-bounds list); whether a fee should default to more modules than Permit; whether item review types should be created; `COPYFAILEDITEMREVIEW` NULL or true.
-- **Fence spec for Phase 5:** the fixture's GL accounts and its item review `Zoning` do not exist in the sandbox, its fees need `library_fee_name`, only Fixed fees are built, and an inspection type now needs a `department`.
-- **`ZZ LIB` objects** in the sandbox (made in the Admin UI for the comparison) are still there and should be deleted in the Admin UI.
+- **Library operations (2026-12-07):** answered by Nick: role cache clear rows are included (tool-written, in-bounds version 3), item review types are created with the review type, `COPYFAILEDITEMREVIEW` defaults to true, and a fee's modules come from the spec (Permit by default; an inspection fee names its parent record's module and Inspection). Still open for Development: the cache classes a fee and a combo box template queue (a watched save is being captured), and whether a permit type also queues role cache clear rows (`permit-type-create` does not yet).
+- **Fence spec for Phase 5:** the fixture's GL accounts and its item review `Zoning` do not exist in the sandbox, its fees need `library_fee_name`, only Fixed fees are built, an inspection type now needs a `department`, and a new item review type needs one too.
+- **`ZZ LIB` objects** in the sandbox (made in the Admin UI for the comparison) stay: the sandbox is disposable and a clean one can be spun up on demand (Nick, 2026-12-07).
 - **Setup API operations:** blocked on a Swagger group that carries setup endpoints and a local (non-SSO) application user, or confirmation that the token alone works.
 - `scripts/evidence/phase3_live_denials.py` still drives the removed stub and needs rewriting for the real server.
 - `in_bounds_objects.yaml` packaging for an installed plugin is Phase 12.

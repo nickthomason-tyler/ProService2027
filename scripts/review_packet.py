@@ -27,7 +27,10 @@ class PacketError(Exception):
 # script as shipped or proven in the sandbox (docs/epl-schema-notes.md, docs/evidence/phase-4/).
 NOTES: dict[str, dict[str, list[str]]] = {
     "inspection-type-create": {
-        "answers": [],
+        "answers": [
+            "The role cache clear rows are needed: they are what lets a new configuration show in the UI "
+            "(Nick, 2026-12-07). The tool writes them (in-bounds list version 3).",
+        ],
         "flags": [
             "Direct SQL into `IMINSPECTIONTYPE` and `WFACTION` (the type 6 Inspection action). The type row's 42 "
             "columns not stated here equal the setup API's and the Admin UI's (checked live); the action's columns "
@@ -44,10 +47,9 @@ NOTES: dict[str, dict[str, list[str]]] = {
             "The rollback refuses when a workflow template uses the action or an inspection uses the type.",
         ],
         "questions": [
-            "The Admin UI also wrote 14 rows to `CACHECLEARQUEUE` (area 3, business object `Role`, one per role) when "
-            "it saved an inspection type, and they did not drain in 30 minutes. The procedure does not write them (its "
-            "text has no such table). Does a role security cache need clearing for a new inspection type to show in "
-            "the roles screen straight away? If so, the table needs to be on the in-bounds list.",
+            "The tool queues one `CACHECLEARQUEUE` row per role after the role procedure, as the Admin UI did (14 rows "
+            "in the sandbox, sent about 27 seconds later). Are area 3 and business object `Role` the whole of what a "
+            "new inspection type needs, and is a void to queue the same rows?",
             "Which cache classes does a save queue? The eight inspection classes and the global workflow action class "
             "are the ones seen once a second while the UI saved one.",
         ],
@@ -266,8 +268,12 @@ def _operation(op: loader.Operation) -> list[str]:
             out.append(f"- `{call['name']}` after the apply script ({args}). Not run on rollback.")
         out.append("")
     out += ["### Cache", "", f"{len(op.cache_classes)} cache class names are queued through "
-            "`USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.", "",
-            "### Refuses to roll back when", ""]
+            "`USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.", ""]
+    if op.role_cache_clear:
+        out += [f"The tool also queues one role cache clear row per role of the record type (module record type "
+                f"{op.role_cache_clear['module_record_type']}) in `CACHECLEARQUEUE`, as the Admin UI does: after the "
+                "role procedure on apply, and from the roles read before the delete on a void.", ""]
+    out += ["### Refuses to roll back when", ""]
     out += [f"- {r}" for r in op.rollback.refuses_when] or ["- (nothing listed)"]
     if notes.get("answers"):
         out += ["", "### Answers from Development", ""] + [f"- {a}" for a in notes["answers"]]
@@ -292,6 +298,12 @@ def _flagged(catalog: loader.Catalog) -> list[str]:
         for call in op.procedures:
             out.append(f"- **Procedure** `{call['name']}` in `{op.id}`. The tool runs it with whole-number constants "
                        "or declared parameters, and proves every row it added is one of the call's key rows.")
+    for op in catalog.operations.values():
+        if op.role_cache_clear:
+            out.append(f"- **Tool-written rows** in `CACHECLEARQUEUE` for `{op.id}`: one per role of the record type, "
+                       "area 3, business object `Role`, stamped in UTC, written by the tool and not by a script. The "
+                       "tool reads the roles after the role procedure (apply) or before the delete (void) and rolls "
+                       "back unless exactly one row per role was added.")
     out += ["- **Every write** runs with `SET XACT_ABORT ON`, `SET LOCK_TIMEOUT 8000` and the author's `CONTEXT_INFO`, "
             "because the application's history triggers read the acting user from it.", ""]
     return out
