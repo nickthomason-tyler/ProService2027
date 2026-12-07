@@ -26,6 +26,28 @@ class PacketError(Exception):
 # What a reviewer should look at, and what we do not know, per operation. Facts only: each line is either true of the
 # script as shipped or proven in the sandbox (docs/epl-schema-notes.md, docs/evidence/phase-4/).
 NOTES: dict[str, dict[str, list[str]]] = {
+    "review-type-create": {
+        "answers": [],
+        "flags": [
+            "Direct SQL into `PLSUBMITTALTYPE`, `WFACTION` (the type 1 Receive Submittal action), "
+            "`SYSTEMTASKTYPESUBMITTALTYPE` and `PLSUBMITTALTYPEITEMREVIEWTYPEX`. The action's columns not set here "
+            "equal the setup API's (checked live), and the system task rows are the same fixed pair (system task "
+            "types 2 and 3, inactive) on the setup API's and the Admin UI's review type.",
+            "Item review types are linked by name and must exist exactly once. A missing name stops the operation: an "
+            "item review type made from a name alone would have no department and no default status, which every one "
+            "made in the UI or through the setup API has. Creating item review types is not built.",
+            "No review set is created. The UI made one for its review type; the setup API did not. The link rows keep "
+            "no review set.",
+            "`COPYFAILEDITEMREVIEW` is left NULL, as the setup API leaves it; the UI wrote true. Days until due goes "
+            "to the review type and to its action, and is NULL when the spec does not state it.",
+        ],
+        "questions": [
+            "Should the operation also create the item review types, and from which settings? The spec has only a "
+            "name and an auto-add flag; a usable item review type also needs a department, a default status and "
+            "days until due.",
+            "Is `COPYFAILEDITEMREVIEW` NULL acceptable, or should the default be true as the UI's was?",
+        ],
+    },
     "combo-box-template-create": {
         "answers": [],
         "flags": [

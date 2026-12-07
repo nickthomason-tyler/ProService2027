@@ -384,6 +384,8 @@ class ItemReview(Strict):
 class ReviewTypeAttributes(Strict):
     name: str = Field(min_length=1, max_length=50)  # PLSUBMITTALTYPE.TYPENAME nvarchar(50), RV-1
     description: str | None = None
+    # PLSUBMITTALTYPE.DAYSUNTILDUE int, nullable, and the same days on its workflow action. None means not stated.
+    days_until_due: int | None = Field(default=None, ge=0, le=9999)
     item_reviews: list[ItemReview] = Field(default_factory=list)
 
 

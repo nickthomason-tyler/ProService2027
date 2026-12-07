@@ -1029,3 +1029,103 @@ def test_a_layout_built_over_a_created_template_blocks_its_void_until_the_layout
     finally:
         assert _run(conn, template_entry, template, "rollback", allow_draft_scripts=True, author=author).committed
     assert _template_counts(conn) == before
+
+
+# --- review-type-create (Phase 4d) -------------------------------------------------------------------
+
+REVIEW_TABLES = ("PLSUBMITTALTYPE", "WFACTION", "SYSTEMTASKTYPESUBMITTALTYPE", "PLITEMREVIEWTYPE",
+                 "PLSUBMITTALTYPEITEMREVIEWTYPEX")
+ACTION_IGNORED = {"WFACTIONID", "NAME", "DESCRIPTION", "DAYSTOCOMPLETE", "PLSUBMITTALTYPEID", "LASTCHANGEDBY",
+                  "LASTCHANGEDON", "ROWVERSION"}
+
+
+def _review_counts(conn) -> dict[str, int]:
+    return {t: _one(conn, f"SELECT COUNT(*) FROM {t}")[0][0] for t in REVIEW_TABLES}
+
+
+def _review_values(author: str, item_names: list[str], **changes) -> dict:
+    values = {"ReviewTypeId": str(uuid.uuid4()), "ActionId": str(uuid.uuid4()), "ChangedBy": author,
+              "Name": f"ZZ P4 {uuid.uuid4().hex[:8]}", "Description": "A test review type", "DaysUntilDue": "12",
+              "SystemTasks": [{"id": str(uuid.uuid4()), "task_type": t} for t in (2, 3)],
+              "ItemReviews": [{"bridge_id": str(uuid.uuid4()), "name": n, "auto_add": int(i == 1), "priority": i}
+                              for i, n in enumerate(item_names, start=1)]}
+    values.update(changes)
+    return values
+
+
+def _existing_item_reviews(conn, count: int = 2) -> list[str]:
+    rows = _one(conn, f"SELECT TOP ({count}) NAME FROM PLITEMREVIEWTYPE WHERE NAME NOT LIKE '%[^A-Za-z0-9 ]%' "
+                      "GROUP BY NAME HAVING COUNT(*) = 1 ORDER BY NAME")
+    assert len(rows) == count, "the sandbox needs item review types with unique plain names"
+    return [r[0] for r in rows]
+
+
+def test_a_review_type_is_applied_and_voided_with_every_row_the_application_writes(conn, author) -> None:
+    entry = loader.load().get("review-type-create")
+    names = _existing_item_reviews(conn)
+    values = _review_values(author, names)
+    before = _review_counts(conn)
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        assert applied.rows_changed == applied.rows_expected == 1 + 1 + 2 + 2  # type, action, system tasks, links
+        assert _review_counts(conn) == {
+            "PLSUBMITTALTYPE": before["PLSUBMITTALTYPE"] + 1, "WFACTION": before["WFACTION"] + 1,
+            "SYSTEMTASKTYPESUBMITTALTYPE": before["SYSTEMTASKTYPESUBMITTALTYPE"] + 2,
+            "PLITEMREVIEWTYPE": before["PLITEMREVIEWTYPE"],
+            "PLSUBMITTALTYPEITEMREVIEWTYPEX": before["PLSUBMITTALTYPEITEMREVIEWTYPEX"] + 2}
+        row = _row(conn, "PLSUBMITTALTYPE", "PLSUBMITTALTYPEID", values["ReviewTypeId"])
+        assert (row["TYPENAME"], row["DESCRIPTION"], row["DAYSUNTILDUE"], row["LASTCHANGEDBY"]) == (
+            values["Name"], "A test review type", 12, author)
+        action = _row(conn, "WFACTION", "PLSUBMITTALTYPEID", values["ReviewTypeId"])
+        assert (action["NAME"], action["WFACTIONTYPEID"], action["DAYSTOCOMPLETE"]) == (values["Name"], 1, 12)
+        links = _one(conn, "SELECT r.NAME, x.PRIORITY, x.AUTOADD FROM PLSUBMITTALTYPEITEMREVIEWTYPEX x "
+                           "JOIN PLITEMREVIEWTYPE r ON r.PLITEMREVIEWTYPEID = x.PLITEMREVIEWTYPEID "
+                           "WHERE x.PLSUBMITTALTYPEID = %s ORDER BY x.PRIORITY", (values["ReviewTypeId"],))
+        assert [(r[0], r[1], r[2]) for r in links] == [(names[0], 1, True), (names[1], 2, False)]
+        tasks = _one(conn, "SELECT SYSTEMTASKTYPEID, ACTIVE, PROCESSTYPE, DAYSUNTILDUE, AUTOCLOSESESSION "
+                           "FROM SYSTEMTASKTYPESUBMITTALTYPE WHERE PLSUBMITTALTYPEID = %s ORDER BY SYSTEMTASKTYPEID",
+                     (values["ReviewTypeId"],))
+        assert [tuple(t) for t in tasks] == [(2, False, 0, 0, False), (3, False, 0, 0, False)]
+        # Every action column the operation does not set equals the one the setup API wrote for a review type.
+        reference = _one(conn, "SELECT PLSUBMITTALTYPEID FROM PLSUBMITTALTYPE "
+                               "WHERE TYPENAME = 'CLAUDE TEST Spa Plan Review'")
+        if len(reference) == 1:
+            ref = _row(conn, "WFACTION", "PLSUBMITTALTYPEID", reference[0][0])
+            assert {k: v for k, v in action.items() if k not in ACTION_IGNORED} == \
+                   {k: v for k, v in ref.items() if k not in ACTION_IGNORED}
+        assert _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+    finally:
+        voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
+    assert voided.committed, (voided.refused, voided.problems)
+    assert _review_counts(conn) == before
+
+
+@pytest.mark.parametrize("change, text", [
+    ("days", "days until due"),
+    ("missing item review", "missing or matches more than one"),
+])
+def test_a_review_type_guard_refuses_and_changes_nothing(conn, author, change, text) -> None:
+    entry = loader.load().get("review-type-create")
+    values = _review_values(author, _existing_item_reviews(conn, 1))
+    if change == "days":
+        values["DaysUntilDue"] = "-3"
+    else:
+        values["ItemReviews"][0]["name"] = f"No such item review {uuid.uuid4().hex}"
+    before = _review_counts(conn)
+    out = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+    assert not out.committed and text in (out.refused or "").lower(), (out.refused, out.problems)
+    assert _review_counts(conn) == before and _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+
+
+def test_a_review_type_with_the_same_name_is_refused(conn, author) -> None:
+    entry = loader.load().get("review-type-create")
+    names = _existing_item_reviews(conn, 1)
+    values = _review_values(author, names)
+    assert _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author).committed
+    try:
+        out = _run(conn, entry, _review_values(author, names, Name=values["Name"]), "apply",
+                   allow_draft_scripts=True, author=author)
+        assert not out.committed and "already exists" in (out.refused or "")
+    finally:
+        assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed

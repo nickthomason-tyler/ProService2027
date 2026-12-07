@@ -825,6 +825,138 @@
           "a custom field uses the template"
         ]
       }
+    },
+    {
+      "id": "review-type-create",
+      "version": 1,
+      "kind": "review_type",
+      "status": "draft",
+      "description": "Creates a review (submittal) type with the rows the application writes with it: its Receive Submittal workflow action, two system task rows and its links, in the stated order, to item review types that already exist. A missing or ambiguous item review type name stops the operation. No review set is created.",
+      "parameters": [
+        {
+          "name": "ReviewTypeId",
+          "type": "guid",
+          "description": "Id of the new review type"
+        },
+        {
+          "name": "ActionId",
+          "type": "guid",
+          "description": "Id of the review type's workflow action"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Review type name (PLSUBMITTALTYPE.TYPENAME), unique"
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "max_length": 2000,
+          "description": "Description, empty when not stated"
+        },
+        {
+          "name": "DaysUntilDue",
+          "type": "text",
+          "max_length": 6,
+          "description": "Whole days until due, or empty when not stated"
+        },
+        {
+          "name": "SystemTasks",
+          "type": "json",
+          "description": "The two system task rows",
+          "fields": {
+            "id": "guid",
+            "task_type": "int"
+          }
+        },
+        {
+          "name": "ItemReviews",
+          "type": "json",
+          "description": "One object per item review, in order",
+          "fields": {
+            "bridge_id": "guid",
+            "name": "text",
+            "auto_add": "int",
+            "priority": "int"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "PLSUBMITTALTYPE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "PLSUBMITTALTYPEID",
+          "key_param": "ReviewTypeId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "WFACTION",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "WFACTIONID",
+          "key_param": "ActionId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "SYSTEMTASKTYPESUBMITTALTYPE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "SYSTEMTASKTYPESUBMITTALTYPEID",
+          "key_param": "SystemTasks.id",
+          "expect": {
+            "per": "SystemTasks"
+          }
+        },
+        {
+          "table": "PLSUBMITTALTYPEITEMREVIEWTYPEX",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "PLSUBMITTALTYPEITEMREVWTYPXID",
+          "key_param": "ItemReviews.bridge_id",
+          "expect": {
+            "per": "ItemReviews"
+          }
+        }
+      ],
+      "ddl": [],
+      "procedures": [],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.PermitManagement.ReadOnlyPermitSearchSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyMyItemReviewSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyPlanSearchSecondaryData",
+        "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData"
+      ],
+      "apply": {
+        "file": "sql/review-type-create.apply.sql",
+        "sha256": "f3492207b79bb073808c0a80ea34eba4423c3cfa77abb579b834b92a4d1b2fac"
+      },
+      "rollback": {
+        "file": "sql/review-type-create.rollback.sql",
+        "sha256": "4eea396bcc7bb2969f722bfd7582a4344993a047b5a9025ac8565add4fc24eb5",
+        "refuses_when": [
+          "a workflow template uses the review type action"
+        ]
+      }
     }
   ]
 }

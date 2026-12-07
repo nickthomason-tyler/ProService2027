@@ -12,6 +12,7 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 | `custom-field-layout-create` | `custom_field_layout` | `CUSTOMFIELDLAYOUT`, `CUSTOMFIELD`, `CUSTOMFIELDOBJECT`, `CUSTOMFIELDPICKLIST`, `CUSTOMFIELDPICKLISTITEM` | yes | no |
 | `library-fee-create` | `fee` | `CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, `CAFEEGLACCOUNTXREF` | no | no |
 | `combo-box-template-create` | `pick_list` | `CUSTOMFIELDTEMPLATE`, `CUSTOMFIELDTEMPLATEITEM` | no | no |
+| `review-type-create` | `review_type` | `PLSUBMITTALTYPE`, `WFACTION`, `SYSTEMTASKTYPESUBMITTALTYPE`, `PLSUBMITTALTYPEITEMREVIEWTYPEX` | no | no |
 
 ## Open questions for Development
 
@@ -20,6 +21,8 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 - `library-fee-create`: Should a fee apply to more modules than Permit by default, as the UI's default did (Plan, Permit, Inspection, Impact Condition, Cashier, Application)?
 - `library-fee-create`: Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, read once a second, so a class that drained quickly would be missing.
 - `combo-box-template-create`: Which cache classes does the application queue when a template is saved? None were watched, so the operation queues none. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away; if the application caches it, a class is missing.
+- `review-type-create`: Should the operation also create the item review types, and from which settings? The spec has only a name and an auto-add flag; a usable item review type also needs a department, a default status and days until due.
+- `review-type-create`: Is `COPYFAILEDITEMREVIEW` NULL acceptable, or should the default be true as the UI's was?
 
 ## fee-template-create
 
@@ -918,6 +921,125 @@ IF EXISTS (SELECT 1 FROM CUSTOMFIELD WHERE FKGCUSTOMFIELDTEMPLATE = @TemplateId)
     THROW 52851, 'A custom field still uses this combo box template', 1;
 DELETE FROM CUSTOMFIELDTEMPLATEITEM WHERE FKGCUSTOMFIELDTEMPLATE = @TemplateId;
 DELETE FROM CUSTOMFIELDTEMPLATE WHERE GCUSTOMFIELDTEMPLATE = @TemplateId;
+```
+
+## review-type-create
+
+Version 1, kind `review_type`, status **draft**.
+
+Creates a review (submittal) type with the rows the application writes with it: its Receive Submittal workflow action, two system task rows and its links, in the stated order, to item review types that already exist. A missing or ambiguous item review type name stops the operation. No review set is created.
+
+### Parameters
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `ReviewTypeId` | guid | Id of the new review type |
+| `ActionId` | guid | Id of the review type's workflow action |
+| `ChangedBy` | guid | Application user recorded as the author, resolved from the environment's changed_by_login |
+| `Name` | text(50) | Review type name (PLSUBMITTALTYPE.TYPENAME), unique |
+| `Description` | text(2000) | Description, empty when not stated |
+| `DaysUntilDue` | text(6) | Whole days until due, or empty when not stated |
+| `SystemTasks` | json of {id: guid, task_type: int} | The two system task rows |
+| `ItemReviews` | json of {bridge_id: guid, name: text, auto_add: int, priority: int} | One object per item review, in order |
+
+### Tables it writes
+
+| Table | Operations | Key | Rows (apply) |
+| --- | --- | --- | --- |
+| `PLSUBMITTALTYPE` | insert, delete | `PLSUBMITTALTYPEID` from `ReviewTypeId` | 1 |
+| `WFACTION` | insert, delete | `WFACTIONID` from `ActionId` | 1 |
+| `SYSTEMTASKTYPESUBMITTALTYPE` | insert, delete | `SYSTEMTASKTYPESUBMITTALTYPEID` from `SystemTasks.id` | 0 + one per `SystemTasks` item |
+| `PLSUBMITTALTYPEITEMREVIEWTYPEX` | insert, delete | `PLSUBMITTALTYPEITEMREVWTYPXID` from `ItemReviews.bridge_id` | 0 + one per `ItemReviews` item |
+
+Each count is compared to the database's own row count before and after, and the rows holding this call's key values must be exactly the ones the operation creates or removes. Any difference rolls the transaction back and writes no change log entry.
+
+### Cache
+
+4 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
+
+### Refuses to roll back when
+
+- a workflow template uses the review type action
+
+### Review notes
+
+- Direct SQL into `PLSUBMITTALTYPE`, `WFACTION` (the type 1 Receive Submittal action), `SYSTEMTASKTYPESUBMITTALTYPE` and `PLSUBMITTALTYPEITEMREVIEWTYPEX`. The action's columns not set here equal the setup API's (checked live), and the system task rows are the same fixed pair (system task types 2 and 3, inactive) on the setup API's and the Admin UI's review type.
+- Item review types are linked by name and must exist exactly once. A missing name stops the operation: an item review type made from a name alone would have no department and no default status, which every one made in the UI or through the setup API has. Creating item review types is not built.
+- No review set is created. The UI made one for its review type; the setup API did not. The link rows keep no review set.
+- `COPYFAILEDITEMREVIEW` is left NULL, as the setup API leaves it; the UI wrote true. Days until due goes to the review type and to its action, and is NULL when the spec does not state it.
+
+### Open questions
+
+- Should the operation also create the item review types, and from which settings? The spec has only a name and an auto-add flag; a usable item review type also needs a department, a default status and days until due.
+- Is `COPYFAILEDITEMREVIEW` NULL acceptable, or should the default be true as the UI's was?
+
+### Apply script
+
+`review-type-create.apply.sql`, sha256 `f3492207b79bb073808c0a80ea34eba4423c3cfa77abb579b834b92a4d1b2fac`
+
+```sql
+-- review-type-create: a review (submittal) type with the rows the application writes when it saves one: its Receive
+-- Submittal workflow action (WFACTION type 1), two system task rows, the item review types it links and the links.
+-- An item review type is reused when exactly one of that name exists and created, on table defaults, when none does.
+-- Shape: a review type made in the Admin UI on 2026-12-07 and one the setup API made (docs/evidence/phase-4/
+-- library-objects-scan.md); 42 of the action's 48 columns are the same in both. Blank text is an empty string, as the
+-- application saves it. No review set is created (it is optional).
+-- The tool owns the transaction, XACT_ABORT and the cache queue; this file holds guards and writes only.
+IF NOT EXISTS (SELECT 1 FROM USERS WHERE SUSERGUID = @ChangedBy)
+    THROW 52871, 'The author user was not found', 1;
+IF EXISTS (SELECT 1 FROM PLSUBMITTALTYPE WHERE PLSUBMITTALTYPEID = @ReviewTypeId OR TYPENAME = @Name)
+    THROW 52872, 'A review type with this id or name already exists - nothing applied', 1;
+IF @DaysUntilDue <> '' AND (TRY_CAST(@DaysUntilDue AS int) IS NULL OR TRY_CAST(@DaysUntilDue AS int) < 0)
+    THROW 52873, 'Days until due must be a whole number from 0', 1;
+IF EXISTS (SELECT 1 FROM WFACTION WHERE WFACTIONID = @ActionId)
+   OR EXISTS (SELECT 1 FROM SYSTEMTASKTYPESUBMITTALTYPE WHERE SYSTEMTASKTYPESUBMITTALTYPEID IN
+                  (SELECT j.Id FROM OPENJSON(@SystemTasks) WITH (Id char(36) '$.id') j))
+   OR EXISTS (SELECT 1 FROM PLSUBMITTALTYPEITEMREVIEWTYPEX WHERE PLSUBMITTALTYPEITEMREVWTYPXID IN
+                  (SELECT j.BridgeId FROM OPENJSON(@ItemReviews) WITH (BridgeId char(36) '$.bridge_id') j))
+    THROW 52874, 'A new id is already in use', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@ItemReviews) WITH (Name nvarchar(100) '$.name') j
+           WHERE (SELECT COUNT(*) FROM PLITEMREVIEWTYPE r WHERE r.NAME = j.Name) <> 1)
+    THROW 52875, 'An item review type named in the list is missing or matches more than one - nothing applied', 1;
+
+-- 1. The review type
+INSERT INTO PLSUBMITTALTYPE (PLSUBMITTALTYPEID, TYPENAME, DESCRIPTION, DAYSUNTILDUE, LASTCHANGEDBY)
+VALUES (@ReviewTypeId, @Name, @Description, TRY_CAST(NULLIF(@DaysUntilDue, '') AS int), @ChangedBy);
+
+-- 2. Its Receive Submittal action, as the application creates it
+INSERT INTO WFACTION (WFACTIONID, NAME, DESCRIPTION, WFACTIONTYPEID, PASSDESCRIPTION, FAILDESCRIPTION, ALLOWREDO,
+    REDODESCRIPTION, DAYSTOCOMPLETE, PLSUBMITTALTYPEID, WORKFLOWCOMPLETETYPEID, COMPUTEFEEACTIONTYPEID, LASTCHANGEDBY)
+VALUES (@ActionId, @Name, @Description, 1, 'Approved', 'Denied; No Re-submit', 1, 'Requires Re-submit',
+        TRY_CAST(NULLIF(@DaysUntilDue, '') AS int), @ReviewTypeId, 3, 0, @ChangedBy);
+
+-- 3. Its two system task rows (system task types 2 and 3), inactive
+INSERT INTO SYSTEMTASKTYPESUBMITTALTYPE (SYSTEMTASKTYPESUBMITTALTYPEID, SYSTEMTASKTYPEID, PLSUBMITTALTYPEID, ACTIVE,
+    PROCESSTYPE, DAYSUNTILDUE, AUTOCLOSESESSION)
+SELECT j.Id, j.TaskType, @ReviewTypeId, 0, 0, 0, 0
+FROM OPENJSON(@SystemTasks) WITH (Id char(36) '$.id', TaskType int '$.task_type') j;
+
+-- 4. The links, in the stated order
+INSERT INTO PLSUBMITTALTYPEITEMREVIEWTYPEX (PLSUBMITTALTYPEITEMREVWTYPXID, PLSUBMITTALTYPEID, PLITEMREVIEWTYPEID,
+    PRIORITY, AUTOADD)
+SELECT j.BridgeId, @ReviewTypeId, (SELECT r.PLITEMREVIEWTYPEID FROM PLITEMREVIEWTYPE r WHERE r.NAME = j.Name),
+       j.Priority, j.AutoAdd
+FROM OPENJSON(@ItemReviews) WITH (BridgeId char(36) '$.bridge_id', Name nvarchar(100) '$.name',
+                                   Priority int '$.priority', AutoAdd int '$.auto_add') j;
+```
+
+### Rollback script
+
+`review-type-create.rollback.sql`, sha256 `4eea396bcc7bb2969f722bfd7582a4344993a047b5a9025ac8565add4fc24eb5`
+
+```sql
+-- review-type-create rollback: removes the review type, its action, system task rows and links. The item review types
+-- it linked are never touched.
+-- Refuses once a workflow template uses the action. The tool owns the transaction, XACT_ABORT and the cache queue.
+IF EXISTS (SELECT 1 FROM WFTEMPLATESTEPACTION WHERE WFACTIONID = @ActionId)
+    THROW 52881, 'A workflow template uses this review type action', 1;
+DELETE FROM PLSUBMITTALTYPEITEMREVIEWTYPEX WHERE PLSUBMITTALTYPEID = @ReviewTypeId;
+DELETE FROM SYSTEMTASKTYPESUBMITTALTYPE WHERE PLSUBMITTALTYPEID = @ReviewTypeId;
+DELETE FROM WFACTION WHERE WFACTIONID = @ActionId;
+DELETE FROM PLSUBMITTALTYPE WHERE PLSUBMITTALTYPEID = @ReviewTypeId;
 ```
 
 ## Flagged for specific review

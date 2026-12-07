@@ -167,6 +167,7 @@ Nested `PickListValue`:
 
 - `name`: str (required, at most 50 characters)
 - `description`: str | None (optional, default None)
+- `days_until_due`: int | None (optional, default None)
 - `item_reviews`: list[ItemReview] (optional, default empty)
 
 Nested `ItemReview`:

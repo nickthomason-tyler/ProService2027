@@ -138,6 +138,30 @@ def _pick_list(store: Any, item: Any, version: int, env: str, author: str) -> Bu
     return Built("combo-box-template-create", values)
 
 
+SYSTEM_TASK_TYPES = (2, 3)  # SYSTEMTASKTYPEID of the two rows every review type has (fence-1 and UI-made comparison)
+
+
+def _review_type(store: Any, item: Any, version: int, env: str, author: str) -> Built:
+    """A review type, its action, its two system task rows and its links to existing item review types by name."""
+    a = item.attributes
+    if not a.item_reviews:
+        raise BuildRefused(f"{item.id}: the review type has no item review; list at least one in item_reviews, "
+                           "because a review type with none reviews nothing")
+    names = [r.name.casefold() for r in a.item_reviews]
+    if len(set(names)) != len(names):
+        raise BuildRefused(f"{item.id}: two item reviews have the same name")
+    values = {
+        "ReviewTypeId": derive_id(env, item.id, "review-type"), "ActionId": derive_id(env, item.id, "action"),
+        "ChangedBy": author, "Name": a.name, "Description": a.description or "",
+        "DaysUntilDue": "" if a.days_until_due is None else str(a.days_until_due),
+        "SystemTasks": [{"id": derive_id(env, item.id, f"system-task-{t}"), "task_type": t}
+                        for t in SYSTEM_TASK_TYPES],
+        "ItemReviews": [{"bridge_id": derive_id(env, item.id, f"item-review-link-{index}"), "name": r.name,
+                         "auto_add": int(r.auto_add), "priority": index}
+                        for index, r in enumerate(a.item_reviews, start=1)]}
+    return Built("review-type-create", values)
+
+
 # The id of an object another operation creates is derived from the same three things, so a permit type can point at
 # a template that a catalog operation built, without a lookup. These roles are shared with the builders above.
 ROLE_OF_KIND = {"workflow": "workflow", "fee_template": "template", "custom_field_layout": "layout"}
@@ -323,7 +347,9 @@ def _custom_field_layout(store: Any, item: Any, version: int, env: str, author: 
 
 
 BUILDERS = {"fee_template": _fee_template, "workflow": _workflow, "permit_type": _permit_type,
-            "custom_field_layout": _custom_field_layout, "fee": _library_fee, "pick_list": _pick_list}
+            "custom_field_layout": _custom_field_layout, "fee": _library_fee, "pick_list": _pick_list,
+            "review_type": _review_type}
 OPERATIONS = {"fee_template": "fee-template-create", "workflow": "workflow-create",
               "permit_type": "permit-type-create", "custom_field_layout": "custom-field-layout-create",
-              "fee": "library-fee-create", "pick_list": "combo-box-template-create"}
+              "fee": "library-fee-create", "pick_list": "combo-box-template-create",
+              "review_type": "review-type-create"}
