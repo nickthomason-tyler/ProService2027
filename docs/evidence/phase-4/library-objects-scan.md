@@ -70,3 +70,40 @@ Each would follow the existing engine: hash-pinned script, row comparison, chang
 - TBD: your approval of in-bounds version 2 (list above), with the procedure argument widened to module record type 4.
 - TBD: the GL account for fees (DC-01).
 - TBD: whether you want the Admin UI comparison (create one inspection type and one review type by hand, with the queue watched) to prove items 4 and 5, or I infer them from the existing objects.
+
+## Comparison with objects made in the Admin UI (2026-12-07)
+
+Nick created one of each on the `echo-sandbox` site (names start `ZZ LIB`) while a watcher polled `CACHECLEARQUEUE` and `OBJECTCACHESTAGING` once a second. I scanned every `char(36)` column for the new ids and compared each row, column by column, with the object the setup API made on 2026-11-03. Read only.
+
+### What changes the earlier table
+
+| Object | Tables written | Different from the API-made one |
+| --- | --- | --- |
+| Inspection type | `IMINSPECTIONTYPE` 1, `WFACTION` 1 (type 6), `ROLERECORDTYPEXREF` 14, `IMINSPECTIONTYPECHKLSTXREF` 8 | **New table:** the checklist, one row per item chosen. Optional. The other 42 columns of `IMINSPECTIONTYPE` are identical to the API-made row, so only the stated settings differ (priority, prefix, extend date, fee template, layouts, default report) |
+| Review type | `PLSUBMITTALTYPE` 1, `PLSUBMITTALTYPEREVIEWSET` 1, `PLSUBMITTALTYPEITEMREVIEWTYPEX` 1, `SYSTEMTASKTYPESUBMITTALTYPE` 2, `WFACTION` 1 (type 1) | **New table:** `PLSUBMITTALTYPEREVIEWSET` (id, submittal type, name, priority). Optional |
+| Item review type | `PLITEMREVIEWTYPE` 1 | `PLITEMREVIEWTYPEUSERALLOW` got no row here, so it holds the users allowed to review and is optional |
+| Fee | `CAFEE` 1, `CAFEESETUP` 1, `CAMODULEFEEXREF` 6, `CAFEEGLACCOUNTXREF` 4 | The UI wrote six module rows (the API wrote one) and four payment method rows (the API wrote five). **The UI left the GL accounts NULL**, where the API put the PENDING ASSIGNMENT placeholder |
+
+Findings that matter for the scripts:
+- **The app-created `WFACTION` rows are clones.** For both the inspection and the review action, 43 and 42 of 48 columns equal the API-made one. Only id, name, description, the type link and (review) `DAYSTOCOMPLETE` differ. A script can copy a named existing action and set those.
+- **`SYSTEMTASKTYPESUBMITTALTYPE` is fixed:** two rows per review type, with system task type 2 and 3, everything else 0 or NULL. Same on the API-made and the UI-made type.
+- **Role security is the same 14 rows** as the API-made one, through the procedure already in bounds.
+- The fee GL accounts and the module list are parameters, not constants.
+
+### Cache work the application queued
+
+Classes seen in `OBJECTCACHESTAGING` at the time of each save (a class that queued and drained between two one second polls would be missed):
+
+| Save | Classes (prefix `EnerGovBusiness.`) |
+| --- | --- |
+| Item review type | `PermitManagement.ReadOnlyPermitSearchSecondaryData`, `PermitManagement.ReadOnlyPermitSecondaryData`, `PlanManagement.ReadOnlyItemReviewTypeList`, `PlanManagement.ReadOnlyPlanSearchSecondaryData`, `PlanManagement.ReadOnlyPlanSecondaryData` |
+| Review type | `PermitManagement.ReadOnlyPermitSearchSecondaryData`, `PlanManagement.ReadOnlyMyItemReviewSecondaryData`, `PlanManagement.ReadOnlyPlanSearchSecondaryData`, `SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData` |
+| Inspection type | eight `Inspections.*SecondaryData` classes (DashMyInspection, IMQuickView, InspectionCaseType, Inspection, MyInspection, PrereqRule, QuickSearchInspection, SearchInspection) and `SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData` |
+| Fee | `AssetManagement.WorkOrderSecondary`, `ImpactManagement.ReadOnlyImpactCaseSearchSecondaryData`, `ImpactManagement.ReadOnlyImpactCaseSecondaryData`, `PlanManagement.ReadOnlyApplicationSearchSecondaryData`, `PlanManagement.ReadOnlyApplicationSecondaryData`, `ProjectManagement.ReadOnlyProjectSecondaryData` |
+
+An inspection type save also wrote **14 rows to `CACHECLEARQUEUE`** (area 3, business object `Role`, one per role id). They did not drain in about 30 minutes of watching. `CACHECLEARQUEUE` is not in the in-bounds list. Whether `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` writes them is not yet known. The first inspection type operation will show it, and if it does not, adding that table is a version 3 question for Nick.
+
+### Not delivered by this round
+
+- **No combo box template was created.** `ZZ LIB Combo` exists as a custom field on a layout, with its own pick list (Applicant, Owner, Agent). The fixture's pick list is a combo box template (`CUSTOMFIELDTEMPLATE`), so that comparison is still open.
+- **An existing layout was changed.** The new field was added to the layout `703233b4-226f-4e1e-a614-02b785dd6633` (named Footing Inspection in the history), which `ZZ LIB Inspection` also uses as its internal and online layout. The history shows `Top Position` and `Height` updates on about 20 existing fields of that layout. Removing the field is a UI step, and the positions will not be restored by that.
