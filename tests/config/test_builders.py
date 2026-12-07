@@ -434,15 +434,6 @@ def test_a_control_other_than_a_text_box_or_combo_box_is_refused(tmp_path: Path)
         build(layout_record(tmp_path, mutate), LAYOUT)
 
 
-def test_a_combo_box_over_a_new_pick_list_item_is_refused(tmp_path: Path) -> None:
-    def mutate(items: list[dict[str, Any]]) -> None:
-        _attrs(items, FIELD).pop("pick_list_existing")
-        _attrs(items, FIELD)["pick_list"] = "pl-fence-materials"
-
-    with pytest.raises(builders.BuildRefused, match="pick list"):
-        build(layout_record(tmp_path, mutate), LAYOUT)
-
-
 def test_a_layout_a_work_class_uses_online_is_refused(tmp_path: Path) -> None:
     store = permit_record(tmp_path, lambda items: _attrs(items, "wc-fence-sample-residential").update(
         online_custom_field_layout=LAYOUT))

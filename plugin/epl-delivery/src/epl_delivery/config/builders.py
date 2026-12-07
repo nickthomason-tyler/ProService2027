@@ -129,6 +129,15 @@ def _library_fee(store: Any, item: Any, version: int, env: str, author: str) -> 
     return Built("library-fee-create", values)
 
 
+def _pick_list(store: Any, item: Any, version: int, env: str, author: str) -> Built:
+    """A combo box template from a spec pick list item: its name and its values in the stated order."""
+    a = item.attributes
+    values = {"TemplateId": derive_id(env, item.id, "template"), "ChangedBy": author, "Name": a.name,
+              "Items": [{"id": derive_id(env, item.id, f"value-{v.order}"), "value": v.value, "order": v.order}
+                        for v in sorted(a.values, key=lambda v: v.order)]}
+    return Built("combo-box-template-create", values)
+
+
 # The id of an object another operation creates is derived from the same three things, so a permit type can point at
 # a template that a catalog operation built, without a lookup. These roles are shared with the builders above.
 ROLE_OF_KIND = {"workflow": "workflow", "fee_template": "template", "custom_field_layout": "layout"}
@@ -245,6 +254,17 @@ _COLUMN_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9]{0,63}$")
 LAYOUT_TOP, LAYOUT_STEP, LAYOUT_MIN_HEIGHT = 10, 70, 500
 
 
+def _pick_list_name(store: Any, pick_list_id: str, version: int, what: str) -> str:
+    """The name a pick list item's template is created under; a layout finds the template by it."""
+    try:
+        linked = store.get_item(pick_list_id, version)
+    except KeyError as exc:
+        raise BuildRefused(f"{what}: pick list {pick_list_id} is not in spec version {version}") from exc
+    if linked.kind != "pick_list":
+        raise BuildRefused(f"{what}: {pick_list_id} is a {linked.kind}, not a pick_list")
+    return linked.attributes.name
+
+
 def _custom_field_layout(store: Any, item: Any, version: int, env: str, author: str) -> Built:
     """A layout of the two field kinds the fence proof of concept proved: a whole number text box (an `int` column)
     and a combo box over an existing combo box template (an `nvarchar(36)` column). Values are stored in a column of
@@ -274,10 +294,14 @@ def _custom_field_layout(store: Any, item: Any, version: int, env: str, author: 
                                    f"column), not {fa.field_type!r}")
             control, field_type, column_type, height, template = 1, 4, "int", 60, ""
         elif fa.control_type == "Combo Box":
-            if fa.pick_list or not fa.pick_list_existing:
-                raise BuildRefused(f"{field.id}: a Combo Box is built only over an existing combo box template "
-                                   "(pick_list_existing); creating a pick list is not built")
-            control, field_type, column_type, height, template = 2, 5, "nvarchar(36)", 57, fa.pick_list_existing
+            if fa.pick_list and fa.pick_list_existing:
+                raise BuildRefused(f"{field.id}: a Combo Box names both pick_list and pick_list_existing; name the "
+                                   "template one way")
+            if not fa.pick_list and not fa.pick_list_existing:
+                raise BuildRefused(f"{field.id}: a Combo Box needs pick_list (a pick list item that "
+                                   "combo-box-template-create builds) or pick_list_existing (a template that exists)")
+            template = fa.pick_list_existing or _pick_list_name(store, fa.pick_list, version, field.id)
+            control, field_type, column_type, height = 2, 5, "nvarchar(36)", 57
         else:
             raise BuildRefused(f"{field.id}: a {fa.control_type} control is not built; the proven controls are "
                                "Text Box (Whole Number) and Combo Box")
@@ -299,7 +323,7 @@ def _custom_field_layout(store: Any, item: Any, version: int, env: str, author: 
 
 
 BUILDERS = {"fee_template": _fee_template, "workflow": _workflow, "permit_type": _permit_type,
-            "custom_field_layout": _custom_field_layout, "fee": _library_fee}
+            "custom_field_layout": _custom_field_layout, "fee": _library_fee, "pick_list": _pick_list}
 OPERATIONS = {"fee_template": "fee-template-create", "workflow": "workflow-create",
               "permit_type": "permit-type-create", "custom_field_layout": "custom-field-layout-create",
-              "fee": "library-fee-create"}
+              "fee": "library-fee-create", "pick_list": "combo-box-template-create"}

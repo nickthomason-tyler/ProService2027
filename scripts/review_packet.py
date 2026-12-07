@@ -26,6 +26,23 @@ class PacketError(Exception):
 # What a reviewer should look at, and what we do not know, per operation. Facts only: each line is either true of the
 # script as shipped or proven in the sandbox (docs/epl-schema-notes.md, docs/evidence/phase-4/).
 NOTES: dict[str, dict[str, list[str]]] = {
+    "combo-box-template-create": {
+        "answers": [],
+        "flags": [
+            "Direct SQL into `CUSTOMFIELDTEMPLATE` and `CUSTOMFIELDTEMPLATEITEM`. Every other column of the template "
+            "row equals the one the setup API made (checked live). Blank text is an empty string, as the application "
+            "saves it. The template is a combo box (control type 2), active, with multiple selection off.",
+            "Values are stored in the stated order and are not retired. Two values that are the same, or two with the "
+            "same order, are refused.",
+            "The default value and the field tip are left empty. The spec has no field for them.",
+            "The template name must be unique. A layout operation finds the template by this name.",
+        ],
+        "questions": [
+            "Which cache classes does the application queue when a template is saved? None were watched, so the "
+            "operation queues none. A template made through the script has to show in the Custom Field Templates "
+            "list and be usable on a layout straight away; if the application caches it, a class is missing.",
+        ],
+    },
     "library-fee-create": {
         "answers": [],
         "flags": [

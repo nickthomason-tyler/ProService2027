@@ -925,3 +925,107 @@ def test_a_library_fee_a_template_uses_cannot_be_voided_until_the_template_is(co
     finally:
         assert _run(conn, fee_entry, fee, "rollback", allow_draft_scripts=True, author=author).committed
     assert _fee_counts(conn) == before
+
+
+# --- combo-box-template-create (Phase 4d) ------------------------------------------------------------
+
+TEMPLATE_TABLES = ("CUSTOMFIELDTEMPLATE", "CUSTOMFIELDTEMPLATEITEM")
+TEMPLATE_IGNORED = {"GCUSTOMFIELDTEMPLATE", "TEMPLATENAME", "SFIELDTIP", "LASTCHANGEDBY", "LASTCHANGEDON", "ROWVERSION"}
+
+
+def _template_counts(conn) -> dict[str, int]:
+    return {t: _one(conn, f"SELECT COUNT(*) FROM {t}")[0][0] for t in TEMPLATE_TABLES}
+
+
+def _template_values(author: str, **changes) -> dict:
+    values = {"TemplateId": str(uuid.uuid4()), "ChangedBy": author, "Name": f"ZZ P4 {uuid.uuid4().hex[:8]}",
+              "Items": [{"id": str(uuid.uuid4()), "value": v, "order": i}
+                        for i, v in enumerate(["Applicant", "Owner", "Agent"], start=1)]}
+    values.update(changes)
+    return values
+
+
+def test_a_combo_box_template_is_applied_and_voided_with_every_row_the_application_writes(conn, author) -> None:
+    entry = loader.load().get("combo-box-template-create")
+    values = _template_values(author)
+    before = _template_counts(conn)
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        assert applied.rows_changed == applied.rows_expected == 4
+        assert _template_counts(conn) == {"CUSTOMFIELDTEMPLATE": before["CUSTOMFIELDTEMPLATE"] + 1,
+                                          "CUSTOMFIELDTEMPLATEITEM": before["CUSTOMFIELDTEMPLATEITEM"] + 3}
+        template = _row(conn, "CUSTOMFIELDTEMPLATE", "GCUSTOMFIELDTEMPLATE", values["TemplateId"])
+        assert (template["TEMPLATENAME"], template["FKCUSTOMFIELDLAYOUTCONTROLTYPE"], template["ISACTIVE"],
+                template["LASTCHANGEDBY"]) == (values["Name"], 2, True, author)
+        items = _one(conn, "SELECT SVALUE, IORDER, ISRETIRE FROM CUSTOMFIELDTEMPLATEITEM "
+                           "WHERE FKGCUSTOMFIELDTEMPLATE = %s ORDER BY IORDER", (values["TemplateId"],))
+        assert [(r[0], r[1], r[2]) for r in items] == [("Applicant", 1, False), ("Owner", 2, False),
+                                                       ("Agent", 3, False)]
+        reference = _one(conn, "SELECT GCUSTOMFIELDTEMPLATE FROM CUSTOMFIELDTEMPLATE "
+                               "WHERE TEMPLATENAME = 'Fence Material'")
+        if len(reference) == 1:  # the template the setup API made, when this sandbox has it
+            ref = _row(conn, "CUSTOMFIELDTEMPLATE", "GCUSTOMFIELDTEMPLATE", reference[0][0])
+            assert {k: v for k, v in template.items() if k not in TEMPLATE_IGNORED} == \
+                   {k: v for k, v in ref.items() if k not in TEMPLATE_IGNORED}
+        assert _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+    finally:
+        voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
+    assert voided.committed, (voided.refused, voided.problems)
+    assert _template_counts(conn) == before
+
+
+@pytest.mark.parametrize("change, text", [
+    ("duplicate value", "two values are the same"),
+    ("duplicate order", "same order"),
+    ("long value", "1 to 50"),
+    ("empty value", "1 to 50"),
+])
+def test_a_template_guard_refuses_and_changes_nothing(conn, author, change, text) -> None:
+    entry = loader.load().get("combo-box-template-create")
+    values = _template_values(author)
+    items = values["Items"]
+    if change == "duplicate value":
+        items[1]["value"] = items[0]["value"]
+    elif change == "duplicate order":
+        items[1]["order"] = items[0]["order"]
+    elif change == "long value":
+        items[0]["value"] = "x" * 51
+    else:
+        items[0]["value"] = ""
+    before = _template_counts(conn)
+    out = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+    assert not out.committed and text in (out.refused or "").lower(), (out.refused, out.problems)
+    assert _template_counts(conn) == before and _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+
+
+def test_a_template_with_the_same_name_is_refused(conn, author) -> None:
+    entry = loader.load().get("combo-box-template-create")
+    values = _template_values(author)
+    assert _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author).committed
+    try:
+        out = _run(conn, entry, _template_values(author, Name=values["Name"]), "apply",
+                   allow_draft_scripts=True, author=author)
+        assert not out.committed and "already exists" in (out.refused or "")
+    finally:
+        assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed
+
+
+def test_a_layout_built_over_a_created_template_blocks_its_void_until_the_layout_is_voided(conn, author) -> None:
+    template_entry = loader.load().get("combo-box-template-create")
+    layout_entry = loader.load().get("custom-field-layout-create")
+    template = _template_values(author)
+    before = _template_counts(conn)
+    assert _run(conn, template_entry, template, "apply", allow_draft_scripts=True, author=author).committed
+    layout = _layout_values(conn, author, template["Name"])
+    try:
+        made = _run(conn, layout_entry, layout, "apply", allow_draft_scripts=True, author=author)
+        assert made.committed, (made.refused, made.problems)
+        try:
+            blocked = _run(conn, template_entry, template, "rollback", allow_draft_scripts=True, author=author)
+            assert not blocked.committed and "custom field" in (blocked.refused or "").lower()
+        finally:
+            assert _run(conn, layout_entry, layout, "rollback", allow_draft_scripts=True, author=author).committed
+    finally:
+        assert _run(conn, template_entry, template, "rollback", allow_draft_scripts=True, author=author).committed
+    assert _template_counts(conn) == before

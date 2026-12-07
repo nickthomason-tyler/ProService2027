@@ -11,6 +11,7 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 | `permit-type-create` | `permit_type` | `PMPERMITTYPE`, `PMPERMITWORKCLASS`, `PMPERMITTYPEWORKCLASS`, `PMCONTACTTYPEREF`, `ROLERECORDTYPEXREF` | no | yes |
 | `custom-field-layout-create` | `custom_field_layout` | `CUSTOMFIELDLAYOUT`, `CUSTOMFIELD`, `CUSTOMFIELDOBJECT`, `CUSTOMFIELDPICKLIST`, `CUSTOMFIELDPICKLISTITEM` | yes | no |
 | `library-fee-create` | `fee` | `CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, `CAFEEGLACCOUNTXREF` | no | no |
+| `combo-box-template-create` | `pick_list` | `CUSTOMFIELDTEMPLATE`, `CUSTOMFIELDTEMPLATEITEM` | no | no |
 
 ## Open questions for Development
 
@@ -18,6 +19,7 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 - `custom-field-layout-create`: What are the column count and data size limits, and the order the application prefers among the seven tables, so the tool can choose the same table? (A tool that adds to any table other than the first needs that table on the in-bounds list, which Nick approves.)
 - `library-fee-create`: Should a fee apply to more modules than Permit by default, as the UI's default did (Plan, Permit, Inspection, Impact Condition, Cashier, Application)?
 - `library-fee-create`: Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, read once a second, so a class that drained quickly would be missing.
+- `combo-box-template-create`: Which cache classes does the application queue when a template is saved? None were watched, so the operation queues none. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away; if the application caches it, a class is missing.
 
 ## fee-template-create
 
@@ -822,6 +824,100 @@ DELETE FROM CAFEEGLACCOUNTXREF WHERE CAFEEID = @FeeId;
 DELETE FROM CAMODULEFEEXREF WHERE CAFEEID = @FeeId;
 DELETE FROM CAFEESETUP WHERE CAFEEID = @FeeId;
 DELETE FROM CAFEE WHERE CAFEEID = @FeeId;
+```
+
+## combo-box-template-create
+
+Version 1, kind `pick_list`, status **draft**.
+
+Creates a combo box template (the library list of values that a combo box custom field uses) with its values in order. A layout operation finds it by name.
+
+### Parameters
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `TemplateId` | guid | Id of the new template |
+| `ChangedBy` | guid | Application user recorded as the author, resolved from the environment's changed_by_login |
+| `Name` | text(50) | Template name (CUSTOMFIELDTEMPLATE.TEMPLATENAME), unique |
+| `Items` | json of {id: guid, value: text, order: int} | One object per value, in order |
+
+### Tables it writes
+
+| Table | Operations | Key | Rows (apply) |
+| --- | --- | --- | --- |
+| `CUSTOMFIELDTEMPLATE` | insert, delete | `GCUSTOMFIELDTEMPLATE` from `TemplateId` | 1 |
+| `CUSTOMFIELDTEMPLATEITEM` | insert, delete | `GCUSTOMFIELDTEMPLATEITEM` from `Items.id` | 0 + one per `Items` item |
+
+Each count is compared to the database's own row count before and after, and the rows holding this call's key values must be exactly the ones the operation creates or removes. Any difference rolls the transaction back and writes no change log entry.
+
+### Cache
+
+0 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
+
+### Refuses to roll back when
+
+- a custom field uses the template
+
+### Review notes
+
+- Direct SQL into `CUSTOMFIELDTEMPLATE` and `CUSTOMFIELDTEMPLATEITEM`. Every other column of the template row equals the one the setup API made (checked live). Blank text is an empty string, as the application saves it. The template is a combo box (control type 2), active, with multiple selection off.
+- Values are stored in the stated order and are not retired. Two values that are the same, or two with the same order, are refused.
+- The default value and the field tip are left empty. The spec has no field for them.
+- The template name must be unique. A layout operation finds the template by this name.
+
+### Open questions
+
+- Which cache classes does the application queue when a template is saved? None were watched, so the operation queues none. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away; if the application caches it, a class is missing.
+
+### Apply script
+
+`combo-box-template-create.apply.sql`, sha256 `28c2306f9e6655d1d9e0e8d9fd6d257eb891d2f7e2d4ca2788cb64daaaf3da59`
+
+```sql
+-- combo-box-template-create: a combo box template (the library list of values a combo box field uses) with its values.
+-- Shape: the fence-1 template the setup API made, and one made in the Admin UI on 2026-12-07 (docs/evidence/phase-4/
+-- library-objects-scan.md): one CUSTOMFIELDTEMPLATE row and one CUSTOMFIELDTEMPLATEITEM row per value. Every column
+-- not named here is the application's default; blank text is an empty string, as the application saves it.
+-- The tool owns the transaction, XACT_ABORT and the cache queue; this file holds guards and writes only.
+IF NOT EXISTS (SELECT 1 FROM USERS WHERE SUSERGUID = @ChangedBy)
+    THROW 52841, 'The author user was not found', 1;
+IF EXISTS (SELECT 1 FROM CUSTOMFIELDTEMPLATE WHERE GCUSTOMFIELDTEMPLATE = @TemplateId OR TEMPLATENAME = @Name)
+    THROW 52842, 'A combo box template with this id or name already exists - nothing applied', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@Items) WITH (Value nvarchar(4000) '$.value') j
+           WHERE LEN(j.Value) = 0 OR LEN(j.Value) > 50)
+    THROW 52843, 'A value must be 1 to 50 characters', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@Items) WITH (Value nvarchar(4000) '$.value') j
+           GROUP BY j.Value HAVING COUNT(*) > 1)
+    THROW 52844, 'Two values are the same', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@Items) WITH (SortOrder int '$.order') j
+           GROUP BY j.SortOrder HAVING COUNT(*) > 1)
+    THROW 52845, 'Two values have the same order', 1;
+IF EXISTS (SELECT 1 FROM CUSTOMFIELDTEMPLATEITEM WHERE GCUSTOMFIELDTEMPLATEITEM IN
+               (SELECT j.Id FROM OPENJSON(@Items) WITH (Id char(36) '$.id') j))
+    THROW 52846, 'A new id is already in use', 1;
+
+-- 1. The template (control type 2 = combo box)
+INSERT INTO CUSTOMFIELDTEMPLATE (GCUSTOMFIELDTEMPLATE, FKCUSTOMFIELDLAYOUTCONTROLTYPE, TEMPLATENAME, SDEFAULTVALUE,
+    SFIELDTIP, ISACTIVE, BALLOWMULTIPLESELECTIONS, LASTCHANGEDBY)
+VALUES (@TemplateId, 2, @Name, '', '', 1, 0, @ChangedBy);
+
+-- 2. Its values
+INSERT INTO CUSTOMFIELDTEMPLATEITEM (GCUSTOMFIELDTEMPLATEITEM, FKGCUSTOMFIELDTEMPLATE, SVALUE, IORDER, ISRETIRE)
+SELECT j.Id, @TemplateId, j.Value, j.SortOrder, 0
+FROM OPENJSON(@Items) WITH (Id char(36) '$.id', Value varchar(50) '$.value', SortOrder int '$.order') j;
+```
+
+### Rollback script
+
+`combo-box-template-create.rollback.sql`, sha256 `33cb3dc61a03af9f72294f633683509d62b19eac4f37d49a094200d52bed2657`
+
+```sql
+-- combo-box-template-create rollback: removes the template and its values.
+-- Refuses once a custom field uses the template. The tool owns the transaction, XACT_ABORT and the cache queue.
+IF EXISTS (SELECT 1 FROM CUSTOMFIELD WHERE FKGCUSTOMFIELDTEMPLATE = @TemplateId)
+    THROW 52851, 'A custom field still uses this combo box template', 1;
+DELETE FROM CUSTOMFIELDTEMPLATEITEM WHERE FKGCUSTOMFIELDTEMPLATE = @TemplateId;
+DELETE FROM CUSTOMFIELDTEMPLATE WHERE GCUSTOMFIELDTEMPLATE = @TemplateId;
 ```
 
 ## Flagged for specific review

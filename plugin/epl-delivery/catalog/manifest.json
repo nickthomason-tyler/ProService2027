@@ -749,6 +749,82 @@
           "its setup rows changed after it was created"
         ]
       }
+    },
+    {
+      "id": "combo-box-template-create",
+      "version": 1,
+      "kind": "pick_list",
+      "status": "draft",
+      "description": "Creates a combo box template (the library list of values that a combo box custom field uses) with its values in order. A layout operation finds it by name.",
+      "parameters": [
+        {
+          "name": "TemplateId",
+          "type": "guid",
+          "description": "Id of the new template"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Template name (CUSTOMFIELDTEMPLATE.TEMPLATENAME), unique"
+        },
+        {
+          "name": "Items",
+          "type": "json",
+          "description": "One object per value, in order",
+          "fields": {
+            "id": "guid",
+            "value": "text",
+            "order": "int"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "CUSTOMFIELDTEMPLATE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "GCUSTOMFIELDTEMPLATE",
+          "key_param": "TemplateId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "CUSTOMFIELDTEMPLATEITEM",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "GCUSTOMFIELDTEMPLATEITEM",
+          "key_param": "Items.id",
+          "expect": {
+            "per": "Items"
+          }
+        }
+      ],
+      "ddl": [],
+      "procedures": [],
+      "endpoints": [],
+      "cache_classes": [],
+      "apply": {
+        "file": "sql/combo-box-template-create.apply.sql",
+        "sha256": "28c2306f9e6655d1d9e0e8d9fd6d257eb891d2f7e2d4ca2788cb64daaaf3da59"
+      },
+      "rollback": {
+        "file": "sql/combo-box-template-create.rollback.sql",
+        "sha256": "33cb3dc61a03af9f72294f633683509d62b19eac4f37d49a094200d52bed2657",
+        "refuses_when": [
+          "a custom field uses the template"
+        ]
+      }
     }
   ]
 }
