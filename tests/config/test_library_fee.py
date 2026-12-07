@@ -149,3 +149,40 @@ def test_the_shipped_catalog_has_the_operation_as_a_draft() -> None:
     tables = {w.table for w in entry.writes}
     assert tables == {"CAFEE", "CAFEESETUP", "CAMODULEFEEXREF", "CAFEEGLACCOUNTXREF"}
     assert builders.OPERATIONS["fee"] == "library-fee-create"
+
+
+# --- the modules a library fee applies to ------------------------------------------------------------
+
+def test_a_fee_applies_to_the_permit_module_unless_the_spec_says_more(tmp_path: Path) -> None:
+    values = built(tmp_path)
+    assert [m["module"] for m in values["Modules"]] == [2]
+
+
+def test_an_inspection_fee_names_its_parent_record_and_the_inspection_module(tmp_path: Path) -> None:
+    values = built(tmp_path, modules=["Permit", "Inspection"])
+    assert [m["module"] for m in values["Modules"]] == [2, 10]
+    ids = [m["id"] for m in values["Modules"]]
+    assert len(set(ids)) == 2 and all(str(uuid.UUID(i)) == i for i in ids)
+    loader.load().get("library-fee-create").bind(values, "apply")
+
+
+def test_a_license_fee_can_name_its_own_module(tmp_path: Path) -> None:
+    assert [m["module"] for m in built(tmp_path, modules=["Business License"])["Modules"]] == [5]
+
+
+def test_the_module_names_are_the_applications(tmp_path: Path) -> None:
+    for name, module_id in {"Plan": 1, "Permit": 2, "Code Enforcement": 3, "Cashier": 4, "Business License": 5,
+                            "Professional License": 6, "Rental Property Management": 7, "Tax Remittance": 8,
+                            "Application": 9, "Inspection": 10, "Impact Condition": 11, "Bond": 12}.items():
+        assert builders.FEE_MODULES[name] == module_id
+
+
+def test_an_unknown_or_repeated_module_is_refused_by_the_spec() -> None:
+    base = dict(fee_template="ft-x", order=1, display_name="X", fee_type="Fixed", rate="1", library_fee_name="N")
+    FeeAttributes(**base, modules=["Permit", "Inspection"])
+    with pytest.raises(ValueError, match="modules"):
+        FeeAttributes(**base, modules=["Permits"])
+    with pytest.raises(ValueError, match="modules"):
+        FeeAttributes(**base, modules=["Permit", "Permit"])
+    with pytest.raises(ValueError, match="modules"):
+        FeeAttributes(**base, modules=[])

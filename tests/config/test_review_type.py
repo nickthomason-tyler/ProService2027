@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 from epl_delivery.catalog import loader
 from epl_delivery.config import builders
-from epl_delivery.spec.models import ReviewTypeAttributes
+from epl_delivery.spec.models import ItemReview, ReviewTypeAttributes
 
 from tests.config.test_builders import AUTHOR, build, record
 
@@ -39,6 +39,7 @@ def test_a_review_type_item_becomes_the_operations_values(tmp_path: Path) -> Non
         "Fence Plan Review", AUTHOR, "", "")
     assert [(t["task_type"]) for t in values["SystemTasks"]] == [2, 3]
     assert [(r["name"], r["auto_add"], r["priority"]) for r in values["ItemReviews"]] == [("Zoning", 1, 1)]
+    assert values["NewItemReviews"] == []  # an existing item review type is linked, not created
     loader.load().get(result.operation).bind(values, "apply")  # the values satisfy the operation's own types
 
 
@@ -77,9 +78,42 @@ def test_days_until_due_must_be_a_whole_number_of_days_from_zero() -> None:
         ReviewTypeAttributes(name="X", days_until_due=-1)
 
 
+NEW_REVIEWS = [{"name": "Zoning", "auto_add": True, "new": True, "department": "Planning/Zoning",
+                "days_until_due": 5}, {"name": "Building", "auto_add": False}]
+
+
+def test_a_new_item_review_type_is_created_and_linked_in_order(tmp_path: Path) -> None:
+    values = built(tmp_path, item_reviews=NEW_REVIEWS).values
+    assert [(r["name"], r["priority"]) for r in values["ItemReviews"]] == [("Zoning", 1), ("Building", 2)]
+    (new,) = values["NewItemReviews"]
+    assert (new["name"], new["department"], new["days"]) == ("Zoning", "Planning/Zoning", 5)
+    ids = [new["id"], values["ReviewTypeId"], values["ActionId"]] + [r["bridge_id"] for r in values["ItemReviews"]]
+    assert len(set(ids)) == len(ids) and all(str(uuid.UUID(i)) == i for i in ids)
+    loader.load().get("review-type-create").bind(values, "apply")
+
+
+def test_a_new_item_review_type_with_no_days_gets_zero(tmp_path: Path) -> None:
+    reviews = [{"name": "Zoning", "auto_add": True, "new": True, "department": "Building"}]
+    assert built(tmp_path, item_reviews=reviews).values["NewItemReviews"][0]["days"] == 0
+
+
+def test_a_new_item_review_type_needs_a_department_and_nothing_else_may_carry_one() -> None:
+    ItemReview(name="Z", new=True, department="Building", days_until_due=0)
+    with pytest.raises(ValueError, match="department"):
+        ItemReview(name="Z", new=True)
+    with pytest.raises(ValueError, match="new"):
+        ItemReview(name="Z", department="Building")
+    with pytest.raises(ValueError, match="new"):
+        ItemReview(name="Z", days_until_due=3)
+    with pytest.raises(ValueError, match="days_until_due"):
+        ItemReview(name="Z", new=True, department="Building", days_until_due=-1)
+
+
 def test_the_shipped_catalog_has_the_operation_as_a_draft() -> None:
     entry = loader.load().get("review-type-create")
     assert (entry.kind, entry.status) == ("review_type", "draft")
     assert {w.table for w in entry.writes} == {
-        "PLSUBMITTALTYPE", "WFACTION", "SYSTEMTASKTYPESUBMITTALTYPE", "PLSUBMITTALTYPEITEMREVIEWTYPEX"}
+        "PLSUBMITTALTYPE", "WFACTION", "SYSTEMTASKTYPESUBMITTALTYPE", "PLSUBMITTALTYPEITEMREVIEWTYPEX",
+        "PLITEMREVIEWTYPE"}
+    assert next(p for p in entry.parameters if p.name == "NewItemReviews").optional
     assert builders.OPERATIONS["review_type"] == "review-type-create"

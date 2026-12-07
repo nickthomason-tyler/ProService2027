@@ -594,3 +594,36 @@ def test_an_entry_with_no_ddl_has_no_steps(tmp_path: Path) -> None:
     values = {"TemplateId": GUID_A, "ChangedBy": GUID_B, "Name": "T",
               "Fees": [{"id": GUID_C, "fee_id": GUID_D, "group_id": GUID_A}]}
     assert entry.ddl_steps(values, "apply") == [] and entry.ddl_steps(values, "rollback") == []
+
+
+# --- an optional list may be empty -----------------------------------------------------------
+
+def make_fees_optional(entry: dict[str, Any]) -> None:
+    next(p for p in entry["parameters"] if p["name"] == "Fees")["optional"] = True
+
+
+def test_an_optional_json_parameter_may_be_an_empty_list(tmp_path: Path) -> None:
+    entry = load(tmp_path, mutate=make_fees_optional).get("fee-template-create")
+    sql, bound = entry.bind({**VALUES, "Fees": []}, "apply")
+    assert json.loads(bound[3]) == []
+    assert entry.expected_changes({**VALUES, "Fees": []}, "apply") == {
+        "CAFEETEMPLATE": 1, "CACONDITIONGROUP": 0, "CAFEETEMPLATEFEE": 0}
+    assert entry.key_values({**VALUES, "Fees": []})["CAFEETEMPLATEFEE"] == ("CAFEETEMPLATEFEEID", [])
+
+
+def test_an_optional_list_still_has_to_be_a_list_of_the_declared_objects(tmp_path: Path) -> None:
+    entry = load(tmp_path, mutate=make_fees_optional).get("fee-template-create")
+    with pytest.raises(loader.CatalogError, match="Fees"):
+        entry.bind({**VALUES, "Fees": "none"}, "apply")
+    with pytest.raises(loader.CatalogError, match="fee_id"):
+        entry.bind({**VALUES, "Fees": [{"id": GUID_A}]}, "apply")
+
+
+def test_a_list_that_is_not_marked_optional_stays_non_empty(tmp_path: Path) -> None:
+    with pytest.raises(loader.CatalogError, match="Fees"):
+        load(tmp_path).get("fee-template-create").bind({**VALUES, "Fees": []}, "apply")
+
+
+def test_optional_must_be_true_or_false(tmp_path: Path) -> None:
+    refuses(tmp_path, "optional", mutate=lambda e: next(
+        p for p in e["parameters"] if p["name"] == "Fees").update(optional="yes"))

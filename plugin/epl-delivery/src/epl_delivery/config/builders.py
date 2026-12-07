@@ -96,7 +96,9 @@ def _workflow(store: Any, item: Any, version: int, env: str, author: str) -> Bui
 
 
 COMPUTATION_TYPE_FIXED = 3  # CACOMPUTATIONTYPE 3 (FE-3)
-MODULE_PERMIT = 2  # CAMODULE 2 (LB-1 comparison, fence-1 fees)
+FEE_MODULES = {"Plan": 1, "Permit": 2, "Code Enforcement": 3, "Cashier": 4, "Business License": 5,
+               "Professional License": 6, "Rental Property Management": 7, "Tax Remittance": 8, "Application": 9,
+               "Inspection": 10, "Impact Condition": 11, "Bond": 12}  # CAMODULE.NAME to id (LB-1)
 
 
 def _money_text(value: Any) -> str:
@@ -119,13 +121,15 @@ def _library_fee(store: Any, item: Any, version: int, env: str, author: str) -> 
         raise BuildRefused(f"{item.id}: per_n_units is set, and a Fixed fee has no computation value")
     if a.rate is None:
         raise BuildRefused(f"{item.id}: rate is not set; the fee amount is required")
+    modules = getattr(a, "modules", None) or ["Permit"]
     values = {
         "FeeId": derive_id(env, item.id, "library-fee"), "SetupId": derive_id(env, item.id, "library-fee-setup"),
         "ChangedBy": author, "Name": a.library_fee_name, "ComputationType": COMPUTATION_TYPE_FIXED,
         "Amount": _money_text(a.rate), "Minimum": _money_text(a.minimum), "Maximum": _money_text(a.maximum),
         "EffectiveDate": a.effective_date.isoformat() if a.effective_date else "",
         "GlDebit": a.gl_debit or "", "GlCredit": a.gl_credit or "",
-        "Modules": [{"id": derive_id(env, item.id, f"library-fee-module-{MODULE_PERMIT}"), "module": MODULE_PERMIT}]}
+        "Modules": [{"id": derive_id(env, item.id, f"library-fee-module-{FEE_MODULES[m]}"), "module": FEE_MODULES[m]}
+                    for m in modules]}
     return Built("library-fee-create", values)
 
 
@@ -158,7 +162,10 @@ def _review_type(store: Any, item: Any, version: int, env: str, author: str) -> 
                         for t in SYSTEM_TASK_TYPES],
         "ItemReviews": [{"bridge_id": derive_id(env, item.id, f"item-review-link-{index}"), "name": r.name,
                          "auto_add": int(r.auto_add), "priority": index}
-                        for index, r in enumerate(a.item_reviews, start=1)]}
+                        for index, r in enumerate(a.item_reviews, start=1)],
+        "NewItemReviews": [{"id": derive_id(env, item.id, f"item-review-type-{index}"), "name": r.name,
+                            "department": r.department, "days": r.days_until_due or 0}
+                           for index, r in enumerate(a.item_reviews, start=1) if r.new]}
     return Built("review-type-create", values)
 
 

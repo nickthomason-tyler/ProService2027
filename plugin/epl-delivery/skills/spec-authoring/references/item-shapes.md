@@ -114,6 +114,7 @@ Nested `WorkflowAction`:
 - `effective_date`: date | None (optional, default None)
 - `hidden`: bool (optional, default False)
 - `online`: bool (optional, default True)
+- `modules`: list['Plan' | 'Permit' | 'Code Enforcement' | 'Cashier' | 'Business License' | 'Professional License' | 'Rental Property Management' | 'Tax Remittance' | 'Application' | 'Inspection' | 'Impact Condition' | 'Bond'] (optional, default empty)
 
 ## custom_field_layout
 
@@ -175,6 +176,9 @@ Nested `ItemReview`:
 
 - `name`: str (required, at most 100 characters)
 - `auto_add`: bool (optional, default False)
+- `new`: bool (optional, default False)
+- `department`: str | None (optional, default None, at most 100 characters)
+- `days_until_due`: int | None (optional, default None)
 
 ## decision
 

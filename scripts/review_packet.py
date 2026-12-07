@@ -53,25 +53,29 @@ NOTES: dict[str, dict[str, list[str]]] = {
         ],
     },
     "review-type-create": {
-        "answers": [],
+        "answers": [
+            "`COPYFAILEDITEMREVIEW` defaults to true (Nick, 2026-12-07).",
+            "Item review types are created with the review type when the spec says so (Nick, 2026-12-07).",
+        ],
         "flags": [
             "Direct SQL into `PLSUBMITTALTYPE`, `WFACTION` (the type 1 Receive Submittal action), "
-            "`SYSTEMTASKTYPESUBMITTALTYPE` and `PLSUBMITTALTYPEITEMREVIEWTYPEX`. The action's columns not set here "
-            "equal the setup API's (checked live), and the system task rows are the same fixed pair (system task "
-            "types 2 and 3, inactive) on the setup API's and the Admin UI's review type.",
-            "Item review types are linked by name and must exist exactly once. A missing name stops the operation: an "
-            "item review type made from a name alone would have no department and no default status, which every one "
-            "made in the UI or through the setup API has. Creating item review types is not built.",
+            "`SYSTEMTASKTYPESUBMITTALTYPE`, `PLSUBMITTALTYPEITEMREVIEWTYPEX` and, for a new item review type, "
+            "`PLITEMREVIEWTYPE`. The action's columns not set here equal the setup API's (checked live), and the "
+            "system task rows are the same fixed pair (system task types 2 and 3, inactive) on the setup API's and the "
+            "Admin UI's review type.",
+            "A linked item review type must exist exactly once, or be listed as new. A new one needs its department "
+            "(found by name, exactly one); its default status is In Review (the status every item review type in the "
+            "sandbox but one has), days until due default to 0, and every other setting is the Admin UI's default "
+            "(no resubmittal days, no team, assigned to the object, nothing hidden).",
+            "The item review types a void created are deleted with the review type; it refuses while a review or "
+            "another review type uses one. No `PLITEMREVIEWTYPEUSERALLOW` rows are written (the UI wrote none).",
             "No review set is created. The UI made one for its review type; the setup API did not. The link rows keep "
             "no review set.",
-            "`COPYFAILEDITEMREVIEW` is left NULL, as the setup API leaves it; the UI wrote true. Days until due goes "
-            "to the review type and to its action, and is NULL when the spec does not state it.",
+            "Days until due goes to the review type and to its action, and is NULL when the spec does not state it.",
         ],
         "questions": [
-            "Should the operation also create the item review types, and from which settings? The spec has only a "
-            "name and an auto-add flag; a usable item review type also needs a department, a default status and "
-            "days until due.",
-            "Is `COPYFAILEDITEMREVIEW` NULL acceptable, or should the default be true as the UI's was?",
+            "Is the item review type's default status In Review right for every client, and should resubmittal days "
+            "default to 0? The Admin UI's own item review type in the sandbox had 5 stated.",
         ],
     },
     "combo-box-template-create": {
@@ -99,7 +103,9 @@ NOTES: dict[str, dict[str, list[str]]] = {
             "on 2026-12-07; every column the script does not set equals the setup API's (checked live). The "
             "application saves blank text as an empty string, so the blanks here are empty strings.",
             "A Fixed fee only. The UI wrote 6 module rows and 4 payment method rows for its fee; the setup API wrote 1 "
-            "and 5. This script writes the Permit module only (id 2) and one GL row for every payment method.",
+            "and 5. This script writes one module row for each module the spec names (Permit alone when it names none; "
+            "an inspection fee names its parent record's module and Inspection, as Nick described on 2026-12-07) and "
+            "one GL row for every payment method.",
             "GL accounts: a stated account number must match exactly one account; with none stated, both GL columns "
             "take the PENDING ASSIGNMENT placeholder (decision DC-01). A fee made in the UI leaves them NULL. Both "
             "are accepted by the application.",
@@ -108,8 +114,6 @@ NOTES: dict[str, dict[str, list[str]]] = {
             "The GL row ids come from `NEWID()` rather than the spec, so a void removes them by fee id.",
         ],
         "questions": [
-            "Should a fee apply to more modules than Permit by default, as the UI's default did (Plan, Permit, "
-            "Inspection, Impact Condition, Cashier, Application)?",
             "Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, "
             "read once a second, so a class that drained quickly would be missing.",
         ],

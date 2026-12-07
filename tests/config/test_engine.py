@@ -310,3 +310,16 @@ def test_an_author_that_is_not_a_guid_is_refused_before_any_statement(entry) -> 
     with pytest.raises(loader.CatalogError, match="SUSERGUID"):
         engine.run(db, entry, values(), "apply", allow_draft_scripts=True, author="tyler")
     assert db.log == []
+
+
+def test_a_snapshot_of_no_key_values_asks_for_no_rows() -> None:
+    from unittest.mock import MagicMock
+
+    from epl_delivery.config import engine
+
+    cursor = MagicMock()
+    cursor.fetchall.return_value = [(7,)]
+    cursor.description = None
+    snap = engine._snapshot(cursor, {"CAFEETEMPLATEFEE": ("CAFEETEMPLATEFEEID", [])})
+    assert snap == {"CAFEETEMPLATEFEE": {"count": 7, "rows": []}}
+    assert all("IN ()" not in call.args[0] for call in cursor.execute.call_args_list)

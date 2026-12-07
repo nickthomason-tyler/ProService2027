@@ -195,3 +195,11 @@ Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-2-inspection
 - `IMINSPECTIONTYPEGROUP.NAME` (12 groups), `DEPARTMENT.NAME` (14) and `IMINSPECTIONSCHEDULETYPE.NAME` (4, including `Date Only`) are each unique. `IMINSPECTIONTYPE.NAME` is not unique (5 names repeat, none of them a fence type), so the operation refuses a name that exists.
 - The 28 role security rows of the two inspection types made in 2026-11 and 2026-12 hold `MODULERECORDTYPEID` 4.
 - The text of `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` does not mention `CACHECLEARQUEUE`. The 14 queue rows the Admin UI wrote on saving an inspection type come from the application, not the procedure. Whether they matter is an open question for Development.
+
+## Fee modules and item review type defaults (Phase 4d, 2026-12-07)
+
+Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-3-fee-modules-and-item-review-defaults.sql`:
+
+- `CAMODULE` ids and names: 1 Plan, 2 Permit, 3 Code Enforcement, 4 Cashier, 5 Business License, 6 Professional License, 7 Rental Property Management, 8 Tax Remittance, 9 Application, 10 Inspection, 11 Impact Condition, 12 Bond. A library fee gets one `CAMODULEFEEXREF` row per module it applies to (Nick, 2026-12-07: the module of the process being configured; an inspection fee, the parent record's module and Inspection).
+- `PLITEMREVIEWSTATUS` holds 5 uniquely named statuses. Every item review type but the Admin UI's test one has the default status `In Review`, `ASSIGNTOOBJECT` 1, 0 days until due, 0 resubmittal days, no reassignment and no team. The Admin UI's test type had 15 days, 5 resubmittal days, reassignment on, `ASSIGNTOOBJECT` 2 and a team, all stated by the person.
+- `PLSUBMITTALTYPE.COPYFAILEDITEMREVIEW` is true on 30 review types, false on 3 and NULL on 16. Nick's default for a new one is true.

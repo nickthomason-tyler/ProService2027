@@ -249,10 +249,12 @@ def _snapshot(cursor: Any, keys: Mapping[str, tuple[str, list[Any]]]) -> dict[st
     for table, (column, values) in keys.items():
         cursor.execute(f"SELECT COUNT(*) FROM {table}")
         count = int(cursor.fetchall()[0][0])
-        placeholders = ", ".join(["%s"] * len(values))
-        cursor.execute(f"SELECT * FROM {table} WHERE {column} IN ({placeholders})", tuple(values))
-        names = [d[0] for d in cursor.description or []]
-        rows = [{n: _plain(v) for n, v in zip(names, row, strict=True)} for row in cursor.fetchall()]
+        rows: list[dict[str, Any]] = []
+        if values:  # a call with no key values for this table (an empty optional list) holds no rows
+            placeholders = ", ".join(["%s"] * len(values))
+            cursor.execute(f"SELECT * FROM {table} WHERE {column} IN ({placeholders})", tuple(values))
+            names = [d[0] for d in cursor.description or []]
+            rows = [{n: _plain(v) for n, v in zip(names, row, strict=True)} for row in cursor.fetchall()]
         snap[table] = {"count": count, "rows": rows}
     return snap
 

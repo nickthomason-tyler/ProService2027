@@ -1048,7 +1048,8 @@ def _review_values(author: str, item_names: list[str], **changes) -> dict:
               "Name": f"ZZ P4 {uuid.uuid4().hex[:8]}", "Description": "A test review type", "DaysUntilDue": "12",
               "SystemTasks": [{"id": str(uuid.uuid4()), "task_type": t} for t in (2, 3)],
               "ItemReviews": [{"bridge_id": str(uuid.uuid4()), "name": n, "auto_add": int(i == 1), "priority": i}
-                              for i, n in enumerate(item_names, start=1)]}
+                              for i, n in enumerate(item_names, start=1)],
+              "NewItemReviews": []}
     values.update(changes)
     return values
 
@@ -1215,3 +1216,70 @@ def test_an_inspection_type_with_the_same_name_is_refused(conn, author) -> None:
         assert not out.committed and "already exists" in (out.refused or "")
     finally:
         assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed
+
+
+def test_a_review_type_creates_its_new_item_review_types_and_a_void_removes_them(conn, author) -> None:
+    entry = loader.load().get("review-type-create")
+    existing = _existing_item_reviews(conn, 1)[0]
+    new_name = f"ZZ P4 Item {uuid.uuid4().hex[:8]}"
+    values = _review_values(author, [new_name, existing])
+    values["NewItemReviews"] = [{"id": str(uuid.uuid4()), "name": new_name, "department": "Building", "days": 7}]
+    before = _review_counts(conn)
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        assert applied.rows_changed == applied.rows_expected == 1 + 1 + 2 + 2 + 1
+        assert _review_counts(conn)["PLITEMREVIEWTYPE"] == before["PLITEMREVIEWTYPE"] + 1
+        made = _row(conn, "PLITEMREVIEWTYPE", "PLITEMREVIEWTYPEID", values["NewItemReviews"][0]["id"])
+        status = _one(conn, "SELECT NAME FROM PLITEMREVIEWSTATUS WHERE PLITEMREVIEWSTATUSID = %s",
+                      (made["PLITEMREVIEWSTATUSID"],))[0][0]
+        dept = _one(conn, "SELECT NAME FROM DEPARTMENT WHERE DEPARTMENTID = %s", (made["DEPARTMENTID"],))[0][0]
+        assert (made["NAME"], dept, status, made["DAYSUNTILDUE"], made["ASSIGNTOOBJECT"], made["LASTCHANGEDBY"]) == (
+            new_name, "Building", "In Review", 7, 1, author)
+        row = _row(conn, "PLSUBMITTALTYPE", "PLSUBMITTALTYPEID", values["ReviewTypeId"])
+        assert row["COPYFAILEDITEMREVIEW"] in (True, 1)
+        links = _one(conn, "SELECT r.NAME FROM PLSUBMITTALTYPEITEMREVIEWTYPEX x JOIN PLITEMREVIEWTYPE r ON "
+                           "r.PLITEMREVIEWTYPEID = x.PLITEMREVIEWTYPEID WHERE x.PLSUBMITTALTYPEID = %s "
+                           "ORDER BY x.PRIORITY", (values["ReviewTypeId"],))
+        assert [r[0] for r in links] == [new_name, existing]
+        # Every column it does not state equals an item review type with the same default shape in the sandbox.
+        reference = _one(conn, "SELECT TOP 1 PLITEMREVIEWTYPEID FROM PLITEMREVIEWTYPE WHERE NAME = 'Building Review'")
+        if reference:
+            ref = _row(conn, "PLITEMREVIEWTYPE", "PLITEMREVIEWTYPEID", reference[0][0])
+            skip = {"PLITEMREVIEWTYPEID", "NAME", "DESCRIPTION", "DEPARTMENTID", "DAYSUNTILDUE", "LASTCHANGEDBY",
+                    "LASTCHANGEDON", "ROWVERSION", "CODENAME", "CODEURL"}
+            assert {k: v for k, v in made.items() if k not in skip} == {k: v for k, v in ref.items() if k not in skip}
+    finally:
+        voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
+    assert voided.committed, (voided.refused, voided.problems)
+    assert _review_counts(conn) == before
+
+
+def test_a_new_item_review_type_that_already_exists_or_has_no_department_is_refused(conn, author) -> None:
+    entry = loader.load().get("review-type-create")
+    existing = _existing_item_reviews(conn, 1)[0]
+    before = _review_counts(conn)
+    for new_name, dept, text in [(existing, "Building", "already exists"),
+                                 (f"ZZ P4 Item {uuid.uuid4().hex[:8]}", "No such dept", "department")]:
+        values = _review_values(author, [new_name])
+        values["NewItemReviews"] = [{"id": str(uuid.uuid4()), "name": new_name, "department": dept, "days": 0}]
+        out = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert not out.committed and text in (out.refused or "").lower(), (out.refused, out.problems)
+        assert _review_counts(conn) == before and _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+
+
+def test_a_library_fee_for_the_permit_and_inspection_modules_writes_a_row_for_each(conn, author) -> None:
+    entry = loader.load().get("library-fee-create")
+    values = _fee_values(author, Modules=[{"id": str(uuid.uuid4()), "module": 2},
+                                          {"id": str(uuid.uuid4()), "module": 10}])
+    before = _one(conn, "SELECT COUNT(*) FROM CAMODULEFEEXREF")[0][0]
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        rows = _one(conn, "SELECT CAMODULEID FROM CAMODULEFEEXREF WHERE CAFEEID = %s ORDER BY CAMODULEID",
+                    (values["FeeId"],))
+        assert [r[0] for r in rows] == [2, 10]
+    finally:
+        voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
+    assert voided.committed, (voided.refused, voided.problems)
+    assert _one(conn, "SELECT COUNT(*) FROM CAMODULEFEEXREF")[0][0] == before

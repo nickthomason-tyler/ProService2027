@@ -157,6 +157,10 @@ SUB_RECORD_KINDS: dict[str, str] = {
 
 # CACOMPUTATIONTYPE names, proven by FU-4.
 FeeType = Literal["Calculated", "Percentage", "Fixed", "Adjustable", "Late Fee"]
+# The CAMODULE names a library fee can apply to (proven in the sandbox, docs/epl-schema-notes.md).
+FeeModule = Literal["Plan", "Permit", "Code Enforcement", "Cashier", "Business License", "Professional License",
+                    "Rental Property Management", "Tax Remittance", "Application", "Inspection", "Impact Condition",
+                    "Bond"]
 
 # CUSTOMFIELDLAYOUTCONTROLTYPE controls that hold data, proven by FU-4, and the Label control (6, no data).
 ControlType = Literal["Text Box", "Combo Box", "Check Box", "Hyperlink", "Worksheet", "Table", "Label"]
@@ -304,6 +308,16 @@ class FeeAttributes(Strict):
     effective_date: date | None = None  # None only while TBD (validate_spec: required_values)
     hidden: bool = False
     online: bool = True
+    # The modules a new library fee applies to (library-fee-create). A fee is normally available for the module the
+    # process is configured against; an inspection fee for the parent record's module and Inspection.
+    modules: list[FeeModule] = Field(default_factory=lambda: ["Permit"], min_length=1)
+
+    @field_validator("modules")
+    @classmethod
+    def _modules_once(cls, value: list[str]) -> list[str]:
+        if len(set(value)) != len(value):
+            raise ValueError("modules lists a module twice")
+        return value
 
     _parse_money = field_validator("rate", "per_n_units", "minimum", "maximum", mode="before")(
         classmethod(lambda cls, v: _money(v))
@@ -380,6 +394,19 @@ class InspectionTypeAttributes(Strict):
 class ItemReview(Strict):
     name: str = Field(min_length=1, max_length=100)  # PLITEMREVIEWTYPE.NAME nvarchar(100), RV-1
     auto_add: bool = False
+    # An item review type that does not exist yet is created with the review type (new). It needs its department; the
+    # days until due default to 0 and its default status is In Review, as the item review types in the sandbox have.
+    new: bool = False
+    department: str | None = Field(default=None, min_length=1, max_length=100)
+    days_until_due: int | None = Field(default=None, ge=0, le=9999)
+
+    @model_validator(mode="after")
+    def _new_item_review(self) -> ItemReview:
+        if self.new and not self.department:
+            raise ValueError("a new item review type needs its department")
+        if not self.new and (self.department or self.days_until_due is not None):
+            raise ValueError("department and days_until_due are for a new item review type; set new to true")
+        return self
 
 
 class ReviewTypeAttributes(Strict):

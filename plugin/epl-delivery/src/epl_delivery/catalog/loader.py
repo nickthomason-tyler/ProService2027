@@ -56,7 +56,7 @@ DIRECTIONS = ("apply", "rollback")
 
 ENTRY_KEYS = {"id", "version", "kind", "status", "description", "parameters", "writes", "ddl", "procedures",
               "endpoints", "cache_classes", "apply", "rollback", "reviewer", "reviewed_at"}
-PARAM_KEYS = {"name", "type", "description", "max_length", "fields"}
+PARAM_KEYS = {"name", "type", "description", "max_length", "fields", "optional"}
 WRITE_KEYS = {"table", "operations", "key_column", "key_param", "expect", "procedure"}
 SCRIPT_KEYS = {"file", "sha256", "refuses_when"}
 DDL_KEYS = {"kind", "table", "column_param", "type", "per", "column_field", "type_field"}
@@ -117,6 +117,7 @@ class Parameter:
     description: str
     max_length: int | None = None
     fields: tuple[tuple[str, str], ...] = ()
+    optional: bool = False  # a json list may be empty (a call that creates none of that kind of row)
 
     def sql_type(self) -> str:
         return {"guid": "char(36)", "int": "int", "bool": "bit", "json": "nvarchar(max)"}.get(
@@ -128,13 +129,15 @@ class Parameter:
             row["max_length"] = self.max_length
         if self.fields:
             row["fields"] = dict(self.fields)
+        if self.optional:
+            row["optional"] = True
         return row
 
     def clean(self, value: Any) -> Any:
         """Return the value if it is this parameter's type, or raise `CatalogError` naming the parameter."""
         where = self.name
         if self.type == "json":
-            if not isinstance(value, list) or not value:
+            if not isinstance(value, list) or (not value and not self.optional):
                 raise CatalogError(f"parameter {where} must be a non-empty list of objects")
             names = [n for n, _ in self.fields]
             for i, item in enumerate(value):
@@ -566,8 +569,12 @@ def _parameters(raw: Any, problems: list[str]) -> list[Parameter]:
                 problems.append(f"json parameter {name} needs fields, each one of {', '.join(FIELD_TYPES)}")
                 continue
             fields = tuple((str(n), str(t)) for n, t in raw_fields.items())
+        optional = p.get("optional", False)
+        if not isinstance(optional, bool) or (optional and kind != "json"):
+            problems.append(f"parameter {name}: optional must be true or false, and only a json list can be optional")
+            continue
         params.append(Parameter(name, kind, str(p.get("description", "")), max_length if kind == "text" else None,
-                                fields))
+                                fields, optional))
     return params
 
 

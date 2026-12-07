@@ -1,6 +1,7 @@
 -- review-type-create: a review (submittal) type with the rows the application writes when it saves one: its Receive
 -- Submittal workflow action (WFACTION type 1), two system task rows, the item review types it links and the links.
--- An item review type is reused when exactly one of that name exists and created, on table defaults, when none does.
+-- A linked item review type must exist exactly once, unless it is listed in @NewItemReviews: those are created here
+-- (department by name, default status In Review, as the item review types in the sandbox have) and must not exist.
 -- Shape: a review type made in the Admin UI on 2026-12-07 and one the setup API made (docs/evidence/phase-4/
 -- library-objects-scan.md); 42 of the action's 48 columns are the same in both. Blank text is an empty string, as the
 -- application saves it. No review set is created (it is optional).
@@ -17,13 +18,33 @@ IF EXISTS (SELECT 1 FROM WFACTION WHERE WFACTIONID = @ActionId)
    OR EXISTS (SELECT 1 FROM PLSUBMITTALTYPEITEMREVIEWTYPEX WHERE PLSUBMITTALTYPEITEMREVWTYPXID IN
                   (SELECT j.BridgeId FROM OPENJSON(@ItemReviews) WITH (BridgeId char(36) '$.bridge_id') j))
     THROW 52874, 'A new id is already in use', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@NewItemReviews) WITH (Id char(36) '$.id', Name nvarchar(100) '$.name') n
+           WHERE EXISTS (SELECT 1 FROM PLITEMREVIEWTYPE r WHERE r.PLITEMREVIEWTYPEID = n.Id OR r.NAME = n.Name))
+    THROW 52876, 'A new item review type already exists by id or name - nothing applied', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@NewItemReviews) WITH (Department nvarchar(100) '$.department') n
+           WHERE (SELECT COUNT(*) FROM DEPARTMENT d WHERE d.NAME = n.Department) <> 1)
+    THROW 52877, 'The department of a new item review type is missing or matches more than one - nothing applied', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@NewItemReviews)) AND (SELECT COUNT(*) FROM PLITEMREVIEWSTATUS WHERE NAME = 'In Review') <> 1
+    THROW 52878, 'The default item review status In Review is missing or ambiguous', 1;
 IF EXISTS (SELECT 1 FROM OPENJSON(@ItemReviews) WITH (Name nvarchar(100) '$.name') j
-           WHERE (SELECT COUNT(*) FROM PLITEMREVIEWTYPE r WHERE r.NAME = j.Name) <> 1)
+           WHERE j.Name NOT IN (SELECT n.Name FROM OPENJSON(@NewItemReviews) WITH (Name nvarchar(100) '$.name') n)
+             AND (SELECT COUNT(*) FROM PLITEMREVIEWTYPE r WHERE r.NAME = j.Name) <> 1)
     THROW 52875, 'An item review type named in the list is missing or matches more than one - nothing applied', 1;
 
--- 1. The review type
-INSERT INTO PLSUBMITTALTYPE (PLSUBMITTALTYPEID, TYPENAME, DESCRIPTION, DAYSUNTILDUE, LASTCHANGEDBY)
-VALUES (@ReviewTypeId, @Name, @Description, TRY_CAST(NULLIF(@DaysUntilDue, '') AS int), @ChangedBy);
+-- 0. The item review types that do not exist yet, as the Admin UI's defaults leave the unstated settings
+INSERT INTO PLITEMREVIEWTYPE (PLITEMREVIEWTYPEID, NAME, DESCRIPTION, DEPARTMENTID, PLITEMREVIEWSTATUSID,
+    DAYSUNTILDUE, RESUMITALDAYSUNTILDUE, INHERITSUBMITALDUE, CODENAME, CODEURL, REASSIGNTOWHOCOMPLETEDREVIEW,
+    HIDERECOMMENDATIONS, HIDECORRECTIONS, HIDECONDITIONS, ASSIGNTOOBJECT, LASTCHANGEDBY)
+SELECT n.Id, n.Name, '', (SELECT d.DEPARTMENTID FROM DEPARTMENT d WHERE d.NAME = n.Department),
+       (SELECT s.PLITEMREVIEWSTATUSID FROM PLITEMREVIEWSTATUS s WHERE s.NAME = 'In Review'),
+       n.Days, 0, 0, '', '', 0, 0, 0, 0, 1, @ChangedBy
+FROM OPENJSON(@NewItemReviews) WITH (Id char(36) '$.id', Name nvarchar(100) '$.name',
+                                      Department nvarchar(100) '$.department', Days int '$.days') n;
+
+-- 1. The review type (copy failed item reviews on, as the Admin UI saves it)
+INSERT INTO PLSUBMITTALTYPE (PLSUBMITTALTYPEID, TYPENAME, DESCRIPTION, DAYSUNTILDUE, COPYFAILEDITEMREVIEW,
+    LASTCHANGEDBY)
+VALUES (@ReviewTypeId, @Name, @Description, TRY_CAST(NULLIF(@DaysUntilDue, '') AS int), 1, @ChangedBy);
 
 -- 2. Its Receive Submittal action, as the application creates it
 INSERT INTO WFACTION (WFACTIONID, NAME, DESCRIPTION, WFACTIONTYPEID, PASSDESCRIPTION, FAILDESCRIPTION, ALLOWREDO,

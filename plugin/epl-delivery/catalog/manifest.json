@@ -831,7 +831,7 @@
       "version": 1,
       "kind": "review_type",
       "status": "draft",
-      "description": "Creates a review (submittal) type with the rows the application writes with it: its Receive Submittal workflow action, two system task rows and its links, in the stated order, to item review types that already exist. A missing or ambiguous item review type name stops the operation. No review set is created.",
+      "description": "Creates a review (submittal) type with the rows the application writes with it: its Receive Submittal workflow action, two system task rows and its links, in the stated order, to item review types. A linked item review type must exist exactly once, or be listed to create (department by name, default status In Review). No review set is created.",
       "parameters": [
         {
           "name": "ReviewTypeId",
@@ -885,6 +885,18 @@
             "auto_add": "int",
             "priority": "int"
           }
+        },
+        {
+          "name": "NewItemReviews",
+          "type": "json",
+          "optional": true,
+          "description": "The item review types to create, each also linked in ItemReviews by its name; empty when every linked item review type exists",
+          "fields": {
+            "id": "guid",
+            "name": "text",
+            "department": "text",
+            "days": "int"
+          }
         }
       ],
       "writes": [
@@ -935,6 +947,18 @@
           "expect": {
             "per": "ItemReviews"
           }
+        },
+        {
+          "table": "PLITEMREVIEWTYPE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "PLITEMREVIEWTYPEID",
+          "key_param": "NewItemReviews.id",
+          "expect": {
+            "per": "NewItemReviews"
+          }
         }
       ],
       "ddl": [],
@@ -944,17 +968,21 @@
         "EnerGovBusiness.PermitManagement.ReadOnlyPermitSearchSecondaryData",
         "EnerGovBusiness.PlanManagement.ReadOnlyMyItemReviewSecondaryData",
         "EnerGovBusiness.PlanManagement.ReadOnlyPlanSearchSecondaryData",
-        "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData"
+        "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData",
+        "EnerGovBusiness.PermitManagement.ReadOnlyPermitSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyItemReviewTypeList",
+        "EnerGovBusiness.PlanManagement.ReadOnlyPlanSecondaryData"
       ],
       "apply": {
         "file": "sql/review-type-create.apply.sql",
-        "sha256": "f3492207b79bb073808c0a80ea34eba4423c3cfa77abb579b834b92a4d1b2fac"
+        "sha256": "1bdbacb513e7be981a1135ca00327960a1f2e77b9b0ac67be0eee211a6052759"
       },
       "rollback": {
         "file": "sql/review-type-create.rollback.sql",
-        "sha256": "4eea396bcc7bb2969f722bfd7582a4344993a047b5a9025ac8565add4fc24eb5",
+        "sha256": "db9d8ccd5b8364ec9f813f2a921126f951a79587584752f420e070ef8c1bab21",
         "refuses_when": [
-          "a workflow template uses the review type action"
+          "a workflow template uses the review type action",
+          "a review or another review type uses an item review type this operation created"
         ]
       }
     },
