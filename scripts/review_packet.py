@@ -26,6 +26,32 @@ class PacketError(Exception):
 # What a reviewer should look at, and what we do not know, per operation. Facts only: each line is either true of the
 # script as shipped or proven in the sandbox (docs/epl-schema-notes.md, docs/evidence/phase-4/).
 NOTES: dict[str, dict[str, list[str]]] = {
+    "inspection-type-create": {
+        "answers": [],
+        "flags": [
+            "Direct SQL into `IMINSPECTIONTYPE` and `WFACTION` (the type 6 Inspection action). The type row's 42 "
+            "columns not stated here equal the setup API's and the Admin UI's (checked live); the action's columns "
+            "not set here equal the setup API's.",
+            "Group, department, the default status and the schedule type are looked up by name and each must match "
+            "exactly one row. The default status is Requested in the Permit Statuses set: the sandbox has nine "
+            "statuses named Requested, one per set, and every permit inspection type uses this one.",
+            "The group defaults to the department's name when the spec states none. The sandbox has one group whose "
+            "name is not a department's.",
+            "Role security comes from the application's own procedure with module record type 4, as the setup API's "
+            "and the Admin UI's inspection types have (14 rows, one per role). The rollback deletes those rows itself.",
+            "Not set: the checklist (`IMINSPECTIONTYPECHKLSTXREF`, one row per item the UI chose), the layouts, the "
+            "fee template, the default report and the prefix. The spec has no field for them.",
+            "The rollback refuses when a workflow template uses the action or an inspection uses the type.",
+        ],
+        "questions": [
+            "The Admin UI also wrote 14 rows to `CACHECLEARQUEUE` (area 3, business object `Role`, one per role) when "
+            "it saved an inspection type, and they did not drain in 30 minutes. The procedure does not write them (its "
+            "text has no such table). Does a role security cache need clearing for a new inspection type to show in "
+            "the roles screen straight away? If so, the table needs to be on the in-bounds list.",
+            "Which cache classes does a save queue? The eight inspection classes and the global workflow action class "
+            "are the ones seen once a second while the UI saved one.",
+        ],
+    },
     "review-type-create": {
         "answers": [],
         "flags": [
@@ -187,8 +213,7 @@ NOT_IN_PACKET = [
     "of credentials, which are not yet provided, and no delete endpoint has been decoded for any of them.",
     "`RESTORE DATABASE` (CSProServices `changes/2026-11-03-restore-epl-research`, never applied). Never a catalog "
     "operation.",
-    "Online layouts, new pick lists, library fees, steps, actions and inspection types: none of these has an "
-    "operation yet.",
+    "Online layouts, library steps and actions, and item review types: none of these has an operation yet.",
 ]
 
 

@@ -162,6 +162,20 @@ def _review_type(store: Any, item: Any, version: int, env: str, author: str) -> 
     return Built("review-type-create", values)
 
 
+def _inspection_type(store: Any, item: Any, version: int, env: str, author: str) -> Built:
+    """An inspection type and its action. The group and department are found by name; the group is the department's
+    name when the spec states none (every group in the sandbox but one has the name of a department)."""
+    a = item.attributes
+    if not a.department:
+        raise BuildRefused(f"{item.id}: the inspection type states no department; set department, because an "
+                           "inspection type with none cannot be assigned or searched by department")
+    values = {
+        "InspectionTypeId": derive_id(env, item.id, "inspection-type"), "ActionId": derive_id(env, item.id, "action"),
+        "ChangedBy": author, "Name": a.name, "Description": a.description or "", "DepartmentName": a.department,
+        "GroupName": a.inspection_group or a.department}
+    return Built("inspection-type-create", values)
+
+
 # The id of an object another operation creates is derived from the same three things, so a permit type can point at
 # a template that a catalog operation built, without a lookup. These roles are shared with the builders above.
 ROLE_OF_KIND = {"workflow": "workflow", "fee_template": "template", "custom_field_layout": "layout"}
@@ -348,8 +362,8 @@ def _custom_field_layout(store: Any, item: Any, version: int, env: str, author: 
 
 BUILDERS = {"fee_template": _fee_template, "workflow": _workflow, "permit_type": _permit_type,
             "custom_field_layout": _custom_field_layout, "fee": _library_fee, "pick_list": _pick_list,
-            "review_type": _review_type}
+            "review_type": _review_type, "inspection_type": _inspection_type}
 OPERATIONS = {"fee_template": "fee-template-create", "workflow": "workflow-create",
               "permit_type": "permit-type-create", "custom_field_layout": "custom-field-layout-create",
               "fee": "library-fee-create", "pick_list": "combo-box-template-create",
-              "review_type": "review-type-create"}
+              "review_type": "review-type-create", "inspection_type": "inspection-type-create"}

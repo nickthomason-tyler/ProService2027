@@ -374,6 +374,7 @@ class InspectionTypeAttributes(Strict):
     name: str = Field(min_length=1, max_length=50)  # IMINSPECTIONTYPE.NAME nvarchar(50), IN-1
     description: str | None = None
     department: str | None = Field(default=None, max_length=100)
+    inspection_group: str | None = Field(default=None, max_length=100)  # the department's name when not stated
 
 
 class ItemReview(Strict):

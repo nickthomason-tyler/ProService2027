@@ -186,3 +186,12 @@ Proven in the sandbox by `docs/evidence/phase-4/proving-queries/pt-1-default-sta
 
 - `PMPERMITSTATUS.NAME` `Submitted` exists once. The online status is named `Submitted - Online`; no status is named `Submitted Online`. 31 permit types default `DEFAULTPMPERMITSTATUSID` to Submitted, 10 to In Review, 2 to Issued. 39 default `DEFAULTWEBPMPERMITSTATUSID` to `Submitted - Online` and 4 to Submitted.
 - `PMPERMITTYPEWORKCLASS.PMPERMITCAPAPPLICATIONTYPEID` holds 0, 1, 2 or 3. Every link holding 1, 2 or 3 has `INTERNETFLAG` 1 (55, 41 and 76 links), and all 11 links with `INTERNETFLAG` 0 hold 0. A value other than 0 on an offline link has not been seen.
+
+## Inspection type lookups (Phase 4d, 2026-12-07)
+
+Proven in the sandbox by `docs/evidence/phase-4/proving-queries/lib-2-inspection-type-lookups.sql`:
+
+- `IMINSPECTIONSTATUS` has the name column `STATUSNAME` (not `NAME`) and a set column `IMINSPECTIONSTATUSENTITYID`, which points to `IMINSPECTIONSTATUSENTITY` (`NAME`, for example `Permit Statuses`). Nine statuses are named `Requested`, one per set. The one in `Permit Statuses` is used by 92 inspection types, including the setup API's and the Admin UI's, so `inspection-type-create` finds it by status name and set name.
+- `IMINSPECTIONTYPEGROUP.NAME` (12 groups), `DEPARTMENT.NAME` (14) and `IMINSPECTIONSCHEDULETYPE.NAME` (4, including `Date Only`) are each unique. `IMINSPECTIONTYPE.NAME` is not unique (5 names repeat, none of them a fence type), so the operation refuses a name that exists.
+- The 28 role security rows of the two inspection types made in 2026-11 and 2026-12 hold `MODULERECORDTYPEID` 4.
+- The text of `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` does not mention `CACHECLEARQUEUE`. The 14 queue rows the Admin UI wrote on saving an inspection type come from the application, not the procedure. Whether they matter is an open question for Development.

@@ -160,6 +160,7 @@ Nested `PickListValue`:
 - `name`: str (required, at most 50 characters)
 - `description`: str | None (optional, default None)
 - `department`: str | None (optional, default None, at most 100 characters)
+- `inspection_group`: str | None (optional, default None, at most 100 characters)
 
 ## review_type
 

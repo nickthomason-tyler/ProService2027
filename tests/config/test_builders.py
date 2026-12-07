@@ -113,8 +113,8 @@ def test_a_copy_from_existing_template_is_not_a_catalog_operation(tmp_path: Path
 
 
 def test_a_kind_with_no_operation_is_refused(tmp_path: Path) -> None:
-    with pytest.raises(builders.BuildRefused, match="no catalog operation builds a inspection_type"):
-        build(record(tmp_path), "it-final-fence")
+    with pytest.raises(builders.BuildRefused, match="no catalog operation builds a work_class"):
+        build(record(tmp_path), "wc-fence-sample-residential")
 
 
 def test_an_item_that_is_not_in_the_version_is_refused(tmp_path: Path) -> None:

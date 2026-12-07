@@ -13,6 +13,7 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 | `library-fee-create` | `fee` | `CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, `CAFEEGLACCOUNTXREF` | no | no |
 | `combo-box-template-create` | `pick_list` | `CUSTOMFIELDTEMPLATE`, `CUSTOMFIELDTEMPLATEITEM` | no | no |
 | `review-type-create` | `review_type` | `PLSUBMITTALTYPE`, `WFACTION`, `SYSTEMTASKTYPESUBMITTALTYPE`, `PLSUBMITTALTYPEITEMREVIEWTYPEX` | no | no |
+| `inspection-type-create` | `inspection_type` | `IMINSPECTIONTYPE`, `WFACTION`, `ROLERECORDTYPEXREF` | no | yes |
 
 ## Open questions for Development
 
@@ -23,6 +24,8 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 - `combo-box-template-create`: Which cache classes does the application queue when a template is saved? None were watched, so the operation queues none. A template made through the script has to show in the Custom Field Templates list and be usable on a layout straight away; if the application caches it, a class is missing.
 - `review-type-create`: Should the operation also create the item review types, and from which settings? The spec has only a name and an auto-add flag; a usable item review type also needs a department, a default status and days until due.
 - `review-type-create`: Is `COPYFAILEDITEMREVIEW` NULL acceptable, or should the default be true as the UI's was?
+- `inspection-type-create`: The Admin UI also wrote 14 rows to `CACHECLEARQUEUE` (area 3, business object `Role`, one per role) when it saved an inspection type, and they did not drain in 30 minutes. The procedure does not write them (its text has no such table). Does a role security cache need clearing for a new inspection type to show in the roles screen straight away? If so, the table needs to be on the in-bounds list.
+- `inspection-type-create`: Which cache classes does a save queue? The eight inspection classes and the global workflow action class are the ones seen once a second while the UI saved one.
 
 ## fee-template-create
 
@@ -1042,6 +1045,137 @@ DELETE FROM WFACTION WHERE WFACTIONID = @ActionId;
 DELETE FROM PLSUBMITTALTYPE WHERE PLSUBMITTALTYPEID = @ReviewTypeId;
 ```
 
+## inspection-type-create
+
+Version 1, kind `inspection_type`, status **draft**.
+
+Creates an inspection type with the rows the application writes with it: its Inspection workflow action and its role security (through the application's own procedure, module record type 4). The group, department, default status (Requested in the Permit Statuses set) and schedule type (Date Only) are looked up by name and must each match exactly one row. No checklist, layout, fee template or report is set.
+
+### Parameters
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `InspectionTypeId` | guid | Id of the new inspection type |
+| `ActionId` | guid | Id of the inspection type's workflow action |
+| `ChangedBy` | guid | Application user recorded as the author, resolved from the environment's changed_by_login |
+| `Name` | text(50) | Inspection type name (IMINSPECTIONTYPE.NAME), unique |
+| `Description` | text(2000) | Description, empty when not stated |
+| `GroupName` | text(100) | Inspection type group, found by name |
+| `DepartmentName` | text(100) | Department, found by name |
+
+### Tables it writes
+
+| Table | Operations | Key | Rows (apply) |
+| --- | --- | --- | --- |
+| `IMINSPECTIONTYPE` | insert, delete | `IMINSPECTIONTYPEID` from `InspectionTypeId` | 1 |
+| `WFACTION` | insert, delete | `WFACTIONID` from `ActionId` | 1 |
+| `ROLERECORDTYPEXREF` | delete | `RECORDTYPEID` from `InspectionTypeId` | at least 1, added by `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` |
+
+Each count is compared to the database's own row count before and after, and the rows holding this call's key values must be exactly the ones the operation creates or removes. Any difference rolls the transaction back and writes no change log entry.
+
+### Procedure calls
+
+- `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` after the apply script (`@MODULERECORDTYPEID` = 4, `@RECORDTYPEID` = `InspectionTypeId`). Not run on rollback.
+
+### Cache
+
+9 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
+
+### Refuses to roll back when
+
+- a workflow template uses the inspection type action
+- an inspection uses the inspection type
+
+### Review notes
+
+- Direct SQL into `IMINSPECTIONTYPE` and `WFACTION` (the type 6 Inspection action). The type row's 42 columns not stated here equal the setup API's and the Admin UI's (checked live); the action's columns not set here equal the setup API's.
+- Group, department, the default status and the schedule type are looked up by name and each must match exactly one row. The default status is Requested in the Permit Statuses set: the sandbox has nine statuses named Requested, one per set, and every permit inspection type uses this one.
+- The group defaults to the department's name when the spec states none. The sandbox has one group whose name is not a department's.
+- Role security comes from the application's own procedure with module record type 4, as the setup API's and the Admin UI's inspection types have (14 rows, one per role). The rollback deletes those rows itself.
+- Not set: the checklist (`IMINSPECTIONTYPECHKLSTXREF`, one row per item the UI chose), the layouts, the fee template, the default report and the prefix. The spec has no field for them.
+- The rollback refuses when a workflow template uses the action or an inspection uses the type.
+
+### Open questions
+
+- The Admin UI also wrote 14 rows to `CACHECLEARQUEUE` (area 3, business object `Role`, one per role) when it saved an inspection type, and they did not drain in 30 minutes. The procedure does not write them (its text has no such table). Does a role security cache need clearing for a new inspection type to show in the roles screen straight away? If so, the table needs to be on the in-bounds list.
+- Which cache classes does a save queue? The eight inspection classes and the global workflow action class are the ones seen once a second while the UI saved one.
+
+### Apply script
+
+`inspection-type-create.apply.sql`, sha256 `2ccea8a75a9196f9eff2ec718d2e8592e241a0ce38f7479930a6143760a52864`
+
+```sql
+-- inspection-type-create: an inspection type with the rows the application writes when it saves one: its Inspection
+-- workflow action (WFACTION type 6). Role security is added by the tool after this script, through the application's
+-- own procedure (module record type 4, the inspection type).
+-- Shape: an inspection type the setup API made on 2026-11-03 and one made in the Admin UI on 2026-12-07
+-- (docs/evidence/phase-4/library-objects-scan.md). Only the stated settings differ between them, so every other
+-- column is set here as in the API-made row. Blank text is an empty string, as the application saves it.
+-- Group, department, the default status and the schedule type are looked up by name and must each match exactly one
+-- row. The default status is Requested in the Permit Statuses set, as every permit inspection type in the sandbox has.
+-- The tool owns the transaction, XACT_ABORT and the cache queue; this file holds guards and writes only.
+IF NOT EXISTS (SELECT 1 FROM USERS WHERE SUSERGUID = @ChangedBy)
+    THROW 52891, 'The author user was not found', 1;
+IF EXISTS (SELECT 1 FROM IMINSPECTIONTYPE WHERE IMINSPECTIONTYPEID = @InspectionTypeId OR NAME = @Name)
+    THROW 52892, 'An inspection type with this id or name already exists - nothing applied', 1;
+IF EXISTS (SELECT 1 FROM WFACTION WHERE WFACTIONID = @ActionId)
+    THROW 52893, 'A new id is already in use', 1;
+IF (SELECT COUNT(*) FROM IMINSPECTIONTYPEGROUP WHERE NAME = @GroupName) <> 1
+    THROW 52894, 'The inspection type group is missing or matches more than one - nothing applied', 1;
+IF (SELECT COUNT(*) FROM DEPARTMENT WHERE NAME = @DepartmentName) <> 1
+    THROW 52895, 'The department is missing or matches more than one - nothing applied', 1;
+IF (SELECT COUNT(*) FROM IMINSPECTIONSTATUS s
+        WHERE s.STATUSNAME = 'Requested' AND s.IMINSPECTIONSTATUSENTITYID IN
+              (SELECT e.IMINSPECTIONSTATUSENTITYID FROM IMINSPECTIONSTATUSENTITY e WHERE e.NAME = 'Permit Statuses')) <> 1
+    THROW 52896, 'The default status Requested in the Permit Statuses set is missing or ambiguous', 1;
+IF (SELECT COUNT(*) FROM IMINSPECTIONSCHEDULETYPE WHERE NAME = 'Date Only') <> 1
+    THROW 52897, 'The schedule type Date Only is missing or ambiguous', 1;
+
+-- 1. The inspection type
+INSERT INTO IMINSPECTIONTYPE (IMINSPECTIONTYPEID, IMINSPECTIONTYPEGROUPID, DEPARTMENTID, NAME, DESCRIPTION,
+    IVRNUMBER, ESTIMATEDMINUTES, PRIORITYNUMBER, IMINSPECTIONSTATUSID, PREFIX, MOBILEGOVDEFAULTRPTID, EXTEND_DATE,
+    IMINSPECTIONSCHEDULETYPEID, IMINSPECTIONGISASSIGNMENTID, COPYCHECKLISTINFO, ISLIMITEXEMPT, REINSPECTWAITTIME,
+    ENTITYPROPERTY, PROPERTYFRIENDLYNAME, IMINSPECTIONLINKID, ISNONCOMPLIANCETRACKED, ALLOWCAPNONCOMPLANCESUBMISSION,
+    DESCRIPTION_SPANISH, ALLOWPUBLICREQUESTS, ISENABLETEMPERATURE, ISALLOWCODECASEFROMMOBILE, ISENABLERISK,
+    IMINSPECTIONTYPEMODULEID, ISCOPYVIOLATION, REINSPECTIONASSIGNMENTID, ISUSECERSVIOLATIONLIBRARY,
+    ISAVERAGEINSPECTIONSCORINGENABLE, ISENABLECOMPONENTS, ISALLOWINSPECTIONSCOREOVERRIDE, COMPONENTTITLE,
+    ISUSECRITICALFLAGONSEVERITIESFORRATING, ISBETSENABLED, IMINSPECTIONLIMITTYPEID, ISCONSENTTOENTERSIGNATURE,
+    LASTCHANGEDBY)
+VALUES (@InspectionTypeId,
+        (SELECT IMINSPECTIONTYPEGROUPID FROM IMINSPECTIONTYPEGROUP WHERE NAME = @GroupName),
+        (SELECT DEPARTMENTID FROM DEPARTMENT WHERE NAME = @DepartmentName),
+        @Name, @Description, '', 0, 0,
+        (SELECT s.IMINSPECTIONSTATUSID FROM IMINSPECTIONSTATUS s
+          WHERE s.STATUSNAME = 'Requested' AND s.IMINSPECTIONSTATUSENTITYID IN
+                (SELECT e.IMINSPECTIONSTATUSENTITYID FROM IMINSPECTIONSTATUSENTITY e WHERE e.NAME = 'Permit Statuses')),
+        '', '', 0,
+        (SELECT IMINSPECTIONSCHEDULETYPEID FROM IMINSPECTIONSCHEDULETYPE WHERE NAME = 'Date Only'),
+        1, 0, 0, 0, '', '', 0, 0, 0, '', 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, '', 0, 0, 1, 0, @ChangedBy);
+
+-- 2. Its Inspection action, as the application creates it
+INSERT INTO WFACTION (WFACTIONID, NAME, DESCRIPTION, WFACTIONTYPEID, PASSDESCRIPTION, FAILDESCRIPTION, ALLOWREDO,
+    REDODESCRIPTION, DAYSTOCOMPLETE, IMINSPECTIONTYPEID, WORKFLOWCOMPLETETYPEID, COMPUTEFEEACTIONTYPEID, LASTCHANGEDBY)
+VALUES (@ActionId, @Name, @Description, 6, 'Passed', 'Failed; No re-inspection', 1, 'Re-inspection', 0,
+        @InspectionTypeId, 3, 0, @ChangedBy);
+```
+
+### Rollback script
+
+`inspection-type-create.rollback.sql`, sha256 `258f2803a5293d5b1d94866fe976011f3c10cac06acdcd04e29e8410f045b64d`
+
+```sql
+-- inspection-type-create rollback: removes the inspection type, its action and its role security rows (module record
+-- type 4). Refuses once a workflow template uses the action or an inspection uses the type.
+-- The tool owns the transaction, XACT_ABORT and the cache queue.
+IF EXISTS (SELECT 1 FROM WFTEMPLATESTEPACTION WHERE WFACTIONID = @ActionId)
+    THROW 52901, 'A workflow template uses this inspection type action', 1;
+IF EXISTS (SELECT 1 FROM IMINSPECTION WHERE IMINSPECTIONTYPEID = @InspectionTypeId)
+    THROW 52902, 'An inspection uses this inspection type', 1;
+DELETE FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = @InspectionTypeId AND MODULERECORDTYPEID = 4;
+DELETE FROM WFACTION WHERE WFACTIONID = @ActionId;
+DELETE FROM IMINSPECTIONTYPE WHERE IMINSPECTIONTYPEID = @InspectionTypeId;
+```
+
 ## Flagged for specific review
 
 DDL and stored procedure calls are not covered by the row comparison alone, so each has its own check in the tool (`config/engine.py`) and is listed here for review.
@@ -1049,13 +1183,14 @@ DDL and stored procedure calls are not covered by the row comparison alone, so e
 - **Procedure** `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` in `permit-type-create`. The tool runs it with whole-number constants or declared parameters, and proves every row it added is one of the call's key rows.
 - **DDL** `add_column` on `CUSTOMSAVERPERMITMANAGEMENT` in `custom-field-layout-create`. The tool builds the statement from a checked name (letters and digits, 64 at most) and a type (`int` or `nvarchar(n)`), checks every step before running any, reads the column back for its type, checks the table gained or lost exactly those columns, and never drops a column while a row holds a value.
 - **DDL** `drop_column` on `CUSTOMSAVERPERMITMANAGEMENT` in `custom-field-layout-create`. The tool builds the statement from a checked name (letters and digits, 64 at most) and a type (`int` or `nvarchar(n)`), checks every step before running any, reads the column back for its type, checks the table gained or lost exactly those columns, and never drops a column while a row holds a value.
+- **Procedure** `SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE` in `inspection-type-create`. The tool runs it with whole-number constants or declared parameters, and proves every row it added is one of the call's key rows.
 - **Every write** runs with `SET XACT_ABORT ON`, `SET LOCK_TIMEOUT 8000` and the author's `CONTEXT_INFO`, because the application's history triggers read the acting user from it.
 
 ## Not in this packet
 
 - The five setup API calls from the fence prerequisites changeset (below). They need direct HTTP with two layers of credentials, which are not yet provided, and no delete endpoint has been decoded for any of them.
 - `RESTORE DATABASE` (CSProServices `changes/2026-11-03-restore-epl-research`, never applied). Never a catalog operation.
-- Online layouts, new pick lists, library fees, steps, actions and inspection types: none of these has an operation yet.
+- Online layouts, library steps and actions, and item review types: none of these has an operation yet.
 
 Setup API calls on the in-bounds list (no operation built, no delete endpoint decoded):
 

@@ -1129,3 +1129,89 @@ def test_a_review_type_with_the_same_name_is_refused(conn, author) -> None:
         assert not out.committed and "already exists" in (out.refused or "")
     finally:
         assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed
+
+
+# --- inspection-type-create (Phase 4d) ---------------------------------------------------------------
+
+INSPECTION_TABLES = ("IMINSPECTIONTYPE", "WFACTION", "ROLERECORDTYPEXREF")
+INSPECTION_TYPE_IGNORED = {"IMINSPECTIONTYPEID", "NAME", "DESCRIPTION", "PREFIX", "LASTCHANGEDBY", "LASTCHANGEDON",
+                           "ROWVERSION"}
+INSPECTION_ACTION_IGNORED = {"WFACTIONID", "NAME", "DESCRIPTION", "IMINSPECTIONTYPEID", "LASTCHANGEDBY",
+                             "LASTCHANGEDON", "ROWVERSION"}
+
+
+def _inspection_counts(conn) -> dict[str, int]:
+    return {t: _one(conn, f"SELECT COUNT(*) FROM {t}")[0][0] for t in INSPECTION_TABLES}
+
+
+def _inspection_values(author: str, **changes) -> dict:
+    values = {"InspectionTypeId": str(uuid.uuid4()), "ActionId": str(uuid.uuid4()), "ChangedBy": author,
+              "Name": f"ZZ P4 {uuid.uuid4().hex[:8]}", "Description": "A test inspection type",
+              "GroupName": "Building", "DepartmentName": "Building"}
+    values.update(changes)
+    return values
+
+
+def test_an_inspection_type_is_applied_and_voided_with_every_row_the_application_writes(conn, author) -> None:
+    entry = loader.load().get("inspection-type-create")
+    values = _inspection_values(author)
+    before = _inspection_counts(conn)
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        after = _inspection_counts(conn)
+        roles = after["ROLERECORDTYPEXREF"] - before["ROLERECORDTYPEXREF"]
+        assert roles >= 1 and applied.rows_changed == 2 + roles
+        assert (after["IMINSPECTIONTYPE"], after["WFACTION"]) == (
+            before["IMINSPECTIONTYPE"] + 1, before["WFACTION"] + 1)
+        row = _row(conn, "IMINSPECTIONTYPE", "IMINSPECTIONTYPEID", values["InspectionTypeId"])
+        assert (row["NAME"], row["DESCRIPTION"], row["LASTCHANGEDBY"], row["PREFIX"]) == (
+            values["Name"], "A test inspection type", author, "")
+        action = _row(conn, "WFACTION", "IMINSPECTIONTYPEID", values["InspectionTypeId"])
+        assert (action["NAME"], action["WFACTIONTYPEID"], action["DESCRIPTION"]) == (
+            values["Name"], 6, "A test inspection type")
+        rows = _one(conn, "SELECT MODULERECORDTYPEID, COUNT(*) FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = %s "
+                          "GROUP BY MODULERECORDTYPEID", (values["InspectionTypeId"],))
+        assert [tuple(r) for r in rows] == [(4, roles)]
+        # Every column the operation does not state equals the one the setup API wrote for an inspection type, and
+        # the same number of roles is secured.
+        reference = _one(conn, "SELECT IMINSPECTIONTYPEID FROM IMINSPECTIONTYPE WHERE NAME = 'Fence Final'")
+        if len(reference) == 1:
+            ref = _row(conn, "IMINSPECTIONTYPE", "IMINSPECTIONTYPEID", reference[0][0])
+            assert {k: v for k, v in row.items() if k not in INSPECTION_TYPE_IGNORED} == \
+                   {k: v for k, v in ref.items() if k not in INSPECTION_TYPE_IGNORED}
+            ref_action = _row(conn, "WFACTION", "IMINSPECTIONTYPEID", reference[0][0])
+            assert {k: v for k, v in action.items() if k not in INSPECTION_ACTION_IGNORED} == \
+                   {k: v for k, v in ref_action.items() if k not in INSPECTION_ACTION_IGNORED}
+            assert _one(conn, "SELECT COUNT(*) FROM ROLERECORDTYPEXREF WHERE RECORDTYPEID = %s",
+                        (reference[0][0],))[0][0] == roles
+        assert _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+    finally:
+        voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
+    assert voided.committed, (voided.refused, voided.problems)
+    assert _inspection_counts(conn) == before
+
+
+@pytest.mark.parametrize("change, text", [
+    ("GroupName", "inspection type group"),
+    ("DepartmentName", "department"),
+])
+def test_an_inspection_type_guard_refuses_and_changes_nothing(conn, author, change, text) -> None:
+    entry = loader.load().get("inspection-type-create")
+    values = _inspection_values(author, **{change: f"No such name {uuid.uuid4().hex}"})
+    before = _inspection_counts(conn)
+    out = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+    assert not out.committed and text in (out.refused or "").lower(), (out.refused, out.problems)
+    assert _inspection_counts(conn) == before and _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+
+
+def test_an_inspection_type_with_the_same_name_is_refused(conn, author) -> None:
+    entry = loader.load().get("inspection-type-create")
+    values = _inspection_values(author)
+    assert _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author).committed
+    try:
+        out = _run(conn, entry, _inspection_values(author, Name=values["Name"]), "apply",
+                   allow_draft_scripts=True, author=author)
+        assert not out.committed and "already exists" in (out.refused or "")
+    finally:
+        assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed

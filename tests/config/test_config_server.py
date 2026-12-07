@@ -178,8 +178,8 @@ def test_the_target_and_the_approved_item_are_checked_again_inside_the_server(wo
 
 
 def test_an_approved_item_of_a_kind_with_no_operation_is_refused_by_the_builder(world) -> None:
-    is_error, out = call(server(world), CREATE, create_args(spec_item_id="it-final-fence"))
-    assert is_error and "[build]" in out and "no catalog operation builds a inspection_type" in out
+    is_error, out = call(server(world), CREATE, create_args(spec_item_id="wc-fence-sample-residential"))
+    assert is_error and "[build]" in out and "no catalog operation builds a work_class" in out
     assert world["db"].scripts == [] and changes(world) == []
 
 

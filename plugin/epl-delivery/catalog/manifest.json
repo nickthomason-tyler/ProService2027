@@ -957,6 +957,126 @@
           "a workflow template uses the review type action"
         ]
       }
+    },
+    {
+      "id": "inspection-type-create",
+      "version": 1,
+      "kind": "inspection_type",
+      "status": "draft",
+      "description": "Creates an inspection type with the rows the application writes with it: its Inspection workflow action and its role security (through the application's own procedure, module record type 4). The group, department, default status (Requested in the Permit Statuses set) and schedule type (Date Only) are looked up by name and must each match exactly one row. No checklist, layout, fee template or report is set.",
+      "parameters": [
+        {
+          "name": "InspectionTypeId",
+          "type": "guid",
+          "description": "Id of the new inspection type"
+        },
+        {
+          "name": "ActionId",
+          "type": "guid",
+          "description": "Id of the inspection type's workflow action"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Inspection type name (IMINSPECTIONTYPE.NAME), unique"
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "max_length": 2000,
+          "description": "Description, empty when not stated"
+        },
+        {
+          "name": "GroupName",
+          "type": "text",
+          "max_length": 100,
+          "description": "Inspection type group, found by name"
+        },
+        {
+          "name": "DepartmentName",
+          "type": "text",
+          "max_length": 100,
+          "description": "Department, found by name"
+        }
+      ],
+      "writes": [
+        {
+          "table": "IMINSPECTIONTYPE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "IMINSPECTIONTYPEID",
+          "key_param": "InspectionTypeId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "WFACTION",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "WFACTIONID",
+          "key_param": "ActionId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "ROLERECORDTYPEXREF",
+          "operations": [
+            "delete"
+          ],
+          "key_column": "RECORDTYPEID",
+          "key_param": "InspectionTypeId",
+          "expect": {
+            "min": 1
+          },
+          "procedure": "SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE"
+        }
+      ],
+      "ddl": [],
+      "procedures": [
+        {
+          "name": "SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE",
+          "args": {
+            "@MODULERECORDTYPEID": 4,
+            "@RECORDTYPEID": "InspectionTypeId"
+          }
+        }
+      ],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.Inspections.ReadOnlyDashMyInspectionSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyIMQuickViewSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyInspectionCaseTypeSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyInspectionSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyMyInspectionSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyPrereqRuleSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlyQuickSearchInspectionSecondaryData",
+        "EnerGovBusiness.Inspections.ReadOnlySearchInspectionSecondaryData",
+        "EnerGovBusiness.SystemSetup.ReadOnlyGlobalWorkflowActionSecondaryData"
+      ],
+      "apply": {
+        "file": "sql/inspection-type-create.apply.sql",
+        "sha256": "2ccea8a75a9196f9eff2ec718d2e8592e241a0ce38f7479930a6143760a52864"
+      },
+      "rollback": {
+        "file": "sql/inspection-type-create.rollback.sql",
+        "sha256": "258f2803a5293d5b1d94866fe976011f3c10cac06acdcd04e29e8410f045b64d",
+        "refuses_when": [
+          "a workflow template uses the inspection type action",
+          "an inspection uses the inspection type"
+        ]
+      }
     }
   ]
 }
