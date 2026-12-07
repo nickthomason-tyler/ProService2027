@@ -1,5 +1,8 @@
 # In-bounds objects for EPL writes (decision O3, approved as D21).
 #
+# Version 2, approved by Nick on 2026-12-07, adds the library object tables (Phase 4d, option 3: build fees,
+# combo box templates, inspection types and review types by direct SQL). Version 1 below is unchanged.
+#
 # Version 1, approved by Nick on 2026-12-01 as a starting point. It covers exactly what the fence
 # permit proof of concept writes (CSProServices/changes/2026-11-03-fence-1..5). It is not the full
 # list: other permit types, other modules and other operations will need more tables, procedures,
@@ -11,10 +14,10 @@
 # columns the fence scripts use (run against the Echo sandbox on 2026-12-01, EnerGov 2026.1.1.17).
 # Setup API endpoints cannot be proven by a database query; Phase 4 proves them by calling them.
 
-version: 1
+version: 2
 approved_by: Nick
-approved_on: 2026-12-01
-scope: Permit module, fence permit proof of concept
+approved_on: 2026-12-07
+scope: Permit module, fence permit proof of concept, and the library objects the fence permit uses
 
 tables:
   - name: PMPERMITTYPE
@@ -98,6 +101,78 @@ tables:
     why: Pick list values.
     proven: CF-1, CF-3
 
+  # Version 2 (2026-12-07): library objects. Proven by lib-1-tables-and-columns.sql (LB-1) and docs/evidence/phase-4/library-objects-scan.md.
+  - name: CAFEE
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: A library fee. The setup API wrote 1 row per fee.
+    proven: LB-1
+  - name: CAFEESETUP
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: A fee's amount and computation. 1 row per fee.
+    proven: LB-1
+  - name: CAMODULEFEEXREF
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: Which module a fee applies to. 1 row per fee.
+    proven: LB-1
+  - name: CAFEEGLACCOUNTXREF
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: A fee's GL account per payment method. 5 rows per fee, on the placeholder account PENDING ASSIGNMENT (DC-01).
+    proven: LB-1
+  - name: CUSTOMFIELDTEMPLATE
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: A combo box template. 1 row.
+    proven: LB-1
+  - name: CUSTOMFIELDTEMPLATEITEM
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: The values of a combo box template. 1 row per value.
+    proven: LB-1
+  - name: IMINSPECTIONTYPE
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: An inspection type. 1 row.
+    proven: LB-1
+  - name: WFACTION
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan; gotchas item 23
+    why: A library workflow action, and the inspection (type 6) and Receive Submittal (type 1) actions the application creates for an inspection type or a review type.
+    proven: LB-1
+  - name: WFSTEP
+    operations: [insert, delete]
+    source: fence-1 verify.sql; scan
+    why: A library workflow step. 1 row.
+    proven: LB-1
+  - name: PLSUBMITTALTYPE
+    operations: [insert, delete]
+    source: scan of an existing review type; gotchas item 23
+    why: A review (submittal) type. 1 row.
+    proven: LB-1
+  - name: PLITEMREVIEWTYPE
+    operations: [insert, delete]
+    source: scan of an existing review type
+    why: An item review type. 1 row per review type.
+    proven: LB-1
+  - name: PLSUBMITTALTYPEITEMREVIEWTYPEX
+    operations: [insert, delete]
+    source: scan of an existing review type
+    why: Bridge from a review type to its item review types.
+    proven: LB-1
+  - name: PLITEMREVIEWTYPEUSERALLOW
+    operations: [insert, delete]
+    source: scan of an existing review type
+    why: Who may do an item review. 1 row seen on the existing review type. What it holds is not yet proven.
+    proven: LB-1
+  - name: SYSTEMTASKTYPESUBMITTALTYPE
+    operations: [insert, delete]
+    source: scan of an existing review type; gotchas item 23
+    why: System tasks linked to a review type. 2 rows seen. What they hold is not yet proven.
+    proven: LB-1
+
   - name: OBJECTCACHESTAGING
     operations: [insert]
     source: written only by USP_OBJECTCACHESTAGING_INSERT_BULK, never by a direct statement
@@ -111,7 +186,7 @@ procedures:
     writes: OBJECTCACHESTAGING only (column CLASSNAME). Input is a LONG_NAMES table-valued parameter.
     proven: PR-1, PR-2, PR-3
   - name: SP_ADDROLERECORDTYPEXREFSONNEWRECORDTYPE
-    source: fence-5 apply.sql (1 call, module record type 1 = permit type)
+    source: fence-5 apply.sql (1 call, module record type 1 = permit type). Version 2 also allows module record type 4 (inspection type), as the application does for fence-1 (14 role rows)
     why: Creates role security for a new permit type, the same way the application does (knowledge/permitting/gotchas.md).
     writes: ROLERECORDTYPEXREF only. Reads ROLEFORMSXREF and ROLES.
     proven: PR-1, PR-2, PR-3
