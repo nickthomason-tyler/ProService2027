@@ -106,4 +106,8 @@ An inspection type save also wrote **14 rows to `CACHECLEARQUEUE`** (area 3, bus
 ### Not delivered by this round
 
 - **No combo box template was created.** `ZZ LIB Combo` exists as a custom field on a layout, with its own pick list (Applicant, Owner, Agent). The fixture's pick list is a combo box template (`CUSTOMFIELDTEMPLATE`), so that comparison is still open.
-- **An existing layout was changed.** The new field was added to the layout `703233b4-226f-4e1e-a614-02b785dd6633` (named Footing Inspection in the history), which `ZZ LIB Inspection` also uses as its internal and online layout. The history shows `Top Position` and `Height` updates on about 20 existing fields of that layout. Removing the field is a UI step, and the positions will not be restored by that.
+- **An existing layout was changed.** The new field was added to the layout named Footing Inspection in the history, which `ZZ LIB Inspection` also uses as its internal and online layout. The history shows `Top Position` and `Height` updates on about 20 existing fields of that layout. Removing the field is a UI step, and the positions will not be restored by that.
+
+### Combo box template (added 2026-12-07, after the watcher stopped)
+
+`ZZ LIB Combo` (template) writes `CUSTOMFIELDTEMPLATE` 1 and `CUSTOMFIELDTEMPLATEITEM` 3 (`SVALUE` text, sort order, `ISRETIRE` 0), and 4 history rows. Every column of the template row other than id, name, default value, field tip and change time equals the API-made `Fence Material` row. No other table holds a row for it except the field that uses it (`CUSTOMFIELD.FKGCUSTOMFIELDTEMPLATE`). Its cache classes were not watched, so they are unknown.
