@@ -596,6 +596,159 @@
           "a permit holds a value in one of the field columns"
         ]
       }
+    },
+    {
+      "id": "library-fee-create",
+      "version": 1,
+      "kind": "fee",
+      "status": "draft",
+      "description": "Creates a library fee (a Fixed fee) with the rows the application writes with it: its setup on an optional fee schedule, the modules it applies to, and one GL row per payment method. A GL account the spec does not state falls back to the PENDING ASSIGNMENT placeholder. Template fees find it by name.",
+      "parameters": [
+        {
+          "name": "FeeId",
+          "type": "guid",
+          "description": "Id of the new library fee"
+        },
+        {
+          "name": "SetupId",
+          "type": "guid",
+          "description": "Id of the fee's setup row"
+        },
+        {
+          "name": "ChangedBy",
+          "type": "guid",
+          "description": "Application user recorded as the author, resolved from the environment's changed_by_login"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "max_length": 50,
+          "description": "Library fee name (CAFEE.NAME), unique"
+        },
+        {
+          "name": "ComputationType",
+          "type": "int",
+          "description": "CACOMPUTATIONTYPE; only 3 (Fixed) is built"
+        },
+        {
+          "name": "Amount",
+          "type": "text",
+          "max_length": 20,
+          "description": "Fee amount, a decimal with two places"
+        },
+        {
+          "name": "Minimum",
+          "type": "text",
+          "max_length": 20,
+          "description": "Minimum amount, 0.00 for none"
+        },
+        {
+          "name": "Maximum",
+          "type": "text",
+          "max_length": 20,
+          "description": "Maximum amount, 0.00 for none"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "text",
+          "max_length": 10,
+          "description": "ISO date picking the fee schedule it falls in, or empty for no schedule"
+        },
+        {
+          "name": "GlDebit",
+          "type": "text",
+          "max_length": 50,
+          "description": "Debit GL account number, or empty for the PENDING ASSIGNMENT placeholder"
+        },
+        {
+          "name": "GlCredit",
+          "type": "text",
+          "max_length": 50,
+          "description": "Credit GL account number, or empty for the PENDING ASSIGNMENT placeholder"
+        },
+        {
+          "name": "Modules",
+          "type": "json",
+          "description": "One object per module the fee applies to",
+          "fields": {
+            "id": "guid",
+            "module": "int"
+          }
+        }
+      ],
+      "writes": [
+        {
+          "table": "CAFEE",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CAFEEID",
+          "key_param": "FeeId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "CAFEESETUP",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CAFEESETUPID",
+          "key_param": "SetupId",
+          "expect": {
+            "fixed": 1
+          }
+        },
+        {
+          "table": "CAMODULEFEEXREF",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CAMODULEFEEXREFID",
+          "key_param": "Modules.id",
+          "expect": {
+            "per": "Modules"
+          }
+        },
+        {
+          "table": "CAFEEGLACCOUNTXREF",
+          "operations": [
+            "insert",
+            "delete"
+          ],
+          "key_column": "CAFEEID",
+          "key_param": "FeeId",
+          "expect": {
+            "min": 1
+          }
+        }
+      ],
+      "ddl": [],
+      "procedures": [],
+      "endpoints": [],
+      "cache_classes": [
+        "EnerGovBusiness.AssetManagement.WorkOrderSecondary",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactCaseSearchSecondaryData",
+        "EnerGovBusiness.ImpactManagement.ReadOnlyImpactCaseSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyApplicationSearchSecondaryData",
+        "EnerGovBusiness.PlanManagement.ReadOnlyApplicationSecondaryData",
+        "EnerGovBusiness.ProjectManagement.ReadOnlyProjectSecondaryData"
+      ],
+      "apply": {
+        "file": "sql/library-fee-create.apply.sql",
+        "sha256": "2f538750c42869ede82aa5239e3efe68b4a397272e95633fe703c29988b409ea"
+      },
+      "rollback": {
+        "file": "sql/library-fee-create.rollback.sql",
+        "sha256": "ee15ba7f3e91216a7c9a364a0dea476e3fc8699da8d720ce641d892f8ee8168d",
+        "refuses_when": [
+          "a fee template uses the library fee",
+          "its setup rows changed after it was created"
+        ]
+      }
     }
   ]
 }

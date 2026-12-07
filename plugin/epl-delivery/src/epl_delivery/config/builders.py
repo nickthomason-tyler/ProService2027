@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import uuid
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 NAMESPACE = uuid.uuid5(uuid.NAMESPACE_DNS, "epl-delivery.catalog.ids")
@@ -60,12 +61,13 @@ def _fee_template(store: Any, item: Any, version: int, env: str, author: str) ->
             if getattr(fa, unsupported):
                 raise BuildRefused(f"{fee.id}: {unsupported} is set, and fee-template-create builds fees that always "
                                    "fire and have no inputs")
-        if not fa.library_fee_existing:
-            raise BuildRefused(f"{fee.id}: library_fee_existing is not set; the template links an existing library "
-                               "fee by name, and creating a library fee is a setup API operation")
+        library_fee = fa.library_fee_existing or fa.library_fee_name
+        if not library_fee:
+            raise BuildRefused(f"{fee.id}: neither library_fee_existing nor library_fee_name is set; the template "
+                               "links a library fee by name (an existing one, or one library-fee-create makes)")
         rows.append({"id": derive_id(env, item.id, f"fee-{fee.id}"),
                      "group_id": derive_id(env, item.id, f"group-{fee.id}"),
-                     "library_fee": fa.library_fee_existing, "name": fa.display_name, "fee_order": fa.order,
+                     "library_fee": library_fee, "name": fa.display_name, "fee_order": fa.order,
                      "hidden": int(fa.hidden), "online": int(fa.online)})
     values = {"TemplateId": derive_id(env, item.id, "template"), "ChangedBy": author, "Name": a.name, "Fees": rows}
     return Built("fee-template-create", values)
@@ -91,6 +93,40 @@ def _workflow(store: Any, item: Any, version: int, env: str, author: str) -> Bui
     values = {"WorkflowId": derive_id(env, item.id, "workflow"), "ChangedBy": author, "Name": a.name,
               "Steps": steps, "Actions": actions}
     return Built("workflow-create", values)
+
+
+COMPUTATION_TYPE_FIXED = 3  # CACOMPUTATIONTYPE 3 (FE-3)
+MODULE_PERMIT = 2  # CAMODULE 2 (LB-1 comparison, fence-1 fees)
+
+
+def _money_text(value: Any) -> str:
+    return f"{Decimal(value):.2f}" if value is not None else "0.00"
+
+
+def _library_fee(store: Any, item: Any, version: int, env: str, author: str) -> Built:
+    """A library fee (CAFEE with its setup, module and GL rows) for a spec fee item that names a new library fee."""
+    a = item.attributes
+    if a.library_fee_existing:
+        raise BuildRefused(f"{item.id}: library_fee_existing is set, so the library fee exists and there is nothing "
+                           "to create")
+    if not a.library_fee_name:
+        raise BuildRefused(f"{item.id}: library_fee_name is not set; it is the name the new library fee is created "
+                           "under (CAFEE.NAME, up to 50 characters, unique)")
+    if a.fee_type != "Fixed":
+        raise BuildRefused(f"{item.id}: fee_type {a.fee_type} is not built; library-fee-create builds a Fixed fee "
+                           "(a calculated fee needs template inputs, which are not built)")
+    if a.per_n_units is not None:
+        raise BuildRefused(f"{item.id}: per_n_units is set, and a Fixed fee has no computation value")
+    if a.rate is None:
+        raise BuildRefused(f"{item.id}: rate is not set; the fee amount is required")
+    values = {
+        "FeeId": derive_id(env, item.id, "library-fee"), "SetupId": derive_id(env, item.id, "library-fee-setup"),
+        "ChangedBy": author, "Name": a.library_fee_name, "ComputationType": COMPUTATION_TYPE_FIXED,
+        "Amount": _money_text(a.rate), "Minimum": _money_text(a.minimum), "Maximum": _money_text(a.maximum),
+        "EffectiveDate": a.effective_date.isoformat() if a.effective_date else "",
+        "GlDebit": a.gl_debit or "", "GlCredit": a.gl_credit or "",
+        "Modules": [{"id": derive_id(env, item.id, f"library-fee-module-{MODULE_PERMIT}"), "module": MODULE_PERMIT}]}
+    return Built("library-fee-create", values)
 
 
 # The id of an object another operation creates is derived from the same three things, so a permit type can point at
@@ -263,6 +299,7 @@ def _custom_field_layout(store: Any, item: Any, version: int, env: str, author: 
 
 
 BUILDERS = {"fee_template": _fee_template, "workflow": _workflow, "permit_type": _permit_type,
-            "custom_field_layout": _custom_field_layout}
+            "custom_field_layout": _custom_field_layout, "fee": _library_fee}
 OPERATIONS = {"fee_template": "fee-template-create", "workflow": "workflow-create",
-              "permit_type": "permit-type-create", "custom_field_layout": "custom-field-layout-create"}
+              "permit_type": "permit-type-create", "custom_field_layout": "custom-field-layout-create",
+              "fee": "library-fee-create"}

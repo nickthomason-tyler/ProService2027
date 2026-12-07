@@ -289,6 +289,9 @@ class FeeAttributes(Strict):
     order: int = Field(ge=1)
     display_name: str = Field(min_length=1, max_length=50)  # CAFEETEMPLATEFEE.FEENAME nvarchar(50), FE-1
     library_fee_existing: str | None = Field(default=None, max_length=50)  # CAFEE.NAME nvarchar(50)
+    # The CAFEE.NAME of a library fee to create for this item (library-fee-create). Names are what the template fee
+    # finds its library fee by, so the name must be unique; the display name is the template fee's, and can repeat.
+    library_fee_name: str | None = Field(default=None, min_length=1, max_length=50)
     fee_type: FeeType
     rate: Decimal | None = Field(default=None, ge=0)  # CAFEESETUP.AMOUNT money, FE-1; None only while TBD
     per_n_units: Decimal | None = Field(default=None, gt=0)
@@ -305,6 +308,13 @@ class FeeAttributes(Strict):
     _parse_money = field_validator("rate", "per_n_units", "minimum", "maximum", mode="before")(
         classmethod(lambda cls, v: _money(v))
     )
+
+    @model_validator(mode="after")
+    def _one_library_fee(self) -> FeeAttributes:
+        if self.library_fee_existing and self.library_fee_name:
+            raise ValueError("library_fee_existing and library_fee_name are both set; name the existing library fee "
+                             "or the new one, not both")
+        return self
 
 
 class CustomFieldLayoutAttributes(TemplateBase):

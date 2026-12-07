@@ -776,3 +776,152 @@ def test_the_server_creates_and_voids_a_layout_with_its_columns_from_an_approved
         voided = call_retrying(config_server.TOOL_NAMES[1], {**args, "change_set_id": created["change_set_id"]})
     assert voided["committed"] and voided["voids"] == created["change_set_id"]
     assert _cf_counts(conn) == before and _column(conn, f"ZZP4Hgt{tag}") is None
+
+
+# --- library-fee-create (Phase 4d) -------------------------------------------------------------------
+
+FEE_TABLES = ("CAFEE", "CAFEESETUP", "CAMODULEFEEXREF", "CAFEEGLACCOUNTXREF")
+FEE_IGNORED = {"CAFEEID", "NAME", "DESCRIPTION", "LASTCHANGEDON", "LASTCHANGEDBY", "ROWVERSION", "NOTES"}
+SETUP_IGNORED = {"CAFEESETUPID", "CAFEEID", "CASCHEDULEID", "AMOUNT", "MINIMUMAMOUNT", "MAXIMUMAMOUNT",
+                 "LASTCHANGEDON", "LASTCHANGEDBY", "ROWVERSION"}
+
+
+def _fee_counts(conn) -> dict[str, int]:
+    return {t: _one(conn, f"SELECT COUNT(*) FROM {t}")[0][0] for t in FEE_TABLES}
+
+
+def _fee_values(author: str, **changes) -> dict:
+    values = {"FeeId": str(uuid.uuid4()), "SetupId": str(uuid.uuid4()), "ChangedBy": author,
+              "Name": f"ZZ P4 {uuid.uuid4().hex[:8]}", "ComputationType": 3, "Amount": "75.00", "Minimum": "0.00",
+              "Maximum": "0.00", "EffectiveDate": "", "GlDebit": "", "GlCredit": "",
+              "Modules": [{"id": str(uuid.uuid4()), "module": 2}]}
+    values.update(changes)
+    return values
+
+
+def _row(conn, table: str, key: str, value: str) -> dict:
+    cursor = conn.cursor()
+    try:
+        cursor.execute(f"SELECT * FROM {table} WHERE {key} = %s", (value,))
+        columns = [d[0] for d in cursor.description]
+        rows = cursor.fetchall()
+    finally:
+        cursor.close()
+    assert len(rows) == 1, (table, len(rows))
+    return dict(zip(columns, rows[0], strict=True))
+
+
+def _reference_fee(conn) -> str | None:
+    """An existing Fixed fee the setup API made (the fence-1 fee), when this sandbox has one."""
+    rows = _one(conn, "SELECT CAFEEID FROM CAFEE WHERE NAME = 'Fence Permit Fee' AND CACOMPUTATIONTYPEID = 3")
+    return rows[0][0] if len(rows) == 1 else None
+
+
+def test_a_library_fee_is_applied_and_voided_with_every_row_the_application_writes(conn, author) -> None:
+    entry = loader.load().get("library-fee-create")
+    values = _fee_values(author)
+    before = _fee_counts(conn)
+    methods = _one(conn, "SELECT COUNT(*) FROM CAPAYMENTMETHOD")[0][0]
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        assert applied.rows_changed == 1 + 1 + 1 + methods
+        assert _fee_counts(conn) == {"CAFEE": before["CAFEE"] + 1, "CAFEESETUP": before["CAFEESETUP"] + 1,
+                                     "CAMODULEFEEXREF": before["CAMODULEFEEXREF"] + 1,
+                                     "CAFEEGLACCOUNTXREF": before["CAFEEGLACCOUNTXREF"] + methods}
+        fee = _row(conn, "CAFEE", "CAFEEID", values["FeeId"])
+        assert (fee["NAME"], fee["ACTIVE"], fee["CACOMPUTATIONTYPEID"], fee["LASTCHANGEDBY"]) == (
+            values["Name"], True, 3, author)
+        setup = _row(conn, "CAFEESETUP", "CAFEEID", values["FeeId"])
+        assert (float(setup["AMOUNT"]), float(setup["MINIMUMAMOUNT"]), setup["CASCHEDULEID"]) == (75.0, 0.0, None)
+        placeholder = _one(conn, "SELECT GLACCOUNTID FROM GLACCOUNT WHERE ACCOUNTNUMBER = 'PENDING ASSIGNMENT'")[0][0]
+        gl = _one(conn, "SELECT DEBITGLACCOUNTID, CREDITGLACCOUNTID, PERCENTAGE FROM CAFEEGLACCOUNTXREF "
+                        "WHERE CAFEEID = %s", (values["FeeId"],))
+        assert len(gl) == methods
+        assert all(r[0] == placeholder and r[1] == placeholder and float(r[2]) == 100.0 for r in gl)
+        assert _one(conn, "SELECT CAMODULEID FROM CAMODULEFEEXREF WHERE CAFEEID = %s", (values["FeeId"],))[0][0] == 2
+        # Every column the operation does not set equals the one the setup API wrote for a Fixed fee.
+        reference = _reference_fee(conn)
+        if reference:
+            ref_fee = _row(conn, "CAFEE", "CAFEEID", reference)
+            assert {k: v for k, v in fee.items() if k not in FEE_IGNORED} == \
+                   {k: v for k, v in ref_fee.items() if k not in FEE_IGNORED}
+            ref_setup = _row(conn, "CAFEESETUP", "CAFEEID", reference)
+            assert {k: v for k, v in setup.items() if k not in SETUP_IGNORED} == \
+                   {k: v for k, v in ref_setup.items() if k not in SETUP_IGNORED}
+        assert _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+    finally:
+        voided = _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author)
+    assert voided.committed, (voided.refused, voided.problems)
+    assert _fee_counts(conn) == before
+
+
+def test_a_stated_gl_account_and_a_schedule_are_used(conn, author) -> None:
+    """The sandbox holds one GL account (the placeholder) and one fee schedule, so the stated account here is the
+    placeholder's own number: it proves the lookup by account number, not a second account."""
+    entry = loader.load().get("library-fee-create")
+    schedule = _one(conn, "SELECT CASCHEDULEID, CONVERT(varchar(10), STARTDATE, 23) FROM CASCHEDULE")
+    if len(schedule) != 1:
+        pytest.skip("the sandbox needs exactly one fee schedule")
+    values = _fee_values(author, GlDebit="PENDING ASSIGNMENT", GlCredit="PENDING ASSIGNMENT",
+                         EffectiveDate=schedule[0][1], Minimum="10.00", Maximum="500.00")
+    try:
+        applied = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+        assert applied.committed, (applied.refused, applied.problems)
+        setup = _row(conn, "CAFEESETUP", "CAFEEID", values["FeeId"])
+        assert (setup["CASCHEDULEID"], float(setup["MINIMUMAMOUNT"]), float(setup["MAXIMUMAMOUNT"])) == (
+            schedule[0][0], 10.0, 500.0)
+    finally:
+        assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed
+
+
+@pytest.mark.parametrize("changes, text", [
+    ({"GlDebit": "NO-SUCH-ACCOUNT"}, "debit gl account"),
+    ({"GlCredit": "NO-SUCH-ACCOUNT"}, "credit gl account"),
+    ({"EffectiveDate": "1900-01-01"}, "fee schedule"),
+    ({"EffectiveDate": "not a date"}, "not a date"),
+    ({"Amount": "abc"}, "amounts"),
+    ({"Minimum": "9.00", "Maximum": "5.00"}, "minimum"),
+    ({"ComputationType": 1}, "fixed"),
+    ({"Modules": [{"id": str(uuid.uuid4()), "module": 9999}]}, "module"),
+])
+def test_a_library_fee_guard_refuses_and_changes_nothing(conn, author, changes, text) -> None:
+    entry = loader.load().get("library-fee-create")
+    before = _fee_counts(conn)
+    out = _run(conn, entry, _fee_values(author, **changes), "apply", allow_draft_scripts=True, author=author)
+    assert not out.committed and text in (out.refused or "").lower(), (out.refused, out.problems)
+    assert _fee_counts(conn) == before and _one(conn, "SELECT @@TRANCOUNT")[0][0] == 0
+
+
+def test_a_library_fee_with_the_same_name_is_refused(conn, author) -> None:
+    entry = loader.load().get("library-fee-create")
+    values = _fee_values(author)
+    first = _run(conn, entry, values, "apply", allow_draft_scripts=True, author=author)
+    assert first.committed, (first.refused, first.problems)
+    try:
+        again = _fee_values(author, Name=values["Name"])
+        out = _run(conn, entry, again, "apply", allow_draft_scripts=True, author=author)
+        assert not out.committed and "already exists" in (out.refused or "")
+    finally:
+        assert _run(conn, entry, values, "rollback", allow_draft_scripts=True, author=author).committed
+
+
+def test_a_library_fee_a_template_uses_cannot_be_voided_until_the_template_is(conn, author) -> None:
+    fee_entry = loader.load().get("library-fee-create")
+    template_entry = loader.load().get("fee-template-create")
+    fee = _fee_values(author)
+    before = _fee_counts(conn)
+    assert _run(conn, fee_entry, fee, "apply", allow_draft_scripts=True, author=author).committed
+    template = _values(conn, author, [fee["Name"]])
+    template["Fees"] = template["Fees"][:1]
+    try:
+        made = _run(conn, template_entry, template, "apply", allow_draft_scripts=True, author=author)
+        assert made.committed, (made.refused, made.problems)
+        try:
+            blocked = _run(conn, fee_entry, fee, "rollback", allow_draft_scripts=True, author=author)
+            assert not blocked.committed and "fee template" in (blocked.refused or "").lower()
+        finally:
+            assert _run(conn, template_entry, template, "rollback", allow_draft_scripts=True, author=author).committed
+    finally:
+        assert _run(conn, fee_entry, fee, "rollback", allow_draft_scripts=True, author=author).committed
+    assert _fee_counts(conn) == before

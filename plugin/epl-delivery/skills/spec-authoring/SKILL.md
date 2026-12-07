@@ -34,6 +34,7 @@ Create each with `tyl_epl_spec_item_create`. One item per object. Ids are lowerc
 - `derived_from`: the profile item ids it came from (findings, process, legacy profiles). Each must exist.
 - `depends_on`, `notes` (for the consultant, never shown as a fact), `fit_gap`, and `tbd`.
 - `attributes`: the kind's own fields. The model refuses a field it does not have, and `action` (`new`, `copy_existing`, `reuse_existing`) belongs inside `attributes`, not at the top level. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec-authoring/references/item-shapes.md` before you write a kind: it lists every field of every kind and its length limit (a fee template name is at most 30 characters), generated from the models. A new or copied workflow needs at least one step with an action.
+- A fee finds its library fee by name, one of two ways. `library_fee_existing` names a library fee already in the environment (found by name, nothing is created). `library_fee_name` is the unique name (up to 50 characters) a new library fee is created under. Never set both. When the sources do not say whether the fee exists, open a decision for the consultant and leave both unset.
 
 Three settings are three-valued: unset means "not stated", and the build fills it. This never replaces the question to the client.
 - `days_until_expire`: leave it unset when the sources do not state it, and still list it in `tbd` and open the decision. The build then uses 180 days. If the client says the permit never expires, set `no_expiry: true` and leave `days_until_expire` unset. A stated `0` is a value.

@@ -26,6 +26,29 @@ class PacketError(Exception):
 # What a reviewer should look at, and what we do not know, per operation. Facts only: each line is either true of the
 # script as shipped or proven in the sandbox (docs/epl-schema-notes.md, docs/evidence/phase-4/).
 NOTES: dict[str, dict[str, list[str]]] = {
+    "library-fee-create": {
+        "answers": [],
+        "flags": [
+            "Direct SQL into tables the application normally owns (`CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, "
+            "`CAFEEGLACCOUNTXREF`). The rows were derived from a fee the setup API made and a fee made in the Admin UI "
+            "on 2026-12-07; every column the script does not set equals the setup API's (checked live). The "
+            "application saves blank text as an empty string, so the blanks here are empty strings.",
+            "A Fixed fee only. The UI wrote 6 module rows and 4 payment method rows for its fee; the setup API wrote 1 "
+            "and 5. This script writes the Permit module only (id 2) and one GL row for every payment method.",
+            "GL accounts: a stated account number must match exactly one account; with none stated, both GL columns "
+            "take the PENDING ASSIGNMENT placeholder (decision DC-01). A fee made in the UI leaves them NULL. Both "
+            "are accepted by the application.",
+            "The fee schedule is looked up from the effective date and must be exactly one. The sandbox has one "
+            "schedule (2020, 2018 to 2371). The API-made fence fees have no schedule.",
+            "The GL row ids come from `NEWID()` rather than the spec, so a void removes them by fee id.",
+        ],
+        "questions": [
+            "Should a fee apply to more modules than Permit by default, as the UI's default did (Plan, Permit, "
+            "Inspection, Impact Condition, Cashier, Application)?",
+            "Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, "
+            "read once a second, so a class that drained quickly would be missing.",
+        ],
+    },
     "fee-template-create": {
         "answers": [
             "`FEEDESCRIPTION` null is acceptable and is the standard. Best practice is to use the field to name the "

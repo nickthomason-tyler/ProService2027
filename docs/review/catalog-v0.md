@@ -10,11 +10,14 @@ Every operation below is a **draft**. A draft runs only in an environment the re
 | `workflow-create` | `workflow` | `WFTEMPLATE`, `WFTEMPLATESTEP`, `WFTEMPLATESTEPACTION` | no | no |
 | `permit-type-create` | `permit_type` | `PMPERMITTYPE`, `PMPERMITWORKCLASS`, `PMPERMITTYPEWORKCLASS`, `PMCONTACTTYPEREF`, `ROLERECORDTYPEXREF` | no | yes |
 | `custom-field-layout-create` | `custom_field_layout` | `CUSTOMFIELDLAYOUT`, `CUSTOMFIELD`, `CUSTOMFIELDOBJECT`, `CUSTOMFIELDPICKLIST`, `CUSTOMFIELDPICKLISTITEM` | yes | no |
+| `library-fee-create` | `fee` | `CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, `CAFEEGLACCOUNTXREF` | no | no |
 
 ## Open questions for Development
 
 - `permit-type-create`: None open for the permit type columns: see the answers above.
 - `custom-field-layout-create`: What are the column count and data size limits, and the order the application prefers among the seven tables, so the tool can choose the same table? (A tool that adds to any table other than the first needs that table on the in-bounds list, which Nick approves.)
+- `library-fee-create`: Should a fee apply to more modules than Permit by default, as the UI's default did (Plan, Permit, Inspection, Impact Condition, Cashier, Application)?
+- `library-fee-create`: Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, read once a second, so a class that drained quickly would be missing.
 
 ## fee-template-create
 
@@ -667,6 +670,158 @@ DELETE FROM CUSTOMFIELDOBJECT WHERE GCUSTOMFIELD IN
 DELETE FROM CUSTOMFIELD WHERE GCUSTOMFIELD IN
     (SELECT j.Id FROM OPENJSON(@Fields) WITH (Id char(36) '$.id') j);
 DELETE FROM CUSTOMFIELDLAYOUT WHERE GCUSTOMFIELDLAYOUTS = @LayoutId;
+```
+
+## library-fee-create
+
+Version 1, kind `fee`, status **draft**.
+
+Creates a library fee (a Fixed fee) with the rows the application writes with it: its setup on an optional fee schedule, the modules it applies to, and one GL row per payment method. A GL account the spec does not state falls back to the PENDING ASSIGNMENT placeholder. Template fees find it by name.
+
+### Parameters
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `FeeId` | guid | Id of the new library fee |
+| `SetupId` | guid | Id of the fee's setup row |
+| `ChangedBy` | guid | Application user recorded as the author, resolved from the environment's changed_by_login |
+| `Name` | text(50) | Library fee name (CAFEE.NAME), unique |
+| `ComputationType` | int | CACOMPUTATIONTYPE; only 3 (Fixed) is built |
+| `Amount` | text(20) | Fee amount, a decimal with two places |
+| `Minimum` | text(20) | Minimum amount, 0.00 for none |
+| `Maximum` | text(20) | Maximum amount, 0.00 for none |
+| `EffectiveDate` | text(10) | ISO date picking the fee schedule it falls in, or empty for no schedule |
+| `GlDebit` | text(50) | Debit GL account number, or empty for the PENDING ASSIGNMENT placeholder |
+| `GlCredit` | text(50) | Credit GL account number, or empty for the PENDING ASSIGNMENT placeholder |
+| `Modules` | json of {id: guid, module: int} | One object per module the fee applies to |
+
+### Tables it writes
+
+| Table | Operations | Key | Rows (apply) |
+| --- | --- | --- | --- |
+| `CAFEE` | insert, delete | `CAFEEID` from `FeeId` | 1 |
+| `CAFEESETUP` | insert, delete | `CAFEESETUPID` from `SetupId` | 1 |
+| `CAMODULEFEEXREF` | insert, delete | `CAMODULEFEEXREFID` from `Modules.id` | 0 + one per `Modules` item |
+| `CAFEEGLACCOUNTXREF` | insert, delete | `CAFEEID` from `FeeId` | at least 1 |
+
+Each count is compared to the database's own row count before and after, and the rows holding this call's key values must be exactly the ones the operation creates or removes. Any difference rolls the transaction back and writes no change log entry.
+
+### Cache
+
+6 cache class names are queued through `USP_OBJECTCACHESTAGING_INSERT_BULK` after each apply and each void.
+
+### Refuses to roll back when
+
+- a fee template uses the library fee
+- its setup rows changed after it was created
+
+### Review notes
+
+- Direct SQL into tables the application normally owns (`CAFEE`, `CAFEESETUP`, `CAMODULEFEEXREF`, `CAFEEGLACCOUNTXREF`). The rows were derived from a fee the setup API made and a fee made in the Admin UI on 2026-12-07; every column the script does not set equals the setup API's (checked live). The application saves blank text as an empty string, so the blanks here are empty strings.
+- A Fixed fee only. The UI wrote 6 module rows and 4 payment method rows for its fee; the setup API wrote 1 and 5. This script writes the Permit module only (id 2) and one GL row for every payment method.
+- GL accounts: a stated account number must match exactly one account; with none stated, both GL columns take the PENDING ASSIGNMENT placeholder (decision DC-01). A fee made in the UI leaves them NULL. Both are accepted by the application.
+- The fee schedule is looked up from the effective date and must be exactly one. The sandbox has one schedule (2020, 2018 to 2371). The API-made fence fees have no schedule.
+- The GL row ids come from `NEWID()` rather than the spec, so a void removes them by fee id.
+
+### Open questions
+
+- Should a fee apply to more modules than Permit by default, as the UI's default did (Plan, Permit, Inspection, Impact Condition, Cashier, Application)?
+- Is the cache class list right? It is what the application queued in the sandbox when a fee was saved, read once a second, so a class that drained quickly would be missing.
+
+### Apply script
+
+`library-fee-create.apply.sql`, sha256 `2f538750c42869ede82aa5239e3efe68b4a397272e95633fe703c29988b409ea`
+
+```sql
+-- library-fee-create: a library fee (CAFEE) with the rows the application writes when it saves one: its setup
+-- (CAFEESETUP), the modules it applies to (CAMODULEFEEXREF) and one GL row per payment method (CAFEEGLACCOUNTXREF).
+-- Shape: the fence-1 fees the setup API made, and a fee made in the Admin UI on 2026-12-07 (docs/evidence/phase-4/
+-- library-objects-scan.md). The columns not named here take the table defaults, which equal the application's.
+-- A Fixed fee only. A GL account the spec does not state falls back to the placeholder account PENDING ASSIGNMENT
+-- (decision DC-01); a stated account that does not exist, or a missing placeholder, stops the script.
+-- The tool owns the transaction, XACT_ABORT and the cache queue; this file holds guards and writes only.
+IF NOT EXISTS (SELECT 1 FROM USERS WHERE SUSERGUID = @ChangedBy)
+    THROW 52811, 'The author user was not found', 1;
+IF EXISTS (SELECT 1 FROM CAFEE WHERE CAFEEID = @FeeId OR NAME = @Name)
+    THROW 52812, 'A library fee with this id or name already exists - nothing applied', 1;
+IF @ComputationType <> 3
+    THROW 52813, 'Only a Fixed fee (computation type 3) is built', 1;
+IF TRY_CAST(@Amount AS money) IS NULL OR TRY_CAST(@Minimum AS money) IS NULL OR TRY_CAST(@Maximum AS money) IS NULL
+   OR TRY_CAST(@Amount AS money) < 0 OR TRY_CAST(@Minimum AS money) < 0 OR TRY_CAST(@Maximum AS money) < 0
+    THROW 52814, 'Amount, minimum and maximum must be amounts of zero or more', 1;
+IF TRY_CAST(@Maximum AS money) > 0 AND TRY_CAST(@Minimum AS money) > TRY_CAST(@Maximum AS money)
+    THROW 52815, 'The minimum is above the maximum', 1;
+IF EXISTS (SELECT 1 FROM CAFEESETUP WHERE CAFEESETUPID = @SetupId)
+   OR EXISTS (SELECT 1 FROM CAMODULEFEEXREF WHERE CAMODULEFEEXREFID IN
+                  (SELECT j.Id FROM OPENJSON(@Modules) WITH (Id char(36) '$.id') j))
+    THROW 52816, 'A new id is already in use', 1;
+IF EXISTS (SELECT 1 FROM OPENJSON(@Modules) WITH (Module int '$.module') j
+           WHERE NOT EXISTS (SELECT 1 FROM CAMODULE m WHERE m.CAMODULEID = j.Module))
+    THROW 52817, 'A module in the list does not exist', 1;
+IF NOT EXISTS (SELECT 1 FROM OPENJSON(@Modules))
+    THROW 52818, 'A fee must apply to at least one module', 1;
+IF NOT EXISTS (SELECT 1 FROM CAPAYMENTMETHOD)
+    THROW 52819, 'There are no payment methods to give GL rows to', 1;
+
+-- The schedule that holds the effective date: exactly one, or none when the spec states no date.
+IF @EffectiveDate <> '' AND TRY_CAST(@EffectiveDate AS date) IS NULL
+    THROW 52820, 'The effective date is not a date', 1;
+IF @EffectiveDate <> '' AND (SELECT COUNT(*) FROM CASCHEDULE WHERE STARTDATE <= TRY_CAST(@EffectiveDate AS date)
+        AND ENDDATE >= TRY_CAST(@EffectiveDate AS date)) <> 1
+    THROW 52821, 'The effective date does not fall in exactly one fee schedule', 1;
+
+-- GL accounts: the stated account number, or the placeholder. Exactly one account must match.
+IF (SELECT COUNT(*) FROM GLACCOUNT WHERE ACCOUNTNUMBER = CASE WHEN @GlDebit = '' THEN 'PENDING ASSIGNMENT' ELSE @GlDebit END) <> 1
+    THROW 52822, 'The debit GL account (or the PENDING ASSIGNMENT placeholder) is missing or ambiguous', 1;
+IF (SELECT COUNT(*) FROM GLACCOUNT WHERE ACCOUNTNUMBER = CASE WHEN @GlCredit = '' THEN 'PENDING ASSIGNMENT' ELSE @GlCredit END) <> 1
+    THROW 52823, 'The credit GL account (or the PENDING ASSIGNMENT placeholder) is missing or ambiguous', 1;
+
+-- 1. The library fee
+-- The application saves blank text as an empty string, not NULL (SETTLEMENTCODE on a fee made through the setup API
+-- and on one made in the Admin UI; NOTES and ARFEECODE on the UI one), so the blanks here are empty strings.
+INSERT INTO CAFEE (CAFEEID, NAME, DESCRIPTION, ACTIVE, LASTCHANGEDBY, CACOMPUTATIONTYPEID, NOTES, ARFEECODE,
+    SETTLEMENTCODE)
+VALUES (@FeeId, @Name, '', 1, @ChangedBy, @ComputationType, '', '', '');
+
+-- 2. Its setup: amount, bounds, rounding as the application's own Fixed fees
+INSERT INTO CAFEESETUP (CAFEESETUPID, CAFEEID, CASCHEDULEID, AMOUNT, MINIMUMAMOUNT, MAXIMUMAMOUNT, COMPUTATIONVALUE,
+    COMPUTATIONVALUENAME, ROUNDINGTYPEID, ROUNDINGVALUE, LASTCHANGEDBY)
+SELECT @SetupId, @FeeId,
+       CASE WHEN @EffectiveDate = '' THEN NULL ELSE (SELECT CASCHEDULEID FROM CASCHEDULE
+           WHERE STARTDATE <= TRY_CAST(@EffectiveDate AS date) AND ENDDATE >= TRY_CAST(@EffectiveDate AS date)) END,
+       CAST(@Amount AS money), CAST(@Minimum AS money), CAST(@Maximum AS money), 0, '', 1, 0, @ChangedBy;
+
+-- 3. The modules the fee applies to
+INSERT INTO CAMODULEFEEXREF (CAMODULEFEEXREFID, CAMODULEID, CAFEEID)
+SELECT j.Id, j.Module, @FeeId
+FROM OPENJSON(@Modules) WITH (Id char(36) '$.id', Module int '$.module') j;
+
+-- 4. One GL row per payment method, 100 percent to the debit and credit accounts
+INSERT INTO CAFEEGLACCOUNTXREF (CAFEEGLACCOUNTXREFID, CAFEEID, DEBITGLACCOUNTID, CREDITGLACCOUNTID, CAPAYMENTTYPEID,
+    CAPAYMENTMETHODID, PERCENTAGE)
+SELECT NEWID(), @FeeId,
+       (SELECT GLACCOUNTID FROM GLACCOUNT WHERE ACCOUNTNUMBER = CASE WHEN @GlDebit = '' THEN 'PENDING ASSIGNMENT' ELSE @GlDebit END),
+       (SELECT GLACCOUNTID FROM GLACCOUNT WHERE ACCOUNTNUMBER = CASE WHEN @GlCredit = '' THEN 'PENDING ASSIGNMENT' ELSE @GlCredit END),
+       p.CAPAYMENTTYPEID, p.CAPAYMENTMETHODID, 100
+FROM CAPAYMENTMETHOD p;
+```
+
+### Rollback script
+
+`library-fee-create.rollback.sql`, sha256 `ee15ba7f3e91216a7c9a364a0dea476e3fc8699da8d720ce641d892f8ee8168d`
+
+```sql
+-- library-fee-create rollback: removes the library fee and the rows written with it (GL rows, modules, setup).
+-- Refuses once a template fee uses it (which covers any fee computed from it), or when its setup rows changed after it was created.
+-- The tool owns the transaction, XACT_ABORT and the cache queue.
+IF EXISTS (SELECT 1 FROM CAFEETEMPLATEFEE WHERE CAFEEID = @FeeId)
+    THROW 52831, 'A fee template still uses this library fee', 1;
+IF EXISTS (SELECT 1 FROM CAFEESETUP WHERE CAFEEID = @FeeId AND CAFEESETUPID <> @SetupId)
+    THROW 52832, 'The fee was changed after it was created (it has other setup rows); undo by hand in the Admin UI', 1;
+DELETE FROM CAFEEGLACCOUNTXREF WHERE CAFEEID = @FeeId;
+DELETE FROM CAMODULEFEEXREF WHERE CAFEEID = @FeeId;
+DELETE FROM CAFEESETUP WHERE CAFEEID = @FeeId;
+DELETE FROM CAFEE WHERE CAFEEID = @FeeId;
 ```
 
 ## Flagged for specific review

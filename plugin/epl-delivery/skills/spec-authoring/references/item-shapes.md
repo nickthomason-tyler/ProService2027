@@ -101,6 +101,7 @@ Nested `WorkflowAction`:
 - `order`: int (required)
 - `display_name`: str (required, at most 50 characters)
 - `library_fee_existing`: str | None (optional, default None, at most 50 characters)
+- `library_fee_name`: str | None (optional, default None, at most 50 characters)
 - `fee_type`: 'Calculated' | 'Percentage' | 'Fixed' | 'Adjustable' | 'Late Fee' (required)
 - `rate`: Decimal | None (optional, default None)
 - `per_n_units`: Decimal | None (optional, default None)
