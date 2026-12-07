@@ -6,14 +6,14 @@ Written for Nick. Earlier evidence: `slice-4a.md`, `slice-4b.md`, `slice-4c.md`,
 
 | Line | State | Evidence |
 | --- | --- | --- |
-| Every proof of concept write is a catalog operation or retired with a reason | **Not met as worded.** Fee template, workflow, permit type and custom field layout are catalog operations. `RESTORE DATABASE` is retired (`docs/source-inventory.md`). The five fence-1 setup API calls (workflow step, workflow action, combo box template, inspection type, fee) are neither built nor retired. You tabled them on 2026-12-04, so they are **deferred**, not retired | `setup-api-swagger.md`: the Web API publishes no create endpoint for any of the five, and the SSO account cannot use the application login |
-| Each write tool has a sandbox integration test: apply, confirm through `get_object_state`, roll back, confirm the prior state | Met for all four operations | 28 live tests in `tests/live/test_epl_config_live.py`, passed again on 2026-12-04 |
+| Every proof of concept write is a catalog operation or retired with a reason | **Met for the fence objects the spec can express, with one deferral.** Fee template, workflow, permit type, custom field layout and, since 2026-12-07, library fee, combo box template, review type and inspection type are catalog operations (all `draft`). `RESTORE DATABASE` is retired (`docs/source-inventory.md`). The fence-1 workflow step and workflow action are not built: the fence spec uses library steps and actions that already exist, and a workflow that names one that does not is refused. The setup API route stays deferred (no create endpoint, SSO account cannot use the application login) | `library-objects-scan.md` (what the application writes, compared with API-made and UI-made objects), `setup-api-swagger.md` |
+| Each write tool has a sandbox integration test: apply, confirm through `get_object_state`, roll back, confirm the prior state | Met for all eight operations | 28 live tests on 2026-12-04 for the first four; the four library operations each have a live apply, void and guard test (`tests/live/test_epl_config_live.py`), passed on 2026-12-07 |
 | A forced row-count mismatch rolls back and leaves no change log entry | Met offline. A mismatch cannot be forced live without editing a hash-pinned script | `tests/config/test_config_server.py` (`test_a_forced_row_mismatch_rolls_back_and_leaves_no_change_log_entry`), plus the engine tests for a wrong count and for right-count-wrong-keys in `tests/config/test_engine.py` |
 | Out-of-bounds table, procedure, DDL or endpoint fails to load; a changed file fails its `sha256`; a `draft` fails without `allow_draft_scripts` | Met | `tests/catalog/test_loader.py`, `tests/config/test_config_server.py` |
 | The audit log shows every EPL write came from an `epl-config` tool | Met for the server runs, see the cross-check below. Limit: the cross-check ran two of the four operations through the server | below |
-| The review packet lists every script | Met for the four SQL operations. The five setup API operations are listed as not built | `docs/review/catalog-v0.md`, `tests/catalog/test_review_packet.py` |
+| The review packet lists every script | Met for the eight SQL operations. The setup API calls are listed as not built | `docs/review/catalog-v0.md`, `tests/catalog/test_review_packet.py` |
 
-Offline suite on 2026-12-04: `scripts/check.sh` passed (1,911 passed, 51 skipped, hygiene 0 findings, plugin validation passed). No `ZZ P4` row remains in the sandbox (fee template, workflow, permit type, work class, layout: 0 each).
+Offline suite on 2026-12-07: `scripts/check.sh` passed (1,947 passed, 78 skipped, hygiene 0 findings, plugin validation passed). No `ZZ P4` row remains in the sandbox (checked after the inspection type tests).
 
 ## Audit log against the database's own history
 
@@ -43,6 +43,9 @@ What this does not show:
 ## Open items carried out of Phase 4
 
 - **Development review** of `docs/review/catalog-v0.md` is not done, so every operation stays `draft`. Open: the custom value saver table thresholds and order, and which `PMPERMITTYPE` columns must not be copied (`docs/review/permit-type-columns.md`).
+- **Library operations (2026-12-07), questions for Development:** which cache classes a fee and a combo box template queue (fee classes were read once a second, template classes not watched); whether a new inspection type needs the 14 `CACHECLEARQUEUE` role rows the Admin UI wrote (the role procedure does not write them, and the table is not on the in-bounds list); whether a fee should default to more modules than Permit; whether item review types should be created; `COPYFAILEDITEMREVIEW` NULL or true.
+- **Fence spec for Phase 5:** the fixture's GL accounts and its item review `Zoning` do not exist in the sandbox, its fees need `library_fee_name`, only Fixed fees are built, and an inspection type now needs a `department`.
+- **`ZZ LIB` objects** in the sandbox (made in the Admin UI for the comparison) are still there and should be deleted in the Admin UI.
 - **Setup API operations:** blocked on a Swagger group that carries setup endpoints and a local (non-SSO) application user, or confirmation that the token alone works.
 - `scripts/evidence/phase3_live_denials.py` still drives the removed stub and needs rewriting for the real server.
 - `in_bounds_objects.yaml` packaging for an installed plugin is Phase 12.
@@ -51,7 +54,7 @@ What this does not show:
 
 ## Assumptions and TBDs
 
-- Assumption: deferring the five setup API calls is accepted (you said "table the API portion for now").
+- Assumption: the setup API route stays deferred. The library objects went the direct SQL route instead (your decision on 2026-12-07).
 - Assumption: `HISTORYSYSTEMSETUP` is a fair independent record of setup changes for these tables.
 - TBD: Development's answers on the saver table and the permit type columns.
 - TBD: the setup API Swagger group and a local application user.
