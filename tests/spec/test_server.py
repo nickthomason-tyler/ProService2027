@@ -24,7 +24,7 @@ CLAUDE_PREFIX = "mcp__plugin_epl-delivery_spec-store__"
 EXPECTED = {
     "tyl_epl_spec_item_get", "tyl_epl_spec_item_search", "tyl_epl_spec_item_create", "tyl_epl_spec_item_update",
     "tyl_epl_spec_checks_get", "tyl_epl_spec_diff_get", "tyl_epl_spec_status_update",
-    "tyl_epl_spec_change_create", "tyl_epl_spec_result_create",
+    "tyl_epl_spec_change_create", "tyl_epl_spec_result_create", "tyl_epl_spec_plan_get",
     # client profile tools (Phase 8)
     "tyl_epl_profile_item_get", "tyl_epl_profile_item_search", "tyl_epl_profile_item_create",
     "tyl_epl_profile_item_update", "tyl_epl_profile_checks_get",
@@ -98,6 +98,7 @@ def test_every_tool_can_be_called(approved, record: Path, fence_items: list[dict
         ("observer", "tyl_epl_spec_item_search", {"kind": "fee"}),
         ("observer", "tyl_epl_spec_checks_get", {}),
         ("observer", "tyl_epl_spec_diff_get", {"from_version": "1", "to_version": "draft"}),
+        ("configuration", "tyl_epl_spec_plan_get", {"version": "1"}),
         ("assess_define", "tyl_epl_spec_item_create", {"item": new_item}),
         ("assess_define", "tyl_epl_spec_item_update", {"item": edited}),
         ("configuration", "tyl_epl_spec_change_create", {"entry": change}),
@@ -228,3 +229,17 @@ def test_baseline_tools_are_read_only_and_need_no_bound_record() -> None:
     tools = {t.name: t for t in anyio.run(go)}
     for name in ("tyl_epl_baseline_obj_get", "tyl_epl_baseline_obj_search"):
         assert tools[name].annotations.read_only_hint is True
+
+
+def test_the_plan_tool_orders_the_approved_fence_items_and_lists_what_it_skips(approved, record: Path) -> None:
+    is_error, payload = _call(record, "configuration", "tyl_epl_spec_plan_get", {"version": "1"})
+    assert not is_error, payload
+    assert payload["problems"] == []
+    tiers = [step["kind"] for step in payload["steps"]]
+    assert tiers[-1] == "permit_type" and "workflow" in tiers
+    assert {s["item_id"] for s in payload["skipped"]} >= {"wc-fence-sample-residential", "cf-fence-material"}
+
+
+def test_the_plan_tool_refuses_an_unknown_version(approved, record: Path) -> None:
+    is_error, payload = _call(record, "configuration", "tyl_epl_spec_plan_get", {"version": "9"})
+    assert is_error

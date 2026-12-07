@@ -31,6 +31,7 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from ..baseline import load as baseline_load
+from ..config.plan import plan as plan_change_set
 from .models import SpecValidationError
 from .store import FileSpecStore, LifecycleError, Role
 
@@ -39,7 +40,7 @@ VERSION = "0.2.0"
 TOOL_NAMES = (
     "tyl_epl_spec_item_get", "tyl_epl_spec_item_search", "tyl_epl_spec_item_create", "tyl_epl_spec_item_update",
     "tyl_epl_spec_checks_get", "tyl_epl_spec_diff_get", "tyl_epl_spec_status_update",
-    "tyl_epl_spec_change_create", "tyl_epl_spec_result_create",
+    "tyl_epl_spec_change_create", "tyl_epl_spec_result_create", "tyl_epl_spec_plan_get",
     "tyl_epl_profile_item_get", "tyl_epl_profile_item_search", "tyl_epl_profile_item_create",
     "tyl_epl_profile_item_update", "tyl_epl_profile_checks_get",
     "tyl_epl_baseline_obj_get", "tyl_epl_baseline_obj_search",
@@ -197,6 +198,26 @@ def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = No
     @_guarded("tyl_epl_spec_checks_get", store)
     def checks_get(version: Version = "draft") -> dict[str, Any]:
         return {"findings": [f.model_dump() for f in store.validate(_version(version))]}
+
+    @server.tool(
+        name="tyl_epl_spec_plan_get",
+        description=(
+            "The order to build an approved spec version in: each confirmed item that a catalog operation builds, "
+            "with its operation and the items it waits for, plus the items skipped (already built, folded into "
+            "another item, or with no operation) and any problem (a dependency cycle, a depends_on the build order "
+            "contradicts, or a depends_on that is not in the spec). Nothing is planned while a problem stands. "
+            "Side effects: none (read only)."
+        ),
+        annotations=READ_ONLY,
+    )
+    @_guarded("tyl_epl_spec_plan_get", store)
+    def change_plan_get(version: Annotated[str, Field(description='An approved version, for example "1"')]
+                        ) -> dict[str, Any]:
+        result = plan_change_set(store.list_items(version=_version(version)))
+        return {"steps": [{"item_id": s.item_id, "kind": s.kind, "operation": s.operation, "after": s.after}
+                          for s in result.steps],
+                "skipped": [{"item_id": i, "reason": r} for i, r in result.skipped],
+                "problems": result.problems}
 
     @server.tool(
         name="tyl_epl_spec_diff_get",
