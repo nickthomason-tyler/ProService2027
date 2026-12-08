@@ -88,6 +88,8 @@ class SpecStore(Protocol):
     def diff(self, from_version: int | str, to_version: int | str = "draft") -> dict[str, Any]: ...
     def log_change(self, data: dict[str, Any]) -> Any: ...
     def record_result(self, data: dict[str, Any]) -> Any: ...
+    def items_as_built(self, version: int | str) -> list[Any]: ...
+    def logged_changes(self, version: int | str) -> dict[str, str]: ...
 
 
 def _canonical(data: Any) -> str:
@@ -430,6 +432,37 @@ class FileSpecStore:
             raise KeyError("no spec version has been approved")
         approved = self.get_item(item.id, latest)
         return latest, approved
+
+    def items_as_built(self, version: int | str) -> list[Any]:
+        """The items of an approved version, with the build status the draft holds laid over them.
+
+        An approved version is frozen, so `built` and `validated` are written to the draft only. The status counts
+        only for the latest version, and only while the draft item still has the approved content.
+        """
+        items = self.list_items(version=version)
+        if version != self.latest_version():
+            return items
+        result = []
+        for item in items:
+            try:
+                draft = self.get_item(item.id)
+            except KeyError:
+                draft = None
+            if draft is not None and draft.status in (Status.built, Status.validated) \
+                    and content_of(draft) == content_of(item):
+                item = item.model_copy(update={"status": draft.status})
+            result.append(item)
+        return result
+
+    def logged_changes(self, version: int | str) -> dict[str, str]:
+        """Item id to the change set logged for it at `version`, leaving out a change set that was voided."""
+        if not self.changes_path.exists():
+            return {}
+        entries = [parse_change_entry(json.loads(line)) for line in self.changes_path.read_text().splitlines() if line]
+        entries = [e for e in entries if e.spec_version == version]
+        voided = {e.parameters.get("voids") for e in entries}
+        return {e.spec_item_id: e.change_set_id for e in entries
+                if e.change_set_id not in voided and not e.parameters.get("voids")}
 
     def _changes_for(self, item_id: str, version: int) -> list[Any]:
         if not self.changes_path.exists():

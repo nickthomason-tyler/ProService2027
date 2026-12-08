@@ -1,0 +1,34 @@
+{
+  "id": "fee-fence-sample-existing",
+  "status": "confirmed",
+  "source": {
+    "type": "document",
+    "reference": "Example County fee schedule, section 4",
+    "captured": "2026-12-01"
+  },
+  "confidence": "high",
+  "owner": "client",
+  "process": "fence-residential",
+  "depends_on": [],
+  "version": 1,
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ]
+  },
+  "derived_from": [],
+  "tbd": [],
+  "kind": "fee",
+  "attributes": {
+    "fee_template": "ft-fence-sample-fees",
+    "order": 3,
+    "display_name": "Records Fee",
+    "fee_type": "Fixed",
+    "effective_date": "2026-01-01",
+    "hidden": false,
+    "online": true,
+    "rate": "10",
+    "library_fee_existing": "Records Fee"
+  }
+}

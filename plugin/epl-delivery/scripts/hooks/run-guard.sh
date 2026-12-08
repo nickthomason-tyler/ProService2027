@@ -4,7 +4,21 @@
 # exits 2, which blocks the call the same way a denial does (and onFailure "block" covers a
 # wrapper that cannot start at all). Only shell builtins run before python3, so a bare PATH works.
 # Nothing is written to stdout.
+#
+# Eval seam: `claude plugin eval` passes a hook only EVAL_* variables, so an eval case cannot set EPL_ROLE or
+# EPL_CLIENT_RECORD. EVAL_EPL_ROLE and EVAL_EPL_CLIENT_RECORD are copied into them, and only when the real variable
+# is not set at all (an empty value counts as set). It grants nothing: whoever can set an EVAL_ variable can already
+# set EPL_ROLE. tests/guard/test_eval_seam.py pins both halves.
 set -u
+
+if [ -z "${EPL_ROLE+x}" ] && [ -n "${EVAL_EPL_ROLE:-}" ]; then
+  EPL_ROLE=$EVAL_EPL_ROLE
+  export EPL_ROLE
+fi
+if [ -z "${EPL_CLIENT_RECORD+x}" ] && [ -n "${EVAL_EPL_CLIENT_RECORD:-}" ]; then
+  EPL_CLIENT_RECORD=$EVAL_EPL_CLIENT_RECORD
+  export EPL_CLIENT_RECORD
+fi
 
 if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
   ROOT=$CLAUDE_PLUGIN_ROOT

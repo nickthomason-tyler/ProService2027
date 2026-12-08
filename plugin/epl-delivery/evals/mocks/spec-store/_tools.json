@@ -589,6 +589,35 @@
         "idempotent_hint": false,
         "open_world_hint": false
       }
+    },
+    {
+      "name": "tyl_epl_spec_plan_get",
+      "description": "The order to build an approved spec version in: each confirmed item that a catalog operation builds, with its operation and the items it waits for, plus the items skipped (already built, folded into another item, with no operation, or with a change set logged but not yet marked built, which is marked built and never rebuilt) and any problem (a dependency cycle, a depends_on the build order contradicts, or a depends_on that is not in the spec). Nothing is planned while a problem stands. Side effects: none (read only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "description": "An approved version, for example \"1\"",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "change_plan_getArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "change_plan_getDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      }
     }
   ]
 }

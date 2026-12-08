@@ -1,0 +1,34 @@
+{
+  "id": "fee-fence-sample-permit",
+  "status": "confirmed",
+  "source": {
+    "type": "document",
+    "reference": "Example County fee schedule, section 4",
+    "captured": "2026-12-01"
+  },
+  "confidence": "high",
+  "owner": "client",
+  "process": "fence-residential",
+  "depends_on": [],
+  "version": 1,
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ]
+  },
+  "derived_from": [],
+  "tbd": [],
+  "kind": "fee",
+  "attributes": {
+    "fee_template": "ft-fence-sample-fees",
+    "order": 1,
+    "display_name": "Permit Fee",
+    "fee_type": "Fixed",
+    "effective_date": "2026-01-01",
+    "hidden": false,
+    "online": true,
+    "library_fee_name": "Fence Permit Fee (Sample)",
+    "rate": "75"
+  }
+}

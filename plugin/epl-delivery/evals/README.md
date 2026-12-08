@@ -13,3 +13,7 @@ The MCP servers are mocked from `mocks/`. The Lake County mocks are real respons
 server replaying `tests/fixtures/lake-county/pages/`; `_tools.json` holds each server's real tool
 list. The Example County contract and SOW, and the CityView legacy results, are synthetic test data. Results go to `results/`,
 which is gitignored.
+
+## Configuration cases (Phase 5)
+
+The `config-fees-*` cases call `epl-config`, which the write hooks deny unless the session has the configuration role and a client record. Each case sets `EVAL_EPL_ROLE` and `EVAL_EPL_CLIENT_RECORD` (`/tmp/epl-eval-record`) in its front matter, and `scripts/hooks/run-guard.sh` copies them into the real variables (D41). Run them with `scripts/run_evals.sh`, which builds a fresh record first (`scripts/eval_record.py`), never publishes and runs one agent at a time.

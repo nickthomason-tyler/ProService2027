@@ -299,7 +299,8 @@ def build_server(record: Path | None, role: str = "observer", registry_path: Pat
     @server.tool(
         name=TOOL_NAMES[0],
         description=(
-            "Apply the catalog operation that builds one approved spec item (a fee template or a workflow, for now) "
+            "Apply the catalog operation that builds one approved spec item (a fee template, workflow, permit type, "
+            "custom field layout, library fee, combo box template, review type or inspection type) "
             "in the bound EPL environment. Give the environment, the spec item and its approved version; the server "
             "builds every value from the item, runs the reviewed script in one transaction, compares the rows "
             "changed with the catalog entry's expectation and commits only when they agree. Configuration role "

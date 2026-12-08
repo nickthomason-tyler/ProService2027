@@ -289,7 +289,7 @@ Deferred from Phase 4 (pick up before the first client build, with Phase 11 fee 
 
 ## Phase 5: Configuration agent
 
-Status on 2026-12-07: step 3 is built (`config/plan.py` and the `tyl_epl_spec_plan_get` tool: tiers, `depends_on`, cycle and missing-dependency refusals). The fence fixture is adapted for the sandbox (GL accounts left to the placeholder, Zoning Review as the item review, new library fee names, Building as the department). Not started: the evals and skills (step 1), `agents/configuration.md` (step 2) and the run (step 4).
+Status on 2026-12-07: step 3 is built (`config/plan.py` and the `tyl_epl_spec_plan_get` tool: tiers, `depends_on`, cycle and missing-dependency refusals). The fence fixture is adapted for the sandbox (GL accounts left to the placeholder, Zoning Review as the item review, new library fee names, Building as the department). Status on 2026-12-08: step 1 is under way (D41). The `change-planning` and `config-fees` evals are written and the plan tool now sees built items. `config-fees` has its skill: its three cases pass 3 of 3 with it, against 0 of 3 without. `change-planning` passes its three cases without a skill, so it has none. Not started: the other Configuration skills' evals, `agents/configuration.md` (step 2) and the run (step 4).
 
 Reuse: the knowledge in `CSProServices/.claude/agents/permit-{casetype,workflow,fees,customfields}.md` and `CSProServices/knowledge/permitting/config/*.md`, and `knowledge/permitting/build-sequence.md` for `change-planning`.
 

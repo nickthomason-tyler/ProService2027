@@ -1,0 +1,35 @@
+{
+  "id": "fee-fence-sample-calculated",
+  "status": "confirmed",
+  "source": {
+    "type": "document",
+    "reference": "Example County fee schedule, section 4",
+    "captured": "2026-12-01"
+  },
+  "confidence": "high",
+  "owner": "client",
+  "process": "fence-residential",
+  "depends_on": [],
+  "version": 1,
+  "evidence": {
+    "state": "Confirmed",
+    "refs": [
+      "SRC-301"
+    ]
+  },
+  "derived_from": [],
+  "tbd": [],
+  "kind": "fee",
+  "attributes": {
+    "fee_template": "ft-fence-sample-fees",
+    "order": 2,
+    "display_name": "Inspection Fee",
+    "fee_type": "Calculated",
+    "effective_date": "2026-01-01",
+    "hidden": false,
+    "online": true,
+    "library_fee_name": "Fence Inspection Fee (Sample)",
+    "rate": "5",
+    "per_n_units": "100"
+  }
+}

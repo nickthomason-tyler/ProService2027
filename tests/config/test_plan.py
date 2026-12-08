@@ -130,3 +130,17 @@ def test_a_decision_item_is_not_a_configuration_change() -> None:
 @pytest.mark.parametrize("kind", ["permit_type", "workflow", "custom_field_layout", "fee_template"])
 def test_every_kind_with_an_operation_has_a_tier(kind: str) -> None:
     assert kind in planner.TIER
+
+
+def test_a_validated_item_is_already_built() -> None:
+    result = planner.plan([item("it-1", "inspection_type", status="validated")])
+    assert result.steps == [] and result.skipped == [("it-1", "already built")]
+
+
+def test_a_change_logged_for_an_unbuilt_item_is_reported_and_not_planned_again() -> None:
+    result = planner.plan([item("it-1", "inspection_type"), item("it-2", "inspection_type")],
+                          logged={"it-1": "cs-0001"})
+    assert ids(result) == ["it-2"]
+    (skipped,) = result.skipped
+    assert skipped[0] == "it-1"
+    assert "cs-0001" in skipped[1] and "mark it built" in skipped[1] and "do not rebuild" in skipped[1]

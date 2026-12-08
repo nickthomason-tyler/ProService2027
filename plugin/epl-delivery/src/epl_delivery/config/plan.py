@@ -12,6 +12,7 @@ fee template, which is built after it). It never reads or writes EPL.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -48,11 +49,14 @@ class Plan:
     problems: list[str] = field(default_factory=list)
 
 
-def _skip_reason(item: Any) -> str | None:
+def _skip_reason(item: Any, logged: Mapping[str, str]) -> str | None:
     """Why an item has nothing to build, or None when it is a step."""
     status = item.status.value
-    if status == "built":
+    if status in ("built", "validated"):
         return "already built"
+    if status == "confirmed" and item.id in logged:
+        return (f"change set {logged[item.id]} is already logged for it but it is not marked built; mark it built, "
+                "do not rebuild it")
     if status != "confirmed":
         return f"not confirmed (status {status})"
     if item.kind in FOLDED:
@@ -70,13 +74,17 @@ def _skip_reason(item: Any) -> str | None:
     return None
 
 
-def plan(items: list[Any]) -> Plan:
-    """Order `items` (the items of one approved spec version, in spec order) for building."""
+def plan(items: list[Any], logged: Mapping[str, str] | None = None) -> Plan:
+    """Order `items` (the items of one approved spec version, in spec order) for building.
+
+    `logged` maps an item id to the change set already logged for it, so an item whose write happened but was never
+    marked built is reported, not planned a second time."""
+    logged = logged or {}
     result = Plan()
     by_id = {i.id: i for i in items}
     nodes: list[Any] = []
     for item in items:
-        reason = _skip_reason(item)
+        reason = _skip_reason(item, logged)
         if reason:
             result.skipped.append((item.id, reason))
         else:

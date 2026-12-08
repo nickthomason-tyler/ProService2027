@@ -204,7 +204,8 @@ def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = No
         description=(
             "The order to build an approved spec version in: each confirmed item that a catalog operation builds, "
             "with its operation and the items it waits for, plus the items skipped (already built, folded into "
-            "another item, or with no operation) and any problem (a dependency cycle, a depends_on the build order "
+            "another item, with no operation, or with a change set logged but not yet marked built, which is "
+            "marked built and never rebuilt) and any problem (a dependency cycle, a depends_on the build order "
             "contradicts, or a depends_on that is not in the spec). Nothing is planned while a problem stands. "
             "Side effects: none (read only)."
         ),
@@ -213,7 +214,8 @@ def build_server(store: FileSpecStore | None, profile: FileSpecStore | None = No
     @_guarded("tyl_epl_spec_plan_get", store)
     def change_plan_get(version: Annotated[str, Field(description='An approved version, for example "1"')]
                         ) -> dict[str, Any]:
-        result = plan_change_set(store.list_items(version=_version(version)))
+        number = _version(version)
+        result = plan_change_set(store.items_as_built(number), store.logged_changes(number))
         return {"steps": [{"item_id": s.item_id, "kind": s.kind, "operation": s.operation, "after": s.after}
                           for s in result.steps],
                 "skipped": [{"item_id": i, "reason": r} for i, r in result.skipped],

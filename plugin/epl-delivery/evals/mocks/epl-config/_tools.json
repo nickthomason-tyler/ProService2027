@@ -1,0 +1,96 @@
+{
+  "tools": [
+    {
+      "name": "tyl_epl_config_change_set_create",
+      "description": "Apply the catalog operation that builds one approved spec item (a fee template, workflow, permit type, custom field layout, library fee, combo box template, review type or inspection type) in the bound EPL environment. Give the environment, the spec item and its approved version; the server builds every value from the item, runs the reviewed script in one transaction, compares the rows changed with the catalog entry's expectation and commits only when they agree. Configuration role only. Returns the change set id, whether it committed, and rows expected against rows changed. Side effects: changes the environment's configuration tables and queues cache invalidation; writes a change log entry after a commit and an audit line always; a mismatch rolls everything back.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "description": "The registered environment to write to",
+            "title": "Environment Id",
+            "type": "string"
+          },
+          "spec_item_id": {
+            "description": "The approved spec item the change builds",
+            "title": "Spec Item Id",
+            "type": "string"
+          },
+          "spec_version": {
+            "description": "The approved spec version the item comes from",
+            "minimum": 1,
+            "title": "Spec Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "environment_id",
+          "spec_item_id",
+          "spec_version"
+        ],
+        "title": "change_set_createArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "change_set_createDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      }
+    },
+    {
+      "name": "tyl_epl_config_change_set_void",
+      "description": "Undo one change set made by tyl_epl_config_change_set_create, by running the same operation's reviewed rollback script. It refuses while anything depends on the object (a work class uses a fee template or workflow, fees were computed from it) and says what blocks it. Configuration role only. Side effects: deletes the rows the change set created and queues cache invalidation; writes a change log entry that names the change set it voids; a mismatch rolls the undo back.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "description": "The registered environment to write to",
+            "title": "Environment Id",
+            "type": "string"
+          },
+          "spec_item_id": {
+            "description": "The approved spec item the change builds",
+            "title": "Spec Item Id",
+            "type": "string"
+          },
+          "spec_version": {
+            "description": "The approved spec version the item comes from",
+            "minimum": 1,
+            "title": "Spec Version",
+            "type": "integer"
+          },
+          "change_set_id": {
+            "description": "The change set to undo",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Change Set Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment_id",
+          "spec_item_id",
+          "spec_version",
+          "change_set_id"
+        ],
+        "title": "change_set_voidArguments"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "change_set_voidDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": true,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      }
+    }
+  ]
+}
